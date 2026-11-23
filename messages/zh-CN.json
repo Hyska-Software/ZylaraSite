@@ -19,7 +19,78 @@
     "docs": "文档",
     "overview": "打开完整页面",
     "mainNav": "主导航",
-    "mobileNav": "移动端导航"
+    "mobileNav": "移动端导航",
+    "signIn": "登录",
+    "account": "账号"
+  },
+  "Auth": {
+    "title": "登录",
+    "subtitle": "使用团队已有的身份提供方登录。Zylara 不保存密码——会话只是本浏览器中的一个 Cookie。",
+    "continueWith": "使用 {provider} 继续",
+    "signOut": "退出登录",
+    "signingOut": "正在退出…",
+    "unconfiguredTitle": "尚未配置单点登录",
+    "unconfiguredBody": "此部署还没有身份提供方。配置相应变量（AUTH_GOOGLE_ID/SECRET、AUTH_GITHUB_ID/SECRET、AUTH_MICROSOFT_ENTRA_ID/SECRET 或 AUTH_SSO_*）后重新构建站点。",
+    "termsNote": "登录即表示你接受使用条款和隐私政策。退出登录会删除本浏览器中的会话 Cookie。",
+    "errorAccessDenied": "身份提供方拒绝了登录。你的账号可能没有访问本站的权限。",
+    "errorAccountNotLinked": "该邮箱已通过另一个提供方登录。请使用第一次登录时使用的提供方。",
+    "errorOAuth": "身份提供方没有完成登录，请稍后重试。",
+    "errorConfiguration": "服务器端的登录配置有误。如果你是管理员，请检查提供方凭据。",
+    "errorUnknown": "登录过程中出现错误，请重试。"
+  },
+  "Account": {
+    "eyebrow": "账号",
+    "title": "你的账号",
+    "signedInAs": "已登录为 {email}",
+    "profileTitle": "个人资料",
+    "profileName": "姓名",
+    "profileEmail": "邮箱",
+    "profileProvider": "身份提供方",
+    "licenseTitle": "套餐与许可",
+    "licensePlan": "套餐",
+    "planNone": "无套餐",
+    "licenseStatus": "状态",
+    "licenseStatusActive": "有效",
+    "licenseStatusInactive": "未激活",
+    "licenseStatusExpired": "已过期",
+    "licenseStatusUnknown": "未知",
+    "licenseSeats": "席位",
+    "licenseRenewsAt": "续费日期",
+    "devicesTitle": "设备",
+    "devicesDescription": "使用此账号登录的机器，由应用上报。",
+    "devicesEmpty": "还没有设备上报。",
+    "deviceLastSeen": "最近访问",
+    "betaTitle": "测试构建",
+    "betaDescription": "与稳定版使用相同密钥签名的预发布版本。",
+    "betaEmpty": "当前没有已发布的测试构建。",
+    "betaNotEntitled": "此账号不在测试计划中。请在支持渠道申请权限。",
+    "betaNotes": "发行说明",
+    "betaDownload": "下载",
+    "unconfiguredTitle": "账号数据尚未接入",
+    "unconfiguredBody": "此部署没有配置账号后端（ACCOUNT_API_URL/ACCOUNT_API_TOKEN）。登录可用，但套餐、设备和测试构建没有数据来源。",
+    "unavailableTitle": "无法加载账号数据",
+    "unavailableBody": "账号服务没有响应。你的会话仍然有效——请稍后重试。",
+    "retry": "重试",
+    "support": "联系支持"
+  },
+  "Search": {
+    "label": "搜索",
+    "open": "打开搜索",
+    "keycap": "Ctrl K",
+    "placeholder": "搜索文档与页面",
+    "empty": "没有匹配的结果。",
+    "hint": "搜索文档、常见问题和站点页面。",
+    "keyboardHint": "↑↓ 选择 · Enter 打开",
+    "ask": "询问 AI",
+    "back": "返回结果",
+    "thinking": "正在阅读文档…",
+    "sources": "来源",
+    "rateLimited": "提问过于频繁，请几分钟后重试。",
+    "unavailable": "此部署未启用 AI 回答。",
+    "insufficient": "文档中没有找到相关内容。试试这些页面：",
+    "error": "回答失败，请重试。",
+    "stop": "停止",
+    "disclaimer": "内容根据公开文档生成。引用前请核对来源页面。"
   },
   "Hero": {
     "title": "代码留在你的电脑上。",
@@ -535,7 +606,8 @@
     "summary": [
       "对话、产物、文件和 API 密钥都留在你电脑上的数据文件夹里。",
       "本站没有分析、广告或第三方跟踪器。唯一的 cookie 用来记住你的语言。",
-      "提示词只会发给你配置的模型服务商，并受该服务商自身政策约束。"
+      "提示词只会发给你配置的模型服务商，并受该服务商自身政策约束。",
+      "登录使用你所在组织的身份提供方（OpenID Connect）；我们不保存密码，唯一的个人资料是浏览器中的会话 Cookie。"
     ],
     "sections": [
       {
@@ -579,6 +651,13 @@
         "body": [
           "你的对话从不经过我们的存储服务，这消除了最常见的泄露原因。剩下的风险来自你的设备和你选择的服务商。",
           "没有系统是完美的。如果你发现漏洞，请通过仓库的安全渠道私下报告，不要开公开 issue。"
+        ]
+      },
+      {
+        "title": "账号、单点登录与站内搜索",
+        "body": [
+          "登录使用 OpenID Connect：身份提供方（Google、Microsoft、GitHub 或你所在组织的 IdP）完成认证并返回已验证的邮箱。我们不保存这些信息——会话是浏览器中的加密 Cookie，最长 30 天，退出登录或清除站点数据后即消失。",
+          "搜索所用的页面在构建时建立索引，查询在你的浏览器中执行，不会发送给我们。只有在你请求 AI 回答时，站点才会把问题和公开文档片段发送给本站配置的模型提供方——请求不附带任何身份信息，问题也不会与你的账号关联。"
         ]
       },
       {

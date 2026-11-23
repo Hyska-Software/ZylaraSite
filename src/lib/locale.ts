@@ -15,6 +15,31 @@ export function localePrefix(locale: Locale | string): string {
 }
 
 /**
+ * Remove o prefixo de idioma de um caminho, devolvendo o caminho "lógico"
+ * (`/pt-BR/account` → `/account`, `/zh-CN` → `/`).
+ *
+ * Serve ao middleware: as rotas protegidas são comparadas sem o prefixo, e o
+ * idioma é recuperado por `localeFromPath` para montar o redirecionamento.
+ * Função pura, sem `process.env` — roda no edge.
+ */
+export function stripLocale(pathname: string): string {
+  for (const locale of locales) {
+    if (pathname === `/${locale}`) return '/';
+    if (pathname.startsWith(`/${locale}/`)) return pathname.slice(locale.length + 1);
+  }
+  return pathname;
+}
+
+/** Idioma do caminho; cai no padrão quando não há prefixo (`/en/...` é o padrão). */
+export function localeFromPath(pathname: string): Locale {
+  for (const locale of locales) {
+    if (pathname === `/${locale}` || pathname.startsWith(`/${locale}/`)) return locale;
+  }
+  return routing.defaultLocale;
+}
+
+
+/**
  * Caminho de um recurso dentro de um idioma, sempre começando por `/`.
  * A home é `'/'`: continua `'/'` no idioma padrão e vira `/pt-BR` nos demais.
  */

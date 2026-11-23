@@ -176,6 +176,21 @@
           "description": "Fix common problems with providers, streaming, code execution, Docker and updates."
         }
       ]
+    },
+    {
+      "title": "Account and site",
+      "items": [
+        {
+          "title": "Account and single sign-on",
+          "slug": "account-and-sso",
+          "description": "Sign in with your provider, read plan, license and devices, and download test builds."
+        },
+        {
+          "title": "Search and AI answers",
+          "slug": "ai-search",
+          "description": "Site search, the local index behind it, and when an answer is generated."
+        }
+      ]
     }
   ]
 }

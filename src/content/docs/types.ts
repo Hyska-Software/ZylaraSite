@@ -83,11 +83,6 @@ export type DocsChrome = {
   menu: string;
   closeMenu: string;
   nav: string;
-  search: string;
-  searchPlaceholder: string;
-  searchEmpty: string;
-  searchHint: string;
-  searchOpen: string;
   onThisPage: string;
   previous: string;
   next: string;

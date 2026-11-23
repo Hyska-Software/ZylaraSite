@@ -5,6 +5,8 @@ node_modules/
 
 # Build
 .next/
+# Índice da busca: gerado por `scripts/build-search-index.mjs` no predev/prebuild.
+public/search/
 out/
 build/
 dist/

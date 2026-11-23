@@ -4,11 +4,11 @@ import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { docsChrome } from '@/content/docs/chrome';
 import { DocsMobileNav, DocsSidebar } from '@/components/docs/DocsSidebar';
-import { DocsSearch } from '@/components/docs/DocsSearch';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { SearchTrigger } from '@/components/search/SearchTrigger';
 import { routing } from '@/i18n/routing';
-import { docsGroups, docsSearchIndex } from '@/lib/docs';
+import { docsGroups } from '@/lib/docs';
 import { getDocsData } from '@/lib/docsContent';
 import { site } from '@/lib/site';
 
@@ -35,7 +35,6 @@ export default async function DocsLayout({ children, params }: Props) {
   const data = getDocsData(locale);
   const chrome = docsChrome(locale);
   const groups = docsGroups(data);
-  const searchIndex = docsSearchIndex(data);
 
   return (
     <>
@@ -48,7 +47,7 @@ export default async function DocsLayout({ children, params }: Props) {
           <div className="min-w-0">
             <div className="flex flex-col gap-3 border-b border-border pt-4 pb-3 lg:flex-row lg:items-center lg:justify-between">
               <DocsMobileNav groups={groups} chrome={chrome} />
-              <DocsSearch items={searchIndex} chrome={chrome} />
+              <SearchTrigger variant="docs" />
             </div>
 
             {children}

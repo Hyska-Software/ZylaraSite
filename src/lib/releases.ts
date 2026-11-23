@@ -229,3 +229,117 @@ async function fetchLatestRelease(): Promise<LatestRelease> {
 
 /** Deduplica as chamadas dentro do mesmo render (página + hero + rodapé). */
 export const getLatestRelease = cache(fetchLatestRelease);
+
+/** Build de teste publicado como pré-release no GitHub. */
+export type BetaRelease = {
+  version: string;
+  tag: string;
+  notesUrl: string;
+  publishedAt: string | null;
+  files: ReleaseFile[];
+};
+
+const RELEASES_API = `${RELEASE_API.replace('/releases/latest', '')}/releases?per_page=20`;
+const BETA_TTL = 60 * 10;
+
+/**
+ * Pré-releases do repositório, das mais novas para as mais antigas.
+ *
+ * Só entram builds completos: mesma validação de nome e de versão da release
+ * estável, mais `prerelease: true` e `draft: false`. Qualquer falha devolve
+ * lista vazia — a área de conta mostra "nenhum build" em vez de quebrar.
+ */
+async function fetchBetaReleases(): Promise<BetaRelease[]> {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  try {
+    const response = await fetch(RELEASES_API, {
+      headers,
+      next: { revalidate: BETA_TTL, tags: [RELEASE_TAG] },
+    });
+
+    if (!response.ok) {
+      console.warn(`[releases] lista de pré-releases respondeu ${response.status}.`);
+      return [];
+    }
+
+    const payload: unknown = await response.json();
+    if (!Array.isArray(payload)) return [];
+
+    const releases: BetaRelease[] = [];
+
+    for (const entry of payload) {
+      if (!entry || typeof entry !== 'object') continue;
+      const release = entry as GithubRelease;
+      if (release.draft === true || release.prerelease !== true) continue;
+
+      const rawTag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
+      if (!VERSION_PATTERN.test(rawTag)) continue;
+
+      const version = rawTag.replace(/^v/, '');
+      const tag = `v${version}`;
+      const candidates: { rank: number; file: ReleaseFile }[] = [];
+
+      for (const asset of Array.isArray(release.assets) ? (release.assets as GithubAsset[]) : []) {
+        const name = typeof asset.name === 'string' ? asset.name : '';
+        const url = typeof asset.browser_download_url === 'string' ? asset.browser_download_url : '';
+        if (!name || !url || name === 'SHA256SUMS.txt') continue;
+
+        const classified = classifyAsset(name);
+        if (!classified) continue;
+
+        const size = typeof asset.size === 'number' && asset.size > 0 ? asset.size : undefined;
+        candidates.push({
+          rank: classified.rank,
+          file: {
+            format: classified.format,
+            arch: classified.arch,
+            file: name,
+            url,
+            ...(size ? { size } : {}),
+          },
+        });
+      }
+
+      if (candidates.length === 0) continue;
+
+      releases.push({
+        version,
+        tag,
+        notesUrl:
+          typeof release.html_url === 'string' && release.html_url
+            ? release.html_url
+            : `${REPO}/releases/tag/${tag}`,
+        publishedAt: typeof release.published_at === 'string' ? release.published_at : null,
+        files: candidates
+          .sort((left, right) => left.rank - right.rank || left.file.file.localeCompare(right.file.file))
+          .map((candidate) => candidate.file),
+      });
+    }
+
+    return releases;
+  } catch (error) {
+    console.warn(`[releases] falha ao listar pré-releases (${String(error)}).`);
+    return [];
+  }
+}
+
+export const getBetaReleases = cache(fetchBetaReleases);
+
+/**
+ * Asset de build de teste, para o proxy de download autenticado.
+ *
+ * O nome precisa existir de verdade na lista publicada: é o que impede a rota
+ * de virar um proxy de URL arbitrária em nome do GitHub.
+ */
+export async function findBetaAsset(tag: string, file: string): Promise<ReleaseFile | null> {
+  const releases = await getBetaReleases();
+  const release = releases.find((candidate) => candidate.tag === tag);
+  return release?.files.find((asset) => asset.file === file) ?? null;
+}

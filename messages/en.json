@@ -19,7 +19,78 @@
     "docs": "Docs",
     "overview": "Open the full page",
     "mainNav": "Main navigation",
-    "mobileNav": "Mobile navigation"
+    "mobileNav": "Mobile navigation",
+    "signIn": "Sign in",
+    "account": "Account"
+  },
+  "Auth": {
+    "title": "Sign in",
+    "subtitle": "Use the identity provider your team already has. Zylara stores no password — the session is a cookie in this browser.",
+    "continueWith": "Continue with {provider}",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "unconfiguredTitle": "Single sign-on is not configured",
+    "unconfiguredBody": "This deployment has no identity provider yet. Set the provider variables (AUTH_GOOGLE_ID/SECRET, AUTH_GITHUB_ID/SECRET, AUTH_MICROSOFT_ENTRA_ID/SECRET or AUTH_SSO_*) and build the site again.",
+    "termsNote": "By signing in you accept the Terms of Use and the Privacy Policy. Signing out removes the session cookie from this browser.",
+    "errorAccessDenied": "The provider refused the sign-in. Your account may not have access to this site.",
+    "errorAccountNotLinked": "This e-mail is already signed in with another provider. Sign in with the first one you used.",
+    "errorOAuth": "The provider did not complete the sign-in. Try again in a moment.",
+    "errorConfiguration": "The sign-in is misconfigured on the server. If you are the administrator, check the provider credentials.",
+    "errorUnknown": "Something went wrong during sign-in. Try again."
+  },
+  "Account": {
+    "eyebrow": "Account",
+    "title": "Your account",
+    "signedInAs": "Signed in as {email}",
+    "profileTitle": "Profile",
+    "profileName": "Name",
+    "profileEmail": "E-mail",
+    "profileProvider": "Provider",
+    "licenseTitle": "Plan and license",
+    "licensePlan": "Plan",
+    "planNone": "No plan",
+    "licenseStatus": "Status",
+    "licenseStatusActive": "Active",
+    "licenseStatusInactive": "Inactive",
+    "licenseStatusExpired": "Expired",
+    "licenseStatusUnknown": "Unknown",
+    "licenseSeats": "Seats",
+    "licenseRenewsAt": "Renews on",
+    "devicesTitle": "Devices",
+    "devicesDescription": "Machines that signed in with this account, as the app reports them.",
+    "devicesEmpty": "No device has reported yet.",
+    "deviceLastSeen": "last seen",
+    "betaTitle": "Test builds",
+    "betaDescription": "Pre-releases signed with the same keys as the stable build.",
+    "betaEmpty": "No test build published right now.",
+    "betaNotEntitled": "This account is not in the test program. Ask for access in the support channel.",
+    "betaNotes": "Release notes",
+    "betaDownload": "Download",
+    "unconfiguredTitle": "Account data is not connected",
+    "unconfiguredBody": "This deployment has no account backend configured (ACCOUNT_API_URL/ACCOUNT_API_TOKEN). Sign-in works, but plan, devices and test builds have nowhere to come from.",
+    "unavailableTitle": "We could not load your account data",
+    "unavailableBody": "The account service did not answer. Your session is fine — try again in a moment.",
+    "retry": "Try again",
+    "support": "Talk to support"
+  },
+  "Search": {
+    "label": "Search",
+    "open": "Open search",
+    "keycap": "Ctrl K",
+    "placeholder": "Search docs and pages",
+    "empty": "Nothing matches this search.",
+    "hint": "Search the documentation, the FAQ and the pages of this site.",
+    "keyboardHint": "↑↓ to choose · Enter to open",
+    "ask": "Ask AI",
+    "back": "Back to results",
+    "thinking": "Reading the documentation…",
+    "sources": "Sources",
+    "rateLimited": "Too many questions in a row. Try again in a few minutes.",
+    "unavailable": "The AI answer is not available on this deployment.",
+    "insufficient": "I could not find this in the documentation. Try one of these pages:",
+    "error": "The answer failed. Try again.",
+    "stop": "Stop",
+    "disclaimer": "Generated from the public docs. Check the cited page before relying on it."
   },
   "Hero": {
     "title": "Your code stays on your machine.",
@@ -535,7 +606,8 @@
     "summary": [
       "Conversations, artifacts, files and API keys stay in the data folder on your machine.",
       "No analytics, advertising or third-party trackers on this site. The only cookie remembers your language.",
-      "Prompts go only to the model provider you configured, under that provider's own policy."
+      "Prompts go only to the model provider you configured, under that provider's own policy.",
+      "Signing in uses your own identity provider (OpenID Connect); no password is stored and the only profile data is the session cookie in your browser."
     ],
     "sections": [
       {
@@ -579,6 +651,13 @@
         "body": [
           "Your conversations never pass through a storage service of ours, which removes the most common cause of leaks. What remains is your device and the provider you chose.",
           "No system is perfect. If you find a vulnerability, report it privately through the repository's security channel instead of opening a public issue."
+        ]
+      },
+      {
+        "title": "Account, single sign-on and site search",
+        "body": [
+          "Signing in uses OpenID Connect: the identity provider (Google, Microsoft, GitHub or your organization IdP) authenticates you and returns your verified e-mail. We store none of it — the session is an encrypted cookie in your browser, valid for up to 30 days, and it disappears when you sign out or clear site data.",
+          "The pages used by site search are indexed when the site is built and the query runs in your browser; it is not sent to us. Only when you ask for an AI answer does the site send the question and excerpts of the public documentation to the model provider configured for this site — nothing identifying travels with it, and the question is not linked to your account."
         ]
       },
       {

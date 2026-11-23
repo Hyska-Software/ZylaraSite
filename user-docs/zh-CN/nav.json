@@ -176,6 +176,21 @@
           "description": "解决提供商、流式输出、代码执行、Docker 和更新中的常见问题。"
         }
       ]
+    },
+    {
+      "title": "账号与站点",
+      "items": [
+        {
+          "title": "账号与单点登录",
+          "slug": "account-and-sso",
+          "description": "用你的身份提供方登录，查看套餐、许可与设备，并下载测试构建。"
+        },
+        {
+          "title": "搜索与 AI 回答",
+          "slug": "ai-search",
+          "description": "站内搜索、其背后的本地索引，以及回答在何时生成。"
+        }
+      ]
     }
   ]
 }

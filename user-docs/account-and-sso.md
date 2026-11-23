@@ -1,0 +1,65 @@
+---
+title: Account and single sign-on
+description: Sign in with Google, Microsoft, GitHub or your organization provider, read your plan, license and devices, and download test builds.
+---
+
+The Zylara website has exactly one private area: your account. The documentation, the download page
+and the landing page stay open to everyone — no e-mail, no cookie and no wall.
+
+## How the sign-in works
+
+Zylara does not create a password and does not keep a user record. The site delegates the whole
+authentication to an identity provider and only keeps a session cookie in your browser.
+
+1. You pick a provider on the sign-in page.
+2. The provider authenticates you and returns your verified e-mail.
+3. The site sets an encrypted session cookie in this browser.
+4. The account page reads that cookie; nothing about you is stored on our side.
+
+The e-mail the provider returns is what links the session to your plan. If the plan was bought with
+another address, the account page will show no license: it is the same person, but not the same
+identity.
+
+## Providers
+
+| Provider | What it needs |
+| --- | --- |
+| Google | `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` in the deployment. |
+| GitHub | `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` in the deployment. |
+| Microsoft | `AUTH_MICROSOFT_ENTRA_ID`, `AUTH_MICROSOFT_ENTRA_SECRET` and the tenant id. |
+| Your IdP | `AUTH_SSO_ISSUER`, `AUTH_SSO_CLIENT_ID` and `AUTH_SSO_CLIENT_SECRET`. |
+
+A provider only becomes a button when both halves are configured. When none is, the sign-in page
+explains what is missing instead of showing a button that cannot work.
+
+## What the account page shows
+
+- **Profile**: the name, the e-mail and the provider that came from the identity provider.
+- **Plan and license**: plan name, status, seats and renewal date.
+- **Devices**: machines that signed in with this account, as the app reports them.
+- **Test builds**: pre-releases available to this account, with the size of each file.
+
+This data comes from the account service, not from the cookie. When the service is not configured in
+this deployment, the page says so — it never fills the space with sample data.
+
+## Sessions
+
+A session lasts up to 30 days and is renewed while you use the site. Signing out deletes the cookie
+in this browser only: other browsers and devices keep their own sessions until they expire.
+
+## Test builds
+
+Test builds are pre-releases signed with the same keys as the stable version. They are meant for
+people who report bugs before a release, and they live in the account page. Each download goes
+through a route that checks the session before handing the file over.
+
+## If the sign-in fails
+
+- **The provider refused the sign-in**: your organization may restrict who is allowed; ask the
+  identity administrator.
+- **The e-mail is already linked to another provider**: sign in again with the provider you used
+  first.
+- **The session expired**: protected pages send you back to the sign-in page with the destination
+  preserved.
+
+Next: [Search and AI answers](/docs/ai-search).

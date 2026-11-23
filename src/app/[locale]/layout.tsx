@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { SessionProvider } from 'next-auth/react';
+import { SearchProvider } from '@/components/search/SearchProvider';
 import { localeLabels, routing } from '@/i18n/routing';
 import {
   languageAlternates,
@@ -11,6 +13,7 @@ import {
   ogAlternateLocales,
   ogLocale,
 } from '@/lib/locale';
+import { answerEnabled } from '@/lib/search/config';
 import { theme } from '@/lib/theme';
 import { absoluteUrl, siteUrl } from '@/lib/url';
 import '../globals.css';
@@ -93,7 +96,15 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={htmlLang} className={`${inter.variable} ${jetbrainsMono.variable} dark`}>
       <body className="bg-background text-foreground antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* `SessionProvider` é client e não lê cookie no servidor: as páginas
+            continuam estáticas, e só `/account` (dinâmica) consulta a sessão.
+            `answerEnabled` é resolvido no build — sem chave, a paleta não
+            mostra a aba de resposta gerada. */}
+        <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
+          <NextIntlClientProvider>
+            <SearchProvider answerEnabled={answerEnabled()}>{children}</SearchProvider>
+          </NextIntlClientProvider>
+        </SessionProvider>
       </body>
     </html>
   );

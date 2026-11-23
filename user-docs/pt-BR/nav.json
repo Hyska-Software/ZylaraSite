@@ -176,6 +176,21 @@
           "description": "Resolva problemas comuns com provedores, streaming, execução de código, Docker e atualizações."
         }
       ]
+    },
+    {
+      "title": "Conta e site",
+      "items": [
+        {
+          "title": "Conta e login único",
+          "slug": "account-and-sso",
+          "description": "Entre com o seu provedor, veja plano, licença e dispositivos, e baixe builds de teste."
+        },
+        {
+          "title": "Busca e respostas com IA",
+          "slug": "ai-search",
+          "description": "A busca do site, o índice local por trás dela e quando uma resposta é gerada."
+        }
+      ]
     }
   ]
 }

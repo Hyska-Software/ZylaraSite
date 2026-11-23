@@ -87,10 +87,3 @@ export function docsToc(page: DocPage): DocsTocItem[] {
     block.type === 'h2' ? [{ id: block.id, title: block.text }] : [],
   );
 }
-
-/** Índice da busca (Ctrl K): páginas com o grupo como contexto. */
-export function docsSearchIndex(data: DocsData): (DocsPageLink & { group: string })[] {
-  return docsGroups(data).flatMap((group) =>
-    group.pages.map((page) => ({ ...page, group: group.label })),
-  );
-}

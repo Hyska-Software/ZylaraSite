@@ -19,7 +19,78 @@
     "docs": "Docs",
     "overview": "Ver a página completa",
     "mainNav": "Navegação principal",
-    "mobileNav": "Navegação móvel"
+    "mobileNav": "Navegação móvel",
+    "signIn": "Entrar",
+    "account": "Conta"
+  },
+  "Auth": {
+    "title": "Entrar",
+    "subtitle": "Use o provedor de identidade que o seu time já tem. O Zylara não guarda senha — a sessão é um cookie neste navegador.",
+    "continueWith": "Continuar com {provider}",
+    "signOut": "Sair",
+    "signingOut": "Saindo…",
+    "unconfiguredTitle": "O login único não está configurado",
+    "unconfiguredBody": "Esta instalação ainda não tem provedor de identidade. Defina as variáveis (AUTH_GOOGLE_ID/SECRET, AUTH_GITHUB_ID/SECRET, AUTH_MICROSOFT_ENTRA_ID/SECRET ou AUTH_SSO_*) e gere o site de novo.",
+    "termsNote": "Ao entrar, você aceita os Termos de Uso e a Política de Privacidade. Sair apaga o cookie de sessão deste navegador.",
+    "errorAccessDenied": "O provedor recusou a entrada. Talvez a sua conta não tenha acesso a este site.",
+    "errorAccountNotLinked": "Este e-mail já entrou com outro provedor. Entre com o primeiro que você usou.",
+    "errorOAuth": "O provedor não concluiu a entrada. Tente de novo em instantes.",
+    "errorConfiguration": "A entrada está mal configurada no servidor. Se você é o administrador, confira as credenciais do provedor.",
+    "errorUnknown": "Algo deu errado na entrada. Tente de novo."
+  },
+  "Account": {
+    "eyebrow": "Conta",
+    "title": "Sua conta",
+    "signedInAs": "Sessão iniciada como {email}",
+    "profileTitle": "Perfil",
+    "profileName": "Nome",
+    "profileEmail": "E-mail",
+    "profileProvider": "Provedor",
+    "licenseTitle": "Plano e licença",
+    "licensePlan": "Plano",
+    "planNone": "Sem plano",
+    "licenseStatus": "Situação",
+    "licenseStatusActive": "Ativa",
+    "licenseStatusInactive": "Inativa",
+    "licenseStatusExpired": "Expirada",
+    "licenseStatusUnknown": "Desconhecida",
+    "licenseSeats": "Assentos",
+    "licenseRenewsAt": "Renova em",
+    "devicesTitle": "Dispositivos",
+    "devicesDescription": "Máquinas que entraram com esta conta, conforme o app informa.",
+    "devicesEmpty": "Nenhum dispositivo se apresentou ainda.",
+    "deviceLastSeen": "último acesso",
+    "betaTitle": "Builds de teste",
+    "betaDescription": "Pré-releases assinadas com as mesmas chaves da versão estável.",
+    "betaEmpty": "Nenhum build de teste publicado agora.",
+    "betaNotEntitled": "Esta conta não está no programa de testes. Peça acesso no canal de suporte.",
+    "betaNotes": "Notas da versão",
+    "betaDownload": "Baixar",
+    "unconfiguredTitle": "Os dados da conta não estão conectados",
+    "unconfiguredBody": "Esta instalação não tem backend de conta configurado (ACCOUNT_API_URL/ACCOUNT_API_TOKEN). O login funciona, mas plano, dispositivos e builds de teste não têm de onde vir.",
+    "unavailableTitle": "Não conseguimos carregar os dados da conta",
+    "unavailableBody": "O serviço de conta não respondeu. A sua sessão está intacta — tente de novo em instantes.",
+    "retry": "Tentar de novo",
+    "support": "Falar com o suporte"
+  },
+  "Search": {
+    "label": "Buscar",
+    "open": "Abrir busca",
+    "keycap": "Ctrl K",
+    "placeholder": "Buscar na documentação e no site",
+    "empty": "Nada corresponde a esta busca.",
+    "hint": "Busque na documentação, no FAQ e nas páginas do site.",
+    "keyboardHint": "↑↓ para escolher · Enter para abrir",
+    "ask": "Perguntar à IA",
+    "back": "Voltar aos resultados",
+    "thinking": "Lendo a documentação…",
+    "sources": "Fontes",
+    "rateLimited": "Muitas perguntas seguidas. Tente de novo em alguns minutos.",
+    "unavailable": "A resposta com IA não está disponível nesta instalação.",
+    "insufficient": "Não encontrei isso na documentação. Tente uma destas páginas:",
+    "error": "A resposta falhou. Tente de novo.",
+    "stop": "Parar",
+    "disclaimer": "Gerado a partir da documentação pública. Confira a página citada antes de confiar."
   },
   "Hero": {
     "title": "Seu código fica na sua máquina.",
@@ -535,7 +606,8 @@
     "summary": [
       "Conversas, artefatos, arquivos e API keys ficam na pasta de dados na sua máquina.",
       "Sem analytics, publicidade ou rastreadores de terceiros neste site. O único cookie guarda o seu idioma.",
-      "Prompts vão apenas para o provedor de modelo que você configurou, sob a política dele."
+      "Prompts vão apenas para o provedor de modelo que você configurou, sob a política dele.",
+      "Entrar usa o provedor de identidade da sua organização (OpenID Connect); nenhuma senha é guardada e o único dado de perfil é o cookie de sessão no seu navegador."
     ],
     "sections": [
       {
@@ -579,6 +651,13 @@
         "body": [
           "Suas conversas nunca passam por um serviço de armazenamento nosso, o que elimina a causa mais comum de vazamento. O que resta é o seu dispositivo e o provedor que você escolheu.",
           "Nenhum sistema é perfeito. Se você encontrar uma vulnerabilidade, relate de forma privada pelo canal de segurança do repositório em vez de abrir uma issue pública."
+        ]
+      },
+      {
+        "title": "Conta, login único e busca do site",
+        "body": [
+          "Entrar usa OpenID Connect: o provedor de identidade (Google, Microsoft, GitHub ou o IdP da sua organização) autentica você e devolve o e-mail verificado. Não guardamos nada disso — a sessão é um cookie cifrado no seu navegador, válido por até 30 dias, e some ao sair ou ao limpar os dados do site.",
+          "As páginas da busca são indexadas no build e a consulta roda no seu navegador; ela não é enviada para nós. Só ao pedir uma resposta com IA o site envia a pergunta e trechos da documentação pública ao provedor de modelo configurado para este site — nada identificável acompanha o pedido, e a pergunta não é vinculada à sua conta."
         ]
       },
       {
