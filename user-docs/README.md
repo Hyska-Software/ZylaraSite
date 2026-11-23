@@ -84,6 +84,21 @@ tables, code fences, links and anchors, external URLs, continuation paragraph) a
 To add a language: create `user-docs/<locale>/`, copy `nav.json` and translate the pages, then add
 the locale to `routing.ts` and to `docsChrome` in `src/content/docs/chrome.ts`.
 
+## Publishing (Vercel)
+
+- Vercel builds from the connected Git branch: pushing to `main` publishes the site. Local
+  commits are invisible to Vercel until pushed.
+- `prebuild` regenerates the search index from `user-docs/`, so new pages become searchable
+  after that build.
+- The version shown on the site comes from the latest GitHub release, not from this
+  repository's `package.json`. A `release` webhook calls `/api/revalidate/release`, which
+  invalidates the cache so the new version appears on the next request. Without the webhook,
+  pages refresh within 30 minutes (ISR).
+- `GITHUB_TOKEN` (optional) raises the GitHub API rate limit. Without it, a rate-limited
+  request falls back to the pinned version in `src/lib/site.ts`.
+- The "This documentation describes Zylara X.Y.Z" line in `index.md` is static prose:
+  update it manually when the documented behaviour changes.
+
 ## Page → source map (for maintenance)
 
 | Page | Ground truth |
@@ -116,5 +131,5 @@ the locale to `routing.ts` and to `docsChrome` in `src/content/docs/chrome.ts`.
 2. Check links: every `/docs/<slug>` target exists in `nav.json`.
 3. Keep the page under ~900 words; move exhaustive lists to tables.
 
-The documentation describes Zylara **0.13.1**. State the version only where behaviour is
+The documentation describes Zylara **0.14.0**. State the version only where behaviour is
 version-sensitive (updates, installers, model catalog).

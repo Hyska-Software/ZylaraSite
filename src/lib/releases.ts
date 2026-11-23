@@ -31,7 +31,7 @@ import {
 const REPO = 'https://github.com/Hyska-Software/ZylaraAi';
 const RELEASE_API = 'https://api.github.com/repos/Hyska-Software/ZylaraAi/releases/latest';
 const RELEASE_TTL = 60 * 30;
-const RELEASE_TAG = 'github-release';
+export const RELEASE_TAG = 'github-release';
 
 type GithubAsset = {
   name?: unknown;

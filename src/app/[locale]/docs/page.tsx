@@ -12,6 +12,9 @@ import { getLatestRelease } from '@/lib/releases';
 
 type Props = { params: Promise<{ locale: string }> };
 
+/** A versão publicada vem do GitHub: mesma janela de 30 min das outras páginas. */
+export const revalidate = 1800;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();

@@ -63,5 +63,5 @@ Ele vem com três layouts que compartilham o mesmo motor:
   [sandbox de comandos](/docs/permissions-and-approvals#sandbox-de-comandos-do-docker) e
   [uso do computador](/docs/computer-use).
 
-Esta documentação descreve o Zylara **0.13.1**. Tudo o que depende da versão (instaladores,
+Esta documentação descreve o Zylara **0.14.0**. Tudo o que depende da versão (instaladores,
 atualizações, o catálogo de modelos) está marcado na página.

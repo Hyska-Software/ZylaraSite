@@ -12,6 +12,9 @@ import { getLatestRelease } from '@/lib/releases';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
+/** A versão publicada vem do GitHub: mesma janela de 30 min das outras páginas. */
+export const revalidate = 1800;
+
 /**
  * Páginas de tópico: uma rota para tudo o que está no `nav.json` e tem arquivo
  * em `user-docs/`. `/docs` fica em `page.tsx` porque não tem segmento.

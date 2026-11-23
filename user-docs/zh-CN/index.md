@@ -47,4 +47,4 @@ Zylara 是用于在你自己的电脑上使用 AI 模型的桌面应用。对话
 - 一份提供商凭据：OpenCode Console 密钥、OpenAI 密钥或 ChatGPT 账户、Anthropic 密钥、Gemini 密钥，或其他受支持的提供商之一。
 - 可选：用于[代码执行](/docs/code-execution)的 Python 3.9+ 和/或 Node，用于[命令沙箱](/docs/permissions-and-approvals#docker-命令沙箱)和[电脑操作](/docs/computer-use)的 Docker。
 
-本文档描述 Zylara **0.13.1**。任何依赖版本的内容（安装程序、更新、模型目录）都在页面中标明。
+本文档描述 Zylara **0.14.0**。任何依赖版本的内容（安装程序、更新、模型目录）都在页面中标明。

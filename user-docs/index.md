@@ -62,5 +62,5 @@ It ships with three layouts that share the same engine:
   the [command sandbox](/docs/permissions-and-approvals#docker-command-sandbox) and
   [computer use](/docs/computer-use).
 
-This documentation describes Zylara **0.13.1**. Anything that depends on the version
+This documentation describes Zylara **0.14.0**. Anything that depends on the version
 (installers, updates, the model catalog) is marked in the page.
