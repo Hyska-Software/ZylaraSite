@@ -136,7 +136,7 @@ export default async function FeaturesPage({ params }: Props) {
             {workspace.map((item, index) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-5 rounded-2xl border border-border bg-surface-raised p-5"
+                className="ui-card flex flex-col gap-5 p-5"
               >
                 <div>
                   <h3 className="text-lg font-medium text-foreground">{item.title}</h3>

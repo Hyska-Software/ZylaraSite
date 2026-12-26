@@ -1,20 +1,14 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/cn';
 
 /**
- * Fragmentos de UI do app usados como evidência na landing.
- *
- * Cada fragmento é markup real — nada de imagem — e usa só os tokens do
- * design system (DESIGN.md §3): `surface-raised`, `border`, `accent-soft` e a
- * escala 2xs. `PlanFragment`, `DiffFragment` e `PermissionFragment` aparecem no
- * bento de recursos, na timeline do workflow e no tour do produto; por isso
- * vivem aqui, e não duplicados em três arquivos.
- *
- * Todo texto visível vem do namespace `Preview` do catálogo do idioma ativo,
- * inclusive nomes de arquivo e rótulos de modo: a prévia precisa falar o mesmo
- * idioma da página que a apresenta.
+ * Fragmentos de UI do app usados como evidência na landing e nas páginas de
+ * conteúdo. Cada fragmento é markup real — nada de imagem — e usa apenas os
+ * tokens/helpers do DESIGN.md §3: `.ui-mockup`, `.ui-well`, `.ui-pill`,
+ * `.ui-btn-primary`/`.ui-btn-capsule` e a escala 2xs/12px dos mockups.
  *
  * `decorative` marca o fragmento como `aria-hidden`: os textos são curtos e
  * repetem o que o card já diz em voz alta.
@@ -25,7 +19,17 @@ type FragmentProps = {
   className?: string;
 };
 
-const frame = 'overflow-hidden rounded-xl border border-border bg-background';
+const frame = 'ui-mockup';
+const accentPill =
+  'inline-flex items-center rounded-full bg-accent-soft px-2 py-0.5 text-2xs font-medium text-accent-ink ring-1 ring-inset ring-accent/25';
+const warningPill =
+  'inline-flex items-center rounded-full bg-warning-soft px-2 py-0.5 text-2xs font-medium text-warning-ink ring-1 ring-inset ring-warning/30';
+const dangerPill =
+  'inline-flex items-center rounded-full bg-danger-soft px-2 py-0.5 text-2xs font-medium text-danger-ink ring-1 ring-inset ring-danger/30';
+const neutralPill =
+  'inline-flex items-center rounded-full bg-surface-hover px-2 py-0.5 text-2xs font-medium text-foreground-muted ring-1 ring-inset ring-border';
+const mockPrimary = 'ui-btn-primary pointer-events-none inline-flex items-center rounded-xl px-2 py-1 text-2xs font-medium';
+const mockCapsule = 'ui-btn-capsule pointer-events-none inline-flex items-center rounded-xl px-2 py-1 text-2xs font-medium';
 
 export function PlanFragment({ decorative, className }: FragmentProps) {
   const t = useTranslations('Preview');
@@ -38,14 +42,12 @@ export function PlanFragment({ decorative, className }: FragmentProps) {
           <PlanIcon />
           {t('planTitle')}
         </span>
-        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-2xs text-accent">
-          {t('planBadge')}
-        </span>
+        <span className={accentPill}>{t('planBadge')}</span>
       </div>
       <ol className="flex flex-col gap-1.5 px-3 py-2.5">
         {steps.map((step, index) => (
           <li key={step} className="flex items-start gap-2 text-2xs text-foreground-muted">
-            <span className="mt-px inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-[9px] text-accent">
+            <span className="mt-px inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-2xs leading-none text-accent-ink">
               {index + 1}
             </span>
             <span className="min-w-0 truncate font-mono">{step}</span>
@@ -54,9 +56,7 @@ export function PlanFragment({ decorative, className }: FragmentProps) {
       </ol>
       <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2 text-2xs">
         <span className="truncate text-foreground-muted">{t('planLocked')}</span>
-        <span className="shrink-0 rounded-md bg-foreground px-2 py-1 text-background">
-          {t('planApprove')}
-        </span>
+        <span className={cn(mockPrimary, 'shrink-0')}>{t('planApprove')}</span>
       </div>
     </div>
   );
@@ -67,21 +67,25 @@ export function DiffFragment({ decorative, className }: FragmentProps) {
 
   return (
     <div
-      className={cn(frame, 'font-mono text-[10px] leading-relaxed', className)}
+      className={cn(frame, 'font-mono text-2xs leading-relaxed', className)}
       aria-hidden={decorative || undefined}
     >
       <div className="flex items-center justify-between gap-2 border-b border-border px-2.5 py-1.5">
         <span className="min-w-0 truncate text-foreground-muted">{t('diffFile')}</span>
         <span className="flex shrink-0 gap-1.5">
-          <span className="text-success">{t('diffAdded')}</span>
-          <span className="text-danger">{t('diffRemoved')}</span>
+          <span className="text-success-ink">{t('diffAdded')}</span>
+          <span className="text-danger-ink">{t('diffRemoved')}</span>
         </span>
       </div>
-      <div className="px-2.5 py-1.5">
-        <span className="block text-foreground-muted/80">@@ -12,4 +12,6 @@</span>
+      <div className="bg-code-bg px-2.5 py-1.5">
+        <span className="block text-foreground-muted">@@ -12,4 +12,6 @@</span>
         <span className="block text-foreground-muted"> const ip = request.ip</span>
-        <span className="block text-success">+const bucket = await limiter.take(ip)</span>
-        <span className="block text-success">+if (!bucket.ok) return tooMany()</span>
+        <span className="block bg-success-soft/60 text-success-ink">
+          +const bucket = await limiter.take(ip)
+        </span>
+        <span className="block bg-success-soft/60 text-success-ink">
+          +if (!bucket.ok) return tooMany()
+        </span>
         <span className="block text-foreground-muted"> return authenticate(body)</span>
       </div>
     </div>
@@ -91,10 +95,10 @@ export function DiffFragment({ decorative, className }: FragmentProps) {
 export function PermissionFragment({ decorative, className }: FragmentProps) {
   const t = useTranslations('Preview');
   const risks = [
-    { label: t('riskRead'), tone: 'bg-surface text-foreground-muted' },
-    { label: t('riskCommand'), tone: 'bg-warning-soft text-warning' },
-    { label: t('riskSecret'), tone: 'bg-danger-soft text-danger' },
-    { label: t('riskOutside'), tone: 'bg-danger-soft text-danger' },
+    { label: t('riskRead'), tone: neutralPill },
+    { label: t('riskCommand'), tone: warningPill },
+    { label: t('riskSecret'), tone: dangerPill },
+    { label: t('riskOutside'), tone: dangerPill },
   ];
 
   return (
@@ -102,26 +106,21 @@ export function PermissionFragment({ decorative, className }: FragmentProps) {
       <div className="flex flex-col gap-2 px-3 py-3">
         <div className="flex flex-wrap gap-1.5">
           {risks.map((risk) => (
-            <span
-              key={risk.label}
-              className={cn('rounded-full px-2 py-0.5 font-mono text-2xs', risk.tone)}
-            >
+            <span key={risk.label} className={cn(risk.tone, 'font-mono')}>
               {risk.label}
             </span>
           ))}
         </div>
         <p className="flex items-start gap-1.5 font-mono text-2xs text-foreground-muted">
-          <span aria-hidden="true" className="text-foreground-muted/70">
+          <span aria-hidden="true" className="text-foreground-muted">
             $
           </span>
           <span className="min-w-0 break-all">pnpm test --filter auth</span>
         </p>
       </div>
       <div className="flex items-center gap-2 border-t border-border px-3 py-2 text-2xs">
-        <span className="rounded-md border border-border px-2 py-1 text-foreground-muted">
-          {t('deny')}
-        </span>
-        <span className="rounded-md bg-foreground px-2 py-1 text-background">{t('allow')}</span>
+        <span className={mockCapsule}>{t('deny')}</span>
+        <span className={mockPrimary}>{t('allow')}</span>
         <span className="ml-auto text-foreground-muted">{t('review')}</span>
       </div>
     </div>
@@ -140,7 +139,7 @@ export function SkillsFragment({ decorative, className }: FragmentProps) {
       {skills.map((skill) => (
         <span
           key={skill.name}
-          className="flex items-center gap-2 rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-2xs"
+          className="ui-well flex items-center gap-2 px-2.5 py-1.5 font-mono text-2xs"
         >
           <span className="size-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
           <span className="shrink-0 text-foreground">{skill.name}</span>
@@ -164,7 +163,7 @@ export function LibraryFragment({ decorative, className }: FragmentProps) {
             key={filter}
             className={cn(
               'rounded-full px-2 py-0.5 text-2xs',
-              index === 0 ? 'bg-surface-hover text-foreground' : 'text-foreground-muted',
+              index === 0 ? 'ui-pill font-medium text-foreground' : 'text-foreground-muted',
             )}
           >
             {filter}
@@ -173,11 +172,8 @@ export function LibraryFragment({ decorative, className }: FragmentProps) {
       </div>
       <div className="grid grid-cols-2 gap-1.5 p-3">
         {files.map((file) => (
-          <span
-            key={file.name}
-            className="flex flex-col gap-2 rounded-lg border border-border bg-surface-raised p-2.5"
-          >
-            <span className="inline-flex w-fit rounded bg-surface px-1.5 py-0.5 font-mono text-[9px] text-foreground-muted">
+          <span key={file.name} className="ui-well flex flex-col gap-2 p-2.5">
+            <span className="ui-pill w-fit px-1.5 py-0.5 font-mono text-2xs text-foreground-muted">
               {file.kind}
             </span>
             <span className="min-w-0 truncate font-mono text-2xs text-foreground">
@@ -195,13 +191,10 @@ export function ModesFragment({ decorative, className }: FragmentProps) {
 
   return (
     <div
-      className={cn(
-        'inline-flex w-fit items-center gap-1 rounded-full border border-border bg-background p-1 text-2xs',
-        className,
-      )}
+      className={cn('ui-pill w-fit gap-1 p-1 text-2xs', className)}
       aria-hidden={decorative || undefined}
     >
-      <span className="rounded-full bg-surface-hover px-2.5 py-1 text-foreground">
+      <span className="rounded-xl bg-surface-raised px-2.5 py-1 text-foreground ring-1 ring-border ring-inset">
         {t('modeChat')}
       </span>
       <span className="px-2.5 py-1 text-foreground-muted">{t('modeCode')}</span>
@@ -220,7 +213,7 @@ export function FolderFragment({ decorative, className }: FragmentProps) {
       </p>
       <ul className="grid grid-cols-2 gap-1.5 p-3 font-mono text-2xs text-foreground-muted">
         {entries.map((entry) => (
-          <li key={entry} className="truncate rounded bg-surface px-2 py-1">
+          <li key={entry} className="ui-well truncate px-2 py-1">
             {entry}
           </li>
         ))}
@@ -249,7 +242,7 @@ export function PermissionMatrixFragment({ decorative, className }: FragmentProp
     <div className={cn(frame, className)} aria-hidden={decorative || undefined}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <span className="text-2xs font-medium text-foreground">{t('matrixTitle')}</span>
-        <span className="truncate font-mono text-[9px] text-foreground-muted">
+        <span className="truncate font-mono text-2xs text-foreground-muted">
           {t('matrixAxis')}
         </span>
       </div>
@@ -263,10 +256,10 @@ export function PermissionMatrixFragment({ decorative, className }: FragmentProp
                 <span
                   key={`${row.mode}-${index}`}
                   className={cn(
-                    'inline-flex size-4 items-center justify-center rounded-full border text-[8px]',
-                    state === 'on' && 'border-accent bg-accent-soft text-accent',
-                    state === 'ask' && 'border-warning bg-warning-soft text-warning',
-                    state === 'off' && 'border-border text-foreground-subtle',
+                    'inline-flex size-4 items-center justify-center rounded-full text-2xs leading-none ring-1 ring-inset',
+                    state === 'on' && 'bg-accent-soft text-accent-ink ring-accent/30',
+                    state === 'ask' && 'bg-warning-soft text-warning-ink ring-warning/30',
+                    state === 'off' && 'bg-surface-hover text-foreground-muted ring-border',
                   )}
                 >
                   {state === 'on' ? '✓' : state === 'ask' ? '?' : '–'}
@@ -298,15 +291,15 @@ export function TranscriptFragment({ decorative, className }: FragmentProps) {
           <PlanIcon />
           {t('transcriptTitle')}
         </span>
-        <span className="font-mono text-[9px] text-foreground-muted">claude-sonnet</span>
+        <span className="font-mono text-2xs text-foreground-muted">claude-sonnet</span>
       </div>
 
       <ul className="flex flex-col gap-2 px-3 py-3">
-        <li className="ml-8 rounded-lg rounded-br-sm bg-user-bubble px-2.5 py-1.5 text-foreground">
+        <li className="ml-8 rounded-2xl rounded-br-md bg-user-bubble px-2.5 py-1.5 text-foreground ring-1 ring-border ring-inset">
           {t('transcriptPrompt')}
         </li>
-        <li className="flex items-center gap-2 rounded-lg border border-border bg-surface-raised px-2.5 py-1.5">
-          <span className="rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[9px] text-accent">
+        <li className="ui-well flex items-center gap-2 px-2.5 py-1.5">
+          <span className={cn(accentPill, 'shrink-0 font-mono')}>
             {t('transcriptPlanApproved')}
           </span>
           <span className="min-w-0 truncate text-foreground-muted">
@@ -314,28 +307,24 @@ export function TranscriptFragment({ decorative, className }: FragmentProps) {
           </span>
         </li>
         <li className="flex items-start gap-1.5 px-1 font-mono text-foreground-muted">
-          <span aria-hidden="true" className="text-foreground-subtle">
+          <span aria-hidden="true" className="text-foreground-muted">
             $
           </span>
           <span className="min-w-0 break-all">pnpm test --filter auth</span>
-          <span className="ml-auto shrink-0 rounded-full bg-warning-soft px-1.5 py-0.5 text-[9px] text-warning">
-            {t('transcriptCommand')}
-          </span>
+          <span className={cn(warningPill, 'ml-auto shrink-0')}>{t('transcriptCommand')}</span>
         </li>
-        <li className="flex items-center gap-2 rounded-lg border border-border bg-surface-raised px-2.5 py-1.5 font-mono">
+        <li className="ui-well flex items-center gap-2 px-2.5 py-1.5 font-mono">
           <span className="min-w-0 truncate text-foreground">src/server/auth.ts</span>
-          <span className="ml-auto shrink-0 text-success">+24</span>
-          <span className="shrink-0 text-danger">−3</span>
+          <span className="ml-auto shrink-0 text-success-ink">+24</span>
+          <span className="shrink-0 text-danger-ink">−3</span>
         </li>
       </ul>
 
       <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2 text-foreground-muted">
-        <span className="font-mono text-[9px]">{t('transcriptTokens')}</span>
+        <span className="font-mono text-2xs">{t('transcriptTokens')}</span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="rounded-md border border-border px-2 py-0.5">{t('transcriptStop')}</span>
-          <span className="rounded-md bg-foreground px-2 py-0.5 text-background">
-            {t('transcriptCommit')}
-          </span>
+          <span className={mockCapsule}>{t('transcriptStop')}</span>
+          <span className={mockPrimary}>{t('transcriptCommit')}</span>
         </span>
       </div>
     </div>
@@ -351,20 +340,17 @@ export function SourcesFragment({ decorative, className }: FragmentProps) {
     <div className={cn(frame, className)} aria-hidden={decorative || undefined}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <span className="text-2xs font-medium text-foreground">{t('sourcesTitle')}</span>
-        <span className="font-mono text-[9px] text-foreground-muted">{t('sourcesCaption')}</span>
+        <span className="font-mono text-2xs text-foreground-muted">{t('sourcesCaption')}</span>
       </div>
 
       <ul className="flex flex-col gap-1.5 px-3 py-3">
         {sources.map((source) => (
-          <li
-            key={source.domain}
-            className="flex items-center gap-2 rounded-lg border border-border bg-surface-raised px-2.5 py-1.5"
-          >
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-surface-hover font-mono text-[9px] text-foreground-muted">
+          <li key={source.domain} className="ui-well flex items-center gap-2 px-2.5 py-1.5">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-surface-hover font-mono text-2xs text-foreground-muted">
               {source.domain.charAt(0).toUpperCase()}
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-mono text-[9px] text-foreground-muted">
+              <span className="block truncate font-mono text-2xs text-foreground-muted">
                 {source.domain}
               </span>
               <span className="block truncate text-2xs text-foreground">{source.title}</span>
@@ -373,7 +359,7 @@ export function SourcesFragment({ decorative, className }: FragmentProps) {
         ))}
       </ul>
 
-      <p className="border-t border-border px-3 py-2 font-mono text-[9px] text-foreground-muted">
+      <p className="border-t border-border px-3 py-2 font-mono text-2xs text-foreground-muted">
         {t('sourcesFooter')}
       </p>
     </div>
@@ -389,24 +375,21 @@ export function ArtifactsFragment({ decorative, className }: FragmentProps) {
     <div className={cn(frame, className)} aria-hidden={decorative || undefined}>
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
         <span className="text-2xs font-medium text-foreground">{t('artifactsTitle')}</span>
-        <span className="rounded-full border border-border px-2 py-0.5 font-mono text-[9px] text-foreground-muted">
+        <span className="ui-pill px-2 py-0.5 font-mono text-2xs text-foreground-muted">
           {t('artifactsBadge')}
         </span>
       </div>
 
       <ul className="flex flex-col gap-1.5 px-3 py-3">
         {artifacts.map((artifact) => (
-          <li
-            key={artifact.name}
-            className="flex items-center gap-2 rounded-lg border border-border bg-surface-raised px-2.5 py-1.5"
-          >
-            <span className="inline-flex w-9 shrink-0 justify-center rounded bg-surface-hover px-1 py-0.5 font-mono text-[9px] text-foreground-muted">
+          <li key={artifact.name} className="ui-well flex items-center gap-2 px-2.5 py-1.5">
+            <span className="inline-flex w-10 shrink-0 justify-center rounded-lg bg-surface-hover px-1 py-0.5 font-mono text-2xs text-foreground-muted">
               {artifact.kind}
             </span>
             <span className="min-w-0 flex-1 truncate font-mono text-2xs text-foreground">
               {artifact.name}
             </span>
-            <span className="shrink-0 font-mono text-[9px] text-foreground-muted">
+            <span className="shrink-0 font-mono text-2xs text-foreground-muted">
               {artifact.size}
             </span>
           </li>
@@ -416,20 +399,41 @@ export function ArtifactsFragment({ decorative, className }: FragmentProps) {
   );
 }
 
-/** Chrome de janela para o tour: title bar + área de conteúdo. */
-export function WindowFrame({ children }: { children: React.ReactNode }) {
+/**
+ * Chrome de janela para o tour e para a página "Como funciona".
+ *
+ * `variant="mockup"` (padrão) desenha a moldura `.ui-mockup`; use
+ * `variant="plain"` quando o WindowFrame já vive dentro de um `.ui-card`
+ * (ProductTour) para não empilhar molduras. Fragmentos internos perdem a
+ * própria moldura pela regra `.ui-window .ui-mockup`.
+ */
+export function WindowFrame({
+  children,
+  variant = 'mockup',
+  className,
+}: {
+  children: ReactNode;
+  variant?: 'mockup' | 'plain';
+  className?: string;
+}) {
   const t = useTranslations('Preview');
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-surface-raised shadow-float">
+    <div
+      className={cn(
+        'ui-window overflow-hidden rounded-2xl',
+        variant === 'mockup' ? 'ui-mockup' : 'bg-background',
+        className,
+      )}
+    >
       <div className="flex h-9 items-center gap-2 border-b border-border px-3">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="size-2 rounded-full bg-border-strong" />
           <span className="size-2 rounded-full bg-border-strong" />
           <span className="size-2 rounded-full bg-border-strong" />
         </span>
-        <span className="mx-auto inline-flex items-center gap-1 rounded-full bg-surface-hover p-0.5 text-2xs">
-          <span className="rounded-full bg-surface-raised px-2 py-0.5 text-foreground">
+        <span className="ui-pill mx-auto items-center gap-0.5 p-0.5 text-2xs">
+          <span className="rounded-xl bg-surface-raised px-2 py-0.5 text-foreground ring-1 ring-border ring-inset">
             {t('modeChat')}
           </span>
           <span className="px-2 py-0.5 text-foreground-muted">{t('modeCode')}</span>

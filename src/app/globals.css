@@ -1,39 +1,52 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
- * Tokens do Projeto Zylara — tema escuro único.
- * Fonte: DESIGN.md §3 (coluna Dark). O site não tem tema claro nem toggle.
- * Regra: nenhum hex solto em componentes; use bg-background, text-foreground-muted…
+ * Tokens do Projeto Zylara — DESIGN.md §3.
+ *
+ * Light vive em `:root`; Dark em `.dark` (aplicado antes da pintura pelo
+ * script do layout e pelo ThemeSwitcher). Todo efeito (cards, botões, tabs,
+ * foco e estados) deriva destes tokens com var()/color-mix — nunca hex solto
+ * em componentes. A marca oficial continua com as cores fixas de §2.
  * ------------------------------------------------------------------------- */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --background: #17171a;
-  --surface: #101012;
-  --surface-raised: #1e1e22;
-  --surface-hover: #242429;
+  --background: #ffffff;
+  --surface: #f7f7f8;
+  --surface-raised: #ffffff;
+  --surface-hover: #f0f0f2;
+  --surface-active: #e9e9ed;
 
-  --foreground: #ececf1;
-  --foreground-muted: #a1a1ab;
-  /* Meta/legenda não essencial — 3.6:1 sobre background. Nunca para corpo de texto. */
-  --foreground-subtle: #6f6f7a;
+  --foreground: #0e0e11;
+  --foreground-muted: #5f6066;
+  /* Meta/legenda não essencial. Nunca para corpo de texto. */
+  --foreground-subtle: #8b8c93;
 
-  --border: #28282e;
-  --border-strong: #3a3a43;
+  --border: #e8e8ec;
+  --border-strong: #d9d9e0;
 
-  --accent: #8b7bff;
-  --accent-soft: #221d3a;
-  --accent-contrast: #14121f;
+  --accent: #6b4eff;
+  --accent-hover: #5a3df0;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f1edff;
 
-  --success: #4ade80;
-  --success-soft: #13291d;
-  --warning: #fbbf24;
-  --warning-soft: #2b2110;
-  --danger: #f87171;
-  --danger-soft: #2d1518;
+  --success: #16a34a;
+  --success-soft: #eafaf0;
+  --warning: #b45309;
+  --warning-soft: #fff7e6;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
 
-  --user-bubble: #242429;
+  /* Tinta semântica sobre superfícies *-soft: mistura com o foreground do tema
+   * para manter AA nos dois modos sem trocar os tokens da paleta. */
+  --accent-ink: color-mix(in oklab, var(--accent) 70%, var(--foreground));
+  --success-ink: color-mix(in oklab, var(--success) 65%, var(--foreground));
+  --warning-ink: color-mix(in oklab, var(--warning) 72%, var(--foreground));
+  --danger-ink: color-mix(in oklab, var(--danger) 68%, var(--foreground));
+
+  --user-bubble: #f2f2f4;
+  --code-bg: #f7f7f8;
 
   /* Marca — mascote roedor violeta (DESIGN.md §2). Nunca recolorida por tema. */
   --brand: #5e34fb;
@@ -41,9 +54,49 @@
   --brand-eye: #0f0f0f;
   --brand-tile: #ebebeb;
 
+  --shadow-tint: 0 0 0;
   --focus-ring: color-mix(in oklab, var(--accent) 80%, transparent);
-  --elevation-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
-  --elevation-float: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 48px -20px rgb(0 0 0 / 0.7);
+  --elevation-soft:
+    0 1px 2px rgb(var(--shadow-tint) / 0.06), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.16);
+  --elevation-float:
+    0 1px 2px rgb(var(--shadow-tint) / 0.08), 0 18px 48px -20px rgb(var(--shadow-tint) / 0.22);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #17171a;
+  --surface: #101012;
+  --surface-raised: #1e1e22;
+  --surface-hover: #242429;
+  --surface-active: #2b2b31;
+
+  --foreground: #ececf1;
+  --foreground-muted: #a1a1ab;
+  --foreground-subtle: #6f6f7a;
+
+  --border: #28282e;
+  --border-strong: #3a3a43;
+
+  --accent: #8b7bff;
+  --accent-hover: #9b8dff;
+  --accent-foreground: #121016;
+  --accent-soft: #221d3a;
+
+  --success: #4ade80;
+  --success-soft: #10231a;
+  --warning: #fbbf24;
+  --warning-soft: #2a2110;
+  --danger: #f87171;
+  --danger-soft: #2b1313;
+
+  --user-bubble: #242429;
+  --code-bg: #1c1c20;
+
+  --elevation-soft:
+    0 1px 2px rgb(var(--shadow-tint) / 0.4), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.6);
+  --elevation-float:
+    0 1px 2px rgb(var(--shadow-tint) / 0.5), 0 18px 48px -20px rgb(var(--shadow-tint) / 0.7);
 }
 
 @theme inline {
@@ -51,6 +104,7 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-hover: var(--surface-hover);
+  --color-surface-active: var(--surface-active);
 
   --color-foreground: var(--foreground);
   --color-foreground-muted: var(--foreground-muted);
@@ -60,17 +114,23 @@
   --color-border-strong: var(--border-strong);
 
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-contrast: var(--accent-contrast);
+  --color-accent-ink: var(--accent-ink);
 
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-success-ink: var(--success-ink);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
 
   --color-user-bubble: var(--user-bubble);
+  --color-code-bg: var(--code-bg);
   --color-brand: var(--brand);
   --color-brand-muzzle: var(--brand-muzzle);
 
@@ -114,6 +174,7 @@
   --shadow-float: var(--elevation-float);
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-swift: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* ---------------------------------------------------------------------------
@@ -186,6 +247,14 @@
       transition-duration: 0.01ms !important;
     }
   }
+
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -203,7 +272,7 @@
   }
 }
 
-/* Padrão de grade sutil do hero — linhas de 1px, sem neon, sem gradiente. */
+/* Padrão de grade sutil do hero — linhas de 1px, sem neon, sem gradiente de luz. */
 @utility bg-grid {
   background-image:
     linear-gradient(to right, var(--border) 1px, transparent 1px),
@@ -212,12 +281,7 @@
   mask-image: radial-gradient(ellipse 60% 55% at 50% 0%, #000 20%, transparent 78%);
 }
 
-/* Barra de rolagem invisível para painéis internos da documentação.
- *
- * O conteúdo continua rolando por roda, teclado e arrasto; some apenas o desenho
- * nativo, que no Windows ocupa ~17px e corta a coluna de navegação. Fica restrito
- * aos containers da doc: a página em si mantém a barra do navegador, que é o
- * indicador de posição do documento. */
+/* Barra de rolagem invisível para painéis internos da documentação e da busca. */
 @utility scrollbar-none {
   scrollbar-width: none;
 
@@ -227,22 +291,7 @@
 }
 
 /* ---------------------------------------------------------------------------
- * Navbar: blur e sombra de fundo, sempre ligados.
- *
- * A barra não tem cor de superfície nem borda: o fundo é blur mais um véu de
- * `--background` que escurece o topo e desaparece na base. A força do blur vem
- * do raio da camada (`backdrop-blur-sm`, 8px), não da máscara: máscara parcial
- * com raio grande deixa cópia borrada somada à cópia nítida, e o texto de trás
- * lê como se estivesse brilhando. Máscara em 10% (pedido literal anterior)
- * deixava ~1,2px de blur efetivo, ou seja, nenhum efeito visível.
- *
- * O véu (`nav-shade`) é o que segura o brilho: o topo fica mais escuro que a
- * base, em gradiente. Ele mora na MESMA camada do blur porque a máscara
- * `nav-blur` também vale para o fundo — assim blur e véu desvanecem juntos, sem
- * precisar de um segundo elemento.
- *
- * A camada precisa ficar atrás do conteúdo (`-z-10`), senão o backdrop pega os
- * próprios rótulos do menu.
+ * Navbar: blur e véu de fundo, theme-aware.
  * ------------------------------------------------------------------------- */
 
 @utility nav-blur {
@@ -270,16 +319,622 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Componentes do design system (DESIGN.md §3.1/§3.2) — receitas tokenizadas.
+ * Ficam em `@layer components` para que utilidades Tailwind possam ajustar
+ * espaçamento/raio sem brigar com o box-shadow/hairline inset.
+ * ------------------------------------------------------------------------- */
+
+@layer components {
+  .ui-card {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    background-color: var(--surface-raised);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-raised) 90%, var(--surface-hover)) 0%,
+      color-mix(in oklab, var(--surface-raised) 94%, var(--surface)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border),
+      var(--elevation-soft);
+  }
+
+  .ui-info-card {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    background-color: var(--surface-raised);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-raised) 90%, var(--surface-hover)) 0%,
+      color-mix(in oklab, var(--surface-raised) 94%, var(--surface)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border);
+  }
+
+  /* Popover, dropdown e diálogo: mesma superfície do card com elevação flutuante. */
+  .ui-popover {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    background-color: var(--surface-raised);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-raised) 90%, var(--surface-hover)) 0%,
+      color-mix(in oklab, var(--surface-raised) 94%, var(--surface)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border),
+      var(--elevation-float);
+  }
+
+  .ui-card::before,
+  .ui-info-card::before,
+  .ui-popover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 18%;
+    left: 18%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--accent) 55%, transparent),
+      transparent
+    );
+  }
+
+  .ui-card-interactive {
+    transition:
+      transform 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft);
+  }
+
+  .ui-card-interactive:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 8%, transparent),
+      inset 0 0 0 1px var(--border-strong),
+      var(--elevation-float);
+  }
+
+  .ui-mockup {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background-color: var(--background);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 92%, var(--surface-hover)) 0%,
+      var(--background) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 5%, transparent),
+      inset 0 0 0 1px var(--border);
+  }
+
+  /* O WindowFrame é a moldura única: fragmentos internos não desenham outra. */
+  .ui-window .ui-mockup {
+    border-radius: 0;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .ui-well {
+    border-radius: var(--radius-xl);
+    background-color: color-mix(in oklab, var(--surface) 68%, var(--background));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 88%, transparent);
+  }
+
+  /* Tabelas: superfície tonal com hairline inset, cabeçalho distinto e scroll
+   * só no wrapper (DESIGN.md §3.2). Células têm o mesmo respiro nas duas bordas
+   * e a última linha não desenha divisor. */
+  .ui-table-wrap {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: var(--radius-2xl);
+    background-color: var(--surface-raised);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-raised) 90%, var(--surface-hover)) 0%,
+      color-mix(in oklab, var(--surface-raised) 94%, var(--surface)) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .ui-table-wrap:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .ui-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--foreground-muted);
+  }
+
+  .ui-table thead th {
+    padding: 0.625rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background-color: color-mix(in oklab, var(--surface) 74%, var(--surface-raised));
+    color: var(--foreground-muted);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.1rem;
+    vertical-align: middle;
+  }
+
+  .ui-table tbody th,
+  .ui-table tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .ui-table tbody th {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  .ui-table tbody tr:last-child > th,
+  .ui-table tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+
+  .ui-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--surface-raised) 82%, var(--surface-hover));
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+      inset 0 0 0 1px var(--border);
+  }
+
+  /* Button system — DESIGN.md §3.1 */
+  .ui-btn-primary {
+    background-image: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+    background-position: 0% 50%;
+    background-size: 160% 160%;
+    color: var(--accent-foreground);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--accent-foreground) 28%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent-hover) 80%, transparent),
+      0 8px 22px -10px color-mix(in oklab, var(--accent) 70%, transparent);
+    transition:
+      background-position 450ms var(--ease-out-soft),
+      box-shadow 160ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+    background-position: 100% 50%;
+    transform: translateY(-1px);
+  }
+
+  .ui-btn-primary:active:not(:disabled):not([aria-disabled='true']) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .ui-btn-capsule {
+    background-color: color-mix(in oklab, var(--surface-hover) 72%, transparent);
+    color: var(--foreground-muted);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border);
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-btn-capsule:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+
+  .ui-btn-capsule:active:not(:disabled):not([aria-disabled='true']) {
+    transform: scale(0.98);
+  }
+
+  .ui-btn-capsule-hover {
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-btn-capsule-hover:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--surface-hover) 78%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border);
+  }
+
+  .ui-btn-motion:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: translateY(-1px);
+  }
+
+  .ui-btn-motion:active:not(:disabled):not([aria-disabled='true']) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .ui-btn-subtle {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent);
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-btn-subtle:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--accent-soft) 84%, var(--accent) 10%);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent);
+  }
+
+  .ui-btn-ghost {
+    background-color: transparent;
+    color: var(--foreground-muted);
+  }
+
+  .ui-btn-ghost:hover:not(:disabled):not([aria-disabled='true']) {
+    color: var(--foreground);
+  }
+
+  .ui-btn-outline {
+    background-color: transparent;
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  .ui-btn-ghost:active:not(:disabled):not([aria-disabled='true']),
+  .ui-btn-outline:active:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+
+  .ui-btn-danger {
+    background-color: color-mix(in oklab, var(--danger) 12%, transparent);
+    color: var(--danger-ink);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 30%, transparent);
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-btn-danger:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--danger) 18%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 42%, transparent);
+  }
+
+  .ui-btn-danger:active:not(:disabled):not([aria-disabled='true']) {
+    background-color: color-mix(in oklab, var(--danger) 24%, transparent);
+  }
+
+  .ui-btn-active {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 32%, transparent),
+      0 8px 18px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  }
+
+  /* Menu, dropdown, listbox, resultados da busca e navegação compacta. */
+  .ui-menu-item {
+    border-radius: var(--radius-xl);
+    color: var(--foreground);
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-menu-item-muted {
+    color: var(--foreground-muted);
+  }
+
+  .ui-menu-item:hover,
+  .ui-menu-item:focus-visible,
+  .ui-menu-item[data-highlighted] {
+    background-color: color-mix(in oklab, var(--surface-hover) 78%, transparent);
+    color: var(--foreground);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+      inset 0 0 0 1px var(--border);
+  }
+
+  .ui-menu-item:active {
+    transform: scale(0.98);
+  }
+
+  .ui-menu-item[aria-selected='true'],
+  .ui-menu-item[data-selected='true'],
+  .ui-menu-item[aria-current='page'],
+  .ui-menu-item[aria-current='location'],
+  .ui-menu-item[aria-current='true'] {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 5%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent);
+  }
+
+  /* Tabs-cápsula neutras — DESIGN.md §3.2 */
+  .ui-tabs-list {
+    --ui-tabs-inset: 0.25rem;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: var(--ui-tabs-inset);
+    border-radius: var(--radius-2xl);
+    background-color: color-mix(in oklab, var(--surface-hover) 72%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+      inset 0 0 0 1px var(--border);
+  }
+
+  .ui-tabs-list[data-size='sm'] {
+    --ui-tabs-inset: 0.1875rem;
+
+    gap: 0.125rem;
+    border-radius: var(--radius-xl);
+  }
+
+  .ui-tabs-trigger {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    height: 2rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-xl);
+    color: var(--foreground-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 150ms var(--ease-out-soft);
+  }
+
+  .ui-tabs-list[data-size='sm'] .ui-tabs-trigger {
+    padding-inline: 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .ui-tabs-trigger:hover {
+    color: var(--foreground);
+  }
+
+  .ui-tabs-trigger[aria-selected='true'] {
+    color: var(--foreground);
+  }
+
+  .ui-tabs-trigger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .ui-tabs-trigger svg {
+    flex-shrink: 0;
+    transition:
+      transform 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft);
+  }
+
+  .ui-tabs-trigger:hover svg {
+    transform: translateY(-1px);
+  }
+
+  .ui-tabs-trigger[aria-selected='true'] svg {
+    color: var(--accent);
+    animation: ui-tab-icon-pop 320ms var(--ease-swift);
+  }
+
+  .ui-tabs-trigger:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    top: 25%;
+    bottom: 25%;
+    left: -0.125rem;
+    width: 1px;
+    pointer-events: none;
+    background-color: var(--border-strong);
+    opacity: 0.8;
+    transition: opacity 150ms var(--ease-out-soft);
+  }
+
+  .ui-tabs-list[data-size='sm'] .ui-tabs-trigger:not(:first-child)::before {
+    left: -0.0625rem;
+  }
+
+  .ui-tabs-trigger[aria-selected='true']::before,
+  .ui-tabs-trigger[aria-selected='true'] + .ui-tabs-trigger::before {
+    opacity: 0;
+  }
+
+  .ui-tabs-indicator {
+    position: absolute;
+    top: var(--ui-tabs-inset);
+    bottom: var(--ui-tabs-inset);
+    left: 0;
+    z-index: 0;
+    width: 0;
+    border-radius: var(--radius-xl);
+    background-color: var(--surface-raised);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--surface-raised) 88%, var(--surface-hover)) 0%,
+      var(--surface-raised) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 8%, transparent),
+      inset 0 0 0 1px var(--border),
+      0 1px 2px color-mix(in oklab, var(--shadow-tint) 12%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(var(--ui-tabs-x, 0px));
+  }
+
+  .ui-tabs-indicator[data-measured='true'] {
+    opacity: 1;
+  }
+
+  .ui-tabs-indicator[data-animate='true'] {
+    transition:
+      transform 420ms var(--ease-swift),
+      width 420ms var(--ease-swift);
+  }
+
+  .ui-tab-panel[data-direction='next'] {
+    animation: ui-tab-panel-next 380ms var(--ease-swift) both;
+  }
+
+  .ui-tab-panel[data-direction='previous'] {
+    animation: ui-tab-panel-previous 380ms var(--ease-swift) both;
+  }
+
+  /* Opções selecionáveis (formatos, filtros): wash accent + ring inset + dot. */
+  .ui-choice-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-2xl);
+    background-color: color-mix(in oklab, var(--surface-hover) 72%, transparent);
+    color: var(--foreground-muted);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px var(--border);
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft),
+      transform 150ms var(--ease-out-soft);
+  }
+
+  .ui-choice-chip:hover {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+
+  .ui-choice-input:checked + .ui-choice-chip {
+    background-color: var(--accent-soft);
+    color: var(--accent-ink);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent);
+  }
+
+  .ui-choice-input:focus-visible + .ui-choice-chip {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .ui-choice-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background-color: currentColor;
+    opacity: 0;
+    transition: opacity 150ms var(--ease-out-soft);
+  }
+
+  .ui-choice-input:checked + .ui-choice-chip .ui-choice-dot {
+    opacity: 1;
+  }
+
+  /* Campos — 40px, fill tonal, hairline no hover e accent no foco. */
+  .ui-field {
+    display: flex;
+    height: 2.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-xl);
+    background-color: var(--surface-hover);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft);
+  }
+
+  .ui-field:hover {
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  .ui-field:focus-within {
+    background-color: color-mix(in oklab, var(--surface-hover) 80%, var(--surface-raised));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 65%, transparent);
+  }
+
+  .ui-input {
+    height: 2.5rem;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    background-color: var(--surface-hover);
+    padding-inline: 0.75rem;
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1px transparent;
+    transition:
+      background-color 150ms var(--ease-out-soft),
+      box-shadow 150ms var(--ease-out-soft);
+  }
+
+  .ui-input::placeholder {
+    color: var(--foreground-subtle);
+  }
+
+  .ui-input:hover {
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  .ui-input:focus {
+    outline: none;
+    background-color: color-mix(in oklab, var(--surface-hover) 80%, var(--surface-raised));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 65%, transparent);
+  }
+}
+
+/* ---------------------------------------------------------------------------
  * Footer: as palavras dos links rolam para cima no hover.
- *
- * Cada palavra é uma janela de uma linha (`height: 1lh`, então nenhum
- * descendente é cortado) com duas cópias empilhadas: a de descanso (muted) sai
- * por cima e a cópia em `foreground` entra por baixo. O trilho tem duas linhas,
- * então subir metade da própria altura troca exatamente uma cópia e o atraso por
- * palavra (`--roll-step`, definido no componente) forma a onda. 200ms + até 3
- * palavras (14ms cada) = 228ms, dentro da faixa de 150–260ms do DESIGN.md §1.
- * Ao sair, o atraso volta a zero e as palavras retornam juntas — nada de estado
- * preso no meio do caminho.
  * ------------------------------------------------------------------------- */
 
 .footer-link__word {
@@ -323,15 +978,18 @@
   }
 }
 
+html.reduce-motion .footer-link__track {
+  transform: none !important;
+  transition: none !important;
+}
+
+html.reduce-motion .footer-link:hover .footer-link__copy,
+html.reduce-motion .footer-link:focus-visible .footer-link__copy {
+  color: var(--foreground);
+}
+
 /* ---------------------------------------------------------------------------
- * Acordeão do FAQ: abertura animada dos <details>
- *
- * `::details-content` anima altura, opacidade e um leve deslocamento sem
- * JavaScript, então o acordeão continua abrindo com JS desligado. Navegador sem
- * o pseudo-elemento mantém a abertura instantânea (degradação silenciosa).
- * `interpolate-size: allow-keywords` no `:root` libera a interpolação de
- * `block-size: auto`; `content-visibility` precisa de `allow-discrete` para
- * transicionar. Duração dentro da faixa 150–260ms do DESIGN.md §1.
+ * Acordeão: abertura animada dos <details> via ::details-content.
  * ------------------------------------------------------------------------- */
 
 @supports selector(::details-content) {
@@ -357,6 +1015,86 @@
     opacity: 1;
     translate: 0 0;
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Movimento reduzido: neutraliza transforms, indicadores e painéis.
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn-primary,
+  .ui-btn-capsule,
+  .ui-btn-capsule-hover,
+  .ui-btn-motion,
+  .ui-btn-subtle,
+  .ui-btn-danger,
+  .ui-menu-item,
+  .ui-card-interactive,
+  .ui-tabs-indicator {
+    transition: none !important;
+  }
+
+  .ui-btn-primary:hover,
+  .ui-btn-primary:active,
+  .ui-btn-capsule:hover,
+  .ui-btn-capsule:active,
+  .ui-btn-motion:hover,
+  .ui-btn-motion:active,
+  .ui-btn-subtle:hover,
+  .ui-btn-subtle:active,
+  .ui-btn-danger:hover,
+  .ui-btn-danger:active,
+  .ui-menu-item:active,
+  .ui-card-interactive:hover {
+    transform: none !important;
+  }
+
+  .ui-btn-primary:hover {
+    background-position: 0% 50% !important;
+  }
+
+  .ui-tabs-trigger svg,
+  .ui-tab-panel[data-direction] {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+html.reduce-motion .ui-btn-primary,
+html.reduce-motion .ui-btn-capsule,
+html.reduce-motion .ui-btn-capsule-hover,
+html.reduce-motion .ui-btn-motion,
+html.reduce-motion .ui-btn-subtle,
+html.reduce-motion .ui-btn-danger,
+html.reduce-motion .ui-menu-item,
+html.reduce-motion .ui-card-interactive,
+html.reduce-motion .ui-tabs-indicator {
+  transition: none !important;
+}
+
+html.reduce-motion .ui-btn-primary:hover,
+html.reduce-motion .ui-btn-primary:active,
+html.reduce-motion .ui-btn-capsule:hover,
+html.reduce-motion .ui-btn-capsule:active,
+html.reduce-motion .ui-btn-motion:hover,
+html.reduce-motion .ui-btn-motion:active,
+html.reduce-motion .ui-btn-subtle:hover,
+html.reduce-motion .ui-btn-subtle:active,
+html.reduce-motion .ui-btn-danger:hover,
+html.reduce-motion .ui-btn-danger:active,
+html.reduce-motion .ui-menu-item:active,
+html.reduce-motion .ui-card-interactive:hover {
+  transform: none !important;
+}
+
+html.reduce-motion .ui-btn-primary:hover {
+  background-position: 0% 50% !important;
+}
+
+html.reduce-motion .ui-tabs-trigger svg,
+html.reduce-motion .ui-tab-panel[data-direction] {
+  animation: none !important;
+  transform: none !important;
 }
 
 @keyframes zylara-blink {
@@ -398,5 +1136,43 @@
   }
   to {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ui-tab-icon-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ui-tab-panel-next {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 6px, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes ui-tab-panel-previous {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 6px, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
   }
 }

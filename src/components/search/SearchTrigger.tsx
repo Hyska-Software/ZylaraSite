@@ -30,14 +30,16 @@ export function SearchTrigger({
       aria-label={t('open')}
       aria-keyshortcuts="Control+K Meta+K"
       className={cn(
-        'flex items-center gap-2 rounded-full border border-border bg-surface-raised text-xs text-foreground-muted transition-colors duration-150 hover:border-border-strong hover:text-foreground',
-        variant === 'docs' ? 'h-9 w-full px-3 lg:ml-auto lg:w-56' : 'h-8 px-3',
+        'flex items-center gap-2 text-xs text-foreground-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+        variant === 'docs'
+          ? 'ui-field h-10 w-full px-3 lg:ml-auto lg:w-56'
+          : 'ui-btn-capsule ui-btn-motion h-9 px-3',
         className,
       )}
     >
       <SearchGlyph />
       <span className="truncate">{t('label')}</span>
-      <kbd className="ml-auto hidden shrink-0 font-mono text-2xs text-foreground-subtle sm:block">
+      <kbd className="ml-auto hidden shrink-0 font-mono text-2xs text-foreground-muted sm:block">
         {t('keycap')}
       </kbd>
     </button>

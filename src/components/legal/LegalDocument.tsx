@@ -58,16 +58,14 @@ export async function LegalDocument({
 
         <div className="container-page relative">
           <div className="max-w-3xl">
-            <p className="text-2xs font-medium uppercase tracking-[0.14em] text-foreground-subtle">
-              {tLegal('eyebrow')}
-            </p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tighter text-foreground md:text-5xl">
+            <p className="text-xs font-medium text-foreground-muted">{tLegal('eyebrow')}</p>
+            <h1 className="mt-3 text-4xl font-semibold tracking-tighter text-foreground md:text-5xl">
               {t('title')}
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-foreground-muted">{t('subtitle')}</p>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6 text-xs text-foreground-subtle">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6 text-xs text-foreground-muted">
             <p>
               {tLegal('updatedLabel')}{' '}
               <time dateTime={legalUpdatedAt} className="font-mono text-foreground-muted">
@@ -91,7 +89,7 @@ export async function LegalDocument({
             </div>
           </div>
 
-          <p className="mt-4 max-w-3xl text-2xs text-foreground-subtle">{tLegal('languageNote')}</p>
+          <p className="mt-4 max-w-3xl text-2xs text-foreground-muted">{tLegal('languageNote')}</p>
         </div>
       </section>
 
@@ -100,7 +98,7 @@ export async function LegalDocument({
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="flex flex-col gap-7">
               <div>
-                <h2 className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-subtle">
+                <h2 className="text-xs font-medium text-foreground-muted">
                   {tLegal('documents')}
                 </h2>
                 <ul className="mt-3 flex flex-col gap-1">
@@ -112,10 +110,8 @@ export async function LegalDocument({
                           href={legalPaths[document.id]}
                           aria-current={active ? 'page' : undefined}
                           className={cn(
-                            'flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs transition-colors duration-150',
-                            active
-                              ? 'bg-accent-soft text-accent'
-                              : 'text-foreground-muted hover:bg-surface-hover hover:text-foreground',
+                            'ui-menu-item ui-menu-item-muted flex items-center gap-2 px-3 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                            active && 'font-medium',
                           )}
                         >
                           {tLegal(document.labelKey)}
@@ -127,7 +123,7 @@ export async function LegalDocument({
               </div>
 
               <div>
-                <h2 className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-subtle">
+                <h2 className="text-xs font-medium text-foreground-muted">
                   {tLegal('regionsLabel')}
                 </h2>
                 <RegionNav
@@ -141,8 +137,8 @@ export async function LegalDocument({
           </aside>
 
           <article className="min-w-0 max-w-3xl">
-            <div className="rounded-2xl border border-border bg-surface-raised p-5 md:p-6">
-              <p className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-subtle">
+            <div className="ui-card p-5 md:p-6">
+              <p className="text-xs font-medium text-foreground-muted">
                 {tLegal('summaryTitle')}
               </p>
               <ul className="mt-3 flex flex-col gap-2">
@@ -171,7 +167,7 @@ export async function LegalDocument({
                 aria-labelledby={`${current}-${region.id}`}
                 className="mt-14 scroll-mt-24 border-t border-border pt-10"
               >
-                <p className="font-mono text-2xs uppercase tracking-[0.12em] text-foreground-subtle">
+                <p className="font-mono text-xs font-medium text-foreground-muted">
                   {tLegal('regionsLabel')}
                 </p>
                 <h2
@@ -236,7 +232,7 @@ function LegalSection({
     <section>
       <div className="flex items-baseline gap-3">
         {number ? (
-          <span aria-hidden="true" className="font-mono text-2xs text-foreground-subtle">
+          <span aria-hidden="true" className="font-mono text-2xs text-foreground-muted">
             {String(number).padStart(2, '0')}
           </span>
         ) : null}
@@ -257,7 +253,7 @@ function LegalSection({
       ))}
 
       {items.length > 0 ? (
-        <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-base text-foreground-muted marker:text-foreground-subtle">
+        <ul className="mt-3 flex list-disc flex-col gap-1.5 pl-5 text-base text-foreground-muted marker:text-foreground-muted">
           {items.map((item) => (
             <li key={item} className="pl-1">
               {item}

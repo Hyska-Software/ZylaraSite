@@ -14,8 +14,9 @@
     "check:messages": "node scripts/check-messages.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "check:search": "node scripts/build-search-index.mjs --check",
+    "check:design": "node scripts/check-design-system.mjs",
     "brand": "node scripts/build-brand.mjs",
-    "check": "npm run check:messages && npm run check:docs && npm run check:search && npm run typecheck && npm run lint && npm run build",
+    "check": "npm run check:messages && npm run check:docs && npm run check:search && npm run check:design && npm run typecheck && npm run lint && npm run build",
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun"
   },

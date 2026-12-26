@@ -16,17 +16,15 @@ export async function PageCta({ release }: { release: LatestRelease }) {
   return (
     <section
       aria-labelledby="page-cta-title"
-      className="border-t border-border bg-surface py-16 md:py-20"
+      className="bg-surface py-16 md:py-20"
     >
       <div className="container-page">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-subtle">
-              {t('ctaEyebrow')}
-            </p>
+            <p className="text-xs font-medium text-foreground-muted">{t('ctaEyebrow')}</p>
             <h2
               id="page-cta-title"
-              className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+              className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
             >
               {t('ctaTitle')}
             </h2>

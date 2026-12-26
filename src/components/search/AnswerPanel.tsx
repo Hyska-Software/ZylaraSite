@@ -75,7 +75,7 @@ export function AnswerPanel({
       ) : null}
 
       {state.status === 'error' ? (
-        <p className="text-xs text-foreground-muted">{labels.error}</p>
+        <p className="text-xs text-danger">{labels.error}</p>
       ) : null}
 
       {state.status === 'insufficient' ? (
@@ -88,7 +88,7 @@ export function AnswerPanel({
                   <button
                     type="button"
                     onClick={() => onSuggestion(suggestion)}
-                    className="rounded-full border border-border bg-surface-raised px-2.5 py-1 text-xs text-foreground-muted transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                    className="ui-btn-capsule ui-btn-motion inline-flex h-8 items-center rounded-2xl px-3 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {suggestion}
                   </button>
@@ -101,24 +101,22 @@ export function AnswerPanel({
 
       {state.citations.length > 0 ? (
         <div className="flex flex-col gap-1.5 border-t border-border pt-3">
-          <p className="text-2xs tracking-[0.12em] text-foreground-subtle uppercase">
-            {labels.sources}
-          </p>
-          <ul className="flex flex-col gap-1">
+          <p className="text-xs font-medium text-foreground-muted">{labels.sources}</p>
+          <ul className="flex flex-col gap-0.5">
             {state.citations.map((citation) => (
               <li key={`${citation.n}-${citation.href}`}>
                 <Link
                   href={citation.href}
                   onClick={onNavigate}
-                  className="flex items-start gap-2 rounded-lg px-1.5 py-1 text-xs text-foreground-muted transition-colors duration-150 hover:bg-surface-hover hover:text-foreground"
+                  className="ui-menu-item ui-menu-item-muted flex items-start gap-2 px-2 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                 >
-                  <span className="mt-px font-mono text-2xs text-foreground-subtle">
+                  <span className="mt-px font-mono text-2xs text-foreground-muted">
                     [{citation.n}]
                   </span>
                   <span className="min-w-0 truncate">
                     {citation.title}
                     {citation.heading !== citation.title ? (
-                      <span className="text-foreground-subtle"> · {citation.heading}</span>
+                      <span className="text-foreground-muted"> · {citation.heading}</span>
                     ) : null}
                   </span>
                 </Link>
@@ -129,12 +127,12 @@ export function AnswerPanel({
       ) : null}
 
       <div className="flex items-center justify-between gap-3">
-        <p className="text-2xs text-foreground-subtle">{labels.disclaimer}</p>
+        <p className="text-2xs text-foreground-muted">{labels.disclaimer}</p>
         {busy ? (
           <button
             type="button"
             onClick={onStop}
-            className="shrink-0 rounded-md px-1.5 py-1 font-mono text-2xs text-foreground-subtle transition-colors duration-150 hover:text-foreground"
+            className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-8 shrink-0 items-center rounded-2xl px-2.5 font-mono text-2xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {labels.stop}
           </button>

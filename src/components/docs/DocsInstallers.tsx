@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { PlatformIcon } from '@/components/download/PlatformIcon';
+import { Badge } from '@/components/ui/Badge';
 import type { DocsChrome } from '@/content/docs/types';
 import {
   downloadPlatforms,
@@ -28,9 +29,9 @@ export async function DocsInstallers({
   const t = await getTranslations('Download');
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-4">
+    <div className="ui-info-card p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="text-2xs font-medium uppercase tracking-[0.14em] text-foreground-subtle">
+        <p className="text-xs font-medium text-foreground-muted">
           {chrome.publishedVersion}
         </p>
         <p className="font-mono text-sm text-foreground">v{release.version}</p>
@@ -50,26 +51,24 @@ export async function DocsInstallers({
                 />
                 <span className="truncate">{t(`${platform}.label`)}</span>
                 {isExperimentalPlatform(platform) ? (
-                  <span className="shrink-0 rounded-full bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
-                    {t('experimentalBadge')}
-                  </span>
+                  <Badge tone="warning">{t('experimentalBadge')}</Badge>
                 ) : null}
               </p>
 
-              <ul className="mt-1.5 flex flex-col">
+              <ul className="mt-1.5 flex flex-col gap-0.5">
                 {files.map((file) => (
                   <li key={file.file}>
                     <a
                       href={file.url}
-                      className="group flex flex-wrap items-center gap-x-3 gap-y-0.5 rounded-md px-1 py-1 transition-colors duration-150 hover:bg-surface-hover"
+                      className="ui-menu-item group flex flex-wrap items-center gap-x-3 gap-y-0.5 px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                     >
                       <span className="w-14 shrink-0 font-mono text-2xs text-foreground">
                         {file.format}
                       </span>
-                      <span className="w-9 shrink-0 font-mono text-2xs text-foreground-subtle">
+                      <span className="w-9 shrink-0 font-mono text-2xs text-foreground-muted">
                         {file.arch}
                       </span>
-                      <span className="w-14 shrink-0 font-mono text-2xs text-foreground-subtle">
+                      <span className="w-14 shrink-0 font-mono text-2xs tabular-nums text-foreground-muted">
                         {formatSize(file)}
                       </span>
                       <span className="min-w-0 flex-1 font-mono text-2xs break-all text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 group-hover:text-foreground">
@@ -90,7 +89,7 @@ export async function DocsInstallers({
           href={release.checksumsUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="rounded text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground"
+          className="rounded-lg text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {chrome.checksums}
         </a>
@@ -98,7 +97,7 @@ export async function DocsInstallers({
           href={release.notesUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="rounded text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground"
+          className="rounded-lg text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {chrome.releaseNotes}
         </a>
@@ -106,7 +105,7 @@ export async function DocsInstallers({
           href={site.releasesUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="rounded text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground"
+          className="rounded-lg text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {chrome.allReleases}
         </a>
@@ -134,7 +133,7 @@ function DownloadIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-foreground-subtle transition-colors duration-150 group-hover:text-foreground"
+      className="shrink-0 text-foreground-muted transition-colors duration-150 group-hover:text-foreground"
     >
       <path
         d="M8 2.5v7m0 0 2.75-2.75M8 9.5 5.25 6.75M3 12.5h10"

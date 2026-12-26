@@ -63,10 +63,8 @@ export function RegionNav({
                 href={`#${item.id}`}
                 aria-current={active ? 'location' : undefined}
                 className={cn(
-                  'inline-flex w-full items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors duration-150 lg:rounded-lg',
-                  active
-                    ? 'bg-accent-soft text-accent'
-                    : 'text-foreground-muted hover:bg-surface-hover hover:text-foreground',
+                  'ui-menu-item ui-menu-item-muted inline-flex w-full items-center gap-2 px-3 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                  active && 'font-medium',
                 )}
               >
                 <span
@@ -82,7 +80,7 @@ export function RegionNav({
           );
         })}
       </ul>
-      {hint ? <p className="text-2xs text-foreground-subtle lg:pr-2">{hint}</p> : null}
+      {hint ? <p className="text-2xs text-foreground-muted lg:pr-2">{hint}</p> : null}
     </nav>
   );
 }

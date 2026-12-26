@@ -23,6 +23,13 @@
     "signIn": "Entrar",
     "account": "Conta"
   },
+  "Theme": {
+    "label": "Tema",
+    "switch": "Mudar tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
+  },
   "Auth": {
     "title": "Entrar",
     "subtitle": "Use o provedor de identidade que o seu time já tem. O Zylara não guarda senha — a sessão é um cookie neste navegador.",

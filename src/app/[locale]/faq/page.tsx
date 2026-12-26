@@ -84,10 +84,10 @@ export default async function FaqPage({ params }: Props) {
 
         <section
           aria-labelledby="faq-help-title"
-          className="border-t border-border bg-surface py-12 md:py-14"
+          className="bg-surface py-12 md:py-14"
         >
           <div className="container-page">
-            <div className="max-w-xl rounded-xl border border-border bg-background p-5">
+            <div className="ui-info-card max-w-xl p-5">
               <h2 id="faq-help-title" className="text-sm font-medium text-foreground">
                 {tFaq('issueTitle')}
               </h2>

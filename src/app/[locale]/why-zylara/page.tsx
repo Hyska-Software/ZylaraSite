@@ -119,19 +119,15 @@ export default async function WhyZylaraPage({ params }: Props) {
           subtitle={t('compare.subtitle')}
           tone="surface"
         >
-          <div className="overflow-x-auto rounded-2xl border border-border bg-background">
-            <table className="w-full min-w-[44rem] border-collapse text-sm">
+          <div className="ui-table-wrap" tabIndex={0} role="group" aria-label={t('compare.title')}>
+            <table className="ui-table min-w-[44rem]">
               <thead>
-                <tr className="border-b border-border bg-surface">
+                <tr>
                   {columns.map((column, index) => (
                     <th
                       key={column}
                       scope="col"
-                      className={
-                        index === 1
-                          ? 'px-4 py-3 text-left text-xs font-medium text-accent'
-                          : 'px-4 py-3 text-left text-xs font-medium text-foreground-muted'
-                      }
+                      className={index === 1 ? 'text-accent' : undefined}
                     >
                       {column}
                     </th>
@@ -140,21 +136,14 @@ export default async function WhyZylaraPage({ params }: Props) {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.label} className="border-b border-border last:border-b-0">
-                    <th
-                      scope="row"
-                      className="whitespace-nowrap px-4 py-3 text-left text-sm font-medium text-foreground"
-                    >
+                  <tr key={row.label}>
+                    <th scope="row" className="whitespace-nowrap">
                       {row.label}
                     </th>
                     {row.cells.map((cell, index) => (
                       <td
                         key={`${row.label}-${columns[index + 1] ?? index}`}
-                        className={
-                          index === 0
-                            ? 'px-4 py-3 text-sm text-foreground'
-                            : 'px-4 py-3 text-sm text-foreground-muted'
-                        }
+                        className={index === 0 ? 'text-foreground' : undefined}
                       >
                         {cell}
                       </td>
@@ -202,7 +191,7 @@ export default async function WhyZylaraPage({ params }: Props) {
               <li key={limit.title} className="flex gap-3">
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-border-strong text-foreground-muted"
+                  className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-hover text-foreground-muted ring-1 ring-border ring-inset"
                 >
                   <MinusIcon />
                 </span>
@@ -224,7 +213,7 @@ export default async function WhyZylaraPage({ params }: Props) {
           subtitle={t('audience.subtitle')}
         >
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-surface-raised p-5 md:p-6">
+            <div className="ui-card p-5 md:p-6">
               <h3 className="text-lg font-medium text-foreground">{audience.forTitle}</h3>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {audience.forItems.map((item) => (
@@ -236,14 +225,14 @@ export default async function WhyZylaraPage({ params }: Props) {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface-raised p-5 md:p-6">
+            <div className="ui-card p-5 md:p-6">
               <h3 className="text-lg font-medium text-foreground">{audience.notForTitle}</h3>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {audience.notForItems.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-foreground-muted">
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-border-strong text-foreground-muted"
+                      className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-hover text-foreground-muted ring-1 ring-border ring-inset"
                     >
                       <MinusIcon />
                     </span>

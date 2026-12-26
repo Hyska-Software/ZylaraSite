@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { PlatformIcon } from '@/components/download/PlatformIcon';
-import { Link } from '@/i18n/navigation';
+import { Badge } from '@/components/ui/Badge';
+import { buttonClassName, ButtonLink } from '@/components/ui/Button';
 import { downloadPlatforms, isExperimentalPlatform, type LatestRelease } from '@/lib/site';
 
 /**
@@ -16,6 +17,7 @@ import { downloadPlatforms, isExperimentalPlatform, type LatestRelease } from '@
  */
 export async function DownloadOptions({ release }: { release: LatestRelease }) {
   const t = await getTranslations('Download');
+  const downloadClass = buttonClassName({ variant: 'primary', size: 'md' });
 
   return (
     <div>
@@ -27,7 +29,7 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
           return (
             <li
               key={platform}
-              className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-surface-raised p-5 transition-colors duration-150 hover:border-border-strong"
+              className="ui-card ui-card-interactive group flex h-full flex-col gap-4 p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
@@ -36,9 +38,7 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
                       {t(`${platform}.label`)}
                     </span>
                     {isExperimentalPlatform(platform) ? (
-                      <span className="rounded-full bg-warning-soft px-1.5 py-0.5 text-2xs text-warning">
-                        {t('experimentalBadge')}
-                      </span>
+                      <Badge tone="warning">{t('experimentalBadge')}</Badge>
                     ) : null}
                   </span>
                   <span className="text-xs text-foreground-muted">{t(`${platform}.detail`)}</span>
@@ -50,23 +50,19 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
                 />
               </div>
 
-              <p className="break-all font-mono text-2xs text-foreground-muted">{primary.file}</p>
+              <p className="ui-well px-2.5 py-1.5 font-mono text-2xs break-all text-foreground-muted">
+                {primary.file}
+              </p>
 
-              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-                <a
-                  href={primary.url}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-3.5 text-xs font-medium text-background transition-colors duration-150 hover:bg-foreground/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
+              <div className="mt-auto flex flex-wrap items-center gap-2">
+                <a href={primary.url} className={downloadClass}>
                   <DownloadIcon />
                   {t('downloadFormat', { format: primary.format })}
                 </a>
-                <Link
-                  href={`/download#${platform}`}
-                  className="inline-flex items-center gap-1 text-xs text-foreground-muted transition-colors duration-150 hover:text-foreground"
-                >
+                <ButtonLink href={`/download#${platform}`} variant="ghost" size="sm">
                   {t('otherFormats')}
                   <ArrowIcon />
-                </Link>
+                </ButtonLink>
               </div>
             </li>
           );
@@ -94,14 +90,7 @@ function DownloadIcon() {
 
 function ArrowIcon() {
   return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-    >
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0">
       <path
         d="M2.5 6h7m0 0L6.75 3.25M9.5 6 6.75 8.75"
         stroke="currentColor"

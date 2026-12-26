@@ -13,6 +13,7 @@ import {
 import { SignOutButton } from '@/components/account/SignOutButton';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { buttonClassName } from '@/components/ui/Button';
 import { routing } from '@/i18n/routing';
 import { getAccountSnapshot, type LicenseStatus } from '@/lib/account';
 import { requireSession } from '@/lib/auth';
@@ -105,7 +106,7 @@ export default async function AccountPage({ params }: Props) {
 
       <main id="main" className="container-page py-12">
         <div className="mx-auto w-full max-w-3xl">
-          <p className="text-2xs tracking-[0.16em] text-foreground-subtle uppercase">{t('eyebrow')}</p>
+          <p className="text-xs font-medium text-foreground-muted">{t('eyebrow')}</p>
 
           <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
@@ -175,7 +176,7 @@ export default async function AccountPage({ params }: Props) {
                 action={
                   <a
                     href={localizedPath(locale, '/account')}
-                    className="rounded-full border border-border-strong px-3 py-1.5 text-xs text-foreground transition-colors duration-150 hover:bg-surface-hover"
+                    className={buttonClassName({ variant: 'secondary', size: 'sm' })}
                   >
                     {t('retry')}
                   </a>

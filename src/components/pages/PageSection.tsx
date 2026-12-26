@@ -24,7 +24,7 @@ export function PageSection({ id, eyebrow, title, subtitle, tone = 'plain', chil
       aria-labelledby={`${id}-title`}
       className={cn(
         'scroll-mt-24 py-16 md:py-20',
-        tone === 'surface' && 'border-y border-border bg-surface',
+        tone === 'surface' && 'bg-surface',
       )}
     >
       <div className="container-page">

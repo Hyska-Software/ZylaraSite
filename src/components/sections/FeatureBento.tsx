@@ -49,7 +49,7 @@ export async function FeatureBento() {
               id={featureAnchor(feature.key)}
               className={cn('min-w-0 scroll-mt-24', feature.span)}
             >
-              <article className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-border bg-surface-raised p-6 transition-colors duration-200 hover:border-border-strong">
+              <article className="ui-card ui-card-interactive flex h-full flex-col justify-between gap-6 p-6">
                 <div>
                   <h3 className="text-lg font-medium text-foreground">
                     {t(`items.${feature.key}.title`)}

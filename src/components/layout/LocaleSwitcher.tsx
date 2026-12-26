@@ -8,6 +8,7 @@ import { NavChevron } from '@/components/layout/NavMenu';
 import { Link, usePathname } from '@/i18n/navigation';
 import { localeLabels, locales, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
+import { DURATION, EASE_SWIFT } from '@/lib/motion';
 
 /** Atraso para atravessar o respiro entre o gatilho e o painel sem fechar. */
 const CLOSE_DELAY = 140;
@@ -27,7 +28,7 @@ type Props = {
  *
  * O gatilho segue o desenho dos itens da navbar (`NavMenu`): pílula sem borda,
  * fundo só no hover, seta que gira ao abrir. O painel repete a superfície dos
- * submenus (`surface-raised` + `shadow-float`), então o controle parece mais
+ * submenus (`.ui-popover`, com hairline inset e elevação), então o controle parece mais
  * um link do menu em vez de um widget à parte.
  *
  * Acessibilidade: abre no hover (só ponteiro de mouse), no clique e por teclado
@@ -162,11 +163,9 @@ export function LocaleSwitcher({
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          'inline-flex items-center gap-2 rounded-full px-2.5 py-2 text-sm text-foreground transition-colors duration-150',
-          bordered
-            ? 'border border-border bg-surface-raised hover:bg-surface-hover'
-            : 'hover:bg-surface-hover',
-          open && 'bg-surface-hover',
+          'ui-btn-capsule-hover ui-btn-motion inline-flex h-9 items-center gap-2 rounded-2xl px-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+          bordered ? 'ui-btn-outline' : 'ui-btn-ghost',
+          open && 'ui-btn-active',
         )}
       >
         <LocaleFlag locale={locale} />
@@ -189,9 +188,9 @@ export function LocaleSwitcher({
               initial={reduced ? false : { opacity: 0, y: side === 'top' ? 6 : -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: side === 'top' ? 6 : -6 }}
-              transition={{ duration: 0.16, ease: [0.22, 0.61, 0.36, 1] }}
+              transition={{ duration: reduced ? 0 : DURATION.menuIn, ease: EASE_SWIFT }}
               onKeyDown={onPanelKeyDown}
-              className="rounded-2xl bg-surface-raised p-1.5 shadow-float"
+              className="ui-popover p-1.5"
             >
               <ul>
                 {locales.map((value) => {
@@ -208,10 +207,8 @@ export function LocaleSwitcher({
                         aria-current={active ? 'true' : undefined}
                         onClick={() => setOpen(false)}
                         className={cn(
-                          'flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm transition-colors duration-150',
-                          active
-                            ? 'font-medium text-foreground hover:bg-surface-hover'
-                            : 'text-foreground-muted hover:bg-surface-hover hover:text-foreground',
+                          'ui-menu-item flex items-center gap-2.5 px-2.5 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                          active && 'font-medium',
                         )}
                       >
                         <LocaleFlag locale={value} />

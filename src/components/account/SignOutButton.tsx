@@ -1,7 +1,7 @@
 'use client';
 
 import { useFormStatus } from 'react-dom';
-
+import { Button } from '@/components/ui/Button';
 import { signOutOfSite } from '@/lib/authActions';
 
 /**
@@ -31,12 +31,8 @@ function Submit({ label, pendingLabel }: { label: string; pendingLabel: string }
   const { pending } = useFormStatus();
 
   return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="rounded-full border border-border-strong px-3 py-1.5 text-xs text-foreground transition-colors duration-150 hover:bg-surface-hover disabled:opacity-60"
-    >
+    <Button type="submit" variant="secondary" size="sm" disabled={pending}>
       {pending ? pendingLabel : label}
-    </button>
+    </Button>
   );
 }

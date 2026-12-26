@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
+import { DURATION, EASE_SWIFT } from '@/lib/motion';
 
 /** Atraso para atravessar o respiro entre o gatilho e o painel sem fechar. */
 const CLOSE_DELAY = 140;
@@ -142,8 +143,8 @@ export function NavMenu({ label, path, active, overviewLabel, items }: Props) {
         onClick={() => (open ? setOpen(false) : openMenu())}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          'inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-surface-hover',
-          (open || active) && 'bg-surface-hover',
+          'ui-btn-capsule ui-btn-motion inline-flex items-center gap-1 rounded-2xl px-3.5 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+          (open || active) && 'ui-btn-active',
         )}
       >
         {label}
@@ -159,9 +160,9 @@ export function NavMenu({ label, path, active, overviewLabel, items }: Props) {
               initial={reduced ? false : { opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.16, ease: [0.22, 0.61, 0.36, 1] }}
+              transition={{ duration: reduced ? 0 : DURATION.menuIn, ease: EASE_SWIFT }}
               onKeyDown={onPanelKeyDown}
-              className="rounded-2xl bg-surface-raised p-1.5 shadow-float"
+              className="ui-popover p-1.5"
             >
               <ul>
                 {items.map((item) => (
@@ -169,9 +170,9 @@ export function NavMenu({ label, path, active, overviewLabel, items }: Props) {
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="block rounded-xl px-3 py-2 transition-colors duration-150 hover:bg-surface-hover"
+                      className="ui-menu-item block px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                     >
-                      <span className="block text-sm font-medium text-foreground">
+                      <span className="block text-sm font-medium">
                         {item.label}
                       </span>
                       {item.description ? (
@@ -188,7 +189,7 @@ export function NavMenu({ label, path, active, overviewLabel, items }: Props) {
                 <Link
                   href={path}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-surface-hover"
+                  className="ui-menu-item flex items-center justify-between gap-3 px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                 >
                   {overviewLabel}
                   <NavChevron className="-rotate-90" />

@@ -20,7 +20,7 @@ export async function Workflow() {
     <section
       id="workflow"
       aria-labelledby="workflow-title"
-      className="scroll-mt-24 border-y border-border bg-surface py-20 md:py-28"
+      className="scroll-mt-24 bg-surface py-20 md:py-28"
     >
       <div className="container-page">
         <SectionHeading
@@ -41,9 +41,9 @@ export async function Workflow() {
                 />
               ) : null}
 
-              <article className="flex w-full flex-col gap-4 rounded-2xl border border-border bg-background p-6">
+              <article className="ui-card flex w-full flex-col gap-4 p-6">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border-strong font-mono text-2xs text-foreground-muted">
+                  <span className="ui-well inline-flex size-8 shrink-0 items-center justify-center font-mono text-2xs text-foreground-muted">
                     {step.number}
                   </span>
                   <h3 className="text-lg font-medium text-foreground">{step.title}</h3>

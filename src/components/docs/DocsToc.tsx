@@ -13,6 +13,9 @@ import { cn } from '@/lib/cn';
  * frente. Aqui vale a última seção cujo topo já passou da linha de referência —
  * o mesmo critério que o leitor enxerga. `scrollend` não é usado porque não
  * existe em todos os navegadores.
+ *
+ * O estado ativo usa o wash accent + hairline inset de `.ui-menu-item`; não há
+ * barra na borda esquerda (DESIGN.md §15).
  */
 export function DocsToc({
   items,
@@ -62,30 +65,20 @@ export function DocsToc({
 
   return (
     <nav aria-label={label} className={className}>
-      <p className="text-2xs font-medium uppercase tracking-[0.14em] text-foreground-subtle">
-        {label}
-      </p>
+      <p className="text-xs font-medium text-foreground-muted">{label}</p>
 
-      <ul className="mt-4 flex flex-col gap-2">
+      <ul className="mt-3 flex flex-col gap-0.5">
         {items.map((item) => {
           const active = item.id === activeId;
 
           return (
-            <li key={item.id} className="relative">
-              {active ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 -left-3 h-4 w-0.5 -translate-y-1/2 rounded-full bg-accent"
-                />
-              ) : null}
+            <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 aria-current={active ? 'location' : undefined}
                 className={cn(
-                  'block rounded text-xs transition-colors duration-150',
-                  active
-                    ? 'text-foreground'
-                    : 'text-foreground-muted hover:text-foreground',
+                  'ui-menu-item ui-menu-item-muted block px-2 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                  active && 'font-medium',
                 )}
               >
                 {item.title}

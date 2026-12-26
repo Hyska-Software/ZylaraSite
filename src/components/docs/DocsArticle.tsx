@@ -1,4 +1,4 @@
-import type { DocBlock, DocList, DocPage, DocsChrome } from '@/content/docs/types';
+import type { DocBlock, DocList, DocPage, DocsChrome, InlineNode } from '@/content/docs/types';
 import { DocsCode } from '@/components/docs/DocsCode';
 import { DocsInline } from '@/components/docs/DocsInline';
 import { DocsInstallers } from '@/components/docs/DocsInstallers';
@@ -48,10 +48,10 @@ export function DocsArticle({
         ) : null}
 
         {toc.length > 1 ? (
-          <details className="mt-8 rounded-xl border border-border bg-surface px-3 py-2.5 xl:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-foreground [&::-webkit-details-marker]:hidden">
+          <details className="ui-info-card group mt-8 px-3 py-2.5 xl:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
               {chrome.onThisPage}
-              <ChevronIcon className="text-foreground-muted" />
+              <ChevronIcon className="text-foreground-muted transition-transform duration-150 group-open:rotate-180" />
             </summary>
             <DocsToc items={toc} label={chrome.onThisPage} className="mt-3 pb-1" />
           </details>
@@ -148,49 +148,7 @@ function DocBlockView({
       return <DocListView list={block.list} />;
 
     case 'table':
-      return (
-        <div className="scrollbar-none overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr>
-                {block.head.map((cell, index) => (
-                  <th
-                    key={index}
-                    scope="col"
-                    className="border-b border-border pb-2 pr-4 text-2xs font-medium uppercase tracking-[0.12em] text-foreground-subtle"
-                  >
-                    <DocsInline nodes={cell} />
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {row.map((cell, cellIndex) =>
-                    cellIndex === 0 ? (
-                      <th
-                        key={cellIndex}
-                        scope="row"
-                        className="border-b border-border py-2.5 pr-4 align-top text-left font-medium text-foreground"
-                      >
-                        <DocsInline nodes={cell} />
-                      </th>
-                    ) : (
-                      <td
-                        key={cellIndex}
-                        className="border-b border-border py-2.5 pr-4 align-top text-foreground-muted"
-                      >
-                        <DocsInline nodes={cell} />
-                      </td>
-                    ),
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
+      return <DocsTable block={block} />;
 
     case 'code':
       return (
@@ -211,6 +169,60 @@ function DocBlockView({
   }
 }
 
+/** Tabela GFM: um único wrapper com scroll horizontal e foco de teclado. */
+function DocsTable({ block }: { block: Extract<DocBlock, { type: 'table' }> }) {
+  const columns = block.head.length;
+  const minWidth = columns >= 4 ? '42rem' : columns === 3 ? '34rem' : undefined;
+
+  return (
+    <div
+      role="group"
+      aria-label={tableLabel(block)}
+      tabIndex={0}
+      className="ui-table-wrap"
+    >
+      <table className="ui-table" style={minWidth ? { minWidth } : undefined}>
+        <thead>
+          <tr>
+            {block.head.map((cell, index) => (
+              <th key={index} scope="col">
+                <DocsInline nodes={cell} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {row.map((cell, cellIndex) =>
+                cellIndex === 0 ? (
+                  <th key={cellIndex} scope="row">
+                    <DocsInline nodes={cell} />
+                  </th>
+                ) : (
+                  <td key={cellIndex}>
+                    <DocsInline nodes={cell} />
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Rótulo acessível derivado dos cabeçalhos visíveis (sem string fixa de idioma). */
+function tableLabel(block: Extract<DocBlock, { type: 'table' }>): string {
+  const labels = block.head.map((cell) => inlineText(cell).trim());
+  return labels.filter(Boolean).join(' · ') || 'Tabela';
+}
+
+function inlineText(nodes: readonly InlineNode[]): string {
+  return nodes.map((node) => ('v' in node ? node.v : inlineText(node.c))).join('');
+}
+
 function DocListView({ list, nested = false }: { list: DocList; nested?: boolean }) {
   const Tag = list.ordered ? 'ol' : 'ul';
 
@@ -218,7 +230,7 @@ function DocListView({ list, nested = false }: { list: DocList; nested?: boolean
     <Tag
       start={list.ordered && list.start !== 1 ? list.start : undefined}
       className={cn(
-        'flex flex-col gap-2 pl-5 text-base text-foreground-muted marker:text-foreground-subtle',
+        'flex flex-col gap-2 pl-5 text-base text-foreground-muted marker:text-foreground-muted',
         list.ordered ? 'list-decimal' : 'list-disc',
         nested && 'mt-2 gap-1.5 text-[0.95em]',
       )}
@@ -270,11 +282,11 @@ function PagerLink({
     <Link
       href={item.href}
       className={cn(
-        'group flex min-w-0 flex-col gap-1 rounded-xl border border-border bg-surface p-4 transition-colors duration-150 hover:border-border-strong',
+        'ui-card ui-card-interactive group flex min-w-0 flex-col gap-1 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         direction === 'next' ? 'sm:ml-auto sm:items-end sm:text-right' : 'sm:items-start',
       )}
     >
-      <span className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.12em] text-foreground-subtle">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-muted">
         {direction === 'previous' ? <ArrowIcon /> : null}
         {label}
         {direction === 'next' ? <ArrowIcon className="rotate-180" /> : null}

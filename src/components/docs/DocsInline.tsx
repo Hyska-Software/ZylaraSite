@@ -31,7 +31,7 @@ function renderNode(node: InlineNode) {
 
     case 'code':
       return (
-        <code className="rounded-[5px] bg-surface-hover px-1 py-0.5 font-mono text-[0.92em] text-foreground">
+        <code className="rounded-md bg-code-bg px-1 py-0.5 font-mono text-[0.92em] text-foreground">
           {node.v}
         </code>
       );

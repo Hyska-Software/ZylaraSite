@@ -44,7 +44,7 @@ export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
             target="_blank"
             rel="noreferrer noopener"
             aria-label={chrome.repository}
-            className="rounded-md p-1.5 text-foreground-muted transition-colors duration-150 hover:bg-surface-hover hover:text-foreground"
+            className="ui-menu-item ui-menu-item-muted inline-flex size-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <GitHubIcon />
           </a>
@@ -60,14 +60,14 @@ export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
                   type="button"
                   onClick={() => toggle(group.id)}
                   aria-expanded={open}
-                  className="group flex w-full items-center justify-between gap-2 rounded-md py-1 text-left"
+                  className="group flex w-full items-center justify-between gap-2 rounded-xl px-1.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span className="text-2xs font-medium uppercase tracking-[0.14em] text-foreground-muted transition-colors duration-150 group-hover:text-foreground">
+                  <span className="text-xs font-medium text-foreground-muted transition-colors duration-150 group-hover:text-foreground">
                     {group.label}
                   </span>
                   <ChevronIcon
                     className={cn(
-                      'text-foreground-subtle transition-transform duration-200',
+                      'text-foreground-muted transition-transform duration-200',
                       open && 'rotate-180',
                     )}
                   />
@@ -116,7 +116,7 @@ export function DocsMobileNav({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-9 w-fit items-center gap-2 rounded-full border border-border bg-surface-raised px-3 text-xs text-foreground transition-colors duration-150 hover:border-border-strong"
+        className="ui-btn-capsule ui-btn-motion inline-flex h-9 w-fit items-center gap-2 rounded-2xl px-3 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <MenuIcon />
         <span className="max-w-[10rem] truncate">
@@ -129,11 +129,11 @@ export function DocsMobileNav({
         <nav
           id={panelId}
           aria-label={chrome.nav}
-          className="flex flex-col gap-4 rounded-xl border border-border bg-surface p-3"
+          className="ui-popover flex flex-col gap-4 p-3"
         >
           {groups.map((group) => (
             <div key={group.id} className="flex flex-col gap-1">
-              <p className="px-1 text-2xs font-medium uppercase tracking-[0.14em] text-foreground-subtle">
+              <p className="px-1 text-xs font-medium text-foreground-muted">
                 {group.label}
               </p>
               <ul className="flex flex-col gap-0.5">
@@ -142,12 +142,7 @@ export function DocsMobileNav({
                     <Link
                       href={page.href}
                       aria-current={page.href === pathname ? 'page' : undefined}
-                      className={cn(
-                        'block rounded-md px-2 py-1.5 text-sm transition-colors duration-150',
-                        page.href === pathname
-                          ? 'bg-surface-hover text-foreground'
-                          : 'text-foreground-muted hover:bg-surface-hover hover:text-foreground',
-                      )}
+                      className="ui-menu-item ui-menu-item-muted block px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                     >
                       {page.title}
                     </Link>
@@ -169,10 +164,8 @@ function NavLink({ href, title, active }: { href: string; title: string; active:
         href={href}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'flex items-center gap-2 rounded-md py-1.5 pr-2 pl-1.5 text-sm transition-colors duration-150',
-          active
-            ? 'bg-surface-hover text-foreground'
-            : 'text-foreground-muted hover:bg-surface-hover/60 hover:text-foreground',
+          'ui-menu-item ui-menu-item-muted flex items-center gap-2 px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+          active && 'font-medium',
         )}
       >
         {/* Coluna fixa: a bolinha da página atual não desloca o texto das outras. */}

@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { PlatformIcon } from '@/components/download/PlatformIcon';
+import { buttonClassName } from '@/components/ui/Button';
 import { Link } from '@/i18n/navigation';
-import { cn } from '@/lib/cn';
 import { isExperimentalPlatform, type DownloadPlatform, type LatestRelease } from '@/lib/site';
 
 /**
@@ -23,16 +23,6 @@ type Props = {
   size?: 'md' | 'lg';
   className?: string;
 };
-
-const sizes: Record<NonNullable<Props['size']>, string> = {
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
-};
-
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-foreground font-medium text-background ' +
-  'transition-colors duration-150 hover:bg-foreground/90 active:bg-foreground/85 ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 function detectPlatform(): DownloadPlatform | null {
   if (typeof navigator === 'undefined') return null;
@@ -60,27 +50,32 @@ export function DownloadCta({ release, size = 'lg', className }: Props) {
   const label =
     platform && asset ? t('downloadFor', { platform: t(`${platform}.label`) }) : t('downloadGeneric');
   const experimental = platform ? isExperimentalPlatform(platform) : false;
+  const actionClass = buttonClassName({
+    variant: 'primary',
+    size: size === 'lg' ? 'lg' : 'md',
+    className,
+  });
 
   const content = (
     <>
       {platform ? <PlatformIcon platform={platform} size={17} /> : null}
       <span>{label}</span>
       {experimental ? (
-        <span className="text-background/70">· {t('experimentalBadge')}</span>
+        <span className="text-accent-foreground/70">· {t('experimentalBadge')}</span>
       ) : null}
     </>
   );
 
   if (asset) {
     return (
-      <a href={asset.url} className={cn(base, sizes[size], className)}>
+      <a href={asset.url} className={actionClass}>
         {content}
       </a>
     );
   }
 
   return (
-    <Link href="/download" className={cn(base, sizes[size], className)}>
+    <Link href="/download" className={actionClass}>
       {content}
     </Link>
   );

@@ -23,6 +23,13 @@
     "signIn": "Sign in",
     "account": "Account"
   },
+  "Theme": {
+    "label": "Theme",
+    "switch": "Switch theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "Auth": {
     "title": "Sign in",
     "subtitle": "Use the identity provider your team already has. Zylara stores no password — the session is a cookie in this browser.",

@@ -41,7 +41,7 @@ export async function ProviderRail() {
     <section
       id="providers"
       aria-labelledby="providers-title"
-      className="scroll-mt-24 border-y border-border bg-surface py-16 md:py-20"
+      className="scroll-mt-24 bg-surface py-16 md:py-20"
     >
       <div className="container-page">
         <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
@@ -58,7 +58,7 @@ export async function ProviderRail() {
           <dl className="flex flex-wrap gap-x-8 gap-y-4">
             {stats.map((stat) => (
               <div key={stat.label} className="flex flex-col">
-                <dt className="order-2 text-2xs text-foreground-muted">{stat.label}</dt>
+                <dt className="order-2 text-xs text-foreground-muted">{stat.label}</dt>
                 <dd className="order-1 font-mono text-xl tabular-nums text-foreground">
                   {stat.value}
                 </dd>
@@ -73,7 +73,7 @@ export async function ProviderRail() {
       </div>
 
       <div className="container-page mt-12">
-        <h3 className="font-mono text-2xs uppercase tracking-[0.12em] text-foreground-muted">
+        <h3 className="font-mono text-xs font-medium text-foreground-muted">
           {t('routes')}
         </h3>
 
@@ -81,9 +81,9 @@ export async function ProviderRail() {
           {routes.map((route) => (
             <li
               key={route.name}
-              className="group/tile flex items-center gap-3 rounded-xl border border-border bg-background p-3 transition-colors duration-200 hover:border-border-strong"
+              className="ui-card ui-card-interactive group/tile flex items-center gap-3 p-3"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-raised text-foreground-muted transition-colors duration-200 group-hover/tile:text-foreground">
+              <span className="ui-well flex size-9 shrink-0 items-center justify-center text-foreground-muted transition-colors duration-200 group-hover/tile:text-foreground">
                 <BrandIcon name={route.key} size={17} />
               </span>
               <span className="min-w-0">
@@ -127,7 +127,7 @@ function Marquee({ items }: { items: Brand[] }) {
             {group.map((brand, position) => (
               <li
                 key={`${brand.key}-${position}`}
-                className="group/tile mr-2.5 flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-background py-1.5 pl-1.5 pr-4 transition-colors duration-200 hover:border-border-strong motion-reduce:mr-0"
+                className="group/tile mr-2.5 flex shrink-0 items-center gap-2.5 rounded-full bg-background py-1.5 pl-1.5 pr-4 ring-1 ring-border ring-inset transition-colors duration-200 hover:ring-border-strong motion-reduce:mr-0"
               >
                 <span className="flex size-7 items-center justify-center rounded-full bg-surface-hover text-foreground-muted transition-colors duration-200 group-hover/tile:text-foreground">
                   <BrandIcon name={brand.key} size={15} />

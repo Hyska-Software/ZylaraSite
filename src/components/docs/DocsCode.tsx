@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { cn } from '@/lib/cn';
+import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
 
 /**
  * Bloco de código da documentação, com abas e cópia.
@@ -9,7 +9,8 @@ import { cn } from '@/lib/cn';
  * As abas existem porque o mesmo comando muda por plataforma (Windows, macOS,
  * Linux) — é o padrão da doc do OpenCode que inspirou esta página. Com uma aba
  * só não há `tablist`: vira um rótulo e o bloco, sem foco desnecessário.
- * `prefers-reduced-motion` não é problema aqui: só há transição de cor.
+ * `CapsuleTabs` cuida de setas/Home/End e do indicador neutro; a cópia usa o
+ * mesmo feedback de rótulo de antes.
  */
 export function DocsCode({
   tabs,
@@ -25,9 +26,12 @@ export function DocsCode({
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const baseId = useId();
 
-  useEffect(() => () => {
-    if (timeout.current) clearTimeout(timeout.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timeout.current) clearTimeout(timeout.current);
+    },
+    [],
+  );
 
   const currentTab = tabs[active] ?? tabs[0];
   if (!currentTab) return null;
@@ -43,51 +47,29 @@ export function DocsCode({
     timeout.current = setTimeout(() => setCopied(false), 1600);
   }
 
-  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    const step = event.key === 'ArrowRight' ? 1 : -1;
-    setActive((index) => (index + step + tabs.length) % tabs.length);
-  }
-
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-2 py-1.5">
+    <div className="ui-info-card overflow-hidden">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-2 py-2">
         {multiple ? (
-          <div
-            role="tablist"
-            onKeyDown={handleKeyDown}
-            className="-mx-1 flex min-w-0 items-center gap-0.5 overflow-x-auto px-1"
-          >
-            {tabs.map((tab, index) => (
-              <button
-                key={tab.label}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${index}`}
-                aria-controls={`${baseId}-panel`}
-                aria-selected={index === active}
-                tabIndex={index === active ? 0 : -1}
-                onClick={() => setActive(index)}
-                className={cn(
-                  'shrink-0 rounded-md px-2 py-1 font-mono text-2xs transition-colors duration-150',
-                  index === active
-                    ? 'bg-surface-hover text-foreground'
-                    : 'text-foreground-muted hover:text-foreground',
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <CapsuleTabs
+            idBase={baseId}
+            items={tabs.map((tab, index) => ({ id: String(index), label: tab.label }))}
+            value={String(active)}
+            onChange={(id) => setActive(Number(id))}
+            label={tabs.map((tab) => tab.label).join(', ')}
+            size="sm"
+            className="min-w-0"
+          />
         ) : (
-          <p className="px-1 font-mono text-2xs text-foreground-muted">{currentTab.label}</p>
+          <p className="min-w-0 truncate px-1 font-mono text-xs text-foreground-muted">
+            {currentTab.label}
+          </p>
         )}
 
         <button
           type="button"
           onClick={handleCopy}
-          className="shrink-0 rounded-md px-2 py-1 text-2xs text-foreground-muted transition-colors duration-150 hover:bg-surface-hover hover:text-foreground"
+          className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-8 shrink-0 items-center rounded-2xl px-2.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {copied ? copiedLabel : copyLabel}
         </button>
@@ -98,7 +80,10 @@ export function DocsCode({
         role={multiple ? 'tabpanel' : undefined}
         aria-labelledby={multiple ? `${baseId}-tab-${active}` : undefined}
       >
-        <pre className="scrollbar-none overflow-x-auto px-3 py-3 font-mono text-xs leading-relaxed text-foreground">
+        <pre
+          tabIndex={0}
+          className="scrollbar-none overflow-x-auto bg-code-bg px-3 py-3 font-mono text-xs leading-relaxed text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+        >
           <code>{currentTab.code}</code>
         </pre>
       </div>

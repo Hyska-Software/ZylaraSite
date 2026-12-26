@@ -65,12 +65,12 @@ function PageLink({
     <Link
       href={pagePaths[id]}
       className={cn(
-        'group flex min-w-0 flex-col gap-1 rounded-2xl border border-border bg-surface-raised p-5 transition-colors duration-150 hover:border-border-strong',
+        'ui-card ui-card-interactive group flex min-w-0 flex-col gap-1 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         direction === 'next' ? 'sm:items-end sm:text-right' : 'sm:items-start',
         direction === 'next' && 'sm:ml-auto',
       )}
     >
-      <span className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-[0.12em] text-foreground-subtle">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-muted">
         {direction === 'previous' ? <ArrowIcon /> : null}
         {label}
         {direction === 'next' ? <ArrowIcon className="rotate-180" /> : null}

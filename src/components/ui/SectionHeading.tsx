@@ -13,12 +13,10 @@ export function SectionHeading({
 }) {
   return (
     <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
-      <p className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-muted">
-        {eyebrow}
-      </p>
+      <p className="text-xs font-medium text-foreground-muted">{eyebrow}</p>
       <h2
         id={id}
-        className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
+        className="mt-2.5 text-3xl font-semibold tracking-tight text-foreground md:text-4xl"
       >
         {title}
       </h2>

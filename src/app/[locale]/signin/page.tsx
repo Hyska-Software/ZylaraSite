@@ -50,11 +50,11 @@ export default async function SignInPage({ params }: Props) {
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t('title')}</h1>
           <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{t('subtitle')}</p>
 
-          <Suspense fallback={<div className="mt-8 h-11 w-full rounded-full bg-surface-hover/60" />}>
+          <Suspense fallback={<div className="ui-well mt-8 h-10 w-full" />}>
             <SignInPanel providers={providers} />
           </Suspense>
 
-          <p className="mt-6 text-xs leading-relaxed text-foreground-subtle">{t('termsNote')}</p>
+          <p className="mt-6 text-xs leading-relaxed text-foreground-muted">{t('termsNote')}</p>
         </div>
       </main>
 

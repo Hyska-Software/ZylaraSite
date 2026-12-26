@@ -3,7 +3,10 @@ import { ImageResponse } from 'next/og';
 import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { theme } from '@/lib/theme';
+import { themes } from '@/lib/theme';
+
+/** Cartão social estático: usa a paleta escura da marca, como os ícones oficiais. */
+const theme = themes.dark;
 
 // O `alt` do construtor de imagem é estático e vale para os dois idiomas: fica
 // só a marca. O alt descritivo e traduzido vem de `openGraph.images[].alt`
@@ -83,7 +86,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           <div
             style={{
               color: theme.foregroundMuted,
-              border: `1px solid ${theme.border}`,
+              boxShadow: `inset 0 0 0 1px ${theme.border}`,
               borderRadius: 999,
               padding: '8px 20px',
               fontSize: 22,

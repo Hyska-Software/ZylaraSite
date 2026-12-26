@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   DiffFragment,
@@ -10,8 +10,8 @@ import {
   SkillsFragment,
   WindowFrame,
 } from '@/components/sections/fragments';
+import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { cn } from '@/lib/cn';
 
 type TourTab = {
   id: 'plan' | 'permissions' | 'diff' | 'library' | 'skills';
@@ -24,35 +24,27 @@ type TourTab = {
 /**
  * Tour do produto: cinco telas reais do app, uma por aba.
  *
- * É a resposta ao "confie em mim" da prévia estática do hero — cada aba mostra
- * o fragmento da UI correspondente (`fragments.tsx`) ao lado do que ele
- * significa. A tablist segue o padrão ARIA de `DownloadConsole`: setas, Home e
- * End percorrem, só a aba ativa entra na ordem de tabulação.
+ * A tablist segue o padrão ARIA de `CapsuleTabs` (setas, Home e End percorrem,
+ * só a aba ativa entra na ordem de tabulação). O painel entra na direção da
+ * troca e o WindowFrame usa `variant="plain"` para não aninhar cards.
  */
 export function ProductTour() {
   const t = useTranslations('Tour');
   const tabs = t.raw('tabs') as TourTab[];
   const baseId = useId();
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState<'next' | 'previous' | undefined>(undefined);
 
   const selected = tabs[active] ?? tabs[0];
 
-  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    const last = tabs.length - 1;
-    let next: number;
-
-    if (event.key === 'ArrowRight') next = active === last ? 0 : active + 1;
-    else if (event.key === 'ArrowLeft') next = active === 0 ? last : active - 1;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = last;
-    else return;
-
-    event.preventDefault();
-    setActive(next);
-    document.getElementById(`${baseId}-tab-${next}`)?.focus();
-  }
-
   if (!selected) return null;
+
+  function selectTab(id: string) {
+    const next = tabs.findIndex((tab) => tab.id === id);
+    if (next < 0 || next === active) return;
+    setDirection(next > active ? 'next' : 'previous');
+    setActive(next);
+  }
 
   return (
     <section id="tour" aria-labelledby="tour-title" className="scroll-mt-24 py-20 md:py-28">
@@ -64,46 +56,25 @@ export function ProductTour() {
           id="tour-title"
         />
 
-        <div
-          role="tablist"
-          aria-label={t('tabsLabel')}
-          className="mt-10 flex gap-1 overflow-x-auto rounded-full border border-border bg-surface p-1"
-        >
-          {tabs.map((tab, index) => {
-            const isActive = index === active;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={`${baseId}-tab-${index}`}
-                aria-selected={isActive}
-                aria-controls={`${baseId}-panel`}
-                tabIndex={isActive ? 0 : -1}
-                onClick={() => setActive(index)}
-                onKeyDown={onTabKeyDown}
-                className={cn(
-                  'inline-flex shrink-0 items-center justify-center rounded-full px-4 py-2 text-sm transition-colors duration-150',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                  isActive
-                    ? 'bg-surface-raised text-foreground shadow-soft'
-                    : 'text-foreground-muted hover:text-foreground',
-                )}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        <CapsuleTabs
+          idBase={baseId}
+          items={tabs.map((tab) => ({ id: tab.id, label: tab.label }))}
+          value={selected.id}
+          onChange={selectTab}
+          label={t('tabsLabel')}
+          className="mt-10 w-fit"
+        />
 
         <div
+          key={selected.id}
           role="tabpanel"
           id={`${baseId}-panel`}
-          aria-labelledby={`${baseId}-tab-${active}`}
+          aria-labelledby={`${baseId}-tab-${selected.id}`}
           tabIndex={0}
-          className="mt-4 grid gap-8 rounded-2xl border border-border bg-surface p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center"
+          data-direction={direction}
+          className="ui-tab-panel ui-card mt-4 grid gap-8 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center"
         >
-          <WindowFrame>{renderPanel(selected.id)}</WindowFrame>
+          <WindowFrame variant="plain">{renderPanel(selected.id)}</WindowFrame>
 
           <div className="flex flex-col gap-4">
             <h3 className="text-xl font-medium text-foreground">{selected.title}</h3>

@@ -3,6 +3,7 @@ import { DownloadOptions } from '@/components/ui/DownloadOptions';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getLatestRelease } from '@/lib/releases';
 import { site } from '@/lib/site';
+import { Badge } from '@/components/ui/Badge';
 
 export async function DownloadSection() {
   const t = await getTranslations('Download');
@@ -12,7 +13,7 @@ export async function DownloadSection() {
     <section
       id="download"
       aria-labelledby="download-title"
-      className="scroll-mt-24 border-t border-border bg-surface py-20 md:py-28"
+      className="scroll-mt-24 bg-surface py-20 md:py-28"
     >
       <div className="container-page">
         <SectionHeading
@@ -23,10 +24,9 @@ export async function DownloadSection() {
         />
 
         <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foreground-muted">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2 py-0.5 text-2xs text-success">
-            <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+          <Badge tone="success" dot>
             {t('latest', { version: release.version })}
-          </span>
+          </Badge>
           <span aria-hidden="true">·</span>
           <span>{t('platforms')}</span>
         </p>

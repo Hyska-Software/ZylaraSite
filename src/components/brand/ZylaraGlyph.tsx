@@ -60,7 +60,7 @@ const TONE_FILL: Record<Part['tone'], string> = {
   brand: 'var(--brand)',
   'brand-alt': 'var(--brand)',
   muzzle: 'var(--brand-muzzle)',
-  eye: 'var(--brand-eye, #0f0f0f)',
+  eye: 'var(--brand-eye)',
 };
 
 type ZylaraGlyphProps = {

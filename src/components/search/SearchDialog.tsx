@@ -231,34 +231,36 @@ export function SearchDialog({
       onClick={(event) => {
         if (event.target === dialogRef.current) onClose();
       }}
-      className="m-auto w-[min(38rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface-raised p-0 text-foreground shadow-float backdrop:bg-background/70"
+      className="ui-popover m-auto w-[min(38rem,calc(100vw-2rem))] p-0 text-foreground backdrop:bg-background/70 backdrop:backdrop-blur-sm"
     >
-      <div className="flex items-center gap-2 border-b border-border px-3">
-        <SearchIcon />
-        <input
-          ref={inputRef}
-          type="text"
-          role="combobox"
-          aria-expanded={mode === 'results'}
-          aria-controls={listId}
-          aria-autocomplete="list"
-          aria-activedescendant={mode === 'results' && hits[active] ? `${listId}-${active}` : undefined}
-          autoComplete="off"
-          spellCheck={false}
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setMode('results');
-            setActive(0);
-          }}
-          onKeyDown={onInputKeyDown}
-          placeholder={t('placeholder')}
-          className="h-12 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-foreground-subtle"
-        />
+      <div className="flex items-center gap-2 border-b border-border p-3">
+        <div className="ui-field min-w-0 flex-1 px-3">
+          <SearchIcon />
+          <input
+            ref={inputRef}
+            type="text"
+            role="combobox"
+            aria-expanded={mode === 'results'}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={mode === 'results' && hits[active] ? `${listId}-${active}` : undefined}
+            autoComplete="off"
+            spellCheck={false}
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setMode('results');
+              setActive(0);
+            }}
+            onKeyDown={onInputKeyDown}
+            placeholder={t('placeholder')}
+            className="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-foreground-muted"
+          />
+        </div>
         <button
           type="button"
           onClick={onClose}
-          className="shrink-0 rounded-md px-1.5 py-1 font-mono text-2xs text-foreground-subtle transition-colors duration-150 hover:text-foreground"
+          className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-9 shrink-0 items-center rounded-2xl px-2.5 font-mono text-2xs text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Esc
         </button>
@@ -296,18 +298,18 @@ export function SearchDialog({
                 onMouseMove={() => setActive(index)}
                 onClick={() => go(hit.href)}
                 className={cn(
-                  'flex cursor-pointer list-none flex-col gap-0.5 rounded-lg px-2.5 py-2 transition-colors duration-150',
-                  index === active ? 'bg-surface-hover' : 'hover:bg-surface-hover/60',
+                  'ui-menu-item flex cursor-pointer list-none flex-col gap-0.5 px-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                  index === active ? 'font-medium' : 'ui-menu-item-muted',
                 )}
               >
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="min-w-0 truncate text-sm text-foreground">
+                  <span className="min-w-0 truncate text-sm">
                     {hit.title}
                     {hit.heading ? (
-                      <span className="text-foreground-subtle"> · {hit.heading}</span>
+                      <span className="text-foreground-muted"> · {hit.heading}</span>
                     ) : null}
                   </span>
-                  <span className="shrink-0 text-2xs tracking-[0.12em] text-foreground-subtle uppercase">
+                  <span className="shrink-0 text-2xs text-foreground-muted">
                     {hit.group}
                   </span>
                 </span>
@@ -323,14 +325,14 @@ export function SearchDialog({
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-border px-3 py-2">
-        <span className="text-2xs text-foreground-subtle">{t('keyboardHint')}</span>
+        <span className="text-2xs text-foreground-muted">{t('keyboardHint')}</span>
 
         {answerEnabled ? (
           mode === 'answer' ? (
             <button
               type="button"
               onClick={backToResults}
-              className="rounded-md px-1.5 py-1 text-2xs text-foreground-subtle transition-colors duration-150 hover:text-foreground"
+              className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-8 shrink-0 items-center rounded-2xl px-2.5 text-xs text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {t('back')}
             </button>
@@ -339,7 +341,7 @@ export function SearchDialog({
               type="button"
               onClick={() => void ask()}
               disabled={!query.trim()}
-              className="rounded-md px-1.5 py-1 text-2xs text-foreground-muted transition-colors duration-150 hover:text-foreground disabled:opacity-50"
+              className="ui-btn-subtle ui-btn-motion inline-flex h-8 shrink-0 items-center rounded-2xl px-2.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:pointer-events-none disabled:opacity-50"
             >
               {t('ask')}
             </button>

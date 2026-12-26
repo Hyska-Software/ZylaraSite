@@ -2,48 +2,114 @@ import { cn } from '@/lib/cn';
 import { Link } from '@/i18n/navigation';
 import type { ComponentProps } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
-type Size = 'sm' | 'md' | 'lg';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'subtle'
+  | 'ghost'
+  | 'outline'
+  | 'danger';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap ' +
-  'transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out ' +
-  'disabled:pointer-events-none disabled:opacity-50 ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+const layoutBase =
+  'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-medium ' +
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ' +
+  'disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none ' +
+  'aria-disabled:pointer-events-none aria-disabled:opacity-50';
 
-const variants: Record<Variant, string> = {
-  // Botão primário do app: sólido em `foreground`, sem gradiente (DESIGN.md §15).
-  primary: 'bg-foreground text-background hover:bg-foreground/90 active:bg-foreground/85',
-  secondary:
-    'border border-border-strong bg-surface-raised text-foreground hover:bg-surface-hover active:bg-surface-hover',
-  ghost: 'text-foreground hover:bg-surface-hover',
+const variants: Record<ButtonVariant, string> = {
+  primary: 'ui-btn-primary',
+  secondary: 'ui-btn-capsule ui-btn-motion',
+  subtle: 'ui-btn-subtle ui-btn-motion',
+  ghost: 'ui-btn-ghost ui-btn-capsule-hover ui-btn-motion',
+  outline: 'ui-btn-outline ui-btn-capsule-hover ui-btn-motion',
+  danger: 'ui-btn-danger ui-btn-motion',
 };
 
-const sizes: Record<Size, string> = {
+// Alvos do DESIGN.md §3.1: 32/36/40px, todos com o mesmo raio 2xl.
+const sizes: Record<ButtonSize, string> = {
   sm: 'h-8 px-3 text-xs',
-  md: 'h-10 px-4 text-sm',
-  lg: 'h-12 px-6 text-base',
+  md: 'h-9 px-4 text-sm',
+  lg: 'h-10 px-5 text-sm',
 };
 
-type CommonProps = { variant?: Variant; size?: Size; className?: string };
+const iconSizes: Record<ButtonSize, string> = {
+  sm: 'size-8 px-0',
+  md: 'size-9 px-0',
+  lg: 'size-10 px-0',
+};
+
+type StyleOptions = {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  iconOnly?: boolean;
+  active?: boolean;
+  className?: string;
+};
+
+/** Classe compartilhada por botões e âncoras (DownloadCta e CTAs customizados). */
+export function buttonClassName({
+  variant = 'primary',
+  size = 'md',
+  iconOnly = false,
+  active = false,
+  className,
+}: StyleOptions = {}) {
+  return cn(
+    layoutBase,
+    iconOnly ? iconSizes[size] : sizes[size],
+    variants[variant],
+    active && 'ui-btn-active',
+    className,
+  );
+}
+
+type CommonProps = {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+};
 
 export function Button({
   variant = 'primary',
   size = 'md',
   className,
+  type = 'button',
   ...props
-}: CommonProps & ComponentProps<'button'>) {
-  return <button className={cn(base, variants[variant], sizes[size], className)} {...props} />;
+}: CommonProps & Omit<ComponentProps<'button'>, 'className'>) {
+  return (
+    <button type={type} className={buttonClassName({ variant, size, className })} {...props} />
+  );
+}
+
+export function IconButton({
+  variant = 'secondary',
+  size = 'md',
+  active = false,
+  className,
+  type = 'button',
+  ...props
+}: Omit<CommonProps, 'className'> & {
+  active?: boolean;
+  className?: string;
+  'aria-label': string;
+} & Omit<ComponentProps<'button'>, 'className' | 'aria-label'>) {
+  return (
+    <button
+      type={type}
+      className={buttonClassName({ variant, size, iconOnly: true, active, className })}
+      {...props}
+    />
+  );
 }
 
 export function ButtonLink({
   variant = 'primary',
   size = 'md',
   className,
-  href,
   ...props
-}: CommonProps & ComponentProps<typeof Link>) {
-  return <Link href={href} className={cn(base, variants[variant], sizes[size], className)} {...props} />;
+}: CommonProps & Omit<ComponentProps<typeof Link>, 'className'>) {
+  return <Link className={buttonClassName({ variant, size, className })} {...props} />;
 }
 
 export function ExternalButtonLink({
@@ -51,10 +117,10 @@ export function ExternalButtonLink({
   size = 'md',
   className,
   ...props
-}: CommonProps & ComponentProps<'a'>) {
+}: CommonProps & Omit<ComponentProps<'a'>, 'className'>) {
   return (
     <a
-      className={cn(base, variants[variant], sizes[size], className)}
+      className={buttonClassName({ variant, size, className })}
       target="_blank"
       rel="noreferrer noopener"
       {...props}

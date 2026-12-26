@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { Badge } from '@/components/ui/Badge';
 import { Link } from '@/i18n/navigation';
 import { site } from '@/lib/site';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -36,8 +37,8 @@ export async function Cost() {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-border py-5 last:border-b-0"
                 >
                   <dt className="text-sm font-medium text-foreground">{row.title}</dt>
-                  <dd className="justify-self-end rounded-full border border-border bg-surface-raised px-3 py-1 text-xs text-foreground">
-                    {row.value}
+                  <dd className="justify-self-end">
+                    <Badge tone="neutral">{row.value}</Badge>
                   </dd>
                   <dd className="col-start-1 text-sm text-foreground-muted">{row.description}</dd>
                 </div>

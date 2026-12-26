@@ -28,7 +28,7 @@ export async function Faq() {
           <div className="flex flex-col items-start gap-6">
             <SectionHeading eyebrow={t('eyebrow')} title={t('title')} id="faq-title" />
 
-            <div className="w-full max-w-sm rounded-xl border border-border bg-surface-raised p-4">
+            <div className="ui-info-card w-full max-w-sm p-4">
               <p className="text-sm font-medium text-foreground">{t('issueTitle')}</p>
               <p className="mt-1.5 text-sm text-foreground-muted">{t('issueBody')}</p>
               <a

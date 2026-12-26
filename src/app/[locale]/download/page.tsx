@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { DownloadConsole } from '@/components/download/DownloadConsole';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { Badge } from '@/components/ui/Badge';
 import { routing } from '@/i18n/routing';
 import { languageAlternates, localizedPath, ogAlternateLocales, ogLocale } from '@/lib/locale';
 import { getLatestRelease } from '@/lib/releases';
@@ -66,10 +67,8 @@ export default async function DownloadPage({ params }: Props) {
           <div className="container-page relative">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-16">
               <div className="max-w-2xl">
-                <p className="text-2xs font-medium uppercase tracking-[0.14em] text-foreground-subtle">
-                  {t('eyebrow')}
-                </p>
-                <h1 className="mt-4 text-4xl font-semibold tracking-tighter text-foreground md:text-5xl lg:text-6xl">
+                <p className="text-xs font-medium text-foreground-muted">{t('eyebrow')}</p>
+                <h1 className="mt-3 text-4xl font-semibold tracking-tighter text-foreground md:text-5xl lg:text-6xl">
                   {t('title')}
                 </h1>
                 <p className="mt-5 max-w-xl text-lg text-foreground-muted">{t('subtitle')}</p>
@@ -86,17 +85,15 @@ export default async function DownloadPage({ params }: Props) {
               </div>
 
               {/* Versão publicada: a release mais recente do repositório. */}
-              <div className="rounded-2xl border border-border bg-surface-raised p-5">
-                <p className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-subtle">
+              <div className="ui-card p-5">
+                <p className="text-xs font-medium text-foreground-muted">
                   {t('versionLabel')}
                 </p>
                 <p className="mt-3 flex flex-wrap items-baseline gap-2">
                   <span className="font-mono text-2xl tracking-tight text-foreground">
                     v{release.version}
                   </span>
-                  <span className="rounded-full bg-success-soft px-2 py-0.5 text-2xs text-success">
-                    {t('versionBadge')}
-                  </span>
+                  <Badge tone="success">{t('versionBadge')}</Badge>
                 </p>
 
                 <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4 text-xs">
@@ -131,7 +128,7 @@ export default async function DownloadPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="border-t border-border bg-surface py-14 md:py-16">
+        <section className="bg-surface py-14 md:py-16">
           <div className="container-page">
             <dl className="grid gap-x-10 gap-y-8 md:grid-cols-3">
               {highlights.map((highlight) => (
@@ -157,7 +154,7 @@ function ArrowIcon() {
       viewBox="0 0 14 14"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-foreground-subtle"
+      className="shrink-0 text-foreground-muted"
     >
       <path
         d="M11 3v8H3M11 3 3 11"

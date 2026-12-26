@@ -28,8 +28,8 @@ export function AccountLink({
   const { data, status } = useSession();
 
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-full font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover';
-  const size = variant === 'full' ? 'h-10 w-full justify-start px-3 text-sm' : 'h-8 px-3 text-xs';
+    'ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex items-center justify-center gap-2 rounded-2xl font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  const size = variant === 'full' ? 'h-10 w-full justify-start px-3 text-sm' : 'h-9 px-3 text-xs';
 
   if (status === 'loading') {
     return (

@@ -8,6 +8,8 @@ import type { ProviderSummary } from '@/auth.config';
 import type { Locale } from '@/i18n/routing';
 import { signInWithProvider } from '@/lib/authActions';
 import { localizedPath } from '@/lib/locale';
+import { Button } from '@/components/ui/Button';
+import { Spinner } from '@/components/ui/Spinner';
 
 /**
  * Botões de SSO.
@@ -30,7 +32,7 @@ export function SignInPanel({ providers }: { providers: ProviderSummary[] }) {
 
   if (providers.length === 0) {
     return (
-      <div className="mt-8 rounded-2xl border border-border bg-surface-raised p-5">
+      <div className="ui-info-card mt-8 p-5">
         <p className="text-sm font-medium text-foreground">{t('unconfiguredTitle')}</p>
         <p className="mt-2 text-xs leading-relaxed text-foreground-muted">
           {t('unconfiguredBody')}
@@ -44,7 +46,11 @@ export function SignInPanel({ providers }: { providers: ProviderSummary[] }) {
   return (
     <div className="mt-8 flex flex-col gap-2">
       {message ? (
-        <p className="mb-2 text-xs leading-relaxed text-danger" data-code={error ?? undefined}>
+        <p
+          role="alert"
+          className="mb-1 rounded-2xl bg-danger-soft px-3 py-2 text-xs leading-relaxed text-danger-ink ring-1 ring-danger/25 ring-inset"
+          data-code={error ?? undefined}
+        >
           {t(message)}
         </p>
       ) : null}
@@ -62,19 +68,17 @@ function ProviderButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
 
   return (
-    <button
+    <Button
       type="submit"
+      variant="secondary"
+      size="lg"
       disabled={pending}
-      className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-surface-raised text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-hover disabled:opacity-60"
+      aria-busy={pending}
+      className="w-full"
     >
-      {pending ? (
-        <span
-          aria-hidden="true"
-          className="size-3.5 animate-spin rounded-full border border-current border-t-transparent"
-        />
-      ) : null}
+      {pending ? <Spinner /> : null}
       {label}
-    </button>
+    </Button>
   );
 }
 

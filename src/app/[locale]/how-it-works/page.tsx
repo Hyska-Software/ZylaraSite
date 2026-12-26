@@ -111,9 +111,9 @@ export default async function HowItWorksPage({ params }: Props) {
             {steps.map((step, index) => (
               <li
                 key={step.number}
-                className="grid gap-6 rounded-2xl border border-border bg-surface-raised p-5 md:p-6 lg:grid-cols-[3rem_minmax(0,1fr)_minmax(0,0.7fr)] lg:items-start"
+                className="ui-card grid gap-6 p-5 md:p-6 lg:grid-cols-[3rem_minmax(0,1fr)_minmax(0,0.7fr)] lg:items-start"
               >
-                <span className="inline-flex size-9 items-center justify-center rounded-full border border-border-strong font-mono text-2xs text-foreground-muted">
+                <span className="ui-well inline-flex size-9 items-center justify-center font-mono text-2xs text-foreground-muted">
                   {step.number}
                 </span>
 
@@ -162,7 +162,7 @@ export default async function HowItWorksPage({ params }: Props) {
                   key={item.title}
                   className="flex gap-4 border-t border-border py-4 first:border-t-0 first:pt-0 last:pb-0"
                 >
-                  <span className="mt-0.5 font-mono text-2xs text-foreground-subtle">
+                  <span className="mt-0.5 font-mono text-2xs text-foreground-muted">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="min-w-0">
@@ -185,16 +185,12 @@ export default async function HowItWorksPage({ params }: Props) {
           title={t('permissions.title')}
           subtitle={t('permissions.subtitle')}
         >
-          <div className="overflow-x-auto rounded-2xl border border-border bg-background">
-            <table className="w-full min-w-[34rem] border-collapse text-sm">
+          <div className="ui-table-wrap" tabIndex={0} role="group" aria-label={t('permissions.title')}>
+            <table className="ui-table min-w-[34rem]">
               <thead>
-                <tr className="border-b border-border bg-surface">
+                <tr>
                   {columns.map((column) => (
-                    <th
-                      key={column}
-                      scope="col"
-                      className="px-4 py-3 text-left text-xs font-medium text-foreground-muted"
-                    >
+                    <th key={column} scope="col">
                       {column}
                     </th>
                   ))}
@@ -202,20 +198,12 @@ export default async function HowItWorksPage({ params }: Props) {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.label} className="border-b border-border last:border-b-0">
-                    <th
-                      scope="row"
-                      className="whitespace-nowrap px-4 py-3 text-left text-sm font-medium text-foreground"
-                    >
+                  <tr key={row.label}>
+                    <th scope="row" className="whitespace-nowrap">
                       {row.label}
                     </th>
                     {row.cells.map((cell, index) => (
-                      <td
-                        key={`${row.label}-${columns[index + 1] ?? index}`}
-                        className="px-4 py-3 text-sm text-foreground-muted"
-                      >
-                        {cell}
-                      </td>
+                      <td key={`${row.label}-${columns[index + 1] ?? index}`}>{cell}</td>
                     ))}
                   </tr>
                 ))}
@@ -248,10 +236,7 @@ export default async function HowItWorksPage({ params }: Props) {
         >
           <ul className="grid gap-3 md:grid-cols-3">
             {controlItems.map((item) => (
-              <li
-                key={item.title}
-                className="rounded-2xl border border-border bg-background p-5"
-              >
+              <li key={item.title} className="ui-card p-5">
                 <h3 className="text-lg font-medium text-foreground">{item.title}</h3>
                 <p className="mt-2 text-sm text-foreground-muted">{item.description}</p>
               </li>
@@ -273,9 +258,9 @@ export default async function HowItWorksPage({ params }: Props) {
             {modes.map((mode) => (
               <li
                 key={mode.name}
-                className="flex flex-col gap-4 rounded-2xl border border-border bg-surface-raised p-5"
+                className="ui-card flex flex-col gap-4 p-5"
               >
-                <span className="inline-flex w-fit items-center rounded-full border border-border px-2.5 py-1 font-mono text-2xs text-foreground-muted">
+                <span className="ui-pill w-fit px-2.5 py-1 font-mono text-2xs text-foreground-muted">
                   {mode.name}
                 </span>
                 <div>

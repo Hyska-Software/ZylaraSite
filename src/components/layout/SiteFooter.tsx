@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Fragment, type CSSProperties } from 'react';
 import { DistortedWordmark } from '@/components/brand/DistortedWordmark';
 import { Logo } from '@/components/brand/Logo';
+import { Badge } from '@/components/ui/Badge';
 import type { Locale } from '@/i18n/routing';
 import { legalContactEmail, legalPaths } from '@/lib/legal';
 import { localePrefix } from '@/lib/locale';
@@ -17,15 +18,16 @@ export async function SiteFooter() {
   const home = localePrefix(locale);
 
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="bg-surface">
       <div className="container-page py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-3">
             <Logo />
             <p className="max-w-xs text-sm text-foreground-muted">{t('tagline')}</p>
-            <p className="mt-1 flex items-center gap-2 font-mono text-2xs text-foreground-muted">
-              <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-              {t('version')} {release.version}
+            <p className="mt-1">
+              <Badge tone="success" dot className="font-mono font-normal">
+                {t('version')} {release.version}
+              </Badge>
             </p>
           </div>
 
@@ -87,16 +89,14 @@ type FooterLink = { label: string; href: string; external?: boolean };
 function FooterColumn({ title, links }: { title: string; links: FooterLink[] }) {
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-2xs font-medium uppercase tracking-[0.12em] text-foreground-muted">
-        {title}
-      </h2>
+      <h2 className="text-xs font-medium text-foreground-muted">{title}</h2>
       <ul className="flex flex-col gap-2">
         {links.map((link) => (
           <li key={`${title}-${link.label}`}>
             <a
               href={link.href}
               {...(link.external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-              className="footer-link group inline-flex items-center gap-1.5 text-sm text-foreground-muted"
+              className="footer-link group inline-flex items-center gap-1.5 rounded-lg text-sm text-foreground-muted transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <FooterLinkLabel label={link.label} />
               {link.external ? <ExternalIcon /> : null}

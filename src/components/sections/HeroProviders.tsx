@@ -36,7 +36,7 @@ export async function HeroProviders() {
 
       <a
         href="#providers"
-        className="transition-colors duration-150 hover:text-foreground"
+        className="rounded-md transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {t('worksWithMore', { count: remaining })}
       </a>

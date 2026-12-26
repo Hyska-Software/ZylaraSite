@@ -49,7 +49,7 @@ export async function PageHero({
           >
             {t('breadcrumbHome')}
           </Link>
-          <span aria-hidden="true" className="text-foreground-subtle">
+          <span aria-hidden="true" className="text-foreground-muted">
             /
           </span>
           <span aria-current="page" className="text-foreground">
@@ -57,10 +57,8 @@ export async function PageHero({
           </span>
         </nav>
 
-        <p className="mt-8 text-2xs font-medium uppercase tracking-[0.14em] text-foreground-subtle">
-          {eyebrow}
-        </p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-semibold tracking-tighter text-foreground md:text-5xl">
+        <p className="mt-8 text-xs font-medium text-foreground-muted">{eyebrow}</p>
+        <h1 className="mt-3 max-w-4xl text-4xl font-semibold tracking-tighter text-foreground md:text-5xl">
           {title}
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-foreground-muted">{subtitle}</p>
@@ -76,7 +74,7 @@ export async function PageHero({
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full border border-border bg-surface-raised px-3 py-1.5 text-xs text-foreground-muted transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                className="ui-btn-capsule ui-btn-motion inline-flex h-8 items-center rounded-2xl px-3 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {item.label}
               </a>

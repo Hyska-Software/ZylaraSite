@@ -40,7 +40,7 @@ export async function Positioning() {
           ))}
         </dl>
 
-        <div className="mt-14 rounded-2xl border border-border bg-surface-raised p-6 md:p-8">
+        <div className="ui-info-card mt-14 p-6 md:p-8">
           <h3 className="text-lg font-medium text-foreground">{t('limitsTitle')}</h3>
           <p className="mt-2 max-w-2xl text-sm text-foreground-muted">{t('limitsSubtitle')}</p>
 
@@ -49,7 +49,7 @@ export async function Positioning() {
               <li key={limit.title} className="flex gap-3">
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full border border-border-strong text-foreground-muted"
+                  className="mt-0.5 inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-surface-hover text-foreground-muted ring-1 ring-border ring-inset"
                 >
                   <MinusIcon />
                 </span>

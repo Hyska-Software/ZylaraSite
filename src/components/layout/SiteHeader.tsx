@@ -6,9 +6,12 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { LocaleSwitcher } from '@/components/layout/LocaleSwitcher';
 import { NavChevron, NavMenu, type NavSubItem } from '@/components/layout/NavMenu';
-import { ButtonLink, ExternalButtonLink } from '@/components/ui/Button';
+import { ThemeSwitcher } from '@/components/layout/ThemeSwitcher';
+import { ButtonLink, ExternalButtonLink, IconButton } from '@/components/ui/Button';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { cn } from '@/lib/cn';
+import { DURATION, EASE_SWIFT } from '@/lib/motion';
 import {
   faqGeneralSectionId,
   featurePageHref,
@@ -156,7 +159,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="Zylara"
-          className="rounded-lg transition-opacity hover:opacity-80"
+          className="rounded-xl transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Logo />
         </Link>
@@ -175,13 +178,17 @@ export function SiteHeader() {
           <Link
             href="/docs"
             aria-current={pathname === '/docs' ? 'page' : isDocs ? 'true' : undefined}
-            className="hidden rounded-full px-3.5 py-2 text-sm text-foreground transition-colors duration-150 hover:bg-surface-hover lg:inline-flex"
+            className={cn(
+              'ui-btn-ghost ui-btn-capsule-hover ui-btn-motion hidden h-9 items-center rounded-2xl px-3.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:inline-flex',
+              isDocs && 'ui-btn-active',
+            )}
           >
             {t('docs')}
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <ThemeSwitcher className="hidden sm:block" />
           <LocaleSwitcher className="hidden sm:block" bordered={false} align="end" />
 
           <ExternalButtonLink
@@ -195,25 +202,28 @@ export function SiteHeader() {
             <span className="hidden lg:inline">{t('github')}</span>
           </ExternalButtonLink>
 
-          <Link
+          <ButtonLink
             href="/download"
+            variant="primary"
+            size="sm"
             aria-current={pathname === '/download' ? 'page' : undefined}
-            className="hidden h-8 items-center justify-center rounded-full bg-foreground px-3 text-xs font-medium text-background transition-colors duration-150 hover:bg-foreground/90 sm:inline-flex"
+            className="hidden sm:inline-flex"
           >
             {t('download')}
-          </Link>
+          </ButtonLink>
 
-          <button
+          <IconButton
             ref={triggerRef}
-            type="button"
+            variant="ghost"
+            size="lg"
             aria-expanded={open}
             aria-controls={panelId}
             aria-label={open ? t('closeMenu') : t('openMenu')}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex size-10 items-center justify-center rounded-full text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground lg:hidden"
+            className="lg:hidden"
           >
             {open ? <CloseIcon /> : <MenuIcon />}
-          </button>
+          </IconButton>
         </div>
       </div>
 
@@ -225,8 +235,8 @@ export function SiteHeader() {
             initial={reduced ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: [0.22, 0.61, 0.36, 1] }}
-            className="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background lg:hidden"
+            transition={{ duration: reduced ? 0 : DURATION.menuIn, ease: EASE_SWIFT }}
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
           >
             <nav aria-label={t('mobileNav')} className="container-page flex flex-col gap-1 py-4">
               {navItems.map((item) => {
@@ -234,20 +244,18 @@ export function SiteHeader() {
 
                 return (
                   <details key={item.id} className="group rounded-xl">
-                    <summary
-                      className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-3 text-base text-foreground transition-colors hover:bg-surface-hover [&::-webkit-details-marker]:hidden"
-                    >
+                    <summary className="ui-menu-item flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 text-base font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                       {item.label}
                       <NavChevron className="group-open:rotate-180" />
                     </summary>
 
-                    <ul className="mb-1 ml-3 flex flex-col pl-2">
+                    <ul className="mb-1 ml-3 flex flex-col gap-0.5 pl-2">
                       <li>
                         <Link
                           href={item.path}
                           onClick={() => setOpen(false)}
                           aria-current={active ? 'page' : undefined}
-                          className="block rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-hover"
+                          className="ui-menu-item block px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                         >
                           {t('overview')}
                         </Link>
@@ -257,7 +265,7 @@ export function SiteHeader() {
                           <Link
                             href={leaf.href}
                             onClick={() => setOpen(false)}
-                            className="block rounded-lg px-3 py-2 text-sm text-foreground transition-colors hover:bg-surface-hover"
+                            className="ui-menu-item block px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
                           >
                             {leaf.label}
                           </Link>
@@ -271,12 +279,17 @@ export function SiteHeader() {
               <Link
                 href="/docs"
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base text-foreground transition-colors hover:bg-surface-hover"
+                aria-current={pathname === '/docs' ? 'page' : isDocs ? 'true' : undefined}
+                className="ui-menu-item block px-3 py-3 text-base font-medium focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
               >
                 {t('docs')}
               </Link>
 
-              <div className="mt-3 flex items-center gap-2 pt-4">
+              <div className="mt-3 border-t border-border pt-4">
+                <ThemeSwitcher showLabel side="top" align="start" className="w-full" />
+              </div>
+
+              <div className="mt-2 flex items-center gap-2 pt-2">
                 <LocaleSwitcher bordered={false} side="top" />
                 <ExternalButtonLink
                   href={site.repoUrl}

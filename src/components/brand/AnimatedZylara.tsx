@@ -12,7 +12,7 @@ const TONE_FILL: Record<string, string> = {
   brand: 'var(--brand)',
   'brand-alt': 'var(--brand)',
   muzzle: 'var(--brand-muzzle)',
-  eye: '#0f0f0f',
+  eye: 'var(--brand-eye)',
 };
 
 /**
