@@ -5,9 +5,9 @@
   "description": "Landing page do Projeto Zylara — agente de código local-first para desktop.",
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/build-search-index.mjs",
+    "predev": "node scripts/sync-agent-icons.mjs && node scripts/build-search-index.mjs",
     "build": "next build",
-    "prebuild": "node scripts/build-search-index.mjs",
+    "prebuild": "node scripts/sync-agent-icons.mjs && node scripts/build-search-index.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -15,8 +15,9 @@
     "check:docs": "node scripts/check-docs.mjs",
     "check:search": "node scripts/build-search-index.mjs --check",
     "check:design": "node scripts/check-design-system.mjs",
+    "check:icons": "node scripts/sync-agent-icons.mjs --check",
     "brand": "node scripts/build-brand.mjs",
-    "check": "npm run check:messages && npm run check:docs && npm run check:search && npm run check:design && npm run typecheck && npm run lint && npm run build",
+    "check": "npm run check:messages && npm run check:docs && npm run check:search && npm run check:design && npm run check:icons && npm run typecheck && npm run lint && npm run build",
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun"
   },

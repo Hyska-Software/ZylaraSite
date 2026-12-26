@@ -230,6 +230,91 @@ async function fetchLatestRelease(): Promise<LatestRelease> {
 /** Deduplica as chamadas dentro do mesmo render (página + hero + rodapé). */
 export const getLatestRelease = cache(fetchLatestRelease);
 
+export type ReleaseHistoryItem = {
+  version: string;
+  tag: string;
+  notesUrl: string;
+  publishedAt: string | null;
+};
+
+const RELEASE_HISTORY_API = `${RELEASE_API.replace('/releases/latest', '')}/releases?per_page=20`;
+
+function fallbackHistory(): ReleaseHistoryItem[] {
+  const release = fallbackRelease();
+  return [
+    {
+      version: release.version,
+      tag: release.tag,
+      notesUrl: release.notesUrl,
+      publishedAt: release.publishedAt,
+    },
+  ];
+}
+
+/**
+ * Versões estáveis publicadas, das mais novas para as mais antigas.
+ *
+ * Alimenta a página `/changelog`. Só entram releases estáveis com tag de
+ * versão válida; qualquer falha de rede devolve a release pinada para o build
+ * não quebrar offline.
+ */
+async function fetchReleaseHistory(): Promise<ReleaseHistoryItem[]> {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  try {
+    const response = await fetch(RELEASE_HISTORY_API, {
+      headers,
+      next: { revalidate: RELEASE_TTL, tags: [RELEASE_TAG] },
+    });
+
+    if (!response.ok) {
+      console.warn(
+        `[releases] histórico respondeu ${response.status} em ${RELEASE_HISTORY_API}; servindo a versão pinada.`,
+      );
+      return fallbackHistory();
+    }
+
+    const payload: unknown = await response.json();
+    if (!Array.isArray(payload)) return fallbackHistory();
+
+    const releases: ReleaseHistoryItem[] = [];
+
+    for (const entry of payload) {
+      if (!entry || typeof entry !== 'object') continue;
+      const release = entry as GithubRelease;
+      if (release.draft === true || release.prerelease === true) continue;
+
+      const rawTag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
+      if (!VERSION_PATTERN.test(rawTag)) continue;
+
+      const version = rawTag.replace(/^v/, '');
+      const tag = `v${version}`;
+      releases.push({
+        version,
+        tag,
+        notesUrl:
+          typeof release.html_url === 'string' && release.html_url
+            ? release.html_url
+            : `${REPO}/releases/tag/${tag}`,
+        publishedAt: typeof release.published_at === 'string' ? release.published_at : null,
+      });
+    }
+
+    return releases.length > 0 ? releases : fallbackHistory();
+  } catch (error) {
+    console.warn(`[releases] falha ao listar o histórico (${String(error)}); servindo a versão pinada.`);
+    return fallbackHistory();
+  }
+}
+
+export const getReleaseHistory = cache(fetchReleaseHistory);
+
 /** Build de teste publicado como pré-release no GitHub. */
 export type BetaRelease = {
   version: string;

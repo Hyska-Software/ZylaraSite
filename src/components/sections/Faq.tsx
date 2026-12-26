@@ -1,4 +1,6 @@
 import { getTranslations } from 'next-intl/server';
+import { AgentBadge } from '@/components/agents/AgentIcon';
+import { ScrollAgent } from '@/components/agents/ScrollAgent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { site } from '@/lib/site';
 
@@ -28,9 +30,12 @@ export async function Faq() {
           <div className="flex flex-col items-start gap-6">
             <SectionHeading eyebrow={t('eyebrow')} title={t('title')} id="faq-title" />
 
-            <div className="ui-info-card w-full max-w-sm p-4">
-              <p className="text-sm font-medium text-foreground">{t('issueTitle')}</p>
-              <p className="mt-1.5 text-sm text-foreground-muted">{t('issueBody')}</p>
+            <div className="ui-info-card group w-full max-w-sm p-4">
+              <div className="flex items-center gap-3">
+                <AgentBadge id="support" size={24} />
+                <p className="text-sm font-medium text-foreground">{t('issueTitle')}</p>
+              </div>
+              <p className="mt-2.5 text-sm text-foreground-muted">{t('issueBody')}</p>
               <a
                 href={site.issuesUrl}
                 target="_blank"
@@ -39,6 +44,10 @@ export async function Faq() {
               >
                 {t('issueCta')}
               </a>
+            </div>
+
+            <div aria-hidden="true" className="relative hidden h-14 w-24 lg:block">
+              <ScrollAgent id="translator" size={48} className="top-0 left-0" />
             </div>
           </div>
 

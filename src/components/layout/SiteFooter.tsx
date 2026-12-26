@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Fragment, type CSSProperties } from 'react';
+import { FooterAgentTeam } from '@/components/agents/FooterAgentTeam';
 import { DistortedWordmark } from '@/components/brand/DistortedWordmark';
 import { Logo } from '@/components/brand/Logo';
 import { Badge } from '@/components/ui/Badge';
@@ -34,10 +35,13 @@ export async function SiteFooter() {
           <FooterColumn
             title={t('product')}
             links={[
+              { label: t('product'), href: pageHref(locale, 'product') },
               { label: t('features'), href: pageHref(locale, 'features') },
               { label: t('workflow'), href: pageHref(locale, 'howItWorks') },
               { label: t('positioning'), href: pageHref(locale, 'whyZylara') },
+              { label: t('pricing'), href: pageHref(locale, 'pricing') },
               { label: t('faq'), href: pageHref(locale, 'faq') },
+              { label: t('changelog'), href: pageHref(locale, 'changelog') },
               { label: t('cost'), href: `${home}#cost` },
               { label: t('download'), href: `${home}/download` },
             ]}
@@ -62,6 +66,10 @@ export async function SiteFooter() {
             ]}
           />
         </div>
+      </div>
+
+      <div className="container-page pb-10">
+        <FooterAgentTeam />
       </div>
 
       {/* Wordmark gigante: fecha a página com a marca e reage ao ponteiro. */}

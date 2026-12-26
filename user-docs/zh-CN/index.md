@@ -1,9 +1,10 @@
 ---
 title: 概览
-description: Zylara 是本地优先的桌面应用，用于在你自己的机器上与 AI 模型对话、创建文件并运行编程智能体。
+description: Zylara 是 Grok Bot 与 Muse 的本地优先替代方案——一款让你在自己电脑上运行个人 AI 智能体团队的桌面应用，每个智能体都有自己的模型、记忆、例行任务、频道和可选的私有电脑。
 ---
 
-Zylara 是用于在你自己的电脑上使用 AI 模型的桌面应用。对话、附件、生成的文件和智能体记忆都保存在本地的数据文件夹中；请求直接发送到你连接的提供商。
+Zylara 是一款在你自己的电脑上运行 AI 智能体团队的桌面应用——Grok Bot 与 Muse 的本地优先替代方案。
+对话、附件、生成的文件、智能体记忆和例行任务记录都保存在本地数据文件夹中；请求直接发送到你连接的提供商。
 
 它内置三种共用同一套引擎的布局：
 
@@ -11,23 +12,27 @@ Zylara 是用于在你自己的电脑上使用 AI 模型的桌面应用。对话
 | --- | --- | --- |
 | **聊天** | 提问、分析文档、创建文件、搜索网页 | [界面](/docs/interface) |
 | **代码** | 在文件夹里工作：读取、编辑、运行命令、审阅差异、提交 | [工作区与会话](/docs/code-workspaces) |
-| **智能体** | 具有记忆、例行任务、频道和可选电脑操作的长期角色 | [智能体](/docs/agents) |
+| **智能体** | 拥有模型、记忆、例行任务、频道和可选电脑操作的个人智能体 | [智能体](/docs/agents) |
 
 ## 三种开始方式
 
-1. **刚安装好？** 按照[快速上手](/docs/first-steps)操作：连接提供商、选择模型，然后发送第一条消息。
+1. **刚安装好？** 按照[快速上手](/docs/first-steps)操作：连接提供商、选择模型、创建第一个智能体，
+   然后发送第一条消息。
 2. **想要文件？** 请求一份报告、表格或图片，并阅读[产物](/docs/artifacts)，了解结果如何预览和保存。
-3. **有代码库？** 在代码布局中打开该文件夹，并在让智能体编辑任何内容之前阅读[权限与批准](/docs/permissions-and-approvals)。
+3. **有文件夹或代码库？** 在代码布局中打开它，并在让智能体操作之前阅读[权限与批准](/docs/permissions-and-approvals)。
 
 ## 你可以做什么
 
-- 与来自 26 个提供商的 464 个模型对话，包括 OpenCode Go 和 Zen、OpenAI（API 密钥或你的 ChatGPT 套餐）、Anthropic 和 Gemini。参见[模型与提供商](/docs/models-and-providers)。
+- 与来自 26 个提供商的 464 个模型对话，包括 OpenCode Go 和 Zen、OpenAI（API 密钥或你的 ChatGPT 套餐）、
+  Anthropic 和 Gemini。参见[模型与提供商](/docs/models-and-providers)。
+- 组建一支[智能体](/docs/agents)团队，每个智能体都有自己的模型、备用模型、指令、持久记忆、权限模式和每日预算。
+- 安排[例行任务](/docs/routines-and-queues)，并在[频道](/docs/channels-and-teams)中与最多六个智能体、一位负责人和 `@提及` 协作。
+- 让智能体使用私有桌面和隔离浏览器，每个动作都需要批准 — 参见[电脑操作](/docs/computer-use)。
 - 将 PDF、DOCX、XLSX、PPTX、文本、代码和图片作为上下文发送 — 参见[附件](/docs/attachments)。
-- 拿回真实文件（Markdown、HTML、CSV、JSON、代码、PDF、Office、图片、音频、视频、ZIP），每种格式都有预览 — 参见[产物](/docs/artifacts)。
-- 让智能体运行 Python 或 Node 来构建这些文件，需要手动开启且范围有限 — 参见[代码执行](/docs/code-execution)。
-- 在真实文件夹上工作，带有差异、批准、提交和终端 — 参见[工作台](/docs/code-workbench)。
-- 按轮次推进长期目标，而不是一次只处理一条消息 — 参见[目标与任务](/docs/goals-and-tasks)。
-- 保留具有记忆、定时和共享频道的智能体 — 参见[智能体](/docs/agents)。
+- 拿回真实文件（Markdown、HTML、CSV、JSON、代码、PDF、Office、图片、音频、视频、ZIP），
+  每种格式都有预览 — 参见[产物](/docs/artifacts)和[代码执行](/docs/code-execution)。
+- 在真实文件夹上工作，带差异、批准、提交和终端，或按轮次推进长期目标 — 参见[工作台](/docs/code-workbench)
+  和[目标与任务](/docs/goals-and-tasks)。
 - 用签名的插件扩展应用 — 参见[插件](/docs/plugins)。
 
 ## 本文档的组织方式

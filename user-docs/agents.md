@@ -1,11 +1,12 @@
 ---
 title: Agents
-description: Create personas with their own model, instructions, memory, workspace and permissions, and track what they cost.
+description: Create personal agents with their own model, instructions, memory, workspace, routines and permissions — the core of Zylara's local-first agent team.
 ---
 
-An agent is a persona you configure once and reuse across conversations: a name, a role, a
-model, instructions, optional memory, an optional folder and a permission mode. The Agents
-layout is where you create, talk to and manage them.
+Agents are the center of Zylara and its answer to Grok Bot and Muse: a persona you configure
+once and reuse across conversations, with a name, role, model, instructions, durable memory, a
+working folder, permission mode, routines and channels. The Agents layout is where you create,
+talk to and manage your team.
 
 ## The layout
 

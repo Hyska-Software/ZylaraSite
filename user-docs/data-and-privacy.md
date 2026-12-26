@@ -3,9 +3,9 @@ title: Data and privacy
 description: Where your data lives, what leaves the machine, how to back it up and how to erase it.
 ---
 
-Zylara is local-first. Conversations, attachments, generated files, skills, settings and
-credentials live in a folder on your computer, and there is no Zylara account, no analytics
-and no telemetry of its own.
+Zylara is local-first. Conversations, agent memories, routine records, attachments, generated
+files, skills, settings and credentials live in a folder on your computer, and there is no
+Zylara account, no analytics and no telemetry of its own.
 
 ## Where data lives
 
@@ -62,7 +62,7 @@ picker works offline.
 ## Back up and restore
 
 Close Zylara, then copy the whole data folder. That single copy contains conversations,
-attachments, artifacts, skills, settings and keys.
+agent memories, routines, attachments, artifacts, skills, settings and keys.
 
 To restore, close the app, put the folder back in place and start Zylara. Keep the app version
 with the backup: a database written by a newer version may not open in an older one.

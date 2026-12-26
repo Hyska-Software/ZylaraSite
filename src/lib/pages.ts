@@ -11,24 +11,37 @@ import type { Locale } from '@/i18n/routing';
 import { localizedPath } from '@/lib/locale';
 
 export const pagePaths = {
+  product: '/product',
   features: '/features',
   howItWorks: '/how-it-works',
   whyZylara: '/why-zylara',
+  pricing: '/pricing',
   faq: '/faq',
+  changelog: '/changelog',
 } as const;
 
 export type PageId = keyof typeof pagePaths;
 
 /** Ordem das páginas no menu e nos links de continuação. */
-export const pageOrder = ['features', 'howItWorks', 'whyZylara', 'faq'] as const satisfies
-  readonly PageId[];
+export const pageOrder = [
+  'product',
+  'features',
+  'howItWorks',
+  'whyZylara',
+  'pricing',
+  'faq',
+  'changelog',
+] as const satisfies readonly PageId[];
 
 /** Rótulo de cada página no menu: reutiliza as chaves `Nav.*`. */
 export const pageLabelKeys = {
+  product: 'product',
   features: 'features',
   howItWorks: 'workflow',
   whyZylara: 'positioning',
+  pricing: 'pricing',
   faq: 'faq',
+  changelog: 'changelog',
 } as const satisfies Record<PageId, string>;
 
 /**

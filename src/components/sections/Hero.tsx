@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { HeroAgentCloud } from '@/components/agents/HeroAgentCloud';
 import { AnimatedZylara } from '@/components/brand/AnimatedZylara';
 import { ExternalButtonLink } from '@/components/ui/Button';
 import { DownloadCta } from '@/components/ui/DownloadCta';
@@ -29,6 +30,7 @@ export async function Hero() {
   return (
     <section className="relative overflow-hidden pt-16 pb-14 md:pt-24 md:pb-20">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
+      <HeroAgentCloud />
 
       <div className="container-page relative flex flex-col items-center text-center">
         <h1 className="text-4xl font-semibold tracking-tighter text-foreground md:text-5xl lg:text-6xl">

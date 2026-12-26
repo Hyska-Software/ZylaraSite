@@ -8,12 +8,12 @@
         {
           "title": "概览",
           "slug": "",
-          "description": "Zylara 是什么、你能用它做什么，以及从哪里开始。"
+          "description": "Zylara 是什么、你的智能体团队能做什么，以及从哪里开始。"
         },
         {
           "title": "Zylara 是什么",
           "slug": "introduction",
-          "description": "本地优先的 AI 桌面应用，提供三种布局：聊天、代码和智能体。"
+          "description": "面向个人 AI 智能体的本地优先桌面应用——Grok Bot 与 Muse 的替代方案——提供聊天、代码和智能体三种布局。"
         },
         {
           "title": "安装",
@@ -23,7 +23,7 @@
         {
           "title": "快速上手",
           "slug": "first-steps",
-          "description": "连接提供商、选择模型、发送消息，拿到你的第一个文件。"
+          "description": "连接提供商、选择模型、创建第一个智能体和例行任务、发送消息并拿回一个文件。"
         }
       ]
     },
@@ -128,22 +128,22 @@
         {
           "title": "智能体",
           "slug": "agents",
-          "description": "创建拥有独立模型、指令、记忆和权限的角色。"
+          "description": "创建拥有独立模型、指令、记忆、例行任务、频道和权限的个人智能体。"
         },
         {
           "title": "例行任务与队列",
           "slug": "routines-and-queues",
-          "description": "在智能体工作时排队消息，并安排重复执行的指令。"
+          "description": "在智能体工作时排队消息，并安排只在应用打开时运行的重复指令。"
         },
         {
           "title": "频道与团队",
           "slug": "channels-and-teams",
-          "description": "让多个智能体在同一频道中回答，并按智能体统计用量。"
+          "description": "让最多六个智能体在同一频道中回答，选择负责人并按智能体统计用量。"
         },
         {
           "title": "电脑操作",
           "slug": "computer-use",
-          "description": "在 Docker 中为智能体提供私有桌面，并对每个操作单独批准。"
+          "description": "在 Docker 中为智能体提供私有桌面，在“屏幕”标签页观看并批准每个动作。"
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "title": "数据与隐私",
           "slug": "data-and-privacy",
-          "description": "数据存放位置、什么会离开本机，以及如何备份或清除。"
+          "description": "数据、智能体记忆和例行任务记录存放在哪里、什么会离开本机，以及如何备份或清除。"
         },
         {
           "title": "疑难解答",

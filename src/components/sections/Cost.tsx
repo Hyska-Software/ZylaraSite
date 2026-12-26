@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { ScrollAgent } from '@/components/agents/ScrollAgent';
 import { Badge } from '@/components/ui/Badge';
 import { Link } from '@/i18n/navigation';
 import { site } from '@/lib/site';
@@ -22,15 +23,22 @@ export async function Cost() {
     <section id="cost" aria-labelledby="cost-title" className="scroll-mt-24 border-t border-border py-20 md:py-28">
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <SectionHeading
-            eyebrow={t('eyebrow')}
-            title={t('title')}
-            subtitle={t('subtitle')}
-            id="cost-title"
-          />
+          <div>
+            <SectionHeading
+              eyebrow={t('eyebrow')}
+              title={t('title')}
+              subtitle={t('subtitle')}
+              id="cost-title"
+            />
+
+            <div aria-hidden="true" className="relative mt-6 hidden h-14 w-28 lg:block">
+              <ScrollAgent id="analyst" size={48} className="top-0 left-0" />
+              <ScrollAgent id="ops" size={36} parallax={36} className="top-3 left-16" />
+            </div>
+          </div>
 
           <div>
-            <dl className="border-y border-border">
+            <dl data-agent-collider className="border-y border-border">
               {rows.map((row) => (
                 <div
                   key={row.title}
@@ -48,12 +56,12 @@ export async function Cost() {
             <p className="mt-4 text-xs text-foreground-muted">{t('note')}</p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <a
-                href="#faq"
+              <Link
+                href="/faq"
                 className="inline-flex items-center gap-1.5 text-foreground-muted underline underline-offset-2 transition-colors duration-150 hover:text-foreground"
               >
                 {t('ctaFaq')}
-              </a>
+              </Link>
               <a
                 href={site.releasesUrl}
                 target="_blank"

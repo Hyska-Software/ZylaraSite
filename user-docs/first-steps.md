@@ -1,10 +1,10 @@
 ---
 title: First steps
-description: Connect a provider, choose a model, send your first message, attach a document and get a file back.
+description: Connect a provider, choose a model, create your first agent and routine, send a message, attach a document and get a file back.
 ---
 
-This walkthrough takes about five minutes and ends with a generated file in your Library.
-It assumes Zylara is already installed — see [Installation](/docs/installation).
+This walkthrough takes about five minutes and ends with an agent on your team and a generated file
+in your Library. It assumes Zylara is already installed — see [Installation](/docs/installation).
 
 ## 1. Connect a provider
 
@@ -77,7 +77,21 @@ write a copy anywhere on disk. Files are also listed in [Library](/docs/library)
 If the file is a real binary format (PDF, DOCX, XLSX, PPTX, image, audio, video, ZIP), the
 agent needs [code execution](/docs/code-execution) enabled and Python or Node installed.
 
-## 6. Optional: try the Code layout
+## 6. Create your first agent
+
+Switch the layout pill to **Agents** and open **Team** in the sidebar footer. Press
+**Templates**, pick a persona such as **Researcher** or **Operations**, and start it with
+**Talk**. Review the six editor tabs — identity, avatar, model and fallback, behavior,
+capabilities and memory — then save. Each agent can use its own model, instructions, durable
+memory, permission mode, working folder and daily budget; **Create with AI** drafts one from
+a description.
+
+Open **Routines** to schedule a recurring instruction or trigger one by event. Routines run
+only while the app is open and fail closed when they would need an approval.
+
+Continue with [Agents](/docs/agents) and [Routines and queues](/docs/routines-and-queues).
+
+## 7. Optional: try the Code layout
 
 Switch the layout pill to **Code**, press **Open folder…** and pick a project. Read the
 trust dialog: **Trust** lets the agent read, edit and run commands in that folder;
@@ -97,6 +111,8 @@ Continue with [Workspaces and sessions](/docs/code-workspaces) and
 | ☐ | First answer received | Composer |
 | ☐ | Document analyzed | **+** in the composer |
 | ☐ | Artifact created and saved | Artifact card → **Save as…** |
+| ☐ | First agent created | **Agents** layout → **Team** → **Templates** |
+| ☐ | First routine scheduled | **Routines** → **New routine** |
 | ☐ | Folder opened in Code (optional) | Layout pill → **Code** |
 
 ## If something looks wrong

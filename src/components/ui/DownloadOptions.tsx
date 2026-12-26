@@ -29,6 +29,7 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
           return (
             <li
               key={platform}
+              data-agent-collider
               className="ui-card ui-card-interactive group flex h-full flex-col gap-4 p-5"
             >
               <div className="flex items-start justify-between gap-3">

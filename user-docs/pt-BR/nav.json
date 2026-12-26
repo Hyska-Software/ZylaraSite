@@ -8,12 +8,12 @@
         {
           "title": "Visão geral",
           "slug": "",
-          "description": "O que é o Zylara, o que você pode fazer com ele e por onde começar."
+          "description": "O que é o Zylara, o que o seu time de agentes pode fazer e por onde começar."
         },
         {
           "title": "O que é o Zylara",
           "slug": "introduction",
-          "description": "Um app desktop de IA local-first com três layouts: Chat, Código e Agentes."
+          "description": "Um app desktop local-first para agentes de IA pessoais — a alternativa ao Grok Bot e ao Muse — com três layouts: Chat, Código e Agentes."
         },
         {
           "title": "Instalação",
@@ -23,7 +23,7 @@
         {
           "title": "Primeiros passos",
           "slug": "first-steps",
-          "description": "Conecte um provedor, escolha um modelo, envie uma mensagem e receba seu primeiro arquivo."
+          "description": "Conecte um provedor, escolha um modelo, crie seu primeiro agente e uma rotina, envie uma mensagem e receba um arquivo."
         }
       ]
     },
@@ -128,22 +128,22 @@
         {
           "title": "Agentes",
           "slug": "agents",
-          "description": "Crie personas com modelo, instruções, memória e permissões próprios."
+          "description": "Crie agentes pessoais com modelo, instruções, memória, rotinas, canais e permissões próprios."
         },
         {
           "title": "Rotinas e filas",
           "slug": "routines-and-queues",
-          "description": "Enfileire mensagens enquanto o agente trabalha e agende instruções recorrentes."
+          "description": "Enfileire mensagens enquanto o agente trabalha e agende instruções recorrentes que rodam com o app aberto."
         },
         {
           "title": "Canais e equipes",
           "slug": "channels-and-teams",
-          "description": "Deixe vários agentes responderem em um canal e acompanhe o uso por agente."
+          "description": "Deixe até seis agentes responderem em um canal, escolha um líder e acompanhe o uso por agente."
         },
         {
           "title": "Uso do computador",
           "slug": "computer-use",
-          "description": "Dê a um agente um desktop privado no Docker, com aprovação por ação."
+          "description": "Dê ao agente um desktop privado em Docker, acompanhe na aba Tela e aprove cada ação."
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "title": "Dados e privacidade",
           "slug": "data-and-privacy",
-          "description": "Onde ficam seus dados, o que sai da máquina e como fazer backup ou apagar tudo."
+          "description": "Onde ficam seus dados, as memórias dos agentes e as rotinas, o que sai da máquina e como fazer backup ou apagar tudo."
         },
         {
           "title": "Solução de problemas",

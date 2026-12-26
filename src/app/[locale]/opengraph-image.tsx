@@ -3,10 +3,7 @@ import { ImageResponse } from 'next/og';
 import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { themes } from '@/lib/theme';
-
-/** Cartão social estático: usa a paleta escura da marca, como os ícones oficiais. */
-const theme = themes.dark;
+import { theme } from '@/lib/theme';
 
 // O `alt` do construtor de imagem é estático e vale para os dois idiomas: fica
 // só a marca. O alt descritivo e traduzido vem de `openGraph.images[].alt`

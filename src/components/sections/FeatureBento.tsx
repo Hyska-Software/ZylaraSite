@@ -1,5 +1,7 @@
 ﻿import { getTranslations } from 'next-intl/server';
+import { AgentBadge } from '@/components/agents/AgentIcon';
 import { cn } from '@/lib/cn';
+import type { AgentIconId } from '@/lib/agentIcons';
 import { featureAnchor, type FeatureMenuKey } from '@/lib/site';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import {
@@ -21,6 +23,15 @@ const features: { key: FeatureKey; span: string }[] = [
   { key: 'skills', span: '' },
   { key: 'modes', span: 'md:col-span-2' },
 ];
+
+const FEATURE_ICONS: Record<FeatureKey, AgentIconId> = {
+  localFirst: 'ops',
+  planMode: 'planner',
+  permissions: 'guardian',
+  diffs: 'reviewer',
+  skills: 'mentor',
+  modes: 'assistant',
+};
 
 /**
  * Bento de recursos.
@@ -49,14 +60,20 @@ export async function FeatureBento() {
               id={featureAnchor(feature.key)}
               className={cn('min-w-0 scroll-mt-24', feature.span)}
             >
-              <article className="ui-card ui-card-interactive flex h-full flex-col justify-between gap-6 p-6">
-                <div>
-                  <h3 className="text-lg font-medium text-foreground">
-                    {t(`items.${feature.key}.title`)}
-                  </h3>
-                  <p className="mt-2 max-w-prose text-sm text-foreground-muted">
-                    {t(`items.${feature.key}.description`)}
-                  </p>
+              <article
+                data-agent-collider
+                className="ui-card ui-card-interactive group flex h-full flex-col justify-between gap-6 p-6"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <h3 className="text-lg font-medium text-foreground">
+                      {t(`items.${feature.key}.title`)}
+                    </h3>
+                    <p className="mt-2 max-w-prose text-sm text-foreground-muted">
+                      {t(`items.${feature.key}.description`)}
+                    </p>
+                  </div>
+                  <AgentBadge id={FEATURE_ICONS[feature.key]} size={24} />
                 </div>
                 <FeatureVisual feature={feature.key} />
               </article>

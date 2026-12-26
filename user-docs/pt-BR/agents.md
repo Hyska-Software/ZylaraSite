@@ -1,11 +1,12 @@
 ---
 title: Agentes
-description: Crie personas com modelo, instruções, memória, workspace e permissões próprios, e acompanhe o que elas custam.
+description: Crie agentes pessoais com modelo, instruções, memória, workspace, rotinas e permissões próprios — o centro do time local-first do Zylara.
 ---
 
-Um agente é uma persona que você configura uma vez e reutiliza em várias conversas: nome, papel,
-modelo, instruções, memória opcional, uma pasta opcional e um modo de permissão. O layout Agentes é
-onde você cria, conversa e gerencia esses agentes.
+Os agentes são o centro do Zylara e a resposta dele ao Grok Bot e ao Muse: uma persona que você
+configura uma vez e reutiliza em várias conversas, com nome, papel, modelo, instruções, memória
+durável, pasta de trabalho, modo de permissão, rotinas e canais. O layout Agentes é onde você cria,
+conversa e gerencia seu time.
 
 ## O layout
 

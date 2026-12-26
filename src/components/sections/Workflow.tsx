@@ -1,8 +1,13 @@
 import { getTranslations } from 'next-intl/server';
+import { AgentBadge } from '@/components/agents/AgentIcon';
+import { ScrollAgent } from '@/components/agents/ScrollAgent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { DiffFragment, PermissionFragment, PlanFragment } from '@/components/sections/fragments';
+import type { AgentIconId } from '@/lib/agentIcons';
 
 type Step = { number: string; title: string; description: string; detail: string };
+
+const STEP_ICONS: readonly AgentIconId[] = ['planner', 'guardian', 'reviewer'];
 
 /**
  * Workflow em linha do tempo: plano → permissão → diff.
@@ -22,7 +27,9 @@ export async function Workflow() {
       aria-labelledby="workflow-title"
       className="scroll-mt-24 bg-surface py-20 md:py-28"
     >
-      <div className="container-page">
+      <div className="container-page relative">
+        <ScrollAgent id="writer" size={48} className="top-14 right-0 hidden xl:block" />
+
         <SectionHeading
           eyebrow={t('eyebrow')}
           title={t('title')}
@@ -41,12 +48,20 @@ export async function Workflow() {
                 />
               ) : null}
 
-              <article className="ui-card flex w-full flex-col gap-4 p-6">
+              <article
+                data-agent-collider
+                className="ui-card group flex w-full flex-col gap-4 p-6"
+              >
                 <div className="flex items-center gap-3">
                   <span className="ui-well inline-flex size-8 shrink-0 items-center justify-center font-mono text-2xs text-foreground-muted">
                     {step.number}
                   </span>
                   <h3 className="text-lg font-medium text-foreground">{step.title}</h3>
+                  <AgentBadge
+                    id={STEP_ICONS[index] ?? 'planner'}
+                    size={24}
+                    className="ml-auto"
+                  />
                 </div>
 
                 <p className="text-sm text-foreground-muted">{step.description}</p>

@@ -3,9 +3,9 @@ title: Dados e privacidade
 description: Onde ficam seus dados, o que sai da máquina, como fazer backup e como apagar tudo.
 ---
 
-O Zylara é local-first. Conversas, anexos, arquivos gerados, habilidades, configurações e
-credenciais ficam em uma pasta no seu computador, e não existe conta Zylara, analytics nem
-telemetria própria.
+O Zylara é local-first. Conversas, memórias dos agentes, registros de rotinas, anexos, arquivos
+gerados, habilidades, configurações e credenciais ficam em uma pasta no seu computador, e não existe
+conta Zylara, analytics nem telemetria própria.
 
 ## Onde os dados ficam
 
@@ -61,8 +61,8 @@ funciona offline.
 
 ## Backup e restauração
 
-Feche o Zylara e copie a pasta de dados inteira. Essa única cópia contém conversas, anexos,
-artefatos, habilidades, configurações e chaves.
+Feche o Zylara e copie a pasta de dados inteira. Essa única cópia contém conversas, memórias dos
+agentes, rotinas, anexos, artefatos, habilidades, configurações e chaves.
 
 Para restaurar, feche o app, coloque a pasta de volta no lugar e inicie o Zylara. Mantenha a versão
 do app junto do backup: um banco escrito por uma versão mais nova pode não abrir em uma mais antiga.

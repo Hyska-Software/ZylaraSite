@@ -37,10 +37,13 @@ const entries: Entry[] = [
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
+  { path: pagePaths.product, changeFrequency: 'monthly', priority: 0.9 },
   { path: pagePaths.features, changeFrequency: 'monthly', priority: 0.8 },
   { path: pagePaths.howItWorks, changeFrequency: 'monthly', priority: 0.7 },
   { path: pagePaths.whyZylara, changeFrequency: 'monthly', priority: 0.7 },
+  { path: pagePaths.pricing, changeFrequency: 'monthly', priority: 0.8 },
   { path: pagePaths.faq, changeFrequency: 'monthly', priority: 0.7 },
+  { path: pagePaths.changelog, changeFrequency: 'weekly', priority: 0.6 },
   { path: legalPaths.terms, changeFrequency: 'yearly', priority: 0.3 },
   { path: legalPaths.privacy, changeFrequency: 'yearly', priority: 0.3 },
 ];

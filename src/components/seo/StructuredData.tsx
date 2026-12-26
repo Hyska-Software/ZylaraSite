@@ -27,7 +27,7 @@ export async function StructuredData({ release }: { release: LatestRelease }) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Zylara',
-    applicationCategory: 'DeveloperApplication',
+    applicationCategory: 'ProductivityApplication',
     applicationSubCategory: metadata('appSubCategory'),
     operatingSystem: 'Windows, macOS, Linux',
     inLanguage: locale,

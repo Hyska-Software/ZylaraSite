@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SessionProvider } from 'next-auth/react';
+import { AgentAmbientLayer } from '@/components/agents/AgentAmbientLayer';
 import { SearchProvider } from '@/components/search/SearchProvider';
 import { localeLabels, routing } from '@/i18n/routing';
 import {
@@ -14,11 +15,9 @@ import {
   ogLocale,
 } from '@/lib/locale';
 import { answerEnabled } from '@/lib/search/config';
-import { defaultThemeMode, themes } from '@/lib/theme';
+import { theme } from '@/lib/theme';
 import { absoluteUrl, siteUrl } from '@/lib/url';
 import '../globals.css';
-
-const THEME_INIT_SCRIPT = `(function(){try{var d=document.documentElement;var k='zylara-theme';var s=localStorage.getItem(k);var m=s==='light'||s==='dark'||s==='system'?s:'${defaultThemeMode}';var r=m==='system'?window.matchMedia('(prefers-color-scheme: dark)').matches:m==='dark';d.classList.toggle('dark',r);d.style.colorScheme=r?'dark':'light';d.dataset.theme=r?'dark':'light';d.dataset.themeMode=m;}catch(e){}})();`;
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -42,11 +41,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: themes.light.background },
-    { media: '(prefers-color-scheme: dark)', color: themes.dark.background },
-  ],
-  colorScheme: 'light dark',
+  themeColor: theme.background,
+  colorScheme: theme.colorScheme,
   width: 'device-width',
   initialScale: 1,
 };
@@ -99,14 +95,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const htmlLang = localeLabels[locale].htmlLang;
 
   return (
-    <html
-      lang={htmlLang}
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
+    <html lang={htmlLang} className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-background text-foreground antialiased">
         {/* `SessionProvider` é client e não lê cookie no servidor: as páginas
             continuam estáticas, e só `/account` (dinâmica) consulta a sessão.
@@ -115,6 +104,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
           <NextIntlClientProvider>
             <SearchProvider answerEnabled={answerEnabled()}>{children}</SearchProvider>
+            <AgentAmbientLayer />
           </NextIntlClientProvider>
         </SessionProvider>
       </body>

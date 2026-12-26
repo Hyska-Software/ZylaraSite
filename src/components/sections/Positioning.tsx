@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { ScrollAgent } from '@/components/agents/ScrollAgent';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 type Point = { title: string; description: string };
@@ -23,7 +24,15 @@ export async function Positioning() {
       aria-labelledby="positioning-title"
       className="scroll-mt-24 py-20 md:py-28"
     >
-      <div className="container-page">
+      <div className="container-page relative">
+        <ScrollAgent id="mentor" size={48} className="top-24 right-2 hidden xl:block" />
+        <ScrollAgent
+          id="companion"
+          size={36}
+          parallax={40}
+          className="top-52 right-20 hidden 2xl:block"
+        />
+
         <SectionHeading
           eyebrow={t('eyebrow')}
           title={t('title')}
@@ -40,7 +49,7 @@ export async function Positioning() {
           ))}
         </dl>
 
-        <div className="ui-info-card mt-14 p-6 md:p-8">
+        <div data-agent-collider className="ui-info-card mt-14 p-6 md:p-8">
           <h3 className="text-lg font-medium text-foreground">{t('limitsTitle')}</h3>
           <p className="mt-2 max-w-2xl text-sm text-foreground-muted">{t('limitsSubtitle')}</p>
 

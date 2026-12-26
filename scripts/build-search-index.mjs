@@ -60,11 +60,14 @@ const SAMPLES = {
 
 /** Páginas de marketing que entram na busca ao lado da documentação. */
 const SITE_PAGES = [
+  { namespace: 'ProductPage', href: '/product', labelKey: 'product' },
   { namespace: 'FeaturesPage', href: '/features', labelKey: 'features' },
   { namespace: 'HowItWorksPage', href: '/how-it-works', labelKey: 'workflow' },
   { namespace: 'WhyZylaraPage', href: '/why-zylara', labelKey: 'positioning' },
+  { namespace: 'PricingPage', href: '/pricing', labelKey: 'pricing' },
   { namespace: 'DownloadPage', href: '/download', labelKey: 'download' },
   { namespace: 'FaqPage', href: '/faq', labelKey: 'faq' },
+  { namespace: 'ChangelogPage', href: '/changelog', labelKey: 'changelog' },
 ];
 
 const failures = [];

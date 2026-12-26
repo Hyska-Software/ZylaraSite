@@ -2,6 +2,8 @@
 
 import { useId, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { AgentIcon } from '@/components/agents/AgentIcon';
+import { ScrollAgent } from '@/components/agents/ScrollAgent';
 import {
   DiffFragment,
   LibraryFragment,
@@ -10,6 +12,7 @@ import {
   SkillsFragment,
   WindowFrame,
 } from '@/components/sections/fragments';
+import type { AgentIconId } from '@/lib/agentIcons';
 import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
@@ -19,6 +22,14 @@ type TourTab = {
   title: string;
   description: string;
   points: string[];
+};
+
+const TAB_ICONS: Record<TourTab['id'], AgentIconId> = {
+  plan: 'planner',
+  permissions: 'guardian',
+  diff: 'coder',
+  library: 'analyst',
+  skills: 'mentor',
 };
 
 /**
@@ -48,7 +59,13 @@ export function ProductTour() {
 
   return (
     <section id="tour" aria-labelledby="tour-title" className="scroll-mt-24 py-20 md:py-28">
-      <div className="container-page">
+      <div className="container-page relative">
+        <ScrollAgent
+          id="researcher"
+          size={48}
+          className="top-16 right-0 hidden xl:block"
+        />
+
         <SectionHeading
           eyebrow={t('eyebrow')}
           title={t('title')}
@@ -58,7 +75,15 @@ export function ProductTour() {
 
         <CapsuleTabs
           idBase={baseId}
-          items={tabs.map((tab) => ({ id: tab.id, label: tab.label }))}
+          items={tabs.map((tab) => ({
+            id: tab.id,
+            label: (
+              <span className="inline-flex items-center gap-2">
+                <AgentIcon id={TAB_ICONS[tab.id]} size={24} decorative />
+                {tab.label}
+              </span>
+            ),
+          }))}
           value={selected.id}
           onChange={selectTab}
           label={t('tabsLabel')}
@@ -74,7 +99,9 @@ export function ProductTour() {
           data-direction={direction}
           className="ui-tab-panel ui-card mt-4 grid gap-8 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center"
         >
-          <WindowFrame variant="plain">{renderPanel(selected.id)}</WindowFrame>
+          <div data-agent-collider className="min-w-0">
+            <WindowFrame variant="plain">{renderPanel(selected.id)}</WindowFrame>
+          </div>
 
           <div className="flex flex-col gap-4">
             <h3 className="text-xl font-medium text-foreground">{selected.title}</h3>

@@ -8,12 +8,12 @@
         {
           "title": "Overview",
           "slug": "",
-          "description": "What Zylara is, what you can do with it, and where to start."
+          "description": "What Zylara is, what your agent team can do, and where to start."
         },
         {
           "title": "What is Zylara",
           "slug": "introduction",
-          "description": "A local-first AI desktop app with three layouts: Chat, Code and Agents."
+          "description": "A local-first desktop app for personal AI agents — the alternative to Grok Bot and Muse — with three layouts: Chat, Code and Agents."
         },
         {
           "title": "Installation",
@@ -23,7 +23,7 @@
         {
           "title": "First steps",
           "slug": "first-steps",
-          "description": "Connect a provider, choose a model, send a message and get your first file."
+          "description": "Connect a provider, choose a model, create your first agent and routine, send a message and get a file."
         }
       ]
     },
@@ -128,22 +128,22 @@
         {
           "title": "Agents",
           "slug": "agents",
-          "description": "Create personas with their own model, instructions, memory and permissions."
+          "description": "Create personal agents with their own model, instructions, memory, routines, channels and permissions."
         },
         {
           "title": "Routines and queues",
           "slug": "routines-and-queues",
-          "description": "Queue messages while the agent works and schedule recurring instructions."
+          "description": "Queue messages while an agent works and schedule recurring instructions that run while the app is open."
         },
         {
           "title": "Channels and teams",
           "slug": "channels-and-teams",
-          "description": "Let several agents answer in one channel and track usage per agent."
+          "description": "Let up to six agents answer in one channel, choose a leader and track usage per agent."
         },
         {
           "title": "Computer use",
           "slug": "computer-use",
-          "description": "Give an agent a private desktop in Docker, with per-action approval."
+          "description": "Give an agent a private desktop in Docker, watch it in the Screen tab and approve each action."
         }
       ]
     },
@@ -168,7 +168,7 @@
         {
           "title": "Data and privacy",
           "slug": "data-and-privacy",
-          "description": "Where your data lives, what leaves the machine, and how to back up or erase it."
+          "description": "Where your data, agent memories and routine records live, what leaves the machine and how to back up or erase it."
         },
         {
           "title": "Troubleshooting",

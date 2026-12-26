@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { ScrollAgent } from '@/components/agents/ScrollAgent';
 import { DownloadOptions } from '@/components/ui/DownloadOptions';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { getLatestRelease } from '@/lib/releases';
@@ -15,7 +16,9 @@ export async function DownloadSection() {
       aria-labelledby="download-title"
       className="scroll-mt-24 bg-surface py-20 md:py-28"
     >
-      <div className="container-page">
+      <div className="container-page relative">
+        <ScrollAgent id="assistant" size={48} className="top-16 right-0 hidden xl:block" />
+
         <SectionHeading
           eyebrow={t('eyebrow')}
           title={t('title')}

@@ -1,4 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
+import { AgentDropStage } from '@/components/agents/AgentDropStage';
+import { AgentPlayground } from '@/components/agents/AgentPlayground';
 import { ProviderGlyphSprite } from '@/components/brand/ProviderIcons';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -28,19 +30,24 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <main id="main">
-        {/* Sprite dos glifos de marca: precisa vir antes do hero, que já usa
-            `BrandIcon`; a seção de provedores reaproveita os mesmos `<symbol>`. */}
-        <ProviderGlyphSprite />
-        <Hero />
-        <ProductTour />
-        <ProviderRail />
-        <FeatureBento />
-        <Workflow />
-        <Positioning />
-        <Cost />
-        <Faq />
-        <DownloadSection />
+      <main id="main" className="relative">
+        <AgentDropStage>
+          {/* Sprite dos glifos de marca: precisa vir antes do hero, que já usa
+              `BrandIcon`; a seção de provedores reaproveita os mesmos `<symbol>`. */}
+          <ProviderGlyphSprite />
+          <Hero />
+          <ProductTour />
+          <ProviderRail />
+          <FeatureBento />
+          <div className="container-page py-10 md:py-14">
+            <AgentPlayground variant="compact" />
+          </div>
+          <Workflow />
+          <Positioning />
+          <Cost />
+          <Faq />
+          <DownloadSection />
+        </AgentDropStage>
       </main>
       <SiteFooter />
       <StructuredData release={release} />

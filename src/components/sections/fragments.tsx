@@ -115,7 +115,7 @@ export function PermissionFragment({ decorative, className }: FragmentProps) {
           <span aria-hidden="true" className="text-foreground-muted">
             $
           </span>
-          <span className="min-w-0 break-all">pnpm test --filter auth</span>
+          <span className="min-w-0 break-all">python relatorio_semanal.py</span>
         </p>
       </div>
       <div className="flex items-center gap-2 border-t border-border px-3 py-2 text-2xs">
@@ -310,11 +310,11 @@ export function TranscriptFragment({ decorative, className }: FragmentProps) {
           <span aria-hidden="true" className="text-foreground-muted">
             $
           </span>
-          <span className="min-w-0 break-all">pnpm test --filter auth</span>
+          <span className="min-w-0 break-all">python relatorio_semanal.py</span>
           <span className={cn(warningPill, 'ml-auto shrink-0')}>{t('transcriptCommand')}</span>
         </li>
         <li className="ui-well flex items-center gap-2 px-2.5 py-1.5 font-mono">
-          <span className="min-w-0 truncate text-foreground">src/server/auth.ts</span>
+          <span className="min-w-0 truncate text-foreground">relatorios/semana-42.md</span>
           <span className="ml-auto shrink-0 text-success-ink">+24</span>
           <span className="shrink-0 text-danger-ink">−3</span>
         </li>

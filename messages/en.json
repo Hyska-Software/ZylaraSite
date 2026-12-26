@@ -1,11 +1,22 @@
 {
+  "AgentPlayground": {
+    "eyebrow": "Team at play",
+    "title": "Drop, toss, gather the team.",
+    "hint": "Drag an agent, throw it against the wall or click for a hop. They bump, bounce and settle back in place.",
+    "regionLabel": "Interactive agent area",
+    "pause": "Pause motion",
+    "resume": "Resume motion",
+    "reset": "Reset the team"
+  },
   "Metadata": {
-    "title": "Zylara — the local-first agent workspace",
-    "description": "A desktop workspace for coding agents. Plan before it writes, approve what it runs, and review every diff — in Chat, Code and Agents modes.",
+    "title": "Zylara — the local-first alternative to Grok Bot and Muse",
+    "description": "A team of AI agents on your computer. Each agent has a model, memory, routines and approvals; your data stays local and you use the plan or key you already pay for.",
     "ogBadge": "local-first",
-    "appSubCategory": "Coding agent"
+    "appSubCategory": "Personal AI agents"
   },
   "Nav": {
+    "product": "Product",
+    "pricing": "Pricing",
     "features": "Features",
     "workflow": "How it works",
     "positioning": "Why Zylara",
@@ -17,18 +28,12 @@
     "switchLanguage": "Switch language",
     "language": "Language",
     "docs": "Docs",
+    "changelog": "Changelog",
     "overview": "Open the full page",
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
     "signIn": "Sign in",
     "account": "Account"
-  },
-  "Theme": {
-    "label": "Theme",
-    "switch": "Switch theme",
-    "light": "Light",
-    "dark": "Dark",
-    "system": "System"
   },
   "Auth": {
     "title": "Sign in",
@@ -100,17 +105,17 @@
     "disclaimer": "Generated from the public docs. Check the cited page before relying on it."
   },
   "Hero": {
-    "title": "Your code stays on your machine.",
-    "titleAccent": "So does your agent.",
-    "subtitle": "Zylara is a desktop workspace for coding agents. Plan before it writes, approve what it runs, and review every diff — without leaving your computer.",
+    "title": "A team of AI agents",
+    "titleAccent": "on your computer.",
+    "subtitle": "The local-first alternative to Grok Bot and Muse: agents with their own model, memory, routines and computer, working in your folders and asking for approval when risk shows up.",
     "ctaSecondary": "View on GitHub",
     "worksWith": "Works with",
-    "worksWithMore": "+{count} more",
-    "shotAlt": "The Zylara desktop app open in a coding session, with the agent conversation on one side and the project files on the other"
+    "worksWithMore": "+{count} models",
+    "shotAlt": "The Zylara desktop app open with the agent team, a conversation and generated files"
   },
   "Providers": {
-    "label": "Bring the models you already use",
-    "caption": "Four access routes reach sixteen model families: your subscription, credits, a ChatGPT plan or an API key. Every answer keeps the model that produced it.",
+    "label": "Use the models you already pay for",
+    "caption": "Four access routes reach sixteen model families: your subscription, credits, a ChatGPT plan or an API key. Each agent can use a different model, with a fallback when the main one fails.",
     "routes": "Access routes",
     "routeDetail": {
       "go": "OpenCode Go subscription",
@@ -129,16 +134,16 @@
       },
       {
         "value": "0",
-        "label": "keys kept by us"
+        "label": "token markup"
       }
     ],
-    "modelsNote": "The route decides how you pay: the catalog reaches {count} model families today and grows between releases."
+    "modelsNote": "The route decides how you pay: the catalog covers {count} model families today and changes between versions."
   },
   "Download": {
     "eyebrow": "Get the app",
     "title": "Download Zylara",
-    "subtitle": "Native installers, no account required to open the app. Your data folder is created on first launch.",
-    "note": "Prefer to build from source? The repository has the full setup guide.",
+    "subtitle": "Native installers, no account to open the app. Your agents and data live in a folder on your computer from first launch.",
+    "note": "Prefer building from source? The repository has the full install guide.",
     "checksums": "Verify SHA-256",
     "latest": "Latest release: v{version}",
     "platforms": "Windows, macOS and Linux",
@@ -165,7 +170,7 @@
   "DownloadPage": {
     "eyebrow": "Get the app",
     "title": "Download Zylara",
-    "subtitle": "One installer per platform. No account to open the app — your data folder is created on first launch.",
+    "subtitle": "One installer per platform. No account to open the app — your agent team, conversations and files stay on your machine.",
     "guide": "Read the install guide",
     "metaTitle": "Download Zylara",
     "metaDescription": "Download Zylara for Windows, macOS and Linux. Pick the format, copy the command or verify the SHA-256 checksum before installing.",
@@ -201,173 +206,173 @@
     "checksums": "Open SHA256SUMS.txt",
     "highlights": [
       {
-        "title": "No account required",
-        "description": "The app opens without sign-in. Connecting a model provider is what needs credentials, and you choose which one."
+        "title": "Your agent team in one installer",
+        "description": "The app opens without a login and ships with Chat, Code and Agents. Create personas, schedule routines and connect the model you already use."
       },
       {
-        "title": "Your data stays local",
-        "description": "Conversations, artifacts and settings live in a folder on your machine. Export everything or wipe it in two clicks."
+        "title": "Your data stays on your computer",
+        "description": "Conversations, memories, artifacts and settings live in a local folder. Export everything or delete it in two clicks."
       },
       {
-        "title": "Plan before it writes",
-        "description": "Plan mode disables edits. The agent reads the project, returns the steps and waits for your approval."
+        "title": "You approve before it happens",
+        "description": "Every agent runs under a permission mode. Risky actions ask for approval, and unattended routines fail closed."
       }
     ]
   },
   "Features": {
     "eyebrow": "What is inside",
-    "title": "A workspace, not a chat box",
-    "subtitle": "Three modes, one place. Everything the agent does is visible before, during and after it happens.",
+    "title": "A team of agents, not a chat box",
+    "subtitle": "Agents, routines, channels and computer use in one app — and every action leaves a trail you can review.",
     "items": {
       "localFirst": {
-        "title": "Your data stays local",
-        "description": "Conversations, artifacts and settings live in a folder on your machine. Export everything or wipe it in two clicks."
+        "title": "Your agents live on your computer",
+        "description": "Conversations, memories, artifacts and settings live in a local folder. Export everything or delete it in two clicks."
       },
       "planMode": {
-        "title": "Plan before it writes",
-        "description": "Plan mode disables edits and turns your request into steps you can read, approve or send back for another round."
+        "title": "Plans and routines on schedule",
+        "description": "Plan mode turns a request into reviewable steps. Routines repeat work on a schedule or event — while the app is open."
       },
       "permissions": {
-        "title": "Permission by risk",
-        "description": "Read, Review, Edit and Autonomous. Every command is labelled by risk — read, command, destructive, secret or outside the workspace — before it runs."
+        "title": "Approval by risk",
+        "description": "Read, Review, Edit and Autonomous. Every tool gets a risk label — read, command, destructive, secret or outside the workspace — before it runs."
       },
       "diffs": {
-        "title": "Read the diff, not the promise",
-        "description": "Changes open in a side panel per file or per turn. Revert one file, revert the whole turn, or commit what survived your review."
+        "title": "Code and files you can check",
+        "description": "In Code mode, every edit arrives as a per-file or per-turn diff. Revert what you dislike, commit what is left, and keep reports and spreadsheets in the Library."
       },
       "skills": {
-        "title": "Skills and project context",
-        "description": "Reusable skills, a custom system prompt and per-tool switches keep the agent aligned with how your project actually works."
+        "title": "Skills, memory and MCP",
+        "description": "Reusable skills, durable memory per agent, and allowlists for tools, skills and MCP servers keep each persona inside its role and context."
       },
       "modes": {
         "title": "Chat, Code and Agents",
-        "description": "A conversation, a coding session or a team of personas — the same session can move between modes without losing its history."
+        "description": "Talk, work inside a folder, or assemble a team. All three layouts share the same engine and session without losing history."
       }
     }
   },
   "Workflow": {
     "eyebrow": "How it works",
-    "title": "Plan, run, verify — and stop at any step",
-    "subtitle": "Each step leaves evidence. Nothing is hidden behind a spinner.",
+    "title": "Give the job. Approve. Review.",
+    "subtitle": "Every step leaves evidence in the transcript. The agent can propose the path; the decision to go on is still yours.",
     "steps": [
       {
         "number": "01",
-        "title": "Plan",
-        "description": "Describe the task and turn on Plan mode. The agent reads the project and returns the steps it intends to take — no file is touched.",
-        "detail": "Approve, keep planning, or edit the plan. The composer stays locked until you decide."
+        "title": "Describe the job",
+        "description": "Say what you need, with Plan mode on or a routine scheduled. The agent reads the context and returns the steps — no file or tool has run yet.",
+        "detail": "Approve, keep planning or edit the plan. The composer stays locked until you decide."
       },
       {
         "number": "02",
-        "title": "Execute",
-        "description": "Pick a permission mode. The agent reads, edits and runs commands inside the workspace, and asks before anything risky.",
-        "detail": "A running turn shows its steps, its token usage and a stop button that actually stops it."
+        "title": "Run with permission",
+        "description": "Pick a permission mode. The agent uses the tools it was granted, asks for approval when risk shows up, and shows every step in the transcript.",
+        "detail": "Computer use asks for approval per action outside Autonomous; unattended routines fail closed."
       },
       {
         "number": "03",
-        "title": "Verify",
-        "description": "Every edit arrives as a diff. Run the tests, read the changes, revert what you dislike and commit what is left.",
-        "detail": "The session keeps the model that produced each answer, so the history stays honest."
+        "title": "Review and keep",
+        "description": "Check the diff, file or report before accepting. Revert what you dislike, commit the code or save the result to the Library.",
+        "detail": "The session keeps the model that produced each reply, so the history stays honest."
       }
     ]
   },
   "Positioning": {
     "eyebrow": "Why Zylara",
-    "title": "Built for people who read the diff",
-    "subtitle": "Zylara is opinionated in one direction: you should be able to see what the agent is about to do, and stop it.",
+    "title": "Your agent team. Your rules.",
+    "subtitle": "Zylara is local-first and opinionated in one direction: you need to see what the agents are about to do, approve what matters and be able to stop — without handing your data to a cloud.",
     "points": [
       {
-        "title": "Nothing runs silently",
-        "description": "A command, an edit or a deletion is a request. Risk is shown, approval is explicit, and a denial is a normal answer — not an error."
+        "title": "Every agent has a job",
+        "description": "A persona, model, memory, skills and, if you want, its own routine or channel. The team grows without turning into a pile of loose chats."
       },
       {
-        "title": "One session, three views",
-        "description": "A chat that became a coding session is still the same conversation. Switch modes and keep the transcript, the model and the context."
+        "title": "Nothing risky runs silently",
+        "description": "A command, an edit or a click in computer use is a request. Risk shows up, approval is explicit and denying is a normal answer."
       },
       {
-        "title": "Your machine, your rules",
-        "description": "There is no workspace in the cloud to sync. The app reads the folders you open and writes only where you allow it."
+        "title": "Your computer, your data",
+        "description": "Conversations, memories and artifacts live in a local folder. The app only touches folders you open and services you connect."
       }
     ],
     "limitsTitle": "What Zylara does not do",
-    "limitsSubtitle": "Limits stated up front, so you do not find them after installing.",
+    "limitsSubtitle": "Limits stated up front, so you do not discover them after installing.",
     "limits": [
       {
-        "title": "No cloud sync",
-        "description": "There is no hosted workspace. To use it on another machine you take the data folder with you."
+        "title": "It does not run with the app closed",
+        "description": "There is no hosted version and no always-on cloud agent. Routines and goals only advance while Zylara is open."
       },
       {
-        "title": "It does not pick the model",
-        "description": "You connect a provider and pay usage directly to it. The app does not resell tokens."
+        "title": "It does not include model access",
+        "description": "You connect a provider and pay it directly for usage. The app does not resell tokens or bundle a model."
       },
       {
-        "title": "No mobile or web app yet",
-        "description": "Chat, Code and Agents run on the desktop. Windows is the stable build; macOS and Linux are in beta."
+        "title": "No mobile or web app",
+        "description": "Chat, Code and Agents run on desktop. Windows is the stable build; macOS and Linux are in beta."
       },
       {
-        "title": "It does not replace review",
-        "description": "The agent can be wrong. Plan, permissions and diffs exist so you check before accepting."
+        "title": "It does not replace your review",
+        "description": "The agent can be wrong. Plans, permissions and diffs exist so you check before accepting."
       }
     ]
   },
   "Faq": {
     "eyebrow": "Questions",
-    "title": "Frequently asked",
+    "title": "Frequently asked questions",
     "items": [
       {
-        "question": "Where does my data go?",
-        "answer": "Conversations, artifacts and settings live in a local folder on your computer. Only the messages you send reach the model provider you configured, and you can export or delete the whole data folder at any time."
+        "question": "What is Zylara?",
+        "answer": "A local-first desktop app for teams of AI agents. Each agent has a persona, model, memory and permissions, and can run routines, talk in channels or operate a private desktop. Everything stays on your machine, and the model is the one you already pay for."
       },
       {
-        "question": "How much does Zylara cost?",
-        "answer": "The app is free, open source under MIT, and opens without an account. What costs money is the model: you pay the provider directly — subscription, credits or API key. The app does not resell tokens."
+        "question": "How does Zylara compare to Grok Bot and Muse?",
+        "answer": "Grok Bot and Muse are personal agents tied to their owners' services. Zylara is the alternative that runs on your computer: local data, models you choose, MIT license and per-action approvals. We do not have phone calls, a personal email inbox or a mobile app — in exchange, control and files stay with you."
+      },
+      {
+        "question": "What can the agents do?",
+        "answer": "Chat and create files, search the web with sources, work in folders in Code mode, run scheduled or event routines, collaborate in channels with up to six agents and, with Docker, operate a private desktop and an isolated browser."
+      },
+      {
+        "question": "Do routines run with the app closed?",
+        "answer": "No. Routines and goals only run while Zylara is open; a missed run is not replayed later. In exchange, nothing runs hidden in a cloud, and unattended runs fail closed when they would need approval."
+      },
+      {
+        "question": "Do I need a new subscription?",
+        "answer": "No. The app is free and MIT-licensed. Connect the plan or key you already use — OpenCode Go, OpenCode Zen, a ChatGPT plan, OpenAI API key, Anthropic, Gemini or another compatible provider — and pay for usage directly, with no markup."
       },
       {
         "question": "Which models can I use?",
-        "answer": "OpenCode Go, OpenCode Zen, OpenAI through a ChatGPT plan and Anthropic with an API key. In Code and Agents you can switch models between turns; earlier answers keep the model that produced them."
+        "answer": "The bundled catalog lists 26 providers and 464 models. Each agent can have its own model and fallback, switch models between turns and use a local OpenAI-compatible endpoint such as Ollama or LM Studio."
       },
       {
-        "question": "What exactly is Plan mode?",
-        "answer": "A mode where edits are off. The agent reads the project, writes a plan and waits. You can approve, keep planning or go back to the session. A plan badge in the composer shows when the mode is on."
+        "question": "Where does my data go?",
+        "answer": "Conversations, memories, artifacts, routines and credentials stay in a local folder on your computer. Only the prompts and context you send leave for the model provider you configured. You can export or delete the whole folder at any time."
       },
       {
-        "question": "Can the agent run commands on its own?",
-        "answer": "Only as far as the permission mode allows. Read, Review, Edit and Autopilot define how much it can do without asking, and risky actions stay labelled and exposed for approval."
+        "question": "Can the agent act on its own?",
+        "answer": "Only as far as the permission mode allows. Read, Review, Edit and Autonomous define what runs without asking; destructive actions, secrets, paths outside the workspace and every computer-use step still ask for approval."
       },
       {
-        "question": "Why are macOS and Linux beta?",
-        "answer": "Windows is the stable target: it gets the installers, the auto-update flow and the testing. macOS and Linux builds exist so you can try them and report problems — expect rough edges between versions."
+        "question": "How does computer use work?",
+        "answer": "The agent gets a private desktop in Docker, shown in the Screen tab, where it takes screenshots, clicks, types and uses an isolated browser. Outside Autonomous, every action asks Allow or Deny; limits are 20 actions per turn and 120 per hour, with an audit trail and a take-control button. It requires Docker, and the image is large."
       },
       {
-        "question": "How does Zylara compare to other coding agents?",
-        "answer": "We do not claim to be faster. The difference is where the work happens: a desktop app with local data, a plan before any edit, and permissions labelled by risk. If you want the agent inside your editor or fully in the cloud, there are good tools for that too."
+        "question": "Does it work on mobile or the web?",
+        "answer": "No. Chat, Code and Agents run on Windows, macOS and Linux on desktop. Windows is the stable build; macOS (Apple Silicon) and Linux x64 are in beta."
       },
       {
-        "question": "Does it work offline?",
-        "answer": "The app and its data are local, so browsing conversations, artifacts and skills works without a connection. Generating answers requires the provider you chose to be reachable."
+        "question": "What are the requirements?",
+        "answer": "Windows 10/11 x64 is the stable build; macOS Apple Silicon and Linux x64 (AppImage, .deb and .rpm) are experimental. You need one configured provider. Python/Node (code execution) and Docker (computer use) are optional."
       },
       {
-        "question": "What are the system requirements?",
-        "answer": "Windows 10/11 x64 is the stable build. macOS on Apple Silicon and Linux x64 (AppImage, .deb and .rpm) are experimental. The app is built with Tauri, so it uses the system webview instead of bundling a browser."
-      },
-      {
-        "question": "Is the source code open?",
-        "answer": "Yes: MIT, at Hyska-Software/ZylaraAi. You can read, build and redistribute it; builds cannot use the name or logo in a way that suggests an official release."
-      },
-      {
-        "question": "How do I delete my data?",
-        "answer": "Conversations, artifacts and settings live in a folder in your user profile. Delete that folder, or uninstall the app and remove it — we never had a copy to delete."
-      },
-      {
-        "question": "Can I run more than one chat at a time?",
-        "answer": "Yes: chats, code sessions and agent teams sit side by side in the sidebar, and each one keeps its own transcript, model and context."
+        "question": "Is Zylara open source?",
+        "answer": "Yes: MIT, at Hyska-Software/ZylaraAi. You can read, build, audit and redistribute it; builds may not use the name or logo in a way that suggests an official release."
       }
     ],
-    "issueTitle": "Not answered here?",
-    "issueBody": "Open an issue with your version and platform — the same place release notes live.",
+    "issueTitle": "Did not find the answer?",
+    "issueBody": "Open an issue with the version and platform — the same place where release notes live.",
     "issueCta": "Open an issue"
   },
   "Footer": {
-    "tagline": "A desktop workspace for coding agents.",
+    "tagline": "A team of AI agents on your computer.",
     "product": "Product",
     "download": "Download",
     "features": "Features",
@@ -386,7 +391,9 @@
     "docs": "Docs",
     "cost": "Cost",
     "positioning": "Why Zylara",
-    "license": "Open source · MIT"
+    "license": "Open source · MIT",
+    "pricing": "Pricing",
+    "changelog": "Changelog"
   },
   "Legal": {
     "eyebrow": "Legal",
@@ -403,13 +410,13 @@
   },
   "TermsPage": {
     "metaTitle": "Terms of Service",
-    "metaDescription": "The rules for downloading and using Zylara: MIT-licensed source, local-first data, model providers billed by the provider, and no warranty on model output.",
+    "metaDescription": "The rules for downloading and using Zylara: MIT-licensed code, local-first data, agents and computer use with approval, models billed by the provider and no warranty over model output.",
     "title": "Terms of Service",
-    "subtitle": "The rules for downloading and using Zylara. Your files stay on your machine, the source is open under the MIT licence, and nothing the agent produces replaces your review.",
+    "subtitle": "The rules for downloading and using Zylara. Your files, memories and agents stay on your machine, the code is open under the MIT license, and nothing the agent produces replaces your review.",
     "summary": [
       "Zylara is free to download and opens without an account. Model usage is billed by the provider you connect.",
-      "The app runs on your computer. We do not host your conversations, artifacts or files.",
-      "Model output can be wrong. Read the plan and the diff before you accept either."
+      "The app runs on your computer. We do not host your conversations, memories, artifacts or files.",
+      "Model output can be wrong. Read the plan, approve what matters and review the result before accepting."
     ],
     "sections": [
       {
@@ -422,7 +429,7 @@
       {
         "title": "What stays on your machine",
         "body": [
-          "Zylara is local-first: conversations, artifacts, skills, settings and the credentials of the providers you connect are written to a data folder in your user profile. There is no cloud workspace to sync.",
+          "Zylara is local-first: conversations, agent memories, artifacts, skills, settings, credentials and routine records are written to a data folder in your user profile. There is no cloud workspace to sync.",
           "Removing the app and deleting that folder removes the content. Backups are your responsibility — we cannot recover a folder we never had."
         ],
         "items": [
@@ -433,14 +440,14 @@
       {
         "title": "Accounts and model providers",
         "body": [
-          "The app opens without an account. Signing in is only needed to reach a model: OpenCode Go, OpenCode Zen, OpenAI through a ChatGPT plan or an API key, and Anthropic through an API key.",
+          "The app opens without an account. Signing in is only needed to reach a model: OpenCode Go, OpenCode Zen, OpenAI via a ChatGPT plan or API key, Anthropic, Gemini and the other providers you configure.",
           "Usage and billing belong to the provider you choose. When you connect an account with your own credentials, that provider processes your prompts under its own terms and privacy policy; we act only as the client on your machine."
         ]
       },
       {
         "title": "Acceptable use",
         "body": [
-          "Use Zylara only for work you are allowed to do, in code and projects you are allowed to change."
+          "Use Zylara only for work you are allowed to do, in files, accounts and projects you may access or change."
         ],
         "items": [
           "Do not use the app to break the law, to infringe copyright or to attack systems you do not own.",
@@ -452,7 +459,7 @@
         "title": "Model output is not guaranteed",
         "body": [
           "Language models produce plausible text, not verified facts. Plans, edits, commands and summaries can be incomplete or wrong.",
-          "Plan mode, permission modes and diffs exist so you can check the work before it lands. Reviewing what the agent wrote before accepting it is part of using the app."
+          "Plan mode, permission modes, approvals and diffs exist so you can check the work before it lands. Reviewing what the agent wrote or did before accepting it is part of using the app."
         ]
       },
       {
@@ -494,7 +501,7 @@
             "title": "Disclaimer of warranties",
             "body": [
               "The app, this site and any model output are provided “as is” and “as available”, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement.",
-              "We do not warrant that the app will be error-free, that a provider will be reachable, or that a generated change will compile or be secure. Some states do not allow the exclusion of implied warranties, so part of this section may not apply to you."
+              "We do not guarantee that the app runs without errors, that a provider is reachable or that a generated change, task or click completes safely. Some states do not allow implied warranty exclusions, so part of this section may not apply to you."
             ]
           },
           {
@@ -611,9 +618,9 @@
     "title": "Privacy Policy",
     "subtitle": "What Zylara stores on your computer, what actually reaches us, and what you can ask us to do with it — region by region.",
     "summary": [
-      "Conversations, artifacts, files and API keys stay in the data folder on your machine.",
+      "Conversations, agent memories, artifacts, files and API keys stay in the data folder on your machine.",
       "No analytics, advertising or third-party trackers on this site. The only cookie remembers your language.",
-      "Prompts go only to the model provider you configured, under that provider's own policy.",
+      "Prompts, attached context and tool requests go only to the model provider you configured, under its policy.",
       "Signing in uses your own identity provider (OpenID Connect); no password is stored and the only profile data is the session cookie in your browser."
     ],
     "sections": [
@@ -627,7 +634,7 @@
       {
         "title": "What stays on your machine",
         "body": [
-          "Conversations, artifacts, skills, settings, saved tokens and the record of a session are stored in the app's data folder, in your user profile. They are not uploaded to us and we cannot read them.",
+          "Conversations, agent memories, artifacts, skills, installed plugins, settings, saved tokens and routine records live in the app data folder under your user profile. They are not sent to us and we cannot read them.",
           "Deleting that folder erases the content. Files you export go wherever you saved them, outside our reach. Protecting the folder is a matter of your operating system and, if you need it, of disk encryption."
         ]
       },
@@ -641,7 +648,7 @@
       {
         "title": "Model providers",
         "body": [
-          "Generating a response means sending the prompt, the context you attached and the resulting output to the provider you selected: OpenCode Go, OpenCode Zen, OpenAI (ChatGPT plan or API key) or Anthropic (API key).",
+          "Generating a reply means sending the prompt, the context you attached and the resulting output to the provider you chose: OpenCode, OpenAI, Anthropic, Gemini or any other configured provider, including a local OpenAI-compatible endpoint.",
           "In that exchange the provider processes the content under its own privacy policy and, when you use your own account, as an independent controller. Your keys and tokens are stored locally and are not sent to us.",
           "Content sent to a provider may be stored or reviewed by it according to its policy and your account settings. Read them before pasting credentials, personal data or third-party code."
         ]
@@ -829,7 +836,11 @@
     "modeAgents": "Agents",
     "planTitle": "Plan · 3 steps",
     "planBadge": "Review",
-    "planSteps": ["read auth/middleware.ts", "bucket per IP", "limit test"],
+    "planSteps": [
+      "read the request and sources",
+      "separate what needs action",
+      "prepare the result for review"
+    ],
     "planLocked": "Composer locked",
     "planApprove": "Approve plan",
     "diffFile": "src/server/auth.ts",
@@ -843,16 +854,43 @@
     "allow": "Allow",
     "review": "Review",
     "skills": [
-      { "name": "code-review", "hint": "diff + tests before the commit" },
-      { "name": "release-notes", "hint": "changelog from the commits" },
-      { "name": "incident", "hint": "runbook and postmortem" }
+      {
+        "name": "inbox-triage",
+        "hint": "sorts and drafts replies"
+      },
+      {
+        "name": "weekly-report",
+        "hint": "pulls numbers and writes the summary"
+      },
+      {
+        "name": "follow-up",
+        "hint": "chases open items with context"
+      }
     ],
-    "libraryFilters": ["All", "Favorites", "Images", "Code", "Media"],
+    "libraryFilters": [
+      "All",
+      "Favorites",
+      "Documents",
+      "Images",
+      "Sheets"
+    ],
     "libraryFiles": [
-      { "name": "auth-plan.md", "kind": "MD" },
-      { "name": "auth-diff.png", "kind": "PNG" },
-      { "name": "coverage.zip", "kind": "ZIP" },
-      { "name": "schema.json", "kind": "JSON" }
+      {
+        "name": "weekly-report.md",
+        "kind": "MD"
+      },
+      {
+        "name": "sales-chart.png",
+        "kind": "PNG"
+      },
+      {
+        "name": "inbox-drafts.md",
+        "kind": "MD"
+      },
+      {
+        "name": "expenses.xlsx",
+        "kind": "XLSX"
+      }
     ],
     "matrixTitle": "Permissions",
     "matrixAxis": "read · edit · command",
@@ -861,48 +899,73 @@
     "matrixEdit": "Edit",
     "matrixAutopilot": "Autopilot",
     "matrixFooter": "Outside the workspace always asks",
-    "transcriptTitle": "Turn · Code",
-    "transcriptPrompt": "add rate limiting to the login",
+    "transcriptTitle": "Turn · Agent",
+    "transcriptPrompt": "build the weekly sales report",
     "transcriptPlanApproved": "plan approved",
-    "transcriptPlanSummary": "3 steps · 2 files",
+    "transcriptPlanSummary": "3 steps · 1 file",
     "transcriptCommand": "command",
-    "transcriptTokens": "2,418 tokens",
+    "transcriptTokens": "3,120 tokens",
     "transcriptStop": "Stop",
-    "transcriptCommit": "Commit",
+    "transcriptCommit": "Save",
     "sourcesTitle": "Sources · 3",
     "sourcesCaption": "cited in the turn",
     "sourcesFooter": "opens in the default browser",
     "sources": [
-      { "domain": "nodejs.org", "title": "Rate limiting strategies" },
-      { "domain": "owasp.org", "title": "Authentication cheat sheet" },
-      { "domain": "github.com", "title": "bucket.ts · pull request 412" }
+      {
+        "domain": "reuters.com",
+        "title": "Industry roundup"
+      },
+      {
+        "domain": "gov.br",
+        "title": "Quarterly indicators"
+      },
+      {
+        "domain": "sebrae.com.br",
+        "title": "Cost and margin guide"
+      }
     ],
     "artifactsTitle": "Artifacts · 4",
     "artifactsBadge": "preview",
     "artifacts": [
-      { "kind": "PNG", "name": "auth-diff.png", "size": "148 KB" },
-      { "kind": "MD", "name": "auth-plan.md", "size": "4 KB" },
-      { "kind": "JSON", "name": "coverage.json", "size": "32 KB" },
-      { "kind": "ZIP", "name": "tests.zip", "size": "1.2 MB" }
+      {
+        "kind": "MD",
+        "name": "weekly-report.md",
+        "size": "6 KB"
+      },
+      {
+        "kind": "XLSX",
+        "name": "expenses.xlsx",
+        "size": "48 KB"
+      },
+      {
+        "kind": "PNG",
+        "name": "sales-chart.png",
+        "size": "212 KB"
+      },
+      {
+        "kind": "PDF",
+        "name": "weekly-report.pdf",
+        "size": "1.1 MB"
+      }
     ],
     "appNewChat": "+ New chat",
     "appLibrary": "Library",
     "appSkills": "Skills",
     "appToday": "Today",
-    "appThreadRateLimit": "Rate limit on login",
-    "appThreadInstaller": "Installer icons"
+    "appThreadRateLimit": "Weekly report",
+    "appThreadInstaller": "Inbox triage"
   },
   "Tour": {
     "eyebrow": "See it working",
     "title": "The interface is the argument",
-    "subtitle": "Five screens from the real app: plan, permissions, diff, library and skills. No video, no mockup of a mockup.",
+    "subtitle": "Five screens from the real app: plan, approvals, code, library and skills. No video, no mockup of a mockup.",
     "tabsLabel": "Product screens",
     "tabs": [
       {
         "id": "plan",
         "label": "Plan",
         "title": "The agent stops and waits",
-        "description": "Edits are off. The plan arrives as steps and the composer stays locked until you decide.",
+        "description": "Writes are off. The plan arrives in steps and the composer only unlocks after your decision.",
         "points": [
           "Approve, keep planning or send it back",
           "Nothing is written while the plan is open"
@@ -910,19 +973,19 @@
       },
       {
         "id": "permissions",
-        "label": "Permissions",
+        "label": "Approvals",
         "title": "Risk shows up before the command",
-        "description": "Every tool call is labelled — read, command, destructive, secret or outside the workspace — and waits for an explicit answer.",
+        "description": "Every tool call gets a label — read, command, destructive, secret or outside the workspace — before it runs.",
         "points": [
-          "Read, Review, Edit and Autopilot modes",
+          "Read, Review, Edit and Autonomous modes",
           "Denying is a normal answer, not an error"
         ]
       },
       {
         "id": "diff",
-        "label": "Diff",
-        "title": "Read the change, not the promise",
-        "description": "Edits land as diffs per file or per turn. Revert one file, revert the whole turn, or commit what survived review.",
+        "label": "Code",
+        "title": "When the job is code, the diff is the proof",
+        "description": "In Code mode, edits arrive as per-file or per-turn diffs. Revert what you dislike and commit what survived review.",
         "points": [
           "Per-file and per-turn revert",
           "Commit only what you reviewed"
@@ -931,47 +994,47 @@
       {
         "id": "library",
         "label": "Library",
-        "title": "Everything the agent produced, in one place",
-        "description": "Images, documents, code and archives live in a local library with previews — no cloud upload, no dead link.",
+        "title": "Everything the team produced, in one place",
+        "description": "Reports, spreadsheets, images and files live in a local library with previews — no cloud upload, no dead links.",
         "points": [
-          "A preview per type, from PDF to hexdump",
-          "Rename, favorite, save or delete in place"
+          "Preview by type, from PDF to spreadsheet",
+          "Rename, favorite, save or delete right there"
         ]
       },
       {
         "id": "skills",
         "label": "Skills",
-        "title": "Your project's rules, not the average repo's",
-        "description": "Reusable skills, a custom system prompt and per-tool keys keep the agent aligned with how your project actually works.",
+        "title": "Teach the way you work once",
+        "description": "Reusable skills, durable memory and tool allowlists keep every agent aligned with how you actually work.",
         "points": [
-          "Skills versioned with the repo",
-          "Per-tool keys and prompts"
+          "Skills versioned next to the project",
+          "Private and shared memory per agent"
         ]
       }
     ]
   },
   "Cost": {
     "eyebrow": "Cost",
-    "title": "The app is free. The model is yours.",
-    "subtitle": "No token markup and no subscription to open the app. Connect an account you already pay for or your own API key.",
+    "title": "The app is free. The AI is the one you already pay for.",
+    "subtitle": "No token markup, no Zylara subscription and no hosted plan. Connect the provider plan or key of your choice.",
     "rows": [
       {
         "title": "Application",
-        "description": "MIT license. Installers and updates at no cost.",
+        "description": "MIT license. Agents, routines, channels and updates at no cost.",
         "value": "Free"
       },
       {
         "title": "Model usage",
-        "description": "Charged by the provider you connect — subscription, credits or API key.",
+        "description": "Billed by the provider you connect — subscription, credits or API key.",
         "value": "From your provider"
       },
       {
         "title": "Your data",
-        "description": "Conversations and artifacts stay in a folder on your machine.",
+        "description": "Conversations, memories and artifacts live in a folder on your machine.",
         "value": "Local"
       }
     ],
-    "note": "There is no paid Zylara plan today. If that changes, it changes here and in the Terms.",
+    "note": "There is no paid plan or Zylara cloud computer today. If that changes, it changes here and in the Terms.",
     "ctaFaq": "Cost questions",
     "ctaReleases": "All releases",
     "ctaDownload": "Download"
@@ -984,23 +1047,23 @@
     "previousLabel": "Previous",
     "nextLabel": "Next",
     "ctaEyebrow": "Download the app",
-    "ctaTitle": "Start with the stable build",
-    "ctaBody": "The app opens without an account and creates its data folder on first use. The code is MIT; the model is billed by the provider you connect.",
+    "ctaTitle": "Build your team on your computer",
+    "ctaBody": "The app opens without an account and creates its data folder on first use. The code is MIT; you pay the model provider you connect directly.",
     "ctaSecondary": "All formats",
     "note": "Every installer ships a SHA-256 checksum alongside the release."
   },
   "FeaturesPage": {
     "metaTitle": "Zylara features",
-    "metaDescription": "Plan before editing, risk-labelled permissions, reviewable diffs, project skills and three modes in one session. What each feature changes in practice.",
+    "metaDescription": "Agents with memory, routines, channels, approved computer use, plan before acting, risk-based permissions and three layouts in one app.",
     "eyebrow": "Features",
     "title": "Every feature, up close",
-    "subtitle": "Six Zylara choices and what each one changes in your day. The visuals are real interface fragments, not mockups.",
+    "subtitle": "Six Zylara choices and what each one changes in your day. The visuals are real fragments of the interface, not mockups.",
     "quickNavLabel": "Go to a feature",
     "details": {
       "localFirst": {
         "body": [
-          "Conversations, artifacts, skills, settings and provider credentials live in a folder under your user profile. None of it goes through a server of ours: there is no copy to leak, because there is no copy.",
-          "Deleting the folder deletes the content; moving machines means carrying the folder. The cost of that choice is that backup and disk protection are yours — better to know it before installing than after."
+          "Conversations, agent memories, artifacts, skills, settings and credentials live in a folder under your user profile. None of it goes through a server of ours: there is no copy to leak because there is no copy.",
+          "Deleting the folder deletes the content; moving machines means taking the folder with you. The cost of that choice is that backup and disk protection are yours — better to know that before installing than after."
         ],
         "points": [
           "Export or delete the data folder at any time",
@@ -1010,56 +1073,56 @@
       },
       "planMode": {
         "body": [
-          "In Plan mode edits are off. The agent reads the project, returns the steps it intends to follow and stops. The composer stays locked until you decide.",
-          "Approving, keeping planning or editing the plan are all valid answers. The plan is reviewable text, not a promise of execution."
+          "In Plan mode, write tools are off. The agent reads the context, returns the steps it intends to follow and stops. The composer stays locked until you decide.",
+          "Routines use the same stored-instruction idea: they run on a schedule or event, only while the app is open, and fail closed if they need an approval."
         ],
         "points": [
           "No file is written while the plan is open",
-          "A plan per turn: what will be read, edited and run",
-          "Return to the plan mid-run when the path changes"
+          "Per-turn plan with what will be read, changed and run",
+          "Scheduled or event routines with run history"
         ]
       },
       "permissions": {
         "body": [
-          "Every tool call gets a label before it runs: read, command, destructive, secret or outside the workspace. The label exists so you can decide quickly, not to decorate the interface.",
-          "Four modes — Read, Review, Edit and Autopilot — define what runs without asking. In any mode, anything risky stays exposed for approval."
+          "Every tool call gets a label before it runs: read, command, destructive, secret or outside the workspace. The label exists so you decide fast, not to decorate the interface.",
+          "Four modes — Read, Review, Edit and Autonomous — define what runs without asking. In any mode, risky calls stay exposed for approval; in computer use, every action asks Allow or Deny outside Autonomous."
         ],
         "points": [
           "Denying is a normal answer, not an error",
-          "Permission per tool call, not once and for all",
+          "Permission per tool, not once and for all",
           "Outside the workspace always asks"
         ]
       },
       "diffs": {
         "body": [
-          "Every edit arrives as a diff, per file or per turn: changed lines, touched files and the surrounding context — the same material you would use to review a pull request.",
-          "Revert one file, revert the whole turn or commit only what survived review. The agent can propose; you are the one who accepts."
+          "In Code mode, every edit arrives as a diff, per file or per turn: changed lines, touched files and surrounding context — the same material you would use to review a pull request.",
+          "Revert a file, revert the whole turn or commit only what survived review. Outside code, reports, spreadsheets and images live in the Library with previews."
         ],
         "points": [
           "Per-file and per-turn diffs with line counts",
           "Revert without undoing the rest of the session",
-          "Commit without leaving the app"
+          "Commit without leaving the app and files saved in the Library"
         ]
       },
       "skills": {
         "body": [
-          "Skills are reusable instructions that live next to the project: review a diff, write release notes, follow a runbook. The agent loads what you chose, not what it assumes about your code.",
-          "A custom system prompt and per-tool keys complete the context. The result is an agent that follows the rules of the repository it is working in."
+          "Skills are reusable instructions that live next to the project: triage an inbox, build a weekly report, review a diff. The agent loads what you chose, not what it assumes about your context.",
+          "Durable memory, a custom system prompt, and allowlists for tools, skills and MCP servers complete the context. The result is an agent that follows the rules of your workflow."
         ],
         "points": [
-          "Skills versioned with the repository",
-          "A custom system prompt per session",
-          "Keys and settings per tool"
+          "Skills versioned next to the project",
+          "Private and shared memory across agents",
+          "Allowlists for tools, skills and MCP servers"
         ]
       },
       "modes": {
         "body": [
-          "Chat, Code and Agents share the same session. A chat that became a coding session is still the same conversation, with its transcript, model and context in place.",
-          "Agents are personas with their own instructions, useful when the work calls for more than one point of view. Switching modes does not restart the conversation."
+          "Chat, Code and Agents share the same session. A chat that becomes a code session is still the same conversation, with transcript, model and context in place.",
+          "Agents are personas with their own instructions, memory and permissions; channels put up to six of them in the same conversation. Switching layouts does not restart the conversation."
         ],
         "points": [
-          "Switch modes without losing history",
-          "Model switchable between turns in Code and Agents",
+          "Switch layouts without losing history",
+          "Model switchable between turns in Code and Agents modes",
           "Every reply keeps the model that produced it"
         ]
       }
@@ -1067,85 +1130,97 @@
     "workspace": {
       "eyebrow": "Workspace",
       "title": "What sits around the conversation",
-      "subtitle": "Library, artifacts and sources live next to the chat — no extra tab, no upload, no expiring link.",
+      "subtitle": "Library, artifacts and sources live in the same place as the chat — no extra tab, no upload and no link that expires.",
       "items": [
         {
           "title": "Library",
-          "description": "Images, documents, code and archives the agent produced live in a local library with a preview per type — from PDF to hexdump. Favorite, rename, save and delete happen right there."
+          "description": "Images, reports, spreadsheets and files the team produced live in a local library with previews by type — from PDF to hexdump. Favoriting, renaming, saving and deleting happen right there."
         },
         {
           "title": "Artifacts panel",
-          "description": "The side panel lists the conversation artifacts and opens the preview without leaving the chat. Switch between list and preview, move between files and open them in the system."
+          "description": "The side panel lists the conversation artifacts and opens a preview without leaving the chat. Switch between list and preview, move between files and open them in the system."
         },
         {
           "title": "Cited sources",
-          "description": "When a reply cites the web, the sources button opens the list of what was used. Each item shows the domain and title and opens in your default browser."
+          "description": "When an answer cites the web, the sources button opens the list of what was used. Each item shows the domain, the title and opens in your default browser."
         }
       ]
     }
   },
   "HowItWorksPage": {
     "metaTitle": "How Zylara works",
-    "metaDescription": "From request to commit: a plan before the edit, explicit approval, risk-labelled permissions and a diff to review — with a stop button that actually stops.",
+    "metaDescription": "From request to delivery: a plan before acting, explicit approval, risk-labelled permissions, routines that fail closed and a stop button that works.",
     "eyebrow": "How it works",
-    "title": "From request to commit, with no black box",
+    "title": "From request to delivery, no black box",
     "subtitle": "Four steps, each with evidence in the transcript. The agent can propose the path; the decision to follow it stays yours.",
     "quickNavLabel": "Sections on this page",
     "loop": {
       "eyebrow": "The loop",
       "title": "Plan, approve, execute, verify",
-      "subtitle": "The same loop applies to a three-line edit and to a session that crosses the whole repository.",
+      "subtitle": "The same cycle applies to a weekly report, an inbox triage and a session that spans the whole repository.",
       "steps": [
         {
           "number": "01",
           "title": "Describe and plan",
-          "description": "Write the task with Plan mode on. The agent reads the relevant files, drafts the steps and stops before the first edit.",
-          "detail": "The plan lists what will be read, what will change and what will run.",
-          "checkpoints": ["No file is touched", "The plan arrives as reviewable text"]
+          "description": "Write the task with Plan mode on. The agent reads the relevant context, lays out the steps and stops before the first action.",
+          "detail": "The plan lists what will be read, changed and run.",
+          "checkpoints": [
+            "No tool has run yet",
+            "The plan arrives as reviewable text"
+          ]
         },
         {
           "number": "02",
           "title": "Approve",
-          "description": "You read the plan and decide: approving releases execution, keeping planning refines the steps and returning to the session ends the turn.",
+          "description": "You read the plan and decide: approving releases execution, keep planning refines the steps, and going back ends the turn.",
           "detail": "The composer only unlocks after your decision.",
-          "checkpoints": ["Approve, keep planning or return", "Nothing runs while the plan is open"]
+          "checkpoints": [
+            "Approve, keep planning or go back",
+            "Nothing runs while the plan is open"
+          ]
         },
         {
           "number": "03",
-          "title": "Execute with permissions",
-          "description": "The agent reads, edits and runs commands inside the workspace. Every tool call shows its risk label and, when needed, waits for approval.",
-          "detail": "A running turn shows its steps and token usage, with a stop button that interrupts it for real.",
-          "checkpoints": ["Read, Review, Edit or Autopilot", "Stop ends the turn, not the session"]
+          "title": "Run with permissions",
+          "description": "The agent uses the tools it was granted inside the workspace. Every call shows its risk label and, when needed, waits for approval.",
+          "detail": "A running turn shows the steps and token usage, with a stop button that really stops it.",
+          "checkpoints": [
+            "Read, Review, Edit or Autonomous",
+            "Stop ends the turn, not the session"
+          ]
         },
         {
           "number": "04",
-          "title": "Verify and close",
-          "description": "Edits arrive as diffs. Run the tests, read what changed, revert what you did not like and commit what is left.",
-          "detail": "What you did not review does not become a commit by accident.",
-          "checkpoints": ["Per-file and per-turn diffs", "Commit only what you reviewed"]
+          "title": "Verify and keep",
+          "description": "The result arrives as a diff, file or report. Read what changed, revert what you dislike, commit or save it to the Library.",
+          "detail": "What you did not review never becomes a commit or delivery by accident.",
+          "checkpoints": [
+            "Per-file and per-turn diffs",
+            "Commit only what was reviewed"
+          ]
         }
       ]
     },
     "turn": {
       "eyebrow": "One turn",
       "title": "What shows up, in order",
-      "subtitle": "Every turn leaves a readable trail — no summary hiding the command that ran.",
+      "subtitle": "Every turn leaves a readable trail — no summary that hides the command that ran.",
       "items": [
         {
           "title": "The request",
-          "description": "Your message, with mode and model visible at the top of the turn."
+          "description": "Your message, with agent, mode and model visible at the top of the turn."
         },
         {
           "title": "The plan",
-          "description": "The steps the agent intends to follow, before any write."
+          "description": "The steps the agent intends to follow, before any action."
         },
         {
           "title": "The tool call",
-          "description": "The command or the edit, with its risk label and the result."
+          "description": "The command, edit or click, with its risk label and result."
         },
         {
           "title": "The result",
-          "description": "The applied diff or the error, with the model that produced the reply."
+          "description": "The applied diff, the generated file or the error, with the model that produced the reply."
         }
       ]
     },
@@ -1153,22 +1228,75 @@
       "eyebrow": "Permissions",
       "title": "Risk decides what asks for approval",
       "subtitle": "The mode sets the default; the risk label sets what still stops to ask.",
-      "columns": ["Mode", "Read", "Edit", "Commands", "Outside the workspace"],
+      "columns": [
+        "Mode",
+        "Read",
+        "Edit",
+        "Commands",
+        "Outside the workspace"
+      ],
       "rows": [
-        { "label": "Read", "cells": ["Yes", "No", "No", "No"] },
-        { "label": "Review", "cells": ["Yes", "Asks", "Asks", "Asks"] },
-        { "label": "Edit", "cells": ["Yes", "Yes", "Asks", "Asks"] },
-        { "label": "Autopilot", "cells": ["Yes", "Yes", "Yes", "Asks"] }
+        {
+          "label": "Read",
+          "cells": [
+            "Yes",
+            "No",
+            "No",
+            "No"
+          ]
+        },
+        {
+          "label": "Review",
+          "cells": [
+            "Yes",
+            "Asks",
+            "Asks",
+            "Asks"
+          ]
+        },
+        {
+          "label": "Edit",
+          "cells": [
+            "Yes",
+            "Yes",
+            "Asks",
+            "Asks"
+          ]
+        },
+        {
+          "label": "Autopilot",
+          "cells": [
+            "Yes",
+            "Yes",
+            "Yes",
+            "Asks"
+          ]
+        }
       ],
       "levelsTitle": "Risk labels",
       "levels": [
-        { "label": "Read", "description": "Inspect workspace files" },
-        { "label": "Command", "description": "Run something in your shell" },
-        { "label": "Destructive", "description": "Delete, move or overwrite" },
-        { "label": "Secret", "description": "Read credentials or sensitive variables" },
-        { "label": "Outside the workspace", "description": "Touch paths you did not open" }
+        {
+          "label": "Read",
+          "description": "Inspect workspace files"
+        },
+        {
+          "label": "Command",
+          "description": "Run something in your shell or tools"
+        },
+        {
+          "label": "Destructive",
+          "description": "Delete, move, overwrite or send"
+        },
+        {
+          "label": "Secret",
+          "description": "Read credentials or sensitive variables"
+        },
+        {
+          "label": "Outside the workspace",
+          "description": "Touch paths you did not open"
+        }
       ],
-      "note": "No mode turns an external path into a silent run. Secrets and paths outside the workspace keep asking for approval."
+      "note": "No mode turns an external path into a silent run. Secrets, paths outside the workspace and computer use outside Autonomous keep asking for approval."
     },
     "control": {
       "eyebrow": "Control",
@@ -1185,7 +1313,7 @@
         },
         {
           "title": "Continue",
-          "description": "The session keeps context, model and artifacts. Picking up means sending the next message, not rewriting the brief."
+          "description": "The session keeps context, model and artifacts. Resuming means sending the next message, without rewriting the brief."
         }
       ]
     },
@@ -1196,31 +1324,40 @@
       "items": [
         {
           "name": "Chat",
-          "title": "Conversation with the project in context",
-          "description": "The starting point: ask, plan and review without giving up the history.",
-          "points": ["Plan mode available", "Artifacts and sources in the side panel"]
+          "title": "Conversation with context beside it",
+          "description": "The starting point: ask, analyze files, search and create artifacts without losing history.",
+          "points": [
+            "Plan mode available",
+            "Artifacts and sources in the side panel"
+          ]
         },
         {
           "name": "Code",
-          "title": "Coding session with open files",
+          "title": "Code session with files open",
           "description": "Edits, commands and diffs at the center, with the conversation beside them.",
-          "points": ["Permissions per tool call", "Model switchable between turns"]
+          "points": [
+            "Permissions per tool",
+            "Model switchable between turns"
+          ]
         },
         {
           "name": "Agents",
-          "title": "Personas with their own instructions",
-          "description": "A small team for tasks that call for more than one point of view.",
-          "points": ["Instructions per persona", "The same session transcript"]
+          "title": "Personas with memory, routines and channels",
+          "description": "A small team for tasks that need more than one point of view.",
+          "points": [
+            "Instructions, memory and permissions per persona",
+            "Channels with up to six agents"
+          ]
         }
       ]
     }
   },
   "WhyZylaraPage": {
     "metaTitle": "Why Zylara",
-    "metaDescription": "Local-first, a plan before the edit, risk-based permissions and a reviewable diff. Zylara's choices, its limits stated plainly and who the app is — and is not — for.",
+    "metaDescription": "The local-first alternative to Grok Bot and Muse: agents with a model, memory, routines and approvals on your computer. The choices, the limits and who the app is — and is not — for.",
     "eyebrow": "Why Zylara",
-    "title": "Built for people who read the diff",
-    "subtitle": "Zylara is opinionated in one direction: you need to see what the agent is about to do, and be able to stop it. The rest follows.",
+    "title": "Your agent team. Your rules.",
+    "subtitle": "Zylara is opinionated in one direction: you need to see what the agents are about to do, approve what matters and be able to stop. The rest follows.",
     "quickNavLabel": "On this page",
     "principles": {
       "eyebrow": "Principles",
@@ -1229,15 +1366,15 @@
       "items": [
         {
           "title": "Nothing runs silently",
-          "description": "A command, an edit or a deletion is a request. Risk shows up, approval is explicit and denying is a normal answer."
+          "description": "A command, an edit, a click or a deletion is a request. Risk shows up, approval is explicit and denying is a normal answer."
         },
         {
-          "title": "Evidence before the promise",
-          "description": "Plan, diff and result stay in the transcript. The session does not ask for trust: it shows what it did, in what order and with which model."
+          "title": "Evidence before promises",
+          "description": "Plan, result and usage stay in the transcript. The session does not ask for trust: it shows what it did, in what order and with which model."
         },
         {
           "title": "Reversible by default",
-          "description": "Reverting a file or a whole turn is a first-class action, not an undo hidden in a menu."
+          "description": "Reverting one file or a whole turn is a first-class action, not an undo hidden in a menu."
         },
         {
           "title": "Data where the work happens",
@@ -1248,39 +1385,72 @@
     "compare": {
       "eyebrow": "Comparison",
       "title": "Where the work happens",
-      "subtitle": "Three categories of tool, not three products. Compare by what you can check, not by what the demo shows.",
-      "columns": ["Criterion", "Zylara", "Cloud agent", "Editor extension"],
+      "subtitle": "Zylara, the personal agents from services you already know, and a typical chat app. Compare by what you can check, not by what the demo shows.",
+      "columns": [
+        "Criterion",
+        "Zylara",
+        "Grok Bot / Muse",
+        "Typical chat app"
+      ],
       "rows": [
         {
           "label": "Where the data lives",
-          "cells": ["A local folder on your computer", "The vendor's server", "The folder open in the editor"]
+          "cells": [
+            "Local folder on your computer",
+            "Provider service",
+            "Cloud account"
+          ]
         },
         {
-          "label": "Plan before the edit",
-          "cells": ["Plan mode with a locked composer", "Varies per product", "Rarely explicit"]
+          "label": "Model",
+          "cells": [
+            "26 providers, plan or key, per-agent fallback",
+            "Service model",
+            "One or a few models"
+          ]
         },
         {
-          "label": "Permissions",
-          "cells": ["Risk label before it runs", "Vendor sandbox", "Approval per command"]
+          "label": "Agents and routines",
+          "cells": [
+            "Personas, channels and routines while the app is open",
+            "Agents on the provider service",
+            "One chat at a time"
+          ]
         },
         {
-          "label": "Diff review",
-          "cells": ["Panel per file and per turn", "Diff in the browser", "Diff in the editor"]
+          "label": "Approvals",
+          "cells": [
+            "Risk label, per-action approval and routines that fail closed",
+            "Varies by product",
+            "Not applicable"
+          ]
         },
         {
-          "label": "Revert",
-          "cells": ["File, turn or nothing", "Depends on the vendor", "The editor's undo"]
-        },
-        {
-          "label": "Model choice",
-          "cells": ["Four routes, switch per turn", "A closed catalog", "Usually one vendor"]
+          "label": "Computer",
+          "cells": [
+            "Local folder, Code mode and a private desktop in Docker",
+            "Provider cloud computer",
+            "None"
+          ]
         },
         {
           "label": "Cost",
-          "cells": ["MIT app; model paid to the provider", "Subscription", "Subscription or key"]
+          "cells": [
+            "MIT app; model paid straight to the provider",
+            "Per the service plan",
+            "Subscription"
+          ]
+        },
+        {
+          "label": "Code and data",
+          "cells": [
+            "MIT, exportable and deletable data",
+            "Proprietary",
+            "Proprietary"
+          ]
         }
       ],
-      "note": "Categories change fast and every vendor has its own documentation. The Zylara column describes this version of the app; check the release notes for what changed."
+      "note": "Grok Bot and Muse are trademarks of their respective owners; Zylara is not affiliated with them. Third-party features and terms may change — check each service's documentation. The Zylara column describes this version of the app."
     },
     "localFirst": {
       "eyebrow": "Local-first",
@@ -1311,12 +1481,20 @@
       "subtitle": "Said plainly, so you do not find out after installing.",
       "items": [
         {
-          "title": "It is not an IDE",
-          "description": "It does not replace your editor, LSP or debugger. Zylara opens the folder and works in it; the editor stays the editor."
+          "title": "It does not run with the app closed",
+          "description": "There is no hosted version or always-on agent. Routines and goals only advance while the app is open; missed runs are not replayed."
         },
         {
-          "title": "It does not host a model",
-          "description": "No model runs inside the app. Without a connected provider, there is no reply."
+          "title": "No phone line, own email inbox or mobile app",
+          "description": "The team lives on the desktop. Channels are conversations among agents inside the app; for external services, connect what is available through MCP or a plugin."
+        },
+        {
+          "title": "It does not include a model",
+          "description": "No model runs inside the app. You connect a provider and pay it directly for usage; without a provider, there is no reply."
+        },
+        {
+          "title": "Computer use is not magic",
+          "description": "It requires Docker and a large image; the private desktop is a container isolated from your files, and controlling your real desktop is only supported on Windows."
         },
         {
           "title": "It does not sync or collaborate",
@@ -1324,15 +1502,7 @@
         },
         {
           "title": "It does not replace review",
-          "description": "Plan, permissions and diff reduce risk; they do not guarantee the change compiles, passes tests or is correct."
-        },
-        {
-          "title": "It has no web or mobile app",
-          "description": "Chat, Code and Agents run on desktop. Windows is the stable build; macOS and Linux are in beta."
-        },
-        {
-          "title": "It installs nothing silently",
-          "description": "Updates only land when you install a new version. The notice exists; the click is yours."
+          "description": "Plan, permissions and diffs reduce risk; they do not guarantee the change compiles, passes tests or is correct."
         }
       ]
     },
@@ -1342,48 +1512,70 @@
       "subtitle": "The app does not try to serve everyone. Recognizing yourself in both lists is part of choosing well.",
       "forTitle": "Probably for you if…",
       "forItems": [
-        "You already use a coding agent and want to see what it runs",
-        "You work in a private repository and prefer the data on your machine",
-        "You need a reviewable plan before any edit",
-        "You switch models by task and cost"
+        "You want personal agents that work in your files, not in someone else's cloud",
+        "You already pay for a model or prefer to use your own API key",
+        "You like routines, channels and computer use, but want to approve what matters",
+        "You prefer open source and data you can export and delete"
       ],
       "notForTitle": "Probably not for you if…",
       "notForItems": [
-        "You want the agent inside the editor, with no other window",
+        "You want an always-on agent that keeps working with your computer off",
+        "You need a phone line, own email inbox or mobile app built in",
         "You want to run a local model without connecting a provider",
-        "You need real-time collaboration in a workspace",
-        "You want full autonomy without reviewing plan or diff"
+        "You want full autonomy without reviewing plan, permissions or output"
       ]
     }
   },
   "FaqPage": {
     "metaTitle": "Frequently asked questions",
-    "metaDescription": "Data, cost, models, permissions, platforms and license: the complete answers about Zylara, grouped by subject.",
+    "metaDescription": "Agents, routines, computer use, models, cost, permissions, platforms and license: the complete answers about Zylara, grouped by subject.",
     "eyebrow": "Questions",
     "title": "Frequently asked questions",
-    "subtitle": "The answers that block a download and the ones that show up later — by subject, without detours.",
+    "subtitle": "The answers that block the download and the ones that show up later — by subject, no detour.",
     "quickNavLabel": "Go to a group",
     "generalTitle": "General questions",
     "groups": [
+      {
+        "id": "agents",
+        "label": "Agents, routines and computer",
+        "items": [
+          {
+            "question": "How do I create my first agent?",
+            "answer": "Open the Agents layout, go to Team or New agent and pick a template — Assistant, Researcher, Engineer, Reviewer, Writer, Operations, Analyst or Support. Give it a name, model, instructions and permissions; the editor has six tabs and a Create with AI option to draft the persona."
+          },
+          {
+            "question": "What is durable memory?",
+            "answer": "With durable memory on, the agent keeps facts, preferences and procedures across conversations, up to 200 memories per agent. Private and shared memories enter at the start of each turn; turning memory off keeps the notes but removes them from context."
+          },
+          {
+            "question": "What are channels and teams?",
+            "answer": "A channel is a shared conversation with up to six agents. Without a leader, anyone can answer; with a leader, it answers first and may delegate. Use @name to call a specific agent. The team also gets usage stats and a daily budget per agent."
+          },
+          {
+            "question": "When is computer use available?",
+            "answer": "On Windows, macOS and Linux, as long as Docker is installed and the computer-use image has been downloaded. The agent operates a private desktop in the container and an isolated browser; controlling your real desktop is only supported on Windows."
+          }
+        ]
+      },
       {
         "id": "models",
         "label": "Models and cost",
         "items": [
           {
             "question": "How do I connect my own API key?",
-            "answer": "In Settings › Providers. The key is written to the local data folder and used in the calls that leave your machine. Zylara supports OpenCode Go, OpenCode Zen, OpenAI through a ChatGPT plan or API key, and Anthropic through an API key."
+            "answer": "In Settings › Providers. The key is written to the local data folder and used for calls leaving your machine. The catalog has 26 providers and 464 models, including OpenCode Go and Zen, OpenAI via ChatGPT plan or API key, Anthropic and Gemini."
           },
           {
-            "question": "Is there a token limit per turn?",
-            "answer": "The app shows the turn's token usage but imposes no limit of its own: the limit belongs to the provider and plan you connected. When it refuses, the turn ends with the provider error in the transcript."
+            "question": "Can I use a local model?",
+            "answer": "Yes. Add an OpenAI-compatible provider such as Ollama, LM Studio or vLLM; for localhost the app accepts http. Each agent can point to a different model and fallback."
           },
           {
             "question": "Does Zylara resell tokens or charge a markup?",
-            "answer": "No. The app is MIT and does not intermediate billing. The provider charges your account directly, at the price it publishes."
+            "answer": "No. The app is MIT-licensed and does not mediate billing. The provider bills your account directly at the price it publishes."
           },
           {
             "question": "What happens if I run out of credits?",
-            "answer": "The turn fails with the provider message. The transcript, artifacts and settings stay local; you switch routes, adjust the plan and continue the same conversation."
+            "answer": "The turn fails with the provider message. The transcript, artifacts and settings stay local; switch model or route and continue the same conversation."
           }
         ]
       },
@@ -1397,62 +1589,376 @@
           },
           {
             "question": "What counts as a path outside the workspace?",
-            "answer": "Any path that is not inside the folders you opened. Even in Autopilot, touching those paths asks for approval."
+            "answer": "Any path that is not inside the folders you opened. Even in Autonomous, touching those paths asks for approval."
           },
           {
             "question": "Does denying a permission break the task?",
-            "answer": "No. Denying is a normal answer: the agent receives the result, adjusts the path and proposes another approach, or hands the plan back for you to review."
+            "answer": "No. Denial is a normal answer: the agent receives the result, adjusts course and proposes another approach, or hands the plan back for you to review."
           },
           {
             "question": "Do my credentials show up in the transcript?",
-            "answer": "Keys stay in the data folder and are not written to the transcript. Still, whatever you paste into the chat goes to the provider: avoid secrets in the prompt."
+            "answer": "Keys stay in the data folder and are not written to the transcript. Still, anything you paste into the chat goes to the provider: avoid secrets in the prompt."
           }
         ]
       },
       {
         "id": "platforms",
-        "label": "Platforms and installation",
+        "label": "Platforms and license",
         "items": [
           {
             "question": "How do I know the download is intact?",
-            "answer": "Compare the file's SHA-256 with the SHA256SUMS.txt published alongside the release. The checksums are on the download page and in every release's notes."
+            "answer": "Compare the file SHA-256 with the SHA256SUMS.txt published with the release. Checksums are on the download page and in each version's notes."
           },
           {
             "question": "How do I update the app?",
-            "answer": "The app notifies you when a newer stable release exists. Installation is never silent: on Windows it opens the installer, on macOS the DMG and on Linux the package or AppImage."
+            "answer": "The app warns when a newer stable release exists. Installation is never silent: on Windows it opens the installer, on macOS the DMG, and on Linux the package or AppImage."
           },
           {
-            "question": "Does it run on Windows ARM or Intel macOS?",
-            "answer": "The published builds are Windows x64, macOS Apple Silicon and Linux x64. Other architectures require building from source, with no guarantee that everything works."
+            "question": "Does it work on Windows ARM or Intel macOS?",
+            "answer": "The published builds today are Windows x64, macOS Apple Silicon and Linux x64. Other architectures require building from source, with no guarantee that everything works."
           },
           {
-            "question": "Do I need Node.js or Rust to use the app?",
-            "answer": "No. The installers are self-contained and use the system webview. Node.js, Rust and the build tooling only come in if you build from the repository."
-          }
-        ]
-      },
-      {
-        "id": "code",
-        "label": "Code and license",
-        "items": [
-          {
-            "question": "Can I use Zylara at work?",
-            "answer": "Yes. The MIT license allows commercial use, modification and redistribution. The data stays in the local folder of the machine where the app runs."
-          },
-          {
-            "question": "Can I publish a fork?",
-            "answer": "You can, under the MIT license. The only practical restriction is the name and logo: a fork should not suggest it is an official build."
-          },
-          {
-            "question": "Where do I report a bug or a vulnerability?",
-            "answer": "Bugs and suggestions go to the repository's public issues. Vulnerabilities follow the repository's private security channel, with no details in a public issue."
-          },
-          {
-            "question": "Does the site use analytics?",
-            "answer": "There is no analytics, advertising pixel or third-party tracker. The only cookie stores the chosen language, and the details are in the Privacy Policy."
+            "question": "Can I use Zylara at work or publish a fork?",
+            "answer": "Yes. The MIT license allows commercial use, modification and redistribution. A fork must not use the name or logo in a way that suggests an official release; data stays in the local folder on the machine."
           }
         ]
       }
     ]
+  },
+  "ProductPage": {
+    "metaTitle": "Product — a team of AI agents on your computer",
+    "metaDescription": "Meet Zylara: agents with a model, memory and permissions, routines, channels, approved computer use, 26 providers and local data. The local-first alternative to Grok Bot and Muse.",
+    "eyebrow": "Product",
+    "title": "Your agents. Your rules. Your computer.",
+    "subtitle": "Zylara brings a team of AI agents to your desktop: each one with a job, the model you choose, its own memory, routines and approvals — without depending on a cloud.",
+    "quickNavLabel": "Product sections",
+    "sections": {
+      "team": {
+        "eyebrow": "Team",
+        "title": "Give every agent a job",
+        "subtitle": "Start from a template, give it a name, role and instructions, and tune what each persona can do.",
+        "body": [
+          "A Zylara agent is a persona configured once and reused across conversations: name, role, department, avatar, model with fallback, instructions, working folder, permission mode and durable memory.",
+          "The team lives in the Agents layout, with recent conversations, usage stats, a daily budget and JSON export. Archived personas can be restored without losing their history."
+        ],
+        "points": [
+          "Eight ready templates: Assistant, Researcher, Engineer, Reviewer, Writer, Operations, Analyst and Support",
+          "Create with AI: describe the agent and review the draft in the six-tab editor",
+          "Durable memory with up to 200 notes per agent, private or shared",
+          "Daily budget in US dollars, concurrent turn limits and notification preferences"
+        ],
+        "items": [
+          {
+            "title": "Assistant",
+            "description": "Runs your day, answers questions and routes work to another agent."
+          },
+          {
+            "title": "Researcher",
+            "description": "Searches the web with sources, compares options and summarizes findings."
+          },
+          {
+            "title": "Engineer",
+            "description": "Works in folders in Code mode, with plans, diffs and reviewable commits."
+          },
+          {
+            "title": "Reviewer",
+            "description": "Reads plans, diffs and output before you accept and flags what drifted."
+          },
+          {
+            "title": "Writer",
+            "description": "Turns notes and sources into reports, drafts and messages in your voice."
+          },
+          {
+            "title": "Operations",
+            "description": "Handles recurring routines, checklists and follow-ups on open items."
+          },
+          {
+            "title": "Analyst",
+            "description": "Reads spreadsheets and documents, cross-checks numbers and returns tables and charts."
+          },
+          {
+            "title": "Support",
+            "description": "Organizes requests, prepares replies and escalates what needs a person."
+          }
+        ]
+      },
+      "routines": {
+        "eyebrow": "Routines",
+        "title": "Work that repeats becomes a routine",
+        "subtitle": "Schedule an instruction by interval or time, or trigger it on an event — and read the result in the agent's main conversation.",
+        "body": [
+          "A routine is a stored instruction that runs on a schedule or on an event and posts its result to the agent's main conversation. You can run it now, check the last 30 runs, pause, edit or delete it without losing the conversation.",
+          "Each agent can hold up to 50 routines. They run on your computer, only while the app is open, and an unattended run that needs approval fails closed instead of waiting for someone who is not there."
+        ],
+        "points": [
+          "Every interval (5 to 10,080 minutes) or daily, with days of the week",
+          "Scheduled or event trigger, up to 50 routines per agent",
+          "Result posted to the agent's main conversation, like any other answer",
+          "Runs only while the app is open: nothing keeps running in a cloud or replays missed runs"
+        ],
+        "items": [
+          {
+            "title": "Scheduled",
+            "description": "Every weekday at 8 AM, every hour or at the interval you set."
+          },
+          {
+            "title": "By event",
+            "description": "Fires when the configured event happens, without waiting for the clock."
+          },
+          {
+            "title": "Run now",
+            "description": "Runs the routine immediately without changing its schedule."
+          },
+          {
+            "title": "Run history",
+            "description": "The last 30 runs with status, plus the Routines tab in the agent panel."
+          }
+        ]
+      },
+      "channels": {
+        "eyebrow": "Channels and teams",
+        "title": "Several agents in the same conversation",
+        "subtitle": "A channel brings up to six agents together to discuss, split work or review what another one proposed.",
+        "body": [
+          "Create a channel, pick the members and, optionally, a leader. Without a leader, everyone may answer; with a leader, it answers first and can delegate to the rest of the team. Use @name to call a specific agent.",
+          "Each reply is generated in the agent's private thread and then published to the channel, so the discussion stays readable and every persona keeps its own context. If a member fails, the channel says so and keeps the replies that succeeded."
+        ],
+        "points": [
+          "Up to 6 agents per channel and an optional leader",
+          "Mention by @name or send to everyone",
+          "Each agent answers with its own model and settings",
+          "Usage and cost stats per agent and for the whole team"
+        ],
+        "items": [
+          {
+            "title": "Everyone answers",
+            "description": "Without a leader, every member can contribute their point of view."
+          },
+          {
+            "title": "Leader coordinates",
+            "description": "The leader answers first and delegates to the right role."
+          },
+          {
+            "title": "@mention",
+            "description": "Call a specific agent without interrupting the rest of the team."
+          }
+        ]
+      },
+      "computer": {
+        "eyebrow": "Computer use",
+        "title": "A computer of their own",
+        "subtitle": "With Docker, the agent gets a private desktop and an isolated browser — shown live and approved action by action.",
+        "body": [
+          "In the Screen tab you follow the agent's private desktop: it takes screenshots, clicks, types, scrolls, reads the accessibility tree and drives an isolated browser over CDP. Every step is a tool call that shows up in the transcript.",
+          "Outside Autonomous mode, every action asks Allow or Deny with no persistent grant. The container has its own filesystem and cannot see your files unless you copy them in; you can take over with the button or Ctrl+Alt+Shift+Q."
+        ],
+        "points": [
+          "Private desktop in Docker with a separately downloaded image",
+          "Up to 20 actions per turn and 120 per hour, with an audit trail (typed text is not stored)",
+          "App and host allow/deny lists; sensitive windows are denied",
+          "Real desktop control is Windows-only; on macOS and Linux the path is the container"
+        ],
+        "items": [
+          {
+            "title": "Live screen",
+            "description": "Watch what the agent is doing in the Screen tab and the transcript."
+          },
+          {
+            "title": "Per-action approval",
+            "description": "Allow or deny each step instead of trusting the whole session."
+          },
+          {
+            "title": "Isolated browser",
+            "description": "CDP-controlled browsing inside the agent environment."
+          },
+          {
+            "title": "Take control",
+            "description": "Switch to your keyboard and mouse and hand it back when ready."
+          }
+        ]
+      },
+      "models": {
+        "eyebrow": "Models",
+        "title": "The model you already pay for",
+        "subtitle": "OpenCode, OpenAI, Anthropic, Gemini, xAI and 20+ key-based providers — or a local OpenAI-compatible endpoint.",
+        "body": [
+          "The bundled catalog lists 26 providers and 464 models with context size, maximum output, price and vision and reasoning support. You connect the plan or key you prefer and pay the provider directly, with no markup.",
+          "Each agent picks its own model and a fallback; in Code and Agents layouts you can switch models between turns. The app also accepts Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint."
+        ],
+        "points": [
+          "OpenCode Go subscription, OpenCode Zen credits, ChatGPT plan or API key",
+          "26 providers and 464 models in the catalog, plus local models via a compatible endpoint",
+          "Model and fallback per agent, switchable between turns",
+          "Token, cost and most-used-model stats per agent and team"
+        ],
+        "items": [
+          {
+            "title": "OpenCode Go and Zen",
+            "description": "Subscription or credits through OpenCode Console, with CLI login detection."
+          },
+          {
+            "title": "OpenAI",
+            "description": "Continue with ChatGPT for an eligible plan or connect an API key."
+          },
+          {
+            "title": "Anthropic and Gemini",
+            "description": "Official API keys, with catalog models and per-million-token prices."
+          },
+          {
+            "title": "Other providers",
+            "description": "DeepSeek, xAI (Grok), Mistral, Kimi, GLM, MiniMax, OpenRouter and more."
+          },
+          {
+            "title": "Local endpoint",
+            "description": "Ollama, LM Studio or vLLM through an OpenAI-compatible provider."
+          }
+        ]
+      },
+      "control": {
+        "eyebrow": "Control",
+        "title": "You approve what matters",
+        "subtitle": "Permission modes, risk labels and a stop button that works — for every agent and every turn.",
+        "body": [
+          "Read, Review, Edit and Autonomous define what runs without asking. Regardless of mode, every call gets a risk label — read, command, destructive, secret or outside the workspace — before execution.",
+          "Approving, denying or interrupting are normal answers. The transcript keeps the plan, the tools called, the model that answered and what was reverted; the stop button ends the turn without deleting the session."
+        ],
+        "points": [
+          "Four permission modes, per agent",
+          "Explicit approval for risk, secrets and paths outside the workspace",
+          "Unattended routines fail closed instead of waiting for approval",
+          "Stop ends the turn; revert undoes a file or the whole turn"
+        ],
+        "items": [
+          {
+            "title": "By risk",
+            "description": "The label shows up before the command and decides whether it stops to ask."
+          },
+          {
+            "title": "Plan and approval",
+            "description": "In Plan mode, nothing is written until you approve the steps."
+          },
+          {
+            "title": "Audit trail",
+            "description": "Transcript with request, plan, tools, result and model used."
+          },
+          {
+            "title": "Stop and revert",
+            "description": "Interrupt the turn or undo a file without losing the rest of the session."
+          }
+        ]
+      },
+      "local": {
+        "eyebrow": "Local-first",
+        "title": "Your data stays on your computer",
+        "subtitle": "Conversations, memories, artifacts and keys in a local folder — no hosted workspace to sync.",
+        "body": [
+          "Zylara is a Tauri desktop app with data in a folder under your user profile. There is no Zylara account, relay server or upload of your conversations: prompts only leave for the model provider you configured.",
+          "The code is open source under MIT, installers are free and the app warns when a new version exists — nothing installs silently. The price of freedom is simple: backup, syncing across machines and disk protection are yours."
+        ],
+        "points": [
+          "Local data folder, with export and deletion at any time",
+          "No account to open the app and no analytics on the site",
+          "MIT code at Hyska-Software/ZylaraAi",
+          "Routines and agents stop when the app closes — there is no always-on cloud"
+        ],
+        "items": [
+          {
+            "title": "Local folder",
+            "description": "Conversations, memories, artifacts, skills, plugins and credentials in your profile."
+          },
+          {
+            "title": "No cloud",
+            "description": "No server of ours stores conversations or runs agents for you."
+          },
+          {
+            "title": "MIT",
+            "description": "Read, build, audit and redistribute; forks may not pretend to be official."
+          },
+          {
+            "title": "Backup",
+            "description": "Copying the folder moves the whole team to another machine."
+          }
+        ]
+      }
+    }
+  },
+  "PricingPage": {
+    "metaTitle": "Pricing — free app, model from your provider",
+    "metaDescription": "Zylara is free and open source (MIT). There is no app subscription and no token markup: you pay the model provider you connect and use the plan or key you already have.",
+    "eyebrow": "Pricing",
+    "title": "Free to download. The model is the one you already pay for.",
+    "subtitle": "No Zylara subscription, no per-token markup and no hosted plan. Download the app, connect the provider you prefer and pay it directly for usage.",
+    "quickNavLabel": "On this page",
+    "included": {
+      "eyebrow": "Included",
+      "title": "What ships in the app, at no cost",
+      "subtitle": "Everything that runs on your computer is part of the free download under the MIT license.",
+      "items": [
+        "Unlimited agents with model, fallback, instructions, memory and permissions",
+        "Scheduled or event routines, channels with up to six agents and teams",
+        "Chat, Code and Agents with artifacts, Library, web search and sources",
+        "Computer use in a private Docker desktop and isolated browser (Docker required)",
+        "26 providers and 464 models in the catalog, plus compatible local endpoints",
+        "Updates and installers for Windows, macOS and Linux (macOS/Linux in beta)",
+        "JSON agent export and import, and MIT source code",
+        "No account to open the app and no analytics on the site"
+      ]
+    },
+    "paid": {
+      "eyebrow": "Paid separately",
+      "title": "What you pay the provider directly",
+      "subtitle": "Zylara does not mediate billing or sell tokens.",
+      "items": [
+        {
+          "title": "Model usage",
+          "description": "Subscription, credits or API key from the provider you connect. Price and limits are theirs."
+        },
+        {
+          "title": "Cloud computer",
+          "description": "There is none. Zylara does not sell remote desktops or always-on agents; everything runs on your computer."
+        },
+        {
+          "title": "Optional dependencies",
+          "description": "Python/Node for code execution and Docker for computer use are free and installed by you."
+        },
+        {
+          "title": "Paid Zylara plan",
+          "description": "None today. If a plan is created, price and terms will appear here and in the Terms before any purchase."
+        }
+      ]
+    },
+    "faqTitle": "Pricing questions",
+    "faq": [
+      {
+        "question": "Does Zylara charge a subscription?",
+        "answer": "No. The application is free and MIT-licensed. The only charge is the model provider you connect, billed directly to your account."
+      },
+      {
+        "question": "Does Zylara resell tokens or charge a markup?",
+        "answer": "No. The app does not mediate billing and does not sit between you and the provider. The price is what the provider publishes for your account."
+      },
+      {
+        "question": "Can I use it without paying anything for a model?",
+        "answer": "Yes, if you use a free plan or credits from a provider that offers them, or a local model through an OpenAI-compatible endpoint such as Ollama. Zylara itself does not include a model."
+      },
+      {
+        "question": "Is there a cloud computer or hosted plan?",
+        "answer": "No. Zylara runs on your computer and does not sell cloud computer hours. Routines and agents stop when the app closes."
+      }
+    ],
+    "note": "Prices charged by models, subscriptions and credits are set by each provider and may change without notice. Zylara has no access to those prices beyond the bundled catalog."
+  },
+  "ChangelogPage": {
+    "metaTitle": "Changelog — published Zylara versions",
+    "metaDescription": "The stable Zylara versions published on GitHub, with dates and links to each release's notes.",
+    "eyebrow": "Changelog",
+    "title": "Published versions",
+    "subtitle": "Every stable release of the app, straight from GitHub. Open a version to read the full notes, fixes and behavior changes.",
+    "quickNavLabel": "On this page",
+    "latestLabel": "Latest",
+    "releaseNotes": "Read release notes",
+    "allReleases": "All releases on GitHub",
+    "fallbackNote": "The full list could not be loaded right now. The latest known version appears below; check GitHub for the complete history.",
+    "noDate": "Date not provided"
   }
 }

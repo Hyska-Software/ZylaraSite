@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { getTranslations } from 'next-intl/server';
+import { PageHeroAgents } from '@/components/agents/PageHeroAgents';
 import { BreadcrumbJsonLd } from '@/components/seo/PageStructuredData';
 import { Link } from '@/i18n/navigation';
 
@@ -82,6 +83,8 @@ export async function PageHero({
           </nav>
         ) : null}
       </div>
+
+      <PageHeroAgents path={path} />
 
       <BreadcrumbJsonLd
         trail={[

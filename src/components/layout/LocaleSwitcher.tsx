@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent as ReactPointerEvent, ReactElement } from 'react';
-import { NavChevron } from '@/components/layout/NavMenu';
 import { Link, usePathname } from '@/i18n/navigation';
 import { localeLabels, locales, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
@@ -26,10 +25,10 @@ type Props = {
 /**
  * Seletor de idioma em dropdown, com a bandeira e o nome de cada idioma.
  *
- * O gatilho segue o desenho dos itens da navbar (`NavMenu`): pílula sem borda,
- * fundo só no hover, seta que gira ao abrir. O painel repete a superfície dos
- * submenus (`.ui-popover`, com hairline inset e elevação), então o controle parece mais
- * um link do menu em vez de um widget à parte.
+ * O gatilho usa a cápsula neutra do design system (`.ui-btn-ghost`,
+ * `.ui-btn-capsule-hover` e `.ui-btn-motion`): sem borda em repouso, fundo só no
+ * hover e seta que gira ao abrir. O painel usa `.ui-popover`, com hairline inset
+ * e elevação.
  *
  * Acessibilidade: abre no hover (só ponteiro de mouse), no clique e por teclado
  * (ArrowDown/ArrowUp já com o foco no idioma atual), fecha com Esc devolvendo o
@@ -170,7 +169,7 @@ export function LocaleSwitcher({
       >
         <LocaleFlag locale={locale} />
         <span className="font-medium tracking-wide">{localeLabels[locale].short}</span>
-        <NavChevron className={open ? 'rotate-180' : undefined} />
+        <LocaleChevron className={open ? 'rotate-180' : undefined} />
       </button>
 
       <AnimatePresence initial={false}>
@@ -322,6 +321,27 @@ function BrazilFlag() {
         strokeLinecap="round"
       />
     </>
+  );
+}
+
+function LocaleChevron({ className }: { className?: string }) {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      className={cn('shrink-0 transition-transform duration-150', className)}
+    >
+      <path
+        d="M3 4.75 6 7.75l3-3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

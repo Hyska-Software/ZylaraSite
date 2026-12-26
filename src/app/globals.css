@@ -1,68 +1,15 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
- * Tokens do Projeto Zylara — DESIGN.md §3.
+ * Tokens do Projeto Zylara — DESIGN.md §3 (paleta escura).
  *
- * Light vive em `:root`; Dark em `.dark` (aplicado antes da pintura pelo
- * script do layout e pelo ThemeSwitcher). Todo efeito (cards, botões, tabs,
- * foco e estados) deriva destes tokens com var()/color-mix — nunca hex solto
- * em componentes. A marca oficial continua com as cores fixas de §2.
+ * O site é sempre escuro: não há seletor nem troca de tema. Os tokens ficam em
+ * `:root` e todo efeito (cards, botões, tabs, foco e estados) deriva deles com
+ * var()/color-mix — nunca hex solto em componentes. A marca oficial continua
+ * com as cores fixas de §2.
  * ------------------------------------------------------------------------- */
 
 :root {
-  color-scheme: light;
-
-  --background: #ffffff;
-  --surface: #f7f7f8;
-  --surface-raised: #ffffff;
-  --surface-hover: #f0f0f2;
-  --surface-active: #e9e9ed;
-
-  --foreground: #0e0e11;
-  --foreground-muted: #5f6066;
-  /* Meta/legenda não essencial. Nunca para corpo de texto. */
-  --foreground-subtle: #8b8c93;
-
-  --border: #e8e8ec;
-  --border-strong: #d9d9e0;
-
-  --accent: #6b4eff;
-  --accent-hover: #5a3df0;
-  --accent-foreground: #ffffff;
-  --accent-soft: #f1edff;
-
-  --success: #16a34a;
-  --success-soft: #eafaf0;
-  --warning: #b45309;
-  --warning-soft: #fff7e6;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-
-  /* Tinta semântica sobre superfícies *-soft: mistura com o foreground do tema
-   * para manter AA nos dois modos sem trocar os tokens da paleta. */
-  --accent-ink: color-mix(in oklab, var(--accent) 70%, var(--foreground));
-  --success-ink: color-mix(in oklab, var(--success) 65%, var(--foreground));
-  --warning-ink: color-mix(in oklab, var(--warning) 72%, var(--foreground));
-  --danger-ink: color-mix(in oklab, var(--danger) 68%, var(--foreground));
-
-  --user-bubble: #f2f2f4;
-  --code-bg: #f7f7f8;
-
-  /* Marca — mascote roedor violeta (DESIGN.md §2). Nunca recolorida por tema. */
-  --brand: #5e34fb;
-  --brand-muzzle: #eadffc;
-  --brand-eye: #0f0f0f;
-  --brand-tile: #ebebeb;
-
-  --shadow-tint: 0 0 0;
-  --focus-ring: color-mix(in oklab, var(--accent) 80%, transparent);
-  --elevation-soft:
-    0 1px 2px rgb(var(--shadow-tint) / 0.06), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.16);
-  --elevation-float:
-    0 1px 2px rgb(var(--shadow-tint) / 0.08), 0 18px 48px -20px rgb(var(--shadow-tint) / 0.22);
-}
-
-.dark {
   color-scheme: dark;
 
   --background: #17171a;
@@ -90,9 +37,24 @@
   --danger: #f87171;
   --danger-soft: #2b1313;
 
+  /* Tinta semântica sobre superfícies *-soft: mistura com o foreground para
+   * manter AA no tema escuro. */
+  --accent-ink: color-mix(in oklab, var(--accent) 70%, var(--foreground));
+  --success-ink: color-mix(in oklab, var(--success) 65%, var(--foreground));
+  --warning-ink: color-mix(in oklab, var(--warning) 72%, var(--foreground));
+  --danger-ink: color-mix(in oklab, var(--danger) 68%, var(--foreground));
+
   --user-bubble: #242429;
   --code-bg: #1c1c20;
 
+  /* Marca — mascote roedor violeta (DESIGN.md §2). Nunca recolorida por tema. */
+  --brand: #5e34fb;
+  --brand-muzzle: #eadffc;
+  --brand-eye: #0f0f0f;
+  --brand-tile: #ebebeb;
+
+  --shadow-tint: 0 0 0;
+  --focus-ring: color-mix(in oklab, var(--accent) 80%, transparent);
   --elevation-soft:
     0 1px 2px rgb(var(--shadow-tint) / 0.4), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.6);
   --elevation-float:
@@ -288,34 +250,6 @@
   &::-webkit-scrollbar {
     display: none;
   }
-}
-
-/* ---------------------------------------------------------------------------
- * Navbar: blur e véu de fundo, theme-aware.
- * ------------------------------------------------------------------------- */
-
-@utility nav-blur {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    rgb(0 0 0 / 1) 0%,
-    rgb(0 0 0 / 1) 45%,
-    rgb(0 0 0 / 0) 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    rgb(0 0 0 / 1) 0%,
-    rgb(0 0 0 / 1) 45%,
-    rgb(0 0 0 / 0) 100%
-  );
-}
-
-@utility nav-shade {
-  background-image: linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--background) 65%, transparent) 0%,
-    color-mix(in oklab, var(--background) 22%, transparent) 60%,
-    transparent 100%
-  );
 }
 
 /* ---------------------------------------------------------------------------
@@ -1175,4 +1109,206 @@ html.reduce-motion .ui-tab-panel[data-direction] {
     transform: translate3d(0, 0, 0);
     filter: blur(0);
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Ícones dos agentes — sprites pixel-art decorativos e playground físico.
+ * As cores vêm dos SVGs oficiais; aqui só há movimento e superfícies tonais.
+ * ------------------------------------------------------------------------- */
+
+.agent-icon {
+  display: block;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  image-rendering: pixelated;
+}
+
+/* Aba ativa do tour: o mesmo pop dos ícones SVG, aplicado ao sprite do agente. */
+.ui-tabs-trigger .agent-icon {
+  transition: transform 150ms var(--ease-out-soft);
+}
+
+.ui-tabs-trigger:hover .agent-icon {
+  transform: translateY(-1px);
+}
+
+.ui-tabs-trigger[aria-selected='true'] .agent-icon {
+  animation: agent-tab-pop 360ms var(--ease-swift);
+}
+
+.agent-badge {
+  transition: transform 180ms var(--ease-out-soft);
+}
+
+.group:hover .agent-badge,
+.group:focus-within .agent-badge {
+  transform: translateY(-2px) rotate(-3deg);
+}
+
+.group:hover .agent-badge__icon,
+.group:focus-within .agent-badge__icon {
+  animation: agent-wiggle 560ms var(--ease-swift);
+}
+
+/* Playground: o wrapper externo carrega o transform da física; o interno, o hover. */
+.agent-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.agent-sprite[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+.agent-sprite__inner {
+  display: block;
+  transition:
+    transform 180ms var(--ease-out-soft),
+    filter 180ms var(--ease-out-soft);
+  filter: drop-shadow(0 6px 8px color-mix(in oklab, var(--background) 66%, transparent));
+}
+
+.agent-sprite:hover .agent-sprite__inner {
+  transform: translateY(-2px) rotate(-4deg) scale(1.06);
+}
+
+.agent-sprite[data-dragging='true'] .agent-sprite__inner {
+  transform: scale(1.12) rotate(3deg);
+  filter: drop-shadow(0 10px 12px color-mix(in oklab, var(--background) 74%, transparent));
+}
+
+.agent-sprite[data-hop='true'] .agent-sprite__inner {
+  animation: agent-hop 520ms var(--ease-swift);
+}
+
+/* Faixa do rodapé: cada ícone entra com um pulinho curto ao passar o mouse. */
+.agent-team-icon {
+  transition:
+    transform 180ms var(--ease-out-soft),
+    box-shadow 180ms var(--ease-out-soft);
+}
+
+.agent-team-icon:hover {
+  transform: translateY(-3px);
+}
+
+.agent-team-icon:hover .agent-icon {
+  animation: agent-wiggle 560ms var(--ease-swift);
+}
+
+/* Agentes que caem do hero e quicam nos componentes (camada de documento). */
+.agent-drop-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.agent-drop-sprite__inner {
+  display: block;
+  filter: drop-shadow(0 6px 8px color-mix(in oklab, var(--background) 66%, transparent));
+}
+
+/* Camada ambiente: sprites fixos controlados por rAF; o filtro dá profundidade. */
+.agent-cursor-sprite {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 5px 7px color-mix(in oklab, var(--background) 62%, transparent));
+}
+
+@keyframes agent-hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-10px) scale(0.94, 1.08);
+  }
+  60% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes agent-wiggle {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.06);
+  }
+  55% {
+    transform: rotate(7deg) scale(1.04);
+  }
+  80% {
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes agent-tab-pop {
+  0% {
+    transform: scale(1) rotate(0);
+  }
+  45% {
+    transform: scale(1.16) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-icon,
+  .agent-badge,
+  .agent-badge__icon,
+  .agent-sprite,
+  .agent-sprite__inner,
+  .agent-team-icon,
+  .agent-cursor-sprite {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .agent-sprite {
+    cursor: default;
+    touch-action: auto;
+  }
+}
+
+html.reduce-motion .agent-icon,
+html.reduce-motion .agent-badge,
+html.reduce-motion .agent-badge__icon,
+html.reduce-motion .agent-sprite,
+html.reduce-motion .agent-sprite__inner,
+html.reduce-motion .agent-team-icon,
+html.reduce-motion .agent-cursor-sprite {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+html.reduce-motion .agent-sprite {
+  cursor: default;
+  touch-action: auto;
 }

@@ -1,10 +1,11 @@
 ---
 title: Primeiros passos
-description: Conecte um provedor, escolha um modelo, envie sua primeira mensagem, anexe um documento e receba um arquivo de volta.
+description: Conecte um provedor, escolha um modelo, crie seu primeiro agente e uma rotina, envie uma mensagem, anexe um documento e receba um arquivo de volta.
 ---
 
-Este passo a passo leva cerca de cinco minutos e termina com um arquivo gerado na sua Biblioteca.
-Ele assume que o Zylara já está instalado — veja [Instalação](/docs/installation).
+Este passo a passo leva cerca de cinco minutos e termina com um agente no seu time e um arquivo
+gerado na sua Biblioteca. Ele assume que o Zylara já está instalado — veja
+[Instalação](/docs/installation).
 
 ## 1. Conectar um provedor
 
@@ -78,7 +79,21 @@ gravar uma cópia em qualquer lugar do disco. Os arquivos também aparecem na
 Se o arquivo for um formato binário de verdade (PDF, DOCX, XLSX, PPTX, imagem, áudio, vídeo, ZIP), o
 agente precisa da [execução de código](/docs/code-execution) ativada e de Python ou Node instalado.
 
-## 6. Opcional: experimentar o layout Código
+## 6. Criar seu primeiro agente
+
+Mude a pílula de layout para **Agentes** e abra **Equipe** no rodapé da barra lateral. Clique em
+**Templates**, escolha uma persona como **Researcher** ou **Operations** e comece com **Conversar**.
+Revise as seis abas do editor — identidade, avatar, modelo e fallback, comportamento, capacidades e
+memória — e salve. Cada agente pode ter o próprio modelo, instruções, memória durável, modo de
+permissão, pasta de trabalho e orçamento diário; **Criar com IA** esboça um a partir de uma
+descrição.
+
+Abra **Rotinas** para agendar uma instrução recorrente ou disparar por evento. As rotinas rodam só
+enquanto o app está aberto e falham fechadas quando precisariam de uma aprovação.
+
+Continue com [Agentes](/docs/agents) e [Rotinas e filas](/docs/routines-and-queues).
+
+## 7. Opcional: experimentar o layout Código
 
 Mude a pílula de layout para **Código**, clique em **Abrir pasta…** e escolha um projeto. Leia o
 diálogo de confiança: **Confiar** deixa o agente ler, editar e rodar comandos nessa pasta; **Abrir
@@ -98,6 +113,8 @@ Continue com [Workspaces e sessões](/docs/code-workspaces) e
 | ☐ | Primeira resposta recebida | Campo de mensagem |
 | ☐ | Documento analisado | **+** no campo de mensagem |
 | ☐ | Artefato criado e salvo | Card do artefato → **Salvar como…** |
+| ☐ | Primeiro agente criado | Layout **Agentes** → **Equipe** → **Templates** |
+| ☐ | Primeira rotina agendada | **Rotinas** → **Nova rotina** |
 | ☐ | Pasta aberta no Código (opcional) | Pílula de layout → **Código** |
 
 ## Se algo parecer errado
