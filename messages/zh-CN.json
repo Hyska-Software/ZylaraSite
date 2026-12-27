@@ -155,6 +155,7 @@
     "downloadFor": "下载 {platform} 版",
     "downloadGeneric": "下载桌面版",
     "downloadFormat": "下载 {format}",
+    "unavailable": "此版本不可用",
     "otherFormats": "其他格式",
     "guideLink": "Hyska-Software/ZylaraAi"
   },
@@ -173,6 +174,7 @@
     "platformsLabel": "选择你的平台",
     "formatLabel": "格式",
     "download": "下载 {platform} 版 · v{version}",
+    "unavailableBody": "版本 v{version} 未发布 {platform} 安装包。请选择其他平台，或在 GitHub 下载更早的版本。",
     "experimentalBadge": "实验性",
     "experimentalTitle": "此版本仍属实验性",
     "experimentalBody": "macOS 和 Linux 仍在测试阶段：安装程序会随版本变化，功能可能缺失或不稳定。可以用它们试用并反馈问题，日常使用仍建议选 Windows 稳定版。",

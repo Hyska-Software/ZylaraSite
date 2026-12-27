@@ -341,15 +341,19 @@ export function liftBodyToColliderTop(body: DropBody, obstacles: DropObstacle[])
   return true;
 }
 
-/** Colisão círculo × círculo entre dois ícones, com correção posicional e impulso. */
+/**
+ * Colisão círculo × círculo entre dois ícones, com correção posicional e
+ * impulso. Retorna quais corpos ficaram apoiados sobre o outro (para permitir
+ * que pilhas de ícones também durmam).
+ */
 function resolveBodyPair(a: DropBody, b: DropBody) {
-  if (a.asleep && b.asleep && !a.dragging && !b.dragging) return;
+  if (a.asleep && b.asleep && !a.dragging && !b.dragging) return null;
 
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const minDistance = a.radius + b.radius;
   const distanceSq = dx * dx + dy * dy;
-  if (distanceSq >= minDistance * minDistance) return;
+  if (distanceSq >= minDistance * minDistance) return null;
 
   let nx: number;
   let ny: number;
@@ -367,32 +371,60 @@ function resolveBodyPair(a: DropBody, b: DropBody) {
   }
 
   const overlap = minDistance - distance;
-  const aShare = a.dragging ? 0.2 : 0.5;
-  const bShare = b.dragging ? 0.2 : 0.5;
-  const totalShare = aShare + bShare;
-  const aMove = overlap * (aShare / totalShare);
-  const bMove = overlap * (bShare / totalShare);
-
-  a.x -= nx * aMove;
-  a.y -= ny * aMove;
-  b.x += nx * bMove;
-  b.y += ny * bMove;
-
-  a.asleep = false;
-  b.asleep = false;
-  a.restTime = 0;
-  b.restTime = 0;
-
   const normalVelocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+  // Contato fraco de um corpo acordado com um ícone dormindo não o acorda:
+  // o dorminhoco vira apoio estático e só desperta com arrasto, impacto ou
+  // sobreposição grande.
+  const strongContact =
+    a.dragging || b.dragging || overlap > 4 || normalVelocity < -REST_SPEED;
+  const activeA = !a.asleep || a.dragging || strongContact;
+  const activeB = !b.asleep || b.dragging || strongContact;
+  if (!activeA && !activeB) return null;
+
+  const weightA = activeA ? (a.dragging ? 0.2 : 1) : 0;
+  const weightB = activeB ? (b.dragging ? 0.2 : 1) : 0;
+  const totalWeight = weightA + weightB;
+  if (totalWeight > 0) {
+    a.x -= nx * overlap * (weightA / totalWeight);
+    a.y -= ny * overlap * (weightA / totalWeight);
+    b.x += nx * overlap * (weightB / totalWeight);
+    b.y += ny * overlap * (weightB / totalWeight);
+  }
+
+  if (activeA && a.asleep) {
+    a.asleep = false;
+    a.restTime = 0;
+  }
+  if (activeB && b.asleep) {
+    b.asleep = false;
+    b.restTime = 0;
+  }
+
   if (normalVelocity < 0) {
     const massA = a.radius * a.radius;
     const massB = b.radius * b.radius;
-    const impulse = (-(1 + BODY_RESTITUTION) * normalVelocity) / (1 / massA + 1 / massB);
-    a.vx -= (impulse / massA) * nx;
-    a.vy -= (impulse / massA) * ny;
-    b.vx += (impulse / massB) * nx;
-    b.vy += (impulse / massB) * ny;
+    const invMassA = activeA ? 1 / massA : 0;
+    const invMassB = activeB ? 1 / massB : 0;
+    const totalInvMass = invMassA + invMassB;
+
+    if (totalInvMass > 0) {
+      const impulse = (-(1 + BODY_RESTITUTION) * normalVelocity) / totalInvMass;
+      a.vx -= impulse * invMassA * nx;
+      a.vy -= impulse * invMassA * ny;
+      b.vx += impulse * invMassB * nx;
+      b.vy += impulse * invMassB * ny;
+    }
+
+    // Acomodação fraca não reinicia o relógio de repouso; impacto forte sim.
+    if (-normalVelocity > REST_SPEED) {
+      a.restTime = 0;
+      b.restTime = 0;
+    }
   }
+
+  // Qualquer contato com componente vertical para cima já sustenta o corpo
+  // (inclusive o encaixe entre dois ícones abaixo, típico de pilhas densas).
+  return { aSupported: ny > 0.25, bSupported: ny < -0.25 };
 }
 
 /**
@@ -451,16 +483,20 @@ export function stepDropBodies(
       body.rotation += body.angularVelocity * dt;
     }
 
-    // Duas passadas: primeiro separa os ícones entre si, depois acomoda todos
-    // contra os colisores e limites do documento.
+    // Várias passadas: separa os ícones entre si e acomoda todos contra os
+    // colisores e limites do documento; pilhas densas precisam de mais de uma.
     const supported = new Array<boolean>(bodies.length).fill(false);
-    for (let iteration = 0; iteration < 2; iteration += 1) {
+    for (let iteration = 0; iteration < 4; iteration += 1) {
       for (let i = 0; i < bodies.length; i += 1) {
         const a = bodies[i];
         if (!a) continue;
         for (let j = i + 1; j < bodies.length; j += 1) {
           const b = bodies[j];
-          if (b) resolveBodyPair(a, b);
+          if (!b) continue;
+          const contact = resolveBodyPair(a, b);
+          if (!contact) continue;
+          if (contact.aSupported) supported[i] = true;
+          if (contact.bSupported) supported[j] = true;
         }
       }
 
@@ -482,7 +518,10 @@ export function stepDropBodies(
       if (!body || body.dragging || body.asleep) continue;
 
       const calm = Math.hypot(body.vx, body.vy);
-      if (supported[index] && calm < REST_SPEED) {
+      // Quase parado também conta como repouso: corpos encaixados em pilhas
+      // densas podem não tocar o chão nem um apoio com normal vertical.
+      const resting = supported[index] || calm < REST_SPEED * 0.5;
+      if (resting && calm < REST_SPEED) {
         body.restTime += dt;
         if (body.restTime >= SLEEP_DELAY) {
           body.asleep = true;

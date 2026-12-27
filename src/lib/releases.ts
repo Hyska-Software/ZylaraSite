@@ -100,7 +100,10 @@ function classifyAsset(name: string): ClassifiedAsset | null {
   return null;
 }
 
-/** Converte o JSON da API em `LatestRelease`; `null` quando não dá para confiar. */
+/**
+ * Converte o JSON da API em `LatestRelease`; `null` quando não dá para confiar.
+ * Releases parciais são válidas: a plataforma sem asset fica com `files: []`.
+ */
 export function parseRelease(payload: unknown): LatestRelease | null {
   if (!payload || typeof payload !== 'object') return null;
 
@@ -137,10 +140,10 @@ export function parseRelease(payload: unknown): LatestRelease | null {
     files[classified.platform].push({ ...classified, url, ...(size ? { size } : {}) });
   }
 
-  // Uma release incompleta (build falhou no meio) não deve virar CTA quebrado.
-  for (const platform of downloadPlatforms) {
-    if (files[platform].length === 0) return null;
-  }
+  // Plataformas sem asset ficam com `files: []` e o site mostra "indisponível
+  // nesta versão" no lugar do download. Só descartamos a release quando nenhum
+  // instalador foi reconhecido — aí não existe nada para baixar.
+  if (downloadPlatforms.every((platform) => files[platform].length === 0)) return null;
 
   const downloads = {
     windows: { files: sortFiles(files.windows) },
@@ -213,7 +216,7 @@ async function fetchLatestRelease(): Promise<LatestRelease> {
     const release = parseRelease(await response.json());
     if (!release) {
       console.warn(
-        `[releases] release mais recente sem assets completos para todas as plataformas; servindo v${fallbackReleaseVersion}.`,
+        `[releases] release mais recente sem instaladores reconhecidos; servindo v${fallbackReleaseVersion}.`,
       );
       return fallbackRelease();
     }

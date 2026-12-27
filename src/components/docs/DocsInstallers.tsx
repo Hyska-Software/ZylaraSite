@@ -55,30 +55,34 @@ export async function DocsInstallers({
                 ) : null}
               </p>
 
-              <ul className="mt-1.5 flex flex-col gap-0.5">
-                {files.map((file) => (
-                  <li key={file.file}>
-                    <a
-                      href={file.url}
-                      className="ui-menu-item group flex flex-wrap items-center gap-x-3 gap-y-0.5 px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
-                    >
-                      <span className="w-14 shrink-0 font-mono text-2xs text-foreground">
-                        {file.format}
-                      </span>
-                      <span className="w-9 shrink-0 font-mono text-2xs text-foreground-muted">
-                        {file.arch}
-                      </span>
-                      <span className="w-14 shrink-0 font-mono text-2xs tabular-nums text-foreground-muted">
-                        {formatSize(file)}
-                      </span>
-                      <span className="min-w-0 flex-1 font-mono text-2xs break-all text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 group-hover:text-foreground">
-                        {file.file}
-                      </span>
-                      <DownloadIcon />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              {files.length > 0 ? (
+                <ul className="mt-1.5 flex flex-col gap-0.5">
+                  {files.map((file) => (
+                    <li key={file.file}>
+                      <a
+                        href={file.url}
+                        className="ui-menu-item group flex flex-wrap items-center gap-x-3 gap-y-0.5 px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                      >
+                        <span className="w-14 shrink-0 font-mono text-2xs text-foreground">
+                          {file.format}
+                        </span>
+                        <span className="w-9 shrink-0 font-mono text-2xs text-foreground-muted">
+                          {file.arch}
+                        </span>
+                        <span className="w-14 shrink-0 font-mono text-2xs tabular-nums text-foreground-muted">
+                          {formatSize(file)}
+                        </span>
+                        <span className="min-w-0 flex-1 font-mono text-2xs break-all text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 group-hover:text-foreground">
+                          {file.file}
+                        </span>
+                        <DownloadIcon />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1.5 text-xs text-foreground-muted">{t('unavailable')}</p>
+              )}
             </div>
           );
         })}

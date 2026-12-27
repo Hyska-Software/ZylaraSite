@@ -16,6 +16,10 @@ import { isExperimentalPlatform, type DownloadPlatform, type LatestRelease } fro
  * link vira o asset real da release. É de propósito: nada de adivinhar o SO no
  * servidor (o cache é compartilhado entre visitantes) e nada de layout shift —
  * só troca o href e o rótulo.
+ *
+ * Quando a release não tem asset para a plataforma detectada, o botão fica
+ * desabilitado com o aviso "indisponível nesta versão" em vez de mandar o
+ * usuário para um download quebrado.
  */
 
 type Props = {
@@ -47,9 +51,13 @@ export function DownloadCta({ release, size = 'lg', className }: Props) {
   }, []);
 
   const asset = platform ? release.downloads[platform].files[0] : undefined;
-  const label =
-    platform && asset ? t('downloadFor', { platform: t(`${platform}.label`) }) : t('downloadGeneric');
-  const experimental = platform ? isExperimentalPlatform(platform) : false;
+  const unavailable = platform !== null && !asset;
+  const label = unavailable
+    ? t('unavailable')
+    : platform && asset
+      ? t('downloadFor', { platform: t(`${platform}.label`) })
+      : t('downloadGeneric');
+  const experimental = platform && !unavailable ? isExperimentalPlatform(platform) : false;
   const actionClass = buttonClassName({
     variant: 'primary',
     size: size === 'lg' ? 'lg' : 'md',
@@ -66,11 +74,19 @@ export function DownloadCta({ release, size = 'lg', className }: Props) {
     </>
   );
 
-  if (asset) {
+  if (platform) {
+    if (asset) {
+      return (
+        <a href={asset.url} className={actionClass}>
+          {content}
+        </a>
+      );
+    }
+
     return (
-      <a href={asset.url} className={actionClass}>
+      <button type="button" disabled className={actionClass}>
         {content}
-      </a>
+      </button>
     );
   }
 

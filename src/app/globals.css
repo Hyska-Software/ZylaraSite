@@ -1176,18 +1176,26 @@ html.reduce-motion .ui-tab-panel[data-direction] {
   animation-play-state: paused;
 }
 
-/* Faixa do rodapé: ícones sem moldura, com inclinação própria e pulinho no hover. */
-.agent-team-icon {
-  rotate: var(--agent-rotate, 0deg);
-  transition: transform 180ms var(--ease-out-soft);
+/* Arena de física do rodapé: ícones sem moldura, posicionados por transform. */
+.agent-footer-sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  user-select: none;
+  will-change: transform;
 }
 
-.agent-team-icon:hover {
-  transform: translateY(-3px);
+.agent-footer-arena[data-ready='true'] .agent-footer-sprite {
+  opacity: 1;
 }
 
-.agent-team-icon:hover .agent-icon {
-  animation: agent-wiggle 560ms var(--ease-swift);
+.agent-footer-sprite[data-dragging='true'] {
+  z-index: 1;
+  cursor: grabbing;
 }
 
 /* Agentes que caem do hero e quicam nos componentes (camada de documento). */
@@ -1257,8 +1265,7 @@ html.reduce-motion .ui-tab-panel[data-direction] {
   .agent-icon,
   .agent-badge,
   .agent-badge__icon,
-  .agent-float,
-  .agent-team-icon {
+  .agent-float {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -1268,8 +1275,7 @@ html.reduce-motion .ui-tab-panel[data-direction] {
 html.reduce-motion .agent-icon,
 html.reduce-motion .agent-badge,
 html.reduce-motion .agent-badge__icon,
-html.reduce-motion .agent-float,
-html.reduce-motion .agent-team-icon {
+html.reduce-motion .agent-float {
   animation: none !important;
   transition: none !important;
   transform: none !important;

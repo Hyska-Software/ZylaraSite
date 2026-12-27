@@ -14,6 +14,9 @@ import { downloadPlatforms, isExperimentalPlatform, type LatestRelease } from '@
  *
  * macOS e Linux ainda são builds experimentais: o card ganha o selo "Beta" e
  * o aviso fica numa linha única abaixo da grade, sem competir com o CTA.
+ *
+ * Release sem asset para uma plataforma não some da grade: o card continua
+ * visível com o botão desabilitado e o aviso "indisponível nesta versão".
  */
 export async function DownloadOptions({ release }: { release: LatestRelease }) {
   const t = await getTranslations('Download');
@@ -24,7 +27,6 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
       <ul data-agent-collider className="grid gap-3 sm:grid-cols-3">
         {downloadPlatforms.map((platform) => {
           const primary = release.downloads[platform].files[0];
-          if (!primary) return null;
 
           return (
             <li
@@ -52,14 +54,21 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
               </div>
 
               <p className="ui-well px-2.5 py-1.5 font-mono text-2xs break-all text-foreground-muted">
-                {primary.file}
+                {primary ? primary.file : '—'}
               </p>
 
               <div className="mt-auto flex flex-wrap items-center gap-2">
-                <a href={primary.url} className={downloadClass}>
-                  <DownloadIcon />
-                  {t('downloadFormat', { format: primary.format })}
-                </a>
+                {primary ? (
+                  <a href={primary.url} className={downloadClass}>
+                    <DownloadIcon />
+                    {t('downloadFormat', { format: primary.format })}
+                  </a>
+                ) : (
+                  <button type="button" disabled className={downloadClass}>
+                    <DownloadIcon />
+                    {t('unavailable')}
+                  </button>
+                )}
                 <ButtonLink href={`/download#${platform}`} variant="ghost" size="sm">
                   {t('otherFormats')}
                   <ArrowIcon />
