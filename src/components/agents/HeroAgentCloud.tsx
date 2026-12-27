@@ -16,7 +16,7 @@ import { useAgentMotion } from './useAgentMotion';
 
 type CloudAgent = {
   id: AgentIconId;
-  size: 36 | 48;
+  size: 24 | 36 | 48;
   positionClass: string;
   /** Alguns agentes caem e colidem com os componentes quando a página rola. */
   physics?: boolean;
@@ -35,6 +35,20 @@ const CLOUD_AGENTS: CloudAgent[] = [
   { id: 'writer', size: 36, positionClass: 'right-[6%] top-[25%]', physics: true },
   { id: 'coder', size: 36, positionClass: 'right-[12%] top-[31%]', physics: true },
   { id: 'responder', size: 36, positionClass: 'right-[3%] top-[34%]', physics: true },
+];
+
+/** Faixa superior do hero no mobile/tablet: quatro ícones pequenos, sem queda. */
+const MOBILE_AGENTS: CloudAgent[] = [
+  { id: 'assistant', size: 36, positionClass: 'left-[5%] top-3' },
+  { id: 'guardian', size: 24, positionClass: 'left-[26%] top-6' },
+  { id: 'planner', size: 24, positionClass: 'right-[26%] top-6' },
+  { id: 'designer', size: 36, positionClass: 'right-[5%] top-3' },
+];
+
+/** Dois ícones apoiados nos cantos superiores da captura do app no mobile/tablet. */
+const MOBILE_SHOT_AGENTS: CloudAgent[] = [
+  { id: 'coder', size: 36, positionClass: 'left-2 top-0' },
+  { id: 'explorer', size: 36, positionClass: 'right-2 top-1' },
 ];
 
 const RELEASE_SCROLL = 36;
@@ -70,8 +84,9 @@ const DEFAULT_FLOAT: FloatSpec = { duration: 5, delay: 0, lift: -7, drift: 2 };
  * solta os agentes com `physics` para a camada de queda. Cada um tem âncora
  * própria, reage ao ponteiro nas proximidades, pode ser arrastado (e volta com
  * mola) e dá um pulinho no clique. O bloco inteiro faz paralaxe de saída
- * conforme o scroll. Só aparece em `lg+`; os ícones ficam nas margens para não
- * cobrir título, botões ou a captura do app.
+ * conforme o scroll. Em `lg+` os doze agentes ficam nas margens; abaixo de
+ * `lg` a mesma flutuação aparece em quatro ícones na faixa superior do hero e
+ * dois apoiados nos cantos da captura (sem a queda física, que é só desktop).
  */
 export function HeroAgentCloud() {
   const { ready, reduced } = useAgentMotion();
@@ -123,25 +138,52 @@ export function HeroAgentCloud() {
   const visibleAgents = CLOUD_AGENTS.filter((agent) => !(released && agent.physics));
 
   return (
+    <>
+      <div
+        aria-hidden="true"
+        data-hero-agent-mobile
+        className="pointer-events-none absolute inset-x-0 top-0 h-16 overflow-hidden lg:hidden"
+      >
+        {MOBILE_AGENTS.map((agent) => (
+          <HeroAgent key={agent.id} {...agent} />
+        ))}
+      </div>
+
+      <div
+        aria-hidden="true"
+        data-hero-agent-cloud
+        className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+      >
+        <motion.div
+          className="absolute inset-0"
+          style={reduced ? undefined : { y: parallaxY }}
+        >
+          {visibleAgents.map((agent) => (
+            <HeroAgent
+              key={agent.id}
+              {...agent}
+              registerAnchor={(node) => {
+                anchorsRef.current[agent.id] = node;
+              }}
+            />
+          ))}
+        </motion.div>
+      </div>
+    </>
+  );
+}
+
+/** Ícones móveis apoiados nos cantos da captura do hero (visíveis abaixo de `lg`). */
+export function HeroShotAgents() {
+  return (
     <div
       aria-hidden="true"
-      data-hero-agent-cloud
-      className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+      data-hero-shot-agents
+      className="pointer-events-none absolute inset-x-0 -top-5 z-10 h-0 lg:hidden"
     >
-      <motion.div
-        className="absolute inset-0"
-        style={reduced ? undefined : { y: parallaxY }}
-      >
-        {visibleAgents.map((agent) => (
-          <HeroAgent
-            key={agent.id}
-            {...agent}
-            registerAnchor={(node) => {
-              anchorsRef.current[agent.id] = node;
-            }}
-          />
-        ))}
-      </motion.div>
+      {MOBILE_SHOT_AGENTS.map((agent) => (
+        <HeroAgent key={agent.id} {...agent} />
+      ))}
     </div>
   );
 }

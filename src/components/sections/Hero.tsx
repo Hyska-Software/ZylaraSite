@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { HeroAgentCloud } from '@/components/agents/HeroAgentCloud';
+import { HeroAgentCloud, HeroShotAgents } from '@/components/agents/HeroAgentCloud';
 import { AnimatedZylara } from '@/components/brand/AnimatedZylara';
 import { ExternalButtonLink } from '@/components/ui/Button';
 import { DownloadCta } from '@/components/ui/DownloadCta';
@@ -56,6 +56,7 @@ export async function Hero() {
           como ilustração de coluna. `max-w-7xl` = 1280px, o mesmo eixo visual do
           cabeçalho em telas grandes. */}
       <div className="relative mx-auto mt-14 w-full max-w-7xl px-5 md:mt-16 md:px-8">
+        <HeroShotAgents />
         <AnimatedZylara size={72} className="absolute -top-10 right-6 z-10 hidden lg:block" />
         <HeroShot />
       </div>
