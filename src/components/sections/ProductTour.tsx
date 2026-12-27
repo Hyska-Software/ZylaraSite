@@ -88,6 +88,7 @@ export function ProductTour() {
           onChange={selectTab}
           label={t('tabsLabel')}
           className="mt-10 w-fit"
+          collider
         />
 
         <div
@@ -97,9 +98,10 @@ export function ProductTour() {
           aria-labelledby={`${baseId}-tab-${selected.id}`}
           tabIndex={0}
           data-direction={direction}
+          data-agent-collider
           className="ui-tab-panel ui-card mt-4 grid gap-8 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center"
         >
-          <div data-agent-collider className="min-w-0">
+          <div className="min-w-0">
             <WindowFrame variant="plain">{renderPanel(selected.id)}</WindowFrame>
           </div>
 

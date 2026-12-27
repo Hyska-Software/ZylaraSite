@@ -1,12 +1,8 @@
 /**
- * Prova visual de que o filtro realmente deforma os pixels.
+ * Prova visual de que o efeito pixel-art do wordmark altera pixels de fato.
  *
- * Captura a mesma região duas vezes — com o filtro em repouso e com o filtro
- * ativo — e conta quantos pixels mudaram. Comparar a contagem com o total diz
- * se a distorção é visível ou se é só um atributo mudando no DOM.
- *
- * A decodificação acontece no próprio navegador (canvas), para não adicionar
- * dependência só de teste.
+ * Captura a mesma região duas vezes — com o cursor longe e com o cursor sobre
+ * o wordmark — e compara os recortes no canvas do próprio navegador.
  *
  * Uso: node scripts/check-wordmark-pixels.mjs [url]
  */
@@ -33,25 +29,22 @@ const clip = await page.evaluate(() => {
   };
 });
 
-// Longe: filtros em zero.
+// Longe: pixels em repouso.
 await page.mouse.move(5, 5);
 await page.waitForTimeout(350);
 const calmShot = (await page.screenshot({ clip })).toString('base64');
 
-// Perto: filtros ativos no meio da palavra.
-const boxes = await page.$$eval('footer [data-wordmark] g > text', (nodes) =>
-  nodes.map((node) => {
-    const rect = node.getBoundingClientRect();
-    return { centerX: rect.left + rect.width / 2, centerY: rect.top + rect.height / 2 };
-  }),
-);
-await page.mouse.move(boxes[2].centerX, boxes[2].centerY);
-await page.waitForTimeout(350);
-const distortedShot = (await page.screenshot({ clip })).toString('base64');
+// Sobre o centro do wordmark: efeito pixelado ativo.
+const center = await page.evaluate(() => {
+  const rect = document.querySelector('footer [data-wordmark]').getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+});
+await page.mouse.move(center.x, center.y);
+await page.waitForTimeout(320);
+const activeShot = (await page.screenshot({ clip })).toString('base64');
 
-// Compara os dois recortes dentro do navegador, via canvas.
 const diff = await page.evaluate(
-  async ([calmA, distortedA]) => {
+  async ([calmA, activeA]) => {
     const load = (base64) =>
       new Promise((resolve, reject) => {
         const image = new Image();
@@ -75,7 +68,7 @@ const diff = await page.evaluate(
     };
 
     const a = await toData(calmA);
-    const b = await toData(distortedA);
+    const b = await toData(activeA);
 
     if (a.width !== b.width || a.height !== b.height) {
       return { error: 'tamanhos diferentes' };
@@ -100,7 +93,7 @@ const diff = await page.evaluate(
       maxDelta,
     };
   },
-  [calmShot, distortedShot],
+  [calmShot, activeShot],
 );
 
 await browser.close();
@@ -116,8 +109,8 @@ console.log(`pixels alterados: ${diff.changed} (${ratio.toFixed(2)}% da área)`)
 console.log(`delta máximo de cor: ${diff.maxDelta}/765`);
 
 if (ratio < 0.5) {
-  console.error('✗ a distorção não altera pixels suficientes para ser visível');
+  console.error('✗ o efeito pixelado não altera pixels suficientes para ser visível');
   process.exit(1);
 }
 
-console.log('OK: a distorção altera a renderização de fato.');
+console.log('OK: o efeito pixelado altera a renderização de fato.');

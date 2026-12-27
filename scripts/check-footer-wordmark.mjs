@@ -1,267 +1,335 @@
 /**
- * Checagem do wordmark distorcido do footer.
+ * Checagem do wordmark do footer: texto original + distorção pixelada.
  *
- * Cobre layout e efeito:
- * 1. as 6 letras estão em ordem, sem sobreposição, com espaçamento uniforme;
- * 2. a palavra fica centralizada no container, nos dois eixos, e inteira dentro
- *    do viewBox (sem a base cortada);
- * 3. em repouso os filtros estão em `scale=0`;
- * 4. com o cursor perto, a letra mais próxima é a mais distorcida;
- * 5. ao sair, tudo volta a `scale=0`;
- * 6. `prefers-reduced-motion` mantém os filtros em zero.
+ * Cobre:
+ * 1. o canvas mantém o texto ZYLARA em sans bold, preenchido e centralizado;
+ * 2. em repouso o desenho é suave (antialiased), com 6 letras separadas;
+ * 3. com o cursor perto, o texto vira blocos de pixel (grade 100×20) que
+ *    saltam, somem em dither e acendem no accent;
+ * 4. ao sair, o canvas volta exatamente ao texto original;
+ * 5. `prefers-reduced-motion` e `html.reduce-motion` mantêm o texto estático.
  *
  * Uso: node scripts/check-footer-wordmark.mjs [url]
- * Requer o servidor de produção rodando (npm run start).
  */
 import { chromium } from '@playwright/test';
 
 const url = process.argv[2] ?? 'http://localhost:3120/pt-BR';
-
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-await page.goto(url, { waitUntil: 'networkidle' });
 
-/** Escalas dos filtros, na ordem das letras. */
-const scales = () =>
-  page.$$eval('footer [data-wordmark] feDisplacementMap', (nodes) =>
-    nodes.map((node) => Number(node.getAttribute('scale') ?? '0')),
+const openPage = async (options = {}) => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, ...options });
+  await page.goto(url, { waitUntil: 'networkidle' });
+  await page.evaluate(() =>
+    document.querySelector('footer')?.scrollIntoView({ block: 'end', behavior: 'instant' }),
   );
+  await page.waitForTimeout(450);
+  return page;
+};
 
-/**
- * Caixas das letras e do container do wordmark.
- *
- * Duas medidas diferentes, de propósito:
- * - `advance`: posições por avanço (`x` do atributo + `measureText().width`),
- *   que é o que garante espaçamento uniforme e ausência de colisão;
- * - `ink`: caixa de tinta (`actualBoundingBox*`), que é o que o componente usa
- *   para enquadrar no viewBox e o que precisa ficar sem corte.
- *
- * `getBoundingClientRect()` de `<text>` serve para nenhuma das duas: devolve a
- * caixa de linha (ascent + descent da fonte), bem mais alta que as letras.
- */
-const geometry = () =>
+const restMetrics = (page) =>
   page.evaluate(() => {
-    const svg = document.querySelector('footer [data-wordmark]');
-    const svgRect = svg.getBoundingClientRect();
-    const nodes = [...svg.querySelectorAll('g > text')];
-
-    const style = getComputedStyle(nodes[0]);
-    const canvas = document.createElement('canvas');
+    const canvas = document.querySelector('footer [data-wordmark]');
+    if (!(canvas instanceof HTMLCanvasElement)) return null;
+    const rect = canvas.getBoundingClientRect();
     const context = canvas.getContext('2d');
-    context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const { width, height } = canvas;
+    const data = context.getImageData(0, 0, width, height).data;
 
-    const letters = nodes.map((node) => {
-      const metrics = context.measureText(node.textContent ?? '');
-      const matrix = node.getScreenCTM();
-      const origin = Number(node.getAttribute('x') ?? 0);
-      const baseline = Number(node.getAttribute('y') ?? 0);
+    let ink = 0;
+    let partial = 0;
+    const columns = new Uint8Array(width);
+    let minX = width;
+    let minY = height;
+    let maxX = -1;
+    let maxY = -1;
 
-      // Unidades do SVG → px de tela (escala uniforme, sem rotação).
-      const toX = (x) => matrix.a * x + matrix.e;
-      const toY = (y) => matrix.d * y + matrix.f;
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        const alpha = data[(y * width + x) * 4 + 3];
+        if (alpha === 0) continue;
+        columns[x] = 1;
+        if (alpha < 250) partial += 1;
+        if (alpha > 32) {
+          ink += 1;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
 
-      const inkLeft = toX(origin - metrics.actualBoundingBoxLeft);
-      const inkRight = toX(origin + metrics.actualBoundingBoxRight);
-      const inkTop = toY(baseline - metrics.actualBoundingBoxAscent);
-      const inkBottom = toY(baseline + metrics.actualBoundingBoxDescent);
-
-      return {
-        text: node.textContent,
-        advanceLeft: toX(origin),
-        advanceRight: toX(origin + metrics.width),
-        inkLeft,
-        inkRight,
-        inkTop,
-        inkBottom,
-        centerX: (inkLeft + inkRight) / 2,
-        centerY: (inkTop + inkBottom) / 2,
-      };
-    });
+    let runs = 0;
+    let inRun = false;
+    for (let x = 0; x < width; x += 1) {
+      if (columns[x] && !inRun) {
+        runs += 1;
+        inRun = true;
+      } else if (!columns[x]) {
+        inRun = false;
+      }
+    }
 
     return {
-      svg: {
-        left: svgRect.left,
-        right: svgRect.right,
-        top: svgRect.top,
-        bottom: svgRect.bottom,
-        width: svgRect.width,
-        height: svgRect.height,
-      },
-      letters,
+      canvasWidth: width,
+      canvasHeight: height,
+      cssWidth: rect.width,
+      cssHeight: rect.height,
+      aspect: rect.width / rect.height,
+      ink,
+      partial,
+      runs,
+      minX,
+      maxX,
+      minY,
+      maxY,
     };
   });
 
-const rest = await scales();
-console.log(`filtros encontrados: ${rest.length} | escalas em repouso: [${rest.join(', ')}]`);
+const moveToCenter = (page) =>
+  page.evaluate(() => {
+    const rect = document.querySelector('footer [data-wordmark]').getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  });
 
-if (rest.length !== 6) {
-  console.error('✗ esperava 6 filtros (um por letra)');
+// --- Página normal ---------------------------------------------------------
+const page = await openPage();
+const calm = await restMetrics(page);
+if (!calm) {
+  console.error('✗ canvas do wordmark não encontrado');
   process.exit(1);
 }
-if (rest.some((value) => value !== 0)) {
-  console.error('✗ o wordmark não começa intacto');
-  process.exit(1);
-}
 
-// O footer fica abaixo da dobra.
-await page.evaluate(() =>
-  document.querySelector('footer')?.scrollIntoView({ block: 'end', behavior: 'instant' }),
-);
-await page.waitForTimeout(400);
-
-const { svg, letters } = await geometry();
-console.log(`letras: ${letters.map((l) => l.text).join('')}`);
 console.log(
-  `tinta: ${letters.map((l) => `${l.text}=${Math.round(l.inkRight - l.inkLeft)}px@${Math.round(l.inkLeft)}`).join(' ')}`,
+  `canvas: ${calm.canvasWidth}×${calm.canvasHeight}px (backing) | CSS ${calm.cssWidth.toFixed(0)}×${calm.cssHeight.toFixed(0)}px | aspecto ${calm.aspect.toFixed(2)}`,
 );
-
-// 1. Ordem e ausência de sobreposição — pela caixa de tinta, que é o que o
-//    olho vê. Side bearings iguais entre glifos deixam os vãos visuais
-//    constantes; aqui só se proíbe colisão entre letras vizinhas.
-let overlaps = 0;
-const gaps = [];
-for (let i = 1; i < letters.length; i += 1) {
-  const gap = letters[i].inkLeft - letters[i - 1].inkRight;
-  gaps.push(gap);
-  if (gap < -1) overlaps += 1;
-}
-console.log(`vãos de tinta: [${gaps.map((g) => g.toFixed(1)).join(', ')}]`);
-
-if (overlaps > 0) {
-  console.error(`✗ ${overlaps} par(es) de letras se sobrepõem`);
-  process.exit(1);
-}
-
-// 2. Espaçamento uniforme: os avanços (não a tinta) precisam ser regulares.
-const advances = letters.map((l) => l.advanceRight - l.advanceLeft);
-const tracking = [];
-for (let i = 1; i < letters.length; i += 1) {
-  tracking.push(letters[i].advanceLeft - letters[i - 1].advanceRight);
-}
-const spread = Math.max(...tracking) - Math.min(...tracking);
 console.log(
-  `avanços: [${advances.map((a) => a.toFixed(1)).join(', ')}] | tracking: [${tracking.map((g) => g.toFixed(2)).join(', ')}] spread=${spread.toFixed(2)}px`,
+  `texto em repouso: ${calm.runs} letras | tinta ${calm.ink}px | antialias ${calm.partial}px`,
 );
 
-if (spread > 1) {
-  console.error('✗ o tracking entre letras não é uniforme');
+if (Math.abs(calm.aspect - 5) > 0.02) {
+  console.error(`✗ aspecto deveria ser 5:1, veio ${calm.aspect.toFixed(3)}`);
+  process.exit(1);
+}
+if (calm.runs !== 6) {
+  console.error(`✗ esperava 6 letras separadas no texto original, encontrei ${calm.runs} blocos`);
+  process.exit(1);
+}
+if (calm.partial < 200) {
+  console.error('✗ o texto em repouso não parece renderizado com antialias suave');
   process.exit(1);
 }
 
-// 3. Centralização horizontal pela tinta: é a borda visível que precisa casar
-//    com as laterais do svg (os side bearings das glifos ficam de fora).
-const wordLeft = Math.min(...letters.map((l) => l.inkLeft)) - svg.left;
-const wordRight = svg.right - Math.max(...letters.map((l) => l.inkRight));
-const wordWidth = Math.max(...letters.map((l) => l.inkRight)) - Math.min(...letters.map((l) => l.inkLeft));
+const inkWidth = calm.maxX - calm.minX + 1;
+const leftGap = calm.minX;
+const rightGap = calm.canvasWidth - 1 - calm.maxX;
+const topGap = calm.minY;
+const bottomGap = calm.canvasHeight - 1 - calm.maxY;
 console.log(
-  `margens: esquerda=${wordLeft.toFixed(1)}px direita=${wordRight.toFixed(1)}px | palavra=${wordWidth.toFixed(0)}px de ${svg.width.toFixed(0)}px`,
+  `enquadramento: largura=${(inkWidth / calm.canvasWidth * 100).toFixed(1)}% | margens esq=${leftGap}px dir=${rightGap}px topo=${topGap}px base=${bottomGap}px`,
 );
 
-if (Math.abs(wordLeft - wordRight) > 4) {
-  console.error('✗ a palavra não está centralizada');
+if (inkWidth < calm.canvasWidth * 0.95) {
+  console.error('✗ o texto não preenche a largura como o wordmark original');
   process.exit(1);
 }
-if (wordWidth < svg.width * 0.9) {
-  console.error('✗ a palavra não preenche a largura disponível');
+if (Math.abs(leftGap - rightGap) > 2 || Math.abs(topGap - bottomGap) > 2) {
+  console.error('✗ o texto não está centralizado no quadro');
   process.exit(1);
 }
 
-// 3b. Enquadramento vertical: nada de corte na base nem sobra desigual.
-const inkTop = Math.min(...letters.map((l) => l.inkTop));
-const inkBottom = Math.max(...letters.map((l) => l.inkBottom));
-const wordTop = inkTop - svg.top;
-const wordBottom = svg.bottom - inkBottom;
-const inkHeight = inkBottom - inkTop;
-console.log(
-  `folgas verticais: topo=${wordTop.toFixed(1)}px base=${wordBottom.toFixed(1)}px | tinta=${inkHeight.toFixed(0)}px de ${svg.height.toFixed(0)}px`,
-);
-
-const clipped = letters.filter((l) => l.inkTop < svg.top - 1.5 || l.inkBottom > svg.bottom + 1.5);
-if (clipped.length > 0) {
-  console.error(`✗ ${clipped.length} letra(s) estão fora do viewBox (base cortada)`);
-  process.exit(1);
-}
-if (Math.abs(wordTop - wordBottom) > 4) {
-  console.error('✗ o wordmark não está centralizado na vertical');
-  process.exit(1);
-}
-if (inkHeight < svg.height * 0.8) {
-  console.error(`✗ o wordmark ocupa só ${((inkHeight / svg.height) * 100).toFixed(0)}% da altura do svg`);
-  process.exit(1);
-}
-console.log('✓ wordmark inteiro e centralizado na vertical');
-
-// 4. Efeito sob o cursor.
-const middle = letters[2];
-await page.mouse.move(middle.centerX, middle.centerY);
-await page.waitForTimeout(250);
-const active = await scales();
-console.log(`escalas com o cursor em ${middle.text}: [${active.map((v) => v.toFixed(1)).join(', ')}]`);
-
-const peak = active.indexOf(Math.max(...active));
-if (Math.max(...active) === 0) {
-  console.error('✗ nenhuma letra distorceu');
-  process.exit(1);
-}
-if (peak !== 2) {
-  console.error(`✗ a letra mais distorcida deveria ser a do meio (2), foi ${peak}`);
-  process.exit(1);
-}
-if (!(active[2] > active[0] && active[2] > active[5])) {
-  console.error('✗ o efeito não decai com a distância');
-  process.exit(1);
-}
-console.log(`✓ ${middle.text} é a mais distorcida e o efeito decai nas pontas`);
-
-// 5. Volta ao neutro.
-await page.mouse.move(5, 5);
-await page.waitForTimeout(350);
-const after = await scales();
-if (after.some((value) => value !== 0)) {
-  console.error(`✗ não voltou ao neutro: [${after.join(', ')}]`);
-  process.exit(1);
-}
-console.log('✓ volta ao estado intacto ao sair');
-
-// 6. Modo reduzido.
-const reduced = await browser.newPage({
-  viewport: { width: 1280, height: 900 },
-  reducedMotion: 'reduce',
+// Guarda o estado de repouso no navegador para comparar depois.
+await page.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  window.__calmWordmark = new Uint8ClampedArray(
+    canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data,
+  );
+  window.__wordmarkW = canvas.width;
+  window.__wordmarkH = canvas.height;
 });
-await reduced.goto(url, { waitUntil: 'networkidle' });
-await reduced.evaluate(() =>
-  document.querySelector('footer')?.scrollIntoView({ block: 'end', behavior: 'instant' }),
-);
-await reduced.waitForTimeout(250);
-const reducedBox = await reduced.$$eval('footer [data-wordmark] text', (nodes) => {
-  const rect = nodes[2].getBoundingClientRect();
-  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-});
-await reduced.mouse.move(reducedBox.x, reducedBox.y);
-await reduced.waitForTimeout(250);
-const reducedScales = await reduced.$$eval('footer [data-wordmark] feDisplacementMap', (nodes) =>
-  nodes.map((node) => Number(node.getAttribute('scale') ?? '0')),
-);
-await reduced.close();
 
-if (reducedScales.some((value) => value !== 0)) {
-  console.error(`✗ o modo reduzido deveria desligar o efeito: [${reducedScales.join(', ')}]`);
-  process.exit(1);
-}
-console.log('✓ prefers-reduced-motion mantém o texto intacto');
+// --- Efeito pixelado --------------------------------------------------------
+const center = await moveToCenter(page);
+await page.mouse.move(center.x, center.y);
+await page.waitForTimeout(320);
 
-await page.mouse.move(middle.centerX, middle.centerY);
-await page.waitForTimeout(250);
-const shot = await page.evaluate(() => {
-  const rect = document.querySelector('footer [data-wordmark]').getBoundingClientRect();
+const active = await page.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  const context = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const data = context.getImageData(0, 0, width, height).data;
+  const calm = window.__calmWordmark;
+  const cols = 100;
+  const rows = 20;
+  const cellW = width / cols;
+  const cellH = height / rows;
+
+  const accentHex = getComputedStyle(document.documentElement)
+    .getPropertyValue('--accent')
+    .trim();
+  const rgbMatch = accentHex.match(/^#([0-9a-f]{6})$/i);
+  const accent = rgbMatch
+    ? [
+        parseInt(rgbMatch[1].slice(0, 2), 16),
+        parseInt(rgbMatch[1].slice(2, 4), 16),
+        parseInt(rgbMatch[1].slice(4, 6), 16),
+      ]
+    : null;
+
+  let changed = 0;
+  let accentPixels = 0;
+  let accentCenters = 0;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const delta =
+      Math.abs(data[i] - calm[i]) +
+      Math.abs(data[i + 1] - calm[i + 1]) +
+      Math.abs(data[i + 2] - calm[i + 2]) +
+      Math.abs(data[i + 3] - calm[i + 3]);
+    if (delta > 40) changed += 1;
+    if (accent && data[i + 3] > 200) {
+      const dr = Math.abs(data[i] - accent[0]);
+      const dg = Math.abs(data[i + 1] - accent[1]);
+      const db = Math.abs(data[i + 2] - accent[2]);
+      if (dr < 12 && dg < 12 && db < 12) accentPixels += 1;
+    }
+  }
+
+  if (accent) {
+    for (let row = 0; row < rows; row += 1) {
+      for (let col = 0; col < cols; col += 1) {
+        const x = Math.min(width - 1, Math.floor((col + 0.5) * cellW));
+        const y = Math.min(height - 1, Math.floor((row + 0.5) * cellH));
+        const i = (y * width + x) * 4;
+        if (data[i + 3] < 200) continue;
+        const dr = Math.abs(data[i] - accent[0]);
+        const dg = Math.abs(data[i + 1] - accent[1]);
+        const db = Math.abs(data[i + 2] - accent[2]);
+        if (dr < 12 && dg < 12 && db < 12) accentCenters += 1;
+      }
+    }
+  }
+
   return {
-    x: Math.max(0, Math.floor(rect.x)),
-    y: Math.max(0, Math.floor(rect.y)),
-    width: Math.floor(rect.width),
-    height: Math.floor(rect.height),
+    changed,
+    total: width * height,
+    accentPixels,
+    accentCenters,
+    cellArea: cellW * cellH,
   };
 });
-await page.screenshot({ path: '.next/wordmark-distorted.png', clip: shot });
+
+const ratio = (active.changed / active.total) * 100;
+console.log(
+  `distorção ativa: ${active.changed} px alterados (${ratio.toFixed(2)}%) | accent: ${active.accentCenters} células / ${active.accentPixels} px`,
+);
+
+if (ratio < 0.5) {
+  console.error('✗ a distorção pixelada não altera pixels suficientes');
+  process.exit(1);
+}
+if (active.accentCenters < 1) {
+  console.error('✗ nenhum bloco de pixel acendeu no accent');
+  process.exit(1);
+}
+if (active.accentPixels < active.accentCenters * active.cellArea * 0.45) {
+  console.error('✗ o accent não está desenhado em blocos inteiros da grade');
+  process.exit(1);
+}
+console.log('✓ distorção ativa em blocos de pixel com saltos, dither e accent');
+
+// --- Volta ao texto original ------------------------------------------------
+await page.mouse.move(5, 5);
+await page.waitForTimeout(420);
+const restored = await page.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  const calm = window.__calmWordmark;
+  let changed = 0;
+  for (let i = 0; i < data.length; i += 1) {
+    if (data[i] !== calm[i]) changed += 1;
+  }
+  return changed;
+});
+if (restored > 64) {
+  console.error(`✗ o canvas não voltou ao texto original (${restored} canais diferentes)`);
+  process.exit(1);
+}
+console.log('✓ ao sair, o texto original em sans bold volta intacto');
+
+// --- Modo reduzido por media query -----------------------------------------
+const reduced = await openPage({ reducedMotion: 'reduce' });
+await reduced.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  window.__calmWordmark = new Uint8ClampedArray(
+    canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data,
+  );
+});
+const reducedCenter = await moveToCenter(reduced);
+await reduced.mouse.move(reducedCenter.x, reducedCenter.y);
+await reduced.waitForTimeout(350);
+const reducedChanged = await reduced.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  const calm = window.__calmWordmark;
+  let changed = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (
+      Math.abs(data[i] - calm[i]) +
+        Math.abs(data[i + 1] - calm[i + 1]) +
+        Math.abs(data[i + 2] - calm[i + 2]) +
+        Math.abs(data[i + 3] - calm[i + 3]) >
+      40
+    ) {
+      changed += 1;
+    }
+  }
+  return changed;
+});
+await reduced.close();
+if (reducedChanged > 0) {
+  console.error(`✗ prefers-reduced-motion deveria manter o texto intacto (${reducedChanged} px mudaram)`);
+  process.exit(1);
+}
+console.log('✓ prefers-reduced-motion mantém o texto estático');
+
+// --- Modo reduzido pela classe html.reduce-motion --------------------------
+await page.mouse.move(5, 5);
+await page.waitForTimeout(300);
+await page.evaluate(() => document.documentElement.classList.add('reduce-motion'));
+await page.waitForTimeout(150);
+await page.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  window.__calmWordmark = new Uint8ClampedArray(
+    canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data,
+  );
+});
+await page.mouse.move(center.x, center.y);
+await page.waitForTimeout(350);
+const classChanged = await page.evaluate(() => {
+  const canvas = document.querySelector('footer [data-wordmark]');
+  const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+  const calm = window.__calmWordmark;
+  let changed = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (
+      Math.abs(data[i] - calm[i]) +
+        Math.abs(data[i + 1] - calm[i + 1]) +
+        Math.abs(data[i + 2] - calm[i + 2]) +
+        Math.abs(data[i + 3] - calm[i + 3]) >
+      40
+    ) {
+      changed += 1;
+    }
+  }
+  return changed;
+});
+await page.evaluate(() => document.documentElement.classList.remove('reduce-motion'));
+if (classChanged > 0) {
+  console.error(`✗ html.reduce-motion deveria manter o texto intacto (${classChanged} px mudaram)`);
+  process.exit(1);
+}
+console.log('✓ html.reduce-motion mantém o texto estático');
 
 await browser.close();
-console.log('\nOK: wordmark distorcido com layout correto.');
+console.log('\nOK: wordmark original com distorção pixelada funcionando.');

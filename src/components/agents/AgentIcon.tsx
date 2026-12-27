@@ -57,15 +57,15 @@ const BADGE_BOX = {
 } as const;
 
 /**
- * Ícone dentro de uma pílula tonal (`ui-well`) para cabeçalhos de card, abas e
- * listas. O wrapper reage ao hover do card pai (`group`).
+ * Ícone sem moldura de fundo para cabeçalhos de card, abas e listas. O wrapper
+ * mantém o espaçamento e reage ao hover do card pai (`group`).
  */
 export function AgentBadge({ id, size = 24, className, badgeClassName }: AgentBadgeProps) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        'agent-badge ui-well inline-flex shrink-0 items-center justify-center',
+        'agent-badge inline-flex shrink-0 items-center justify-center',
         BADGE_BOX[size],
         className,
         badgeClassName,

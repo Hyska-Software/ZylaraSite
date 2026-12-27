@@ -81,9 +81,10 @@ export async function ProviderRail() {
           {routes.map((route) => (
             <li
               key={route.name}
+              data-agent-collider
               className="ui-card ui-card-interactive group/tile flex items-center gap-3 p-3"
             >
-              <span className="ui-well flex size-9 shrink-0 items-center justify-center text-foreground-muted transition-colors duration-200 group-hover/tile:text-foreground">
+              <span className="flex size-9 shrink-0 items-center justify-center text-foreground-muted transition-colors duration-200 group-hover/tile:text-foreground">
                 <BrandIcon name={route.key} size={17} />
               </span>
               <span className="min-w-0">
@@ -116,7 +117,10 @@ function Marquee({ items }: { items: Brand[] }) {
   const half = Array.from({ length: PASSES_PER_HALF }, () => items).flat();
 
   return (
-    <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-visible motion-reduce:[mask-image:none]">
+    <div
+      data-agent-collider
+      className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:overflow-visible motion-reduce:[mask-image:none]"
+    >
       <div className="flex w-max animate-[marquee-scroll_40s_linear_infinite] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
         {[half, half].map((group, index) => (
           <ul

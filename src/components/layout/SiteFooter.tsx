@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Fragment, type CSSProperties } from 'react';
 import { FooterAgentTeam } from '@/components/agents/FooterAgentTeam';
-import { DistortedWordmark } from '@/components/brand/DistortedWordmark';
+import { PixelWordmark } from '@/components/brand/PixelWordmark';
 import { Logo } from '@/components/brand/Logo';
 import { Badge } from '@/components/ui/Badge';
 import type { Locale } from '@/i18n/routing';
@@ -72,11 +72,11 @@ export async function SiteFooter() {
         <FooterAgentTeam />
       </div>
 
-      {/* Wordmark gigante: fecha a página com a marca e reage ao ponteiro. */}
+      {/* Wordmark gigante em pixel-art: fecha a página com a marca e reage ao ponteiro. */}
       <div className="relative overflow-hidden border-t border-border">
         <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="container-page relative py-8 md:py-10">
-          <DistortedWordmark className="text-foreground" />
+          <PixelWordmark className="text-foreground" />
         </div>
       </div>
 

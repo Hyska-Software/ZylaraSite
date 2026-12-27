@@ -923,6 +923,18 @@ html.reduce-motion .footer-link:focus-visible .footer-link__copy {
 }
 
 /* ---------------------------------------------------------------------------
+ * Wordmark do rodapé com distorção em pixels: o texto original é rasterizado
+ * em uma grade 100×20 e o ponteiro desloca blocos inteiros com dither/accent.
+ * ------------------------------------------------------------------------- */
+
+.pixel-wordmark {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 1;
+  height: auto;
+}
+
+/* ---------------------------------------------------------------------------
  * Acordeão: abertura animada dos <details> via ::details-content.
  * ------------------------------------------------------------------------- */
 
@@ -1186,9 +1198,16 @@ html.reduce-motion .ui-tab-panel[data-direction] {
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
   user-select: none;
   will-change: transform;
+}
+
+.agent-drop-sprite[data-dragging='true'] {
+  z-index: 1;
+  cursor: grabbing;
 }
 
 .agent-drop-sprite__inner {

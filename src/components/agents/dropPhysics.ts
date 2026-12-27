@@ -6,6 +6,12 @@
  * `data-agent-collider`) e o chão do documento. A colisão círculo × retângulo
  * usa o ponto mais próximo; o corpo pode quicar na tampa, escorregar e cair
  * pela borda, e dorme depois de ficar apoiado e calmo por alguns instantes.
+ * Cada corpo também pode atravessar alguns colisores (`skipCollisions`) antes
+ * de finalmente pousar em um elemento mais abaixo. Os corpos colidem entre si
+ * (círculo × círculo) e podem ser arrastados pelo ponteiro: o arrasto comum
+ * respeita todas as colisões; puxando com força suficiente o ícone atravessa
+ * colisores, e ao ser solto dentro de um deles volta para a tampa do colisor
+ * atual.
  */
 
 export type DropBody = {
@@ -21,6 +27,17 @@ export type DropBody = {
   restitution: number;
   restTime: number;
   asleep: boolean;
+  /** Obstáculos que o corpo ainda pode atravessar antes de pousar em um deles. */
+  skipCollisions: number;
+  /** Índice do obstáculo sendo atravessado agora (-1 quando não há). */
+  ghostIndex: number;
+  /** true enquanto o usuário arrasta o corpo com o ponteiro. */
+  dragging: boolean;
+  /** Centro-alvo do arrasto em coordenadas de documento. */
+  dragX: number;
+  dragY: number;
+  /** true quando o arrasto acumulou força suficiente para atravessar colisores. */
+  dragBreak: boolean;
 };
 
 export type DropObstacle = {
@@ -33,15 +50,84 @@ export type DropObstacle = {
 export type DropBounds = { width: number; height: number };
 
 const MAX_STEP = 1 / 120;
-const MAX_SPEED = 1500;
-const REST_SPEED = 42;
-const BOUNCE_CUTOFF = 48;
-const SLEEP_DELAY = 0.55;
-const GRAVITY = 1450;
+const MAX_VX = 520;
+const MAX_VY = 760;
+const DRAG_STIFFNESS = 20;
+const DRAG_MAX_SPEED = 1400;
+/** Tensão (cursor longe do corpo) a partir da qual o arrasto "faz força" e atravessa colisores. */
+const DRAG_BREAK_DISTANCE = 72;
+const REST_SPEED = 34;
+const BOUNCE_CUTOFF = 40;
+const SLEEP_DELAY = 0.7;
+const GRAVITY = 720;
 const AIR_DAMPING = 0.22;
+const BODY_RESTITUTION = 0.22;
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), Math.max(min, max));
+}
+
+/** Deslocamento vertical (positivo para baixo) em queda livre, com o mesmo arrasto e teto da simulação. */
+function verticalOffset(vy0: number, time: number) {
+  const steps = Math.max(1, Math.ceil(time / MAX_STEP));
+  const dt = time / steps;
+  let vy = vy0;
+  let offset = 0;
+
+  for (let step = 0; step < steps; step += 1) {
+    vy = clamp((vy + GRAVITY * dt) * Math.exp(-AIR_DAMPING * dt), -MAX_VY, MAX_VY);
+    offset += vy * dt;
+  }
+
+  return offset;
+}
+
+/**
+ * Calcula a velocidade inicial de um lançamento em arco de `from` até `target`.
+ *
+ * O tempo de voo é encontrado simulando a queda vertical com a mesma gravidade,
+ * arrasto e teto de velocidade do passo físico; na horizontal, o arrasto é
+ * compensado para o corpo chegar à coluna do alvo. O resultado é uma direção
+ * natural (para cima e rumo ao alvo), não um empurrão lateral aleatório.
+ */
+export function solveDropLaunch(
+  fromX: number,
+  fromY: number,
+  targetX: number,
+  targetY: number,
+  launchUp: number,
+): { vx: number; vy: number } {
+  const vy = -Math.max(0, launchUp);
+  const dy = Math.max(0, targetY - fromY);
+  let low = 0;
+  let high = 2;
+
+  while (high < 32 && verticalOffset(vy, high) < dy) {
+    low = high;
+    high *= 2;
+  }
+
+  for (let iteration = 0; iteration < 24; iteration += 1) {
+    const mid = (low + high) / 2;
+    if (verticalOffset(vy, mid) < dy) low = mid;
+    else high = mid;
+  }
+
+  const time = Math.max(0.6, (low + high) / 2);
+  const damping = 1 - Math.exp(-AIR_DAMPING * time);
+  const dx = targetX - fromX;
+  const vx = damping > 0.05 ? (dx * AIR_DAMPING) / damping : dx / time;
+
+  return { vx: clamp(vx, -MAX_VX, MAX_VX), vy };
+}
+
+/** Teste puro de sobreposição círculo × retângulo, usado ao atravessar colisores. */
+function overlapsObstacle(body: DropBody, rect: DropObstacle) {
+  const nearestX = clamp(body.x, rect.left, rect.right);
+  const nearestY = clamp(body.y, rect.top, rect.bottom);
+  const dx = body.x - nearestX;
+  const dy = body.y - nearestY;
+  return dx * dx + dy * dy < body.radius * body.radius;
 }
 
 /**
@@ -174,9 +260,146 @@ function resolveBounds(body: DropBody, bounds: DropBounds, dt: number) {
 }
 
 /**
+ * Resolve um corpo contra o cenário: obstáculos (com o saldo de travessias) e
+ * os limites do documento. Retorna `true` quando ele está apoiado.
+ */
+function resolveBodyAgainstScene(
+  body: DropBody,
+  bounds: DropBounds,
+  obstacles: DropObstacle[],
+  dt: number,
+) {
+  let supported = false;
+
+  for (let index = 0; index < obstacles.length; index += 1) {
+    const rect = obstacles[index];
+    if (!rect) continue;
+
+    if (body.ghostIndex === index) {
+      // Atravessa o mesmo colisor até sair completamente dele.
+      if (!overlapsObstacle(body, rect)) body.ghostIndex = -1;
+      continue;
+    }
+    if (body.ghostIndex !== -1) continue;
+
+    if (body.skipCollisions > 0 && overlapsObstacle(body, rect)) {
+      body.skipCollisions -= 1;
+      body.ghostIndex = index;
+      continue;
+    }
+
+    if (resolveObstacle(body, rect, dt)) supported = true;
+  }
+
+  if (resolveBounds(body, bounds, dt)) supported = true;
+  return supported;
+}
+
+/**
+ * Devolve o corpo para cima do colisor que ele sobrepõe no momento da soltura.
+ * Usado quando o usuário solta um ícone arrastado com força no meio de um card:
+ * em vez de ficar preso dentro ou ser expulso pela lateral, ele volta para a
+ * tampa do colisor atual. Retorna `true` quando havia um colisor.
+ */
+export function liftBodyToColliderTop(body: DropBody, obstacles: DropObstacle[]): boolean {
+  let best: DropObstacle | null = null;
+  let bestOverlap = 0;
+  let bestTopDistance = Infinity;
+
+  for (const rect of obstacles) {
+    const nearestX = clamp(body.x, rect.left, rect.right);
+    const nearestY = clamp(body.y, rect.top, rect.bottom);
+    const dx = body.x - nearestX;
+    const dy = body.y - nearestY;
+    const distanceSq = dx * dx + dy * dy;
+    if (distanceSq >= body.radius * body.radius) continue;
+
+    const overlap = body.radius - Math.sqrt(distanceSq);
+    const topDistance = Math.abs(body.y - (rect.top - body.radius));
+    if (
+      overlap > bestOverlap + 0.001 ||
+      (Math.abs(overlap - bestOverlap) <= 0.001 && topDistance < bestTopDistance)
+    ) {
+      best = rect;
+      bestOverlap = overlap;
+      bestTopDistance = topDistance;
+    }
+  }
+
+  if (!best) return false;
+
+  const minX = best.left + body.radius;
+  const maxX = Math.max(minX, best.right - body.radius);
+  body.x = clamp(body.x, minX, maxX);
+  body.y = best.top - body.radius;
+  body.vx = 0;
+  body.vy = 0;
+  body.angularVelocity = 0;
+  body.restTime = 0;
+  body.asleep = false;
+  body.ghostIndex = -1;
+  return true;
+}
+
+/** Colisão círculo × círculo entre dois ícones, com correção posicional e impulso. */
+function resolveBodyPair(a: DropBody, b: DropBody) {
+  if (a.asleep && b.asleep && !a.dragging && !b.dragging) return;
+
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const minDistance = a.radius + b.radius;
+  const distanceSq = dx * dx + dy * dy;
+  if (distanceSq >= minDistance * minDistance) return;
+
+  let nx: number;
+  let ny: number;
+  let distance: number;
+
+  if (distanceSq > 0.000001) {
+    distance = Math.sqrt(distanceSq);
+    nx = dx / distance;
+    ny = dy / distance;
+  } else {
+    // Centros exatamente coincidentes: separa em uma direção determinística.
+    distance = 0;
+    nx = a.id < b.id ? 1 : -1;
+    ny = 0;
+  }
+
+  const overlap = minDistance - distance;
+  const aShare = a.dragging ? 0.2 : 0.5;
+  const bShare = b.dragging ? 0.2 : 0.5;
+  const totalShare = aShare + bShare;
+  const aMove = overlap * (aShare / totalShare);
+  const bMove = overlap * (bShare / totalShare);
+
+  a.x -= nx * aMove;
+  a.y -= ny * aMove;
+  b.x += nx * bMove;
+  b.y += ny * bMove;
+
+  a.asleep = false;
+  b.asleep = false;
+  a.restTime = 0;
+  b.restTime = 0;
+
+  const normalVelocity = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+  if (normalVelocity < 0) {
+    const massA = a.radius * a.radius;
+    const massB = b.radius * b.radius;
+    const impulse = (-(1 + BODY_RESTITUTION) * normalVelocity) / (1 / massA + 1 / massB);
+    a.vx -= (impulse / massA) * nx;
+    a.vy -= (impulse / massA) * ny;
+    b.vx += (impulse / massB) * nx;
+    b.vy += (impulse / massB) * ny;
+  }
+}
+
+/**
  * Avança a simulação. Retorna `true` enquanto houver pelo menos um corpo
- * acordado; quando todos dormem, o chamador pode encerrar o `rAF` — a camada
- * fica no documento e continua rolando junto com a página sem custo.
+ * acordado ou sendo arrastado; quando todos dormem, o chamador pode encerrar o
+ * `rAF` — a camada fica no documento e continua rolando junto com a página sem
+ * custo.
  */
 export function stepDropBodies(
   bodies: DropBody[],
@@ -186,7 +409,7 @@ export function stepDropBodies(
 ): boolean {
   const total = clamp(deltaSeconds, 0, 0.05);
   if (total <= 0 || bounds.width <= 0 || bounds.height <= 0) {
-    return bodies.some((body) => !body.asleep);
+    return bodies.some((body) => !body.asleep || body.dragging);
   }
 
   const steps = Math.max(1, Math.ceil(total / MAX_STEP));
@@ -194,32 +417,72 @@ export function stepDropBodies(
 
   for (let step = 0; step < steps; step += 1) {
     for (const body of bodies) {
-      if (body.asleep) continue;
+      if (body.asleep && !body.dragging) continue;
 
-      body.vy += GRAVITY * dt;
-      const airDamp = Math.exp(-AIR_DAMPING * dt);
-      body.vx *= airDamp;
-      body.vy *= airDamp;
-
-      const speed = Math.hypot(body.vx, body.vy);
-      if (speed > MAX_SPEED) {
-        const factor = MAX_SPEED / speed;
-        body.vx *= factor;
-        body.vy *= factor;
+      if (body.dragging) {
+        // Arrasto: o corpo persegue o ponteiro sem gravidade, mas as colisões
+        // continuam sendo resolvidas logo abaixo.
+        const dx = body.dragX - body.x;
+        const dy = body.dragY - body.y;
+        const distance = Math.hypot(dx, dy);
+        // Força = tensão entre o ponteiro e o corpo; ao saturar o arrasto, o
+        // ícone quebra a colisão e atravessa o colisor até soltar.
+        if (!body.dragBreak && distance >= DRAG_BREAK_DISTANCE) body.dragBreak = true;
+        const speed = Math.min(DRAG_MAX_SPEED, distance * DRAG_STIFFNESS);
+        if (distance > 0.001) {
+          body.vx = (dx / distance) * speed;
+          body.vy = (dy / distance) * speed;
+        } else {
+          body.vx = 0;
+          body.vy = 0;
+        }
+        body.angularVelocity *= Math.exp(-8 * dt);
+      } else {
+        body.vy += GRAVITY * dt;
+        const airDamp = Math.exp(-AIR_DAMPING * dt);
+        body.vx *= airDamp;
+        body.vy *= airDamp;
+        body.vx = clamp(body.vx, -MAX_VX, MAX_VX);
+        body.vy = clamp(body.vy, -MAX_VY, MAX_VY);
       }
 
       body.x += body.vx * dt;
       body.y += body.vy * dt;
       body.rotation += body.angularVelocity * dt;
+    }
 
-      let supported = false;
-      for (const rect of obstacles) {
-        if (resolveObstacle(body, rect, dt)) supported = true;
+    // Duas passadas: primeiro separa os ícones entre si, depois acomoda todos
+    // contra os colisores e limites do documento.
+    const supported = new Array<boolean>(bodies.length).fill(false);
+    for (let iteration = 0; iteration < 2; iteration += 1) {
+      for (let i = 0; i < bodies.length; i += 1) {
+        const a = bodies[i];
+        if (!a) continue;
+        for (let j = i + 1; j < bodies.length; j += 1) {
+          const b = bodies[j];
+          if (b) resolveBodyPair(a, b);
+        }
       }
-      if (resolveBounds(body, bounds, dt)) supported = true;
+
+      for (let index = 0; index < bodies.length; index += 1) {
+        const body = bodies[index];
+        if (!body || (body.asleep && !body.dragging)) continue;
+        // Arrasto com força: atravessa colisores, mas ainda respeita os limites
+        // do documento e a colisão com os outros ícones.
+        const againstScene =
+          body.dragging && body.dragBreak
+            ? resolveBounds(body, bounds, dt)
+            : resolveBodyAgainstScene(body, bounds, obstacles, dt);
+        if (againstScene) supported[index] = true;
+      }
+    }
+
+    for (let index = 0; index < bodies.length; index += 1) {
+      const body = bodies[index];
+      if (!body || body.dragging || body.asleep) continue;
 
       const calm = Math.hypot(body.vx, body.vy);
-      if (supported && calm < REST_SPEED) {
+      if (supported[index] && calm < REST_SPEED) {
         body.restTime += dt;
         if (body.restTime >= SLEEP_DELAY) {
           body.asleep = true;
@@ -233,5 +496,5 @@ export function stepDropBodies(
     }
   }
 
-  return bodies.some((body) => !body.asleep);
+  return bodies.some((body) => !body.asleep || body.dragging);
 }

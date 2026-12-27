@@ -14,6 +14,8 @@ type Props = {
   label: string;
   size?: 'md' | 'sm';
   className?: string;
+  /** Marca a tablist como superfície de colisão para os agentes do hero. */
+  collider?: boolean;
 };
 
 /**
@@ -32,6 +34,7 @@ export function CapsuleTabs({
   label,
   size = 'md',
   className,
+  collider = false,
 }: Props) {
   const listRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -103,6 +106,7 @@ export function CapsuleTabs({
       role="tablist"
       aria-label={label}
       data-size={size}
+      data-agent-collider={collider ? true : undefined}
       className={cn('ui-tabs-list max-w-full overflow-x-auto', className)}
     >
       <span ref={indicatorRef} aria-hidden="true" className="ui-tabs-indicator" />
