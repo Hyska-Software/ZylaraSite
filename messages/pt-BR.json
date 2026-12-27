@@ -1,13 +1,4 @@
 {
-  "AgentPlayground": {
-    "eyebrow": "Time em campo",
-    "title": "Solte, jogue, junte o time.",
-    "hint": "Arraste um agente, jogue-o contra a parede ou clique para dar um pulo. Eles se chocam, quicam e voltam ao lugar.",
-    "regionLabel": "Área interativa dos agentes",
-    "pause": "Pausar movimento",
-    "resume": "Retomar movimento",
-    "reset": "Organizar o time"
-  },
   "Metadata": {
     "title": "Zylara — a alternativa local-first ao Grok Bot e ao Muse",
     "description": "Um time de agentes de IA no seu computador. Cada agente tem modelo, memória, rotinas e aprovações; seus dados ficam locais e você usa o plano ou a chave que já paga.",

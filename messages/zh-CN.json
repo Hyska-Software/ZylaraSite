@@ -1,13 +1,4 @@
 {
-  "AgentPlayground": {
-    "eyebrow": "团队在场上",
-    "title": "拖动、抛出、聚拢团队。",
-    "hint": "拖动智能体、把它抛向墙边，或点击让它跳一下。它们会碰撞、弹跳，然后回到队伍里。",
-    "regionLabel": "智能体互动区域",
-    "pause": "暂停动画",
-    "resume": "继续动画",
-    "reset": "重新排好团队"
-  },
   "Metadata": {
     "title": "Zylara — Grok Bot 与 Muse 的本地优先替代方案",
     "description": "你电脑上的 AI 智能体团队。每个智能体都有自己的模型、记忆、例行任务和批准机制；数据留在本地，模型用你已经付费的方案或密钥。",

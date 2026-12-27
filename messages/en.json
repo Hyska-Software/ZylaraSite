@@ -1,13 +1,4 @@
 {
-  "AgentPlayground": {
-    "eyebrow": "Team at play",
-    "title": "Drop, toss, gather the team.",
-    "hint": "Drag an agent, throw it against the wall or click for a hop. They bump, bounce and settle back in place.",
-    "regionLabel": "Interactive agent area",
-    "pause": "Pause motion",
-    "resume": "Resume motion",
-    "reset": "Reset the team"
-  },
   "Metadata": {
     "title": "Zylara — the local-first alternative to Grok Bot and Muse",
     "description": "A team of AI agents on your computer. Each agent has a model, memory, routines and approvals; your data stays local and you use the plan or key you already pay for.",

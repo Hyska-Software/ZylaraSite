@@ -25,10 +25,10 @@ const features: { key: FeatureKey; span: string }[] = [
 ];
 
 const FEATURE_ICONS: Record<FeatureKey, AgentIconId> = {
-  localFirst: 'ops',
-  planMode: 'planner',
+  localFirst: 'archivist',
+  planMode: 'architect',
   permissions: 'guardian',
-  diffs: 'reviewer',
+  diffs: 'challenger',
   skills: 'mentor',
   modes: 'assistant',
 };
@@ -61,7 +61,11 @@ export async function FeatureBento() {
               className={cn('min-w-0 scroll-mt-24', feature.span)}
             >
               <article
-                data-agent-collider
+                data-agent-collider={
+                  feature.key === 'localFirst' || feature.key === 'permissions' || feature.key === 'skills'
+                    ? true
+                    : undefined
+                }
                 className="ui-card ui-card-interactive group flex h-full flex-col justify-between gap-6 p-6"
               >
                 <div className="flex items-start justify-between gap-4">

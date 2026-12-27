@@ -1112,7 +1112,7 @@ html.reduce-motion .ui-tab-panel[data-direction] {
 }
 
 /* ---------------------------------------------------------------------------
- * Ícones dos agentes — sprites pixel-art decorativos e playground físico.
+ * Ícones dos agentes — sprites pixel-art decorativos e flutuação do hero.
  * As cores vêm dos SVGs oficiais; aqui só há movimento e superfícies tonais.
  * ------------------------------------------------------------------------- */
 
@@ -1151,50 +1151,23 @@ html.reduce-motion .ui-tab-panel[data-direction] {
   animation: agent-wiggle 560ms var(--ease-swift);
 }
 
-/* Playground: o wrapper externo carrega o transform da física; o interno, o hover. */
-.agent-sprite {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
+/* Hero: em repouso os agentes flutuam até o primeiro scroll; o hover pausa a
+   flutuação para estabilizar o clique e o arrasto. */
+.agent-float {
+  display: block;
+  animation: agent-float var(--agent-float-duration, 5s) ease-in-out var(--agent-float-delay, 0s)
+    infinite;
   will-change: transform;
 }
 
-.agent-sprite[data-dragging='true'] {
-  cursor: grabbing;
+.agent-float-host:hover .agent-float {
+  animation-play-state: paused;
 }
 
-.agent-sprite__inner {
-  display: block;
-  transition:
-    transform 180ms var(--ease-out-soft),
-    filter 180ms var(--ease-out-soft);
-  filter: drop-shadow(0 6px 8px color-mix(in oklab, var(--background) 66%, transparent));
-}
-
-.agent-sprite:hover .agent-sprite__inner {
-  transform: translateY(-2px) rotate(-4deg) scale(1.06);
-}
-
-.agent-sprite[data-dragging='true'] .agent-sprite__inner {
-  transform: scale(1.12) rotate(3deg);
-  filter: drop-shadow(0 10px 12px color-mix(in oklab, var(--background) 74%, transparent));
-}
-
-.agent-sprite[data-hop='true'] .agent-sprite__inner {
-  animation: agent-hop 520ms var(--ease-swift);
-}
-
-/* Faixa do rodapé: cada ícone entra com um pulinho curto ao passar o mouse. */
+/* Faixa do rodapé: ícones sem moldura, com inclinação própria e pulinho no hover. */
 .agent-team-icon {
-  transition:
-    transform 180ms var(--ease-out-soft),
-    box-shadow 180ms var(--ease-out-soft);
+  rotate: var(--agent-rotate, 0deg);
+  transition: transform 180ms var(--ease-out-soft);
 }
 
 .agent-team-icon:hover {
@@ -1223,29 +1196,13 @@ html.reduce-motion .ui-tab-panel[data-direction] {
   filter: drop-shadow(0 6px 8px color-mix(in oklab, var(--background) 66%, transparent));
 }
 
-/* Camada ambiente: sprites fixos controlados por rAF; o filtro dá profundidade. */
-.agent-cursor-sprite {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  pointer-events: none;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 5px 7px color-mix(in oklab, var(--background) 62%, transparent));
-}
-
-@keyframes agent-hop {
-  0% {
-    transform: translateY(0) scale(1, 1);
-  }
-  30% {
-    transform: translateY(-10px) scale(0.94, 1.08);
-  }
-  60% {
-    transform: translateY(0) scale(1.08, 0.92);
-  }
+@keyframes agent-float {
+  0%,
   100% {
-    transform: translateY(0) scale(1, 1);
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(var(--agent-float-drift, 2px), var(--agent-float-lift, -7px), 0) rotate(2deg);
   }
 }
 
@@ -1281,34 +1238,20 @@ html.reduce-motion .ui-tab-panel[data-direction] {
   .agent-icon,
   .agent-badge,
   .agent-badge__icon,
-  .agent-sprite,
-  .agent-sprite__inner,
-  .agent-team-icon,
-  .agent-cursor-sprite {
+  .agent-float,
+  .agent-team-icon {
     animation: none !important;
     transition: none !important;
     transform: none !important;
-  }
-
-  .agent-sprite {
-    cursor: default;
-    touch-action: auto;
   }
 }
 
 html.reduce-motion .agent-icon,
 html.reduce-motion .agent-badge,
 html.reduce-motion .agent-badge__icon,
-html.reduce-motion .agent-sprite,
-html.reduce-motion .agent-sprite__inner,
-html.reduce-motion .agent-team-icon,
-html.reduce-motion .agent-cursor-sprite {
+html.reduce-motion .agent-float,
+html.reduce-motion .agent-team-icon {
   animation: none !important;
   transition: none !important;
   transform: none !important;
-}
-
-html.reduce-motion .agent-sprite {
-  cursor: default;
-  touch-action: auto;
 }

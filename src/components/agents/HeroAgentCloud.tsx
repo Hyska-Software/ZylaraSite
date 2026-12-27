@@ -6,6 +6,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import type { AgentIconId } from '@/lib/agentIcons';
@@ -22,11 +23,18 @@ type CloudAgent = {
 };
 
 const CLOUD_AGENTS: CloudAgent[] = [
-  { id: 'assistant', size: 48, positionClass: 'left-[4%] top-[11%]' },
-  { id: 'researcher', size: 48, positionClass: 'right-[5%] top-[9%]' },
-  { id: 'engineer', size: 36, positionClass: 'left-[8%] top-[31%]', physics: true },
-  { id: 'writer', size: 36, positionClass: 'right-[7%] top-[30%]', physics: true },
-  { id: 'planner', size: 36, positionClass: 'right-[10%] top-[18%]', physics: true },
+  { id: 'assistant', size: 48, positionClass: 'left-[4%] top-[8%]' },
+  { id: 'designer', size: 48, positionClass: 'left-[11%] top-[4%]' },
+  { id: 'guardian', size: 36, positionClass: 'left-[2%] top-[18%]', physics: true },
+  { id: 'engineer', size: 36, positionClass: 'left-[8%] top-[26%]', physics: true },
+  { id: 'analyst', size: 36, positionClass: 'left-[3%] top-[32%]', physics: true },
+  { id: 'challenger', size: 36, positionClass: 'left-[11%] top-[34%]', physics: true },
+  { id: 'researcher', size: 48, positionClass: 'right-[5%] top-[7%]' },
+  { id: 'explorer', size: 48, positionClass: 'right-[12%] top-[4%]' },
+  { id: 'planner', size: 36, positionClass: 'right-[11%] top-[16%]', physics: true },
+  { id: 'writer', size: 36, positionClass: 'right-[6%] top-[25%]', physics: true },
+  { id: 'coder', size: 36, positionClass: 'right-[12%] top-[31%]', physics: true },
+  { id: 'responder', size: 36, positionClass: 'right-[3%] top-[34%]', physics: true },
 ];
 
 const RELEASE_SCROLL = 36;
@@ -34,13 +42,36 @@ const RELEASE_SCROLL = 36;
 const REPULSION_RADIUS = 132;
 const REPULSION_STRENGTH = 28;
 
+type FloatSpec = { duration: number; delay: number; lift: number; drift: number };
+
+/** Ritmo próprio de cada ícone para a flutuação não ficar sincronizada. */
+const FLOAT_CYCLES: Partial<Record<AgentIconId, FloatSpec>> = {
+  assistant: { duration: 5.6, delay: -0.8, lift: -9, drift: 3 },
+  designer: { duration: 5.1, delay: -2.6, lift: -8, drift: -3 },
+  guardian: { duration: 4.6, delay: -2.1, lift: -6, drift: -2 },
+  engineer: { duration: 5.2, delay: -3.4, lift: -8, drift: 2 },
+  analyst: { duration: 4.9, delay: -1.2, lift: -7, drift: -3 },
+  challenger: { duration: 4.8, delay: -1.5, lift: -7, drift: 2 },
+  researcher: { duration: 5.9, delay: -2.8, lift: -8, drift: -2 },
+  explorer: { duration: 5.7, delay: -3.1, lift: -9, drift: 3 },
+  planner: { duration: 4.4, delay: -0.4, lift: -6, drift: 3 },
+  writer: { duration: 5.4, delay: -3.9, lift: -8, drift: -2 },
+  coder: { duration: 4.7, delay: -1.9, lift: -7, drift: 2 },
+  responder: { duration: 4.5, delay: -2.3, lift: -6, drift: -2 },
+};
+
+const DEFAULT_FLOAT: FloatSpec = { duration: 5, delay: 0, lift: -7, drift: 2 };
+
 /**
  * Nuvem magnética de agentes nas laterais da dobra inicial.
  *
- * Cada ícone tem âncora própria e reage ao ponteiro nas proximidades, pode ser
- * arrastado (e volta com mola) e dá um pulinho no clique. O bloco inteiro faz
- * paralaxe de saída conforme o scroll. Só aparece em `lg+`; os ícones ficam nas
- * margens para não cobrir título, botões ou a captura do app.
+ * São doze agentes: quatro decorativos e oito com física. Em repouso, cada
+ * ícone flutua devagar com ritmo próprio e só para quando o primeiro scroll
+ * solta os agentes com `physics` para a camada de queda. Cada um tem âncora
+ * própria, reage ao ponteiro nas proximidades, pode ser arrastado (e volta com
+ * mola) e dá um pulinho no clique. O bloco inteiro faz paralaxe de saída
+ * conforme o scroll. Só aparece em `lg+`; os ícones ficam nas margens para não
+ * cobrir título, botões ou a captura do app.
  */
 export function HeroAgentCloud() {
   const { ready, reduced } = useAgentMotion();
@@ -59,7 +90,10 @@ export function HeroAgentCloud() {
       if (releasedRef.current || window.scrollY < RELEASE_SCROLL) return;
 
       const specs = CLOUD_AGENTS.filter((agent) => agent.physics).flatMap((agent) => {
-        const node = anchorsRef.current[agent.id];
+        const anchor = anchorsRef.current[agent.id];
+        // Mede o ícone visível (inclui a flutuação/arrasto) para a queda começar
+        // exatamente de onde ele está, sem pulo de posição.
+        const node = anchor?.querySelector<HTMLElement>('[data-hero-agent]') ?? anchor;
         if (!node) return [];
         const rect = node.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return [];
@@ -121,6 +155,15 @@ function HeroAgent({
   const { ready, reduced, finePointer } = useAgentMotion();
   const active = ready && !reduced;
   const anchorRef = useRef<HTMLDivElement>(null);
+  const float = FLOAT_CYCLES[id] ?? DEFAULT_FLOAT;
+  const floatStyle = active
+    ? ({
+        '--agent-float-duration': `${float.duration}s`,
+        '--agent-float-delay': `${float.delay}s`,
+        '--agent-float-lift': `${float.lift}px`,
+        '--agent-float-drift': `${float.drift}px`,
+      } as CSSProperties)
+    : undefined;
   const dragRef = useRef<{
     pointerId: number;
     startX: number;
@@ -239,7 +282,7 @@ function HeroAgent({
         data-hero-agent={id}
         className={
           active
-            ? 'pointer-events-auto cursor-grab touch-none select-none active:cursor-grabbing'
+            ? 'agent-float-host pointer-events-auto cursor-grab touch-none select-none active:cursor-grabbing'
             : 'pointer-events-none select-none'
         }
         style={{ x, y, rotate }}
@@ -250,7 +293,9 @@ function HeroAgent({
         onPointerUp={(event) => finishPointer(event)}
         onPointerCancel={(event) => finishPointer(event, true)}
       >
-        <AgentIcon id={id} size={size} decorative />
+        <span className={active ? 'agent-float' : 'block'} style={floatStyle}>
+          <AgentIcon id={id} size={size} decorative />
+        </span>
       </motion.div>
     </div>
   );

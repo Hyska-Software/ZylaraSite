@@ -41,15 +41,19 @@ export async function Positioning() {
         />
 
         <dl className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
-          {points.map((point) => (
-            <div key={point.title} className="border-t border-border pt-5">
+          {points.map((point, index) => (
+            <div
+              key={point.title}
+              data-agent-collider={index === 1 ? undefined : true}
+              className="border-t border-border pt-5"
+            >
               <dt className="text-base font-medium text-foreground">{point.title}</dt>
               <dd className="mt-2 text-sm text-foreground-muted">{point.description}</dd>
             </div>
           ))}
         </dl>
 
-        <div data-agent-collider className="ui-info-card mt-14 p-6 md:p-8">
+        <div className="ui-info-card mt-14 p-6 md:p-8">
           <h3 className="text-lg font-medium text-foreground">{t('limitsTitle')}</h3>
           <p className="mt-2 max-w-2xl text-sm text-foreground-muted">{t('limitsSubtitle')}</p>
 

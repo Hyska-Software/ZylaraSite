@@ -28,8 +28,8 @@ const TAB_ICONS: Record<TourTab['id'], AgentIconId> = {
   plan: 'planner',
   permissions: 'guardian',
   diff: 'coder',
-  library: 'analyst',
-  skills: 'mentor',
+  library: 'archivist',
+  skills: 'coach',
 };
 
 /**
@@ -61,7 +61,7 @@ export function ProductTour() {
     <section id="tour" aria-labelledby="tour-title" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-page relative">
         <ScrollAgent
-          id="researcher"
+          id="diver"
           size={48}
           className="top-16 right-0 hidden xl:block"
         />

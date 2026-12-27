@@ -17,7 +17,7 @@ export async function DownloadSection() {
       className="scroll-mt-24 bg-surface py-20 md:py-28"
     >
       <div className="container-page relative">
-        <ScrollAgent id="assistant" size={48} className="top-16 right-0 hidden xl:block" />
+        <ScrollAgent id="launcher" size={48} className="top-16 right-0 hidden xl:block" />
 
         <SectionHeading
           eyebrow={t('eyebrow')}

@@ -21,7 +21,7 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
 
   return (
     <div>
-      <ul className="grid gap-3 sm:grid-cols-3">
+      <ul data-agent-collider className="grid gap-3 sm:grid-cols-3">
         {downloadPlatforms.map((platform) => {
           const primary = release.downloads[platform].files[0];
           if (!primary) return null;

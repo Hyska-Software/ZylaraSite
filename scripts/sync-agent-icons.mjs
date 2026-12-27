@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copia os 16 ícones dos agentes de `Assets/` para `public/agents/`.
+ * Copia os 26 ícones dos agentes de `Assets/` para `public/agents/`.
  *
  * Os arquivos de `Assets/` são a fonte da verdade (gerados por
  * `Assets/generate.mjs` a partir do motor de avatares do app). O Next só serve
@@ -19,7 +19,7 @@ import { join } from 'node:path';
 const ROOT = process.cwd();
 const SOURCE_DIR = join(ROOT, 'Assets');
 const TARGET_DIR = join(ROOT, 'public', 'agents');
-const EXPECTED_COUNT = 16;
+const EXPECTED_COUNT = 26;
 const checkOnly = process.argv.includes('--check');
 
 const iconFiles = existsSync(SOURCE_DIR)

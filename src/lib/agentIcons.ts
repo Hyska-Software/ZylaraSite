@@ -23,6 +23,16 @@ export const agentIconIds = [
   'coder',
   'scout',
   'companion',
+  'architect',
+  'archivist',
+  'challenger',
+  'cloud',
+  'coach',
+  'concierge',
+  'diver',
+  'explorer',
+  'launcher',
+  'responder',
 ] as const;
 
 export type AgentIconId = (typeof agentIconIds)[number];
@@ -30,17 +40,8 @@ export type AgentIconId = (typeof agentIconIds)[number];
 /** Primeiros oito: avatares dos templates de agente do app. */
 export const TEAM_ICONS = agentIconIds.slice(0, 8) as readonly AgentIconId[];
 
-/** Outros oito: variações extras que completam a equipe. */
+/** Outros dezoito: variações extras que completam a equipe. */
 export const EXTRA_ICONS = agentIconIds.slice(8) as readonly AgentIconId[];
-
-/** Ícones do playground completo (8 do time + 4 extras). */
-export const PLAYGROUND_ICONS: readonly AgentIconId[] = [
-  ...TEAM_ICONS,
-  'designer',
-  'guardian',
-  'planner',
-  'coder',
-];
 
 /**
  * Tamanhos recomendados: múltiplos de 12px preservam a grade 12×12 do sprite

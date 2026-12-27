@@ -47,7 +47,7 @@ type DropSprite = {
 };
 
 const OBSTACLE_REFRESH = 0.4;
-const BASE_RESTITUTION = [0.34, 0.56, 0.78];
+const BASE_RESTITUTION = [0.28, 0.44, 0.62, 0.34, 0.52, 0.7, 0.4, 0.56];
 
 /**
  * Palco da queda dos agentes do hero.

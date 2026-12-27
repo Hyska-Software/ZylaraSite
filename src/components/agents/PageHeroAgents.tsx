@@ -6,22 +6,22 @@ import type { AgentIconId } from '@/lib/agentIcons';
 import { AgentIcon } from './AgentIcon';
 import { useAgentMotion } from './useAgentMotion';
 
-type PageIconSet = readonly [AgentIconId, AgentIconId, AgentIconId];
+type PageIconSet = readonly [AgentIconId, AgentIconId, AgentIconId, AgentIconId];
 
 const PAGE_ICONS: Record<string, PageIconSet> = {
-  '/product': ['planner', 'engineer', 'support'],
-  '/features': ['guardian', 'coder', 'mentor'],
-  '/how-it-works': ['planner', 'reviewer', 'coder'],
-  '/why-zylara': ['guardian', 'researcher', 'companion'],
-  '/pricing': ['analyst', 'ops', 'assistant'],
-  '/faq': ['support', 'translator', 'companion'],
-  '/changelog': ['scout', 'writer', 'ops'],
+  '/product': ['architect', 'concierge', 'engineer', 'support'],
+  '/features': ['coach', 'challenger', 'guardian', 'designer'],
+  '/how-it-works': ['architect', 'responder', 'reviewer', 'writer'],
+  '/why-zylara': ['guardian', 'diver', 'explorer', 'companion'],
+  '/pricing': ['analyst', 'cloud', 'assistant', 'ops'],
+  '/faq': ['concierge', 'translator', 'support', 'companion'],
+  '/changelog': ['launcher', 'writer', 'scout', 'explorer'],
 };
 
-const DEFAULT_ICONS: PageIconSet = ['assistant', 'researcher', 'engineer'];
+const DEFAULT_ICONS: PageIconSet = ['assistant', 'researcher', 'archivist', 'architect'];
 
 /**
- * Três agentes decorativos no canto direito do `PageHero`, escolhidos pelo
+ * Quatro agentes decorativos no canto direito do `PageHero`, escolhidos pelo
  * `path` da página. Reagem ao ponteiro com paralaxe suave e descem um pouco
  * com o scroll. Ficam ocultos abaixo de `xl` para não disputar espaço com o
  * título.
@@ -84,6 +84,16 @@ export function PageHeroAgents({ path }: { path: string }) {
           positionClass="right-[6%] top-44"
           factor={6}
           baseRotate={2}
+          px={px}
+          py={py}
+          active={active}
+        />
+        <ParallaxAgent
+          id={icons[3]}
+          size={24}
+          positionClass="right-[19%] top-36"
+          factor={8}
+          baseRotate={-2}
           px={px}
           py={py}
           active={active}

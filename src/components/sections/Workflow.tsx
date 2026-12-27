@@ -7,7 +7,7 @@ import type { AgentIconId } from '@/lib/agentIcons';
 
 type Step = { number: string; title: string; description: string; detail: string };
 
-const STEP_ICONS: readonly AgentIconId[] = ['planner', 'guardian', 'reviewer'];
+const STEP_ICONS: readonly AgentIconId[] = ['architect', 'guardian', 'reviewer'];
 
 /**
  * Workflow em linha do tempo: plano → permissão → diff.
@@ -28,7 +28,7 @@ export async function Workflow() {
       className="scroll-mt-24 bg-surface py-20 md:py-28"
     >
       <div className="container-page relative">
-        <ScrollAgent id="writer" size={48} className="top-14 right-0 hidden xl:block" />
+        <ScrollAgent id="archivist" size={48} className="top-14 right-0 hidden xl:block" />
 
         <SectionHeading
           eyebrow={t('eyebrow')}
@@ -49,7 +49,7 @@ export async function Workflow() {
               ) : null}
 
               <article
-                data-agent-collider
+                data-agent-collider={index === 1 ? undefined : true}
                 className="ui-card group flex w-full flex-col gap-4 p-6"
               >
                 <div className="flex items-center gap-3">

@@ -33,7 +33,7 @@ export async function Cost() {
 
             <div aria-hidden="true" className="relative mt-6 hidden h-14 w-28 lg:block">
               <ScrollAgent id="analyst" size={48} className="top-0 left-0" />
-              <ScrollAgent id="ops" size={36} parallax={36} className="top-3 left-16" />
+              <ScrollAgent id="cloud" size={36} parallax={36} className="top-3 left-16" />
             </div>
           </div>
 

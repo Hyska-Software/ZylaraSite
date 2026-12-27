@@ -34,7 +34,7 @@ export type DropBounds = { width: number; height: number };
 
 const MAX_STEP = 1 / 120;
 const MAX_SPEED = 1500;
-const REST_SPEED = 18;
+const REST_SPEED = 42;
 const BOUNCE_CUTOFF = 48;
 const SLEEP_DELAY = 0.55;
 const GRAVITY = 1450;

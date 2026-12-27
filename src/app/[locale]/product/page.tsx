@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { AgentBadge } from '@/components/agents/AgentIcon';
-import { AgentPlayground } from '@/components/agents/AgentPlayground';
 import { CheckIcon } from '@/components/pages/PageIcons';
 import { PageCta } from '@/components/pages/PageCta';
 import { PageHero } from '@/components/pages/PageHero';
@@ -163,8 +162,6 @@ export default async function ProductPage({ params }: Props) {
                   })}
                 </ul>
               ) : null}
-
-              {key === 'team' ? <AgentPlayground variant="full" className="mt-10" /> : null}
             </PageSection>
           );
         })}

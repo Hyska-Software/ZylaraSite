@@ -30,7 +30,7 @@ export async function Faq() {
           <div className="flex flex-col items-start gap-6">
             <SectionHeading eyebrow={t('eyebrow')} title={t('title')} id="faq-title" />
 
-            <div className="ui-info-card group w-full max-w-sm p-4">
+            <div data-agent-collider className="ui-info-card group w-full max-w-sm p-4">
               <div className="flex items-center gap-3">
                 <AgentBadge id="support" size={24} />
                 <p className="text-sm font-medium text-foreground">{t('issueTitle')}</p>
@@ -48,10 +48,11 @@ export async function Faq() {
 
             <div aria-hidden="true" className="relative hidden h-14 w-24 lg:block">
               <ScrollAgent id="translator" size={48} className="top-0 left-0" />
+              <ScrollAgent id="concierge" size={36} parallax={36} className="top-1 left-14" />
             </div>
           </div>
 
-          <ul className="flex flex-col">
+          <ul data-agent-collider className="flex flex-col">
             {items.map((item, index) => (
               <li
                 key={item.question}
