@@ -340,6 +340,16 @@ export function ZylaraProfilePanel() {
 
   return (
     <div className="flex flex-col gap-4">
+      <div>
+        <p className="text-xs font-medium text-foreground-muted">{t('profile.eyebrow')}</p>
+        <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
+          {t('profile.title')}
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground-muted">
+          {t('profile.subtitle')}
+        </p>
+      </div>
+
       {/* Header / avatar (no image upload yet) */}
       <section className="ui-card p-5 sm:p-6">
         <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
@@ -350,10 +360,9 @@ export function ZylaraProfilePanel() {
             {initial || '·'}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-medium text-foreground-muted">{t('profile.eyebrow')}</p>
-            <h2 className="mt-1 truncate text-xl font-semibold tracking-tight text-foreground">
+            <h3 className="truncate text-lg font-semibold tracking-tight text-foreground">
               {account.name.trim() || t('profile.noName')}
-            </h2>
+            </h3>
             <p className="mt-1 truncate text-sm text-foreground-muted">{account.email}</p>
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               <span
