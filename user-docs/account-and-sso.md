@@ -31,8 +31,10 @@ identity.
 | Microsoft | `AUTH_MICROSOFT_ENTRA_ID`, `AUTH_MICROSOFT_ENTRA_SECRET` and the tenant id. |
 | Your IdP | `AUTH_SSO_ISSUER`, `AUTH_SSO_CLIENT_ID` and `AUTH_SSO_CLIENT_SECRET`. |
 
-A provider only becomes a button when both halves are configured. When none is, the sign-in page
-explains what is missing instead of showing a button that cannot work.
+A provider only becomes a button when both halves are configured. When no provider is configured,
+the sign-in page offers the ZylaraAI account sign-in (Google or e-mail and password); if the
+ZylaraAI console is not available either, it explains what is missing instead of showing a button
+that cannot work.
 
 ## What the account page shows
 

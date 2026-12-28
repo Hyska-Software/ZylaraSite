@@ -28,8 +28,10 @@ outro endereço, a página de conta não mostra licença: é a mesma pessoa, mas
 | Microsoft | `AUTH_MICROSOFT_ENTRA_ID`, `AUTH_MICROSOFT_ENTRA_SECRET` e o id do tenant. |
 | Seu IdP | `AUTH_SSO_ISSUER`, `AUTH_SSO_CLIENT_ID` e `AUTH_SSO_CLIENT_SECRET`. |
 
-Um provedor só vira botão quando as duas metades estão configuradas. Quando nenhuma está, a página
-de entrada explica o que falta em vez de mostrar um botão que não funcionaria.
+Um provedor só vira botão quando as duas metades estão configuradas. Quando nenhum provedor está
+configurado, a página de entrada oferece a conta ZylaraAI (Google ou e-mail e senha); se nem o
+console ZylaraAI estiver disponível, ela explica o que falta em vez de mostrar um botão que não
+funcionaria.
 
 ## O que a página de conta mostra
 

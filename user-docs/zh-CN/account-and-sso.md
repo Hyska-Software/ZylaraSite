@@ -26,8 +26,8 @@ Zylara 网站有两个私有区域：站点账号和 ZylaraAI 控制台。文档
 | Microsoft | `AUTH_MICROSOFT_ENTRA_ID`、`AUTH_MICROSOFT_ENTRA_SECRET` 和租户 ID。 |
 | 你的 IdP | `AUTH_SSO_ISSUER`、`AUTH_SSO_CLIENT_ID` 与 `AUTH_SSO_CLIENT_SECRET`。 |
 
-只有两半配置齐全的提供方才会变成按钮。一个都没有时，登录页会说明缺少什么，而不是显示一个无法
-使用的按钮。
+只有两半配置齐全的提供方才会变成按钮。没有任何提供方时，登录页会提供 ZylaraAI 账号登录（Google
+或邮箱和密码）；如果 ZylaraAI 控制台也不可用，才会说明缺少什么，而不是显示无法使用的按钮。
 
 ## 账号页显示什么
 

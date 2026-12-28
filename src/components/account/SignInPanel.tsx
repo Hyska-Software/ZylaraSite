@@ -8,22 +8,34 @@ import type { ProviderSummary } from '@/auth.config';
 import type { Locale } from '@/i18n/routing';
 import { signInWithProvider } from '@/lib/authActions';
 import { localizedPath } from '@/lib/locale';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClassName } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 
 /**
- * Botões de SSO.
+ * Botões de entrada.
  *
- * O `next` vem da query string e é validado de novo no servidor; aqui ele só
+ * Com provedor de SSO (`AUTH_*`) configurado, são os botões do Auth.js: o
+ * `next` vem da query string e é validado de novo no servidor; aqui ele só
  * evita perder o destino entre o clique e o retorno do IdP. O destino padrão é
  * `/account` no idioma da página — sem isso, quem lê em português voltaria para
  * a versão em inglês.
  *
+ * Sem provedor de SSO, os botões são os da conta ZylaraAI (links absolutos para
+ * `/login` e `/signup` do zylara-api montados no servidor com `return_to`). Se
+ * nem o console estiver disponível, mostra a nota de configuração.
+ *
  * O erro devolvido pelo Auth.js (`?error=AccessDenied`) é traduzido para uma
  * frase; o código cru vai para `data-code`, útil no suporte.
  */
-export function SignInPanel({ providers }: { providers: ProviderSummary[] }) {
+export function SignInPanel({
+  providers,
+  zylara,
+}: {
+  providers: ProviderSummary[];
+  zylara: { login: string; signup: string } | null;
+}) {
   const t = useTranslations('Auth');
+  const tConsole = useTranslations('ZylaraConsole.common');
   const params = useSearchParams();
   const locale = useLocale() as Locale;
 
@@ -31,6 +43,24 @@ export function SignInPanel({ providers }: { providers: ProviderSummary[] }) {
   const error = params.get('error');
 
   if (providers.length === 0) {
+    if (zylara) {
+      return (
+        <div className="mt-8 flex flex-col gap-2">
+          <a
+            href={zylara.login}
+            className={buttonClassName({ variant: 'primary', size: 'lg', className: 'w-full' })}
+          >
+            {tConsole('signIn')}
+          </a>
+          <a
+            href={zylara.signup}
+            className={buttonClassName({ variant: 'secondary', size: 'lg', className: 'w-full' })}
+          >
+            {tConsole('signUp')}
+          </a>
+        </div>
+      );
+    }
     return (
       <div className="ui-info-card mt-8 p-5">
         <p className="text-sm font-medium text-foreground">{t('unconfiguredTitle')}</p>
