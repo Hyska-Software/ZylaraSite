@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { AccountLink } from '@/components/account/AccountLink';
 import { Logo } from '@/components/brand/Logo';
 import { LocaleSwitcher } from '@/components/layout/LocaleSwitcher';
 import { ButtonLink, ExternalButtonLink, IconButton } from '@/components/ui/Button';
@@ -33,9 +34,9 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Cabeçalho do site: marca à esquerda, navegação principal centralizada e ações
- * à direita (idioma, GitHub e Download). O tema é fixo em escuro; não há seletor
+ * à direita (idioma, GitHub, conta e Download). O tema é fixo em escuro; não há seletor
  * de tema. No mobile, a navegação abre em um painel sobreposto com os mesmos
- * links e os controles de idioma/GitHub.
+ * links e os controles de idioma/GitHub/conta.
  */
 export function SiteHeader() {
   const t = useTranslations('Nav');
@@ -154,6 +155,8 @@ export function SiteHeader() {
               </ExternalButtonLink>
             </span>
 
+            <AccountLink className="hidden sm:inline-flex" />
+
             <ButtonLink
               href="/download"
               variant="primary"
@@ -222,6 +225,8 @@ export function SiteHeader() {
                     <span>{t('github')}</span>
                   </ExternalButtonLink>
                 </div>
+
+                <AccountLink variant="full" className="mt-2" />
               </nav>
             </motion.div>
           ) : null}

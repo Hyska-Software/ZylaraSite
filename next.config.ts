@@ -9,10 +9,18 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
  * A CSP baseline (sem nonce) cobre as páginas estáticas, que usam scripts
  * inline do bootstrap/JSON-LD. As rotas sensíveis (console, conta e login)
  * recebem CSP estrita com nonce por requisição no `middleware.ts`.
+ *
+ * `upgrade-insecure-requests` só entra em produção: em desenvolvimento o
+ * servidor fala HTTP puro (inclusive quando aberto por IP na rede local) e a
+ * diretiva reescreve os assets para `https://`, derrubando CSS, JS e imagens.
+ * Já `'unsafe-eval'` só entra em desenvolvimento, onde o Next compila os
+ * módulos com `eval`; sem ele a página não hidrata.
  */
+const isProduction = process.env.NODE_ENV === 'production';
+
 const baselineCsp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${isProduction ? '' : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
@@ -21,7 +29,7 @@ const baselineCsp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  'upgrade-insecure-requests',
+  ...(isProduction ? ['upgrade-insecure-requests'] : []),
 ].join('; ');
 
 const securityHeaders = [
