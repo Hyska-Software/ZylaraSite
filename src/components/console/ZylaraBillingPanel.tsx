@@ -25,6 +25,7 @@ const LEDGER_KINDS = new Set([
   'refund',
   'dispute',
   'dispute_won',
+  'admin_adjustment',
 ]);
 
 function ledgerKindKey(kind: string): string {

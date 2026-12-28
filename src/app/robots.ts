@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
   const privatePaths = locales.flatMap((locale) => [
     localizedPath(locale, '/account'),
     localizedPath(locale, '/signin'),
+    localizedPath(locale, '/admin'),
   ]);
 
   return {

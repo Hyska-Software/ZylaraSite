@@ -13,6 +13,7 @@ const SENSITIVE_PATHS = [
   '/analytics',
   '/account',
   '/signin',
+  '/admin',
 ];
 
 export function isSensitivePage(pathname: string): boolean {
