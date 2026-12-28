@@ -38,20 +38,38 @@ function sse(event: AnswerEvent): Uint8Array {
 }
 
 function clientKey(request: Request): string {
+  // Proxies append the real client to the right of X-Forwarded-For; taking the
+  // first entry would let clients spoof the rate-limit key.
   const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0]?.trim() || 'anon';
-  return request.headers.get('x-real-ip') ?? 'anon';
+  if (forwarded) {
+    const hops = forwarded
+      .split(',')
+      .map((hop) => hop.trim())
+      .filter(Boolean);
+    const last = hops[hops.length - 1];
+    if (last) return last;
+  }
+  return request.headers.get('x-real-ip')?.trim() || 'anon';
 }
 
 /** Rejeita chamadas disparadas por outro site (o endpoint é público e pago). */
 function sameOrigin(request: Request): boolean {
-  if (request.headers.get('sec-fetch-site') === 'cross-site') return false;
+  const secFetchSite = request.headers.get('sec-fetch-site')?.trim();
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+    return false;
+  }
 
   const origin = request.headers.get('origin');
-  if (!origin) return true;
+  if (!origin) {
+    return secFetchSite === 'same-origin' || secFetchSite === 'none';
+  }
 
   try {
-    return new URL(origin).host === request.headers.get('host');
+    const parsed = new URL(origin);
+    return (
+      (parsed.protocol === 'https:' || parsed.protocol === 'http:') &&
+      parsed.host === request.headers.get('host')
+    );
   } catch {
     return false;
   }
@@ -99,6 +117,11 @@ export async function POST(request: Request) {
   const config = answerConfig();
   if (!config) {
     return NextResponse.json({ type: 'error', code: 'unconfigured' }, { status: 503 });
+  }
+
+  const contentLength = Number(request.headers.get('content-length') ?? '');
+  if (Number.isFinite(contentLength) && contentLength > 8 * 1024) {
+    return NextResponse.json({ type: 'error', code: 'bad_request' }, { status: 413 });
   }
 
   let payload: unknown;

@@ -54,6 +54,9 @@ export async function SiteFooter() {
               { label: t('issues'), href: site.issuesUrl, external: true },
               { label: t('releases'), href: site.releasesUrl, external: true },
               { label: t('docs'), href: `${home}/docs` },
+              { label: t('zylaraAiBilling'), href: `${home}/billing` },
+              { label: t('zylaraAiApiKeys'), href: `${home}/api-keys` },
+              { label: t('zylaraAiUsage'), href: `${home}/usage` },
             ]}
           />
 

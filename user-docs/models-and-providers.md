@@ -4,11 +4,13 @@ description: Connect OpenCode, OpenAI, Anthropic, Gemini and 21 other providers,
 ---
 
 Zylara does not include model access. You connect a provider, and requests go from your
-machine straight to that provider's API with your credential.
+machine straight to that provider's API with your credential. The optional native
+**ZylaraAI** provider is the exception: requests go through the `zylara-api` gateway and are
+paid with credits bought in US dollars.
 
 ## Supported providers
 
-The bundled catalog has **26 providers and 464 models**. Five are featured in
+The bundled catalog has **26 providers and 464 models**. Six are featured in
 **Settings → Providers**:
 
 | Provider | Authentication | Notes |
@@ -18,11 +20,25 @@ The bundled catalog has **26 providers and 464 models**. Five are featured in
 | **OpenAI** | API key `sk-…` **or** **Continue with ChatGPT** | The ChatGPT sign-in uses your plan for eligible models |
 | **Anthropic** | API key `sk-ant-…` | Official API, pay-as-you-go; no subscription sign-in |
 | **Gemini** | API key `AIza…` | Also accepts `GOOGLE_API_KEY` |
+| **ZylaraAI** | Account sign-in + `zyl_sk_…` inference key | Native gateway; models and prices come from `GET /v1/models`, credits in US dollars via Stripe |
 
 **See more providers** lists 21 further key-based services: DeepSeek, xAI (Grok), Mistral,
 Moonshot (Kimi), Z.AI (GLM), MiniMax, Inception (Mercury), StepFun, OpenRouter, Vercel AI
 Gateway, Groq, Together AI, Fireworks AI, Cerebras, NVIDIA NIM, DeepInfra, SiliconFlow,
 SambaNova, Scaleway, Novita AI and Venice AI.
+
+### ZylaraAI provider
+
+ZylaraAI is the native provider: you create an account in the ZylaraAI console, buy credits
+and create an inference API key (`zyl_sk_…`). The model list, capabilities and prices are
+loaded from the API instead of being embedded in the catalog.
+
+1. In **Settings → ZylaraAI**, press **Sign in to ZylaraAI** and authorize the desktop app in your browser.
+2. Press **Create API key** (the secret is saved only in `secrets.json`) or paste a key created at `zylara.dev/api-keys`.
+3. Buy credits with **Buy** (Stripe Checkout) or manage billing and usage at `zylara.dev/billing` and `zylara.dev/usage`.
+
+The first account sign-in and the site console use your ZylaraAI account (Google or e-mail
+and password). The site SSO account described in [Account and single sign-on](/docs/account-and-sso) is separate.
 
 ## Connecting a provider
 

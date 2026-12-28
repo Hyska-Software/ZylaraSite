@@ -4,11 +4,12 @@ description: Conecte OpenCode, OpenAI, Anthropic, Gemini e outros 21 provedores,
 ---
 
 O Zylara não inclui acesso a modelos. Você conecta um provedor, e as requisições vão da sua máquina
-direto para a API desse provedor com a sua credencial.
+direto para a API desse provedor com a sua credencial. O provedor nativo opcional **ZylaraAI** é a
+exceção: as requisições passam pelo gateway `zylara-api` e são pagas com créditos comprados em dólar.
 
 ## Provedores suportados
 
-O catálogo incluído tem **26 provedores e 464 modelos**. Cinco aparecem em destaque em
+O catálogo incluído tem **26 provedores e 464 modelos**. Seis aparecem em destaque em
 **Configurações → Provedores**:
 
 | Provedor | Autenticação | Observações |
@@ -18,11 +19,25 @@ O catálogo incluído tem **26 provedores e 464 modelos**. Cinco aparecem em des
 | **OpenAI** | Chave de API `sk-…` **ou** **Continuar com ChatGPT** | O login do ChatGPT usa seu plano nos modelos elegíveis |
 | **Anthropic** | Chave de API `sk-ant-…` | API oficial, pagamento por uso; sem login por assinatura |
 | **Gemini** | Chave de API `AIza…` | Também aceita `GOOGLE_API_KEY` |
+| **ZylaraAI** | Login na conta + chave de inferência `zyl_sk_…` | Gateway nativo; modelos e preços vêm de `GET /v1/models`, créditos em dólar via Stripe |
 
 **Ver mais provedores** lista outros 21 serviços baseados em chave: DeepSeek, xAI (Grok), Mistral,
 Moonshot (Kimi), Z.AI (GLM), MiniMax, Inception (Mercury), StepFun, OpenRouter, Vercel AI Gateway,
 Groq, Together AI, Fireworks AI, Cerebras, NVIDIA NIM, DeepInfra, SiliconFlow, SambaNova, Scaleway,
 Novita AI e Venice AI.
+
+### Provedor ZylaraAI
+
+O ZylaraAI é o provedor nativo: você cria uma conta no console ZylaraAI, compra créditos e gera uma
+API key de inferência (`zyl_sk_…`). A lista de modelos, as capacidades e os preços são carregados da
+API em vez de ficarem embutidos no catálogo.
+
+1. Em **Configurações → ZylaraAI**, pressione **Entrar no ZylaraAI** e autorize o app desktop no navegador.
+2. Pressione **Criar API key** (o segredo fica salvo só em `secrets.json`) ou cole uma chave criada em `zylara.dev/api-keys`.
+3. Compre créditos com **Comprar** (Stripe Checkout) ou gerencie cobrança e uso em `zylara.dev/billing` e `zylara.dev/usage`.
+
+O primeiro login da conta e o console do site usam a sua conta ZylaraAI (Google ou e-mail e senha).
+A conta SSO do site descrita em [Conta e login único](/docs/account-and-sso) é separada.
 
 ## Conectar um provedor
 

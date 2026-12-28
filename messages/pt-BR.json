@@ -39,7 +39,10 @@
     "errorAccountNotLinked": "Este e-mail já entrou com outro provedor. Entre com o primeiro que você usou.",
     "errorOAuth": "O provedor não concluiu a entrada. Tente de novo em instantes.",
     "errorConfiguration": "A entrada está mal configurada no servidor. Se você é o administrador, confira as credenciais do provedor.",
-    "errorUnknown": "Algo deu errado na entrada. Tente de novo."
+    "errorUnknown": "Algo deu errado na entrada. Tente de novo.",
+    "zylaraAiTitle": "Conta ZylaraAI",
+    "zylaraAiBody": "Créditos, API keys e uso do provedor nativo ficam em um console separado, com login próprio do ZylaraAI.",
+    "zylaraAiCta": "Abrir console ZylaraAI"
   },
   "Account": {
     "eyebrow": "Conta",
@@ -74,7 +77,10 @@
     "unavailableTitle": "Não conseguimos carregar os dados da conta",
     "unavailableBody": "O serviço de conta não respondeu. A sua sessão está intacta — tente de novo em instantes.",
     "retry": "Tentar de novo",
-    "support": "Falar com o suporte"
+    "support": "Falar com o suporte",
+    "zylaraAiTitle": "ZylaraAI",
+    "zylaraAiBody": "Créditos, API keys e histórico de uso do provedor nativo ficam no console ZylaraAI, com a sua conta ZylaraAI.",
+    "zylaraAiCta": "Abrir console ZylaraAI"
   },
   "Search": {
     "label": "Buscar",
@@ -295,7 +301,7 @@
       },
       {
         "title": "Não inclui acesso a modelos",
-        "description": "Você conecta um provedor e paga o uso direto a ele. O app não revende tokens nem inclui modelo próprio."
+        "description": "Você conecta um provedor e paga o uso direto a ele, ou usa o provedor nativo ZylaraAI com créditos em dólar. O app não inclui modelo próprio."
       },
       {
         "title": "Não tem app móvel nem web",
@@ -329,7 +335,7 @@
       },
       {
         "question": "Preciso de uma nova assinatura?",
-        "answer": "Não. O app é gratuito e MIT. Você conecta o plano ou a chave que já usa — OpenCode Go, OpenCode Zen, plano ChatGPT, API key da OpenAI, Anthropic, Gemini ou outro provedor compatível — e paga o uso direto a ele, sem markup."
+        "answer": "Não. O app é gratuito e MIT. Você conecta o plano ou a chave que já usa — OpenCode Go, OpenCode Zen, plano ChatGPT, API key da OpenAI, Anthropic, Gemini ou outro provedor compatível — e paga o uso direto a ele, sem markup; o provedor nativo ZylaraAI é opcional e usa créditos comprados em dólar."
       },
       {
         "question": "Quais modelos posso usar?",
@@ -386,7 +392,10 @@
     "positioning": "Por que Zylara",
     "license": "Código aberto · MIT",
     "pricing": "Preços",
-    "changelog": "Changelog"
+    "changelog": "Changelog",
+    "zylaraAiBilling": "Créditos ZylaraAI",
+    "zylaraAiApiKeys": "API keys ZylaraAI",
+    "zylaraAiUsage": "Uso ZylaraAI"
   },
   "Legal": {
     "eyebrow": "Legal",
@@ -407,7 +416,7 @@
     "title": "Termos de Serviço",
     "subtitle": "As regras para baixar e usar o Zylara. Seus arquivos, memórias e agentes ficam na sua máquina, o código é aberto sob a licença MIT e nada que o agente produz dispensa a sua revisão.",
     "summary": [
-      "O Zylara é gratuito para baixar e abre sem conta. O uso de modelos é cobrado pelo provedor que você conectar.",
+      "O Zylara é gratuito para baixar e abre sem conta. O uso de modelos externos é cobrado pelo provedor que você conectar; o provedor ZylaraAI opcional usa créditos comprados em dólar.",
       "O app roda no seu computador. Não hospedamos suas conversas, memórias, artefatos ou arquivos.",
       "A saída do modelo pode estar errada. Leia o plano, aprove o que importa e revise o resultado antes de aceitar."
     ],
@@ -433,8 +442,8 @@
       {
         "title": "Conta e provedores de modelo",
         "body": [
-          "O app abre sem conta. Entrar só é necessário para alcançar um modelo: OpenCode Go, OpenCode Zen, OpenAI via plano ChatGPT ou API key, Anthropic, Gemini e os demais provedores que você configurar.",
-          "Uso e cobrança são do provedor que você escolher. Ao conectar uma conta com as suas credenciais, esse provedor trata seus prompts sob os termos e a política de privacidade dele; nós atuamos apenas como cliente na sua máquina."
+          "O app abre sem conta. Entrar só é necessário para alcançar um modelo — OpenCode Go, OpenCode Zen, OpenAI via plano ChatGPT ou API key, Anthropic, Gemini e os demais provedores que você configurar — ou, opcionalmente, para gerenciar uma conta ZylaraAI com créditos, API keys e histórico de uso.",
+          "Uso e cobrança são do provedor que você escolher. Ao conectar uma conta com as suas credenciais, esse provedor trata seus prompts sob os termos e a política de privacidade dele; nós atuamos apenas como cliente na sua máquina. No provedor nativo ZylaraAI, o serviço zylara-api encaminha a requisição ao upstream do modelo e cobra o uso pelo preço de tabela da API contra créditos comprados via Stripe."
         ]
       },
       {
@@ -487,7 +496,7 @@
             "title": "Licença e preço",
             "body": [
               "O código-fonte é licenciado sob a licença MIT, que concede os direitos descritos no seu texto e é a única licença que outorgamos sobre o código.",
-              "O app é gratuito no momento. Se um plano pago for criado, preço e condições de cobrança serão mostrados antes de qualquer compra, e nada aqui obriga a contratá-lo."
+              "O app é gratuito e não tem assinatura. Créditos ZylaraAI opcionais são pré-pagos em dólar (1:1, via Stripe) e consumidos pelo preço de tabela da API do modelo; preço e condições são mostrados antes de qualquer compra."
             ]
           },
           {
@@ -522,14 +531,14 @@
             "title": "Direitos do consumidor",
             "body": [
               "Se você é consumidor, mantém os direitos legais do país onde vive. Nenhuma cláusula aqui os reduz, e nada neste documento pode ser lido como renúncia a um direito irrenunciável.",
-              "O app é oferecido como download gratuito. Caso surja uma oferta paga, as informações pré-contratuais exigidas pelo direito do consumidor da UE serão apresentadas antes da compra."
+              "O app é oferecido como download gratuito. Os créditos ZylaraAI opcionais são uma oferta paga separada; as informações pré-contratuais exigidas pelo direito do consumidor da UE são apresentadas antes da compra."
             ]
           },
           {
             "title": "Direito de arrependimento",
             "body": [
               "Em contrato à distância pago, você tem 14 dias para desistir sem justificar, contados da conclusão do contrato ou da entrega do conteúdo digital.",
-              "Para conteúdo digital fornecido de imediato, esse direito cessa quando o download começa, desde que você tenha dado consentimento expresso e reconhecido a perda do direito. Hoje o app é gratuito, então ainda não há arrependimento aplicável."
+              "Para conteúdo digital fornecido de imediato, esse direito cessa quando o download começa, desde que você tenha dado consentimento expresso e reconhecido a perda do direito. O app em si é gratuito; as regras de arrependimento valem para compras de créditos ZylaraAI opcionais, conforme mostrado antes do checkout."
             ]
           },
           {
@@ -563,7 +572,7 @@
           {
             "title": "Relação de consumo",
             "body": [
-              "O Zylara é distribuído gratuitamente e pode ser usado sem conta. A relação com quem baixa e usa o app é regida pelo Código de Defesa do Consumidor (Lei 8.078/1990), pelo Marco Civil da Internet (Lei 12.965/2014) e pela LGPD (Lei 13.709/2018).",
+              "O Zylara é distribuído gratuitamente e o app pode ser usado sem conta; os créditos ZylaraAI opcionais são pré-pagos e separados do app. A relação com quem baixa e usa o app é regida pelo Código de Defesa do Consumidor (Lei 8.078/1990), pelo Marco Civil da Internet (Lei 12.965/2014) e pela LGPD (Lei 13.709/2018).",
               "O código-fonte é licenciado sob a licença MIT, que prevalece sobre estes termos quanto ao uso do código."
             ]
           },
@@ -571,7 +580,7 @@
             "title": "Direito de arrependimento",
             "body": [
               "Nas contratações fora do estabelecimento comercial, o consumidor tem 7 dias para desistir, contados do recebimento do produto ou do início do uso, nos termos do art. 49 do CDC.",
-              "Como o download é gratuito, não há valor a devolver hoje. Se um plano pago for criado, o prazo e a forma de reembolso serão informados antes da compra."
+              "Como o download do app é gratuito, não há valor a devolver por ele. Créditos ZylaraAI opcionais seguem o prazo e a forma de reembolso informados antes da compra e a legislação consumerista aplicável."
             ]
           },
           {
@@ -612,16 +621,16 @@
     "subtitle": "O que o Zylara guarda no seu computador, o que de fato chega até a gente e o que você pode pedir para fazer com isso — jurisdição por jurisdição.",
     "summary": [
       "Conversas, memórias de agentes, artefatos, arquivos e chaves de API ficam na pasta de dados na sua máquina.",
-      "Sem analytics, publicidade ou rastreadores de terceiros neste site. O único cookie guarda o seu idioma.",
-      "Prompts, contexto anexado e pedidos de ferramentas vão apenas para o provedor de modelo que você configurou, sob a política dele.",
-      "Entrar usa o provedor de identidade da sua organização (OpenID Connect); nenhuma senha é guardada e o único dado de perfil é o cookie de sessão no seu navegador."
+      "Sem analytics, publicidade ou rastreadores de terceiros neste site. Cookies guardam o seu idioma e, se você usar o console ZylaraAI, a sessão de login no domínio do zylara-api.",
+      "Prompts, contexto anexado e pedidos de ferramentas vão para o provedor de modelo que você configurou, sob a política dele. Se você escolher o provedor nativo ZylaraAI, o zylara-api os encaminha ao provedor upstream e registra metadados de uso para cobrança.",
+      "Entrar no site usa o provedor de identidade da sua organização (OpenID Connect) com um cookie de sessão criptografado; a conta ZylaraAI opcional guarda e-mail, nome e registros de uso/compra no zylara-api para fornecer créditos, API keys e cobrança."
     ],
     "sections": [
       {
         "title": "Quem é responsável",
         "body": [
           "A Hyska Software é a controladora dos dados pessoais descritos aqui. Todo pedido vai para legal@hyska.com.br.",
-          "Esta política cobre este site e o aplicativo desktop Zylara. Serviços que você conecta a partir do app seguem as políticas próprias deles."
+          "Esta política cobre este site, o aplicativo desktop Zylara e o serviço opcional de conta, créditos e gateway de API ZylaraAI. Serviços que você conecta a partir do app seguem as políticas próprias deles."
         ]
       },
       {
@@ -634,36 +643,36 @@
       {
         "title": "O que chega até nós",
         "body": [
-          "Recebemos apenas o que você decide enviar: um e-mail para legal@hyska.com.br, ou uma issue ou pull request pública no repositório, que carrega seu nome de usuário do GitHub.",
+          "Recebemos apenas o que você decide enviar: um e-mail para legal@hyska.com.br, uma issue ou pull request pública no repositório, que carrega seu nome de usuário do GitHub e — se você criar uma conta ZylaraAI — os dados necessários para fornecer créditos, API keys e inferência (e-mail e nome cifrados em repouso, metadados de uso, histórico de créditos e registros de compra).",
           "Os servidores que entregam este site mantêm registros técnicos de acesso — endereço IP, user agent, página pedida e horário — usados para manter o site no ar e detectar abuso. Eles não são cruzados com nenhuma outra informação sobre você."
         ]
       },
       {
         "title": "Provedores de modelo",
         "body": [
-          "Gerar uma resposta significa enviar o prompt, o contexto que você anexou e a saída resultante ao provedor que você escolheu: OpenCode, OpenAI, Anthropic, Gemini ou qualquer outro provedor configurado, inclusive um endpoint local compatível com OpenAI.",
-          "Nessa troca, o provedor trata o conteúdo sob a política de privacidade dele e, quando você usa a sua própria conta, como controlador independente. Suas chaves e tokens ficam armazenados localmente e não são enviados para nós.",
+          "Gerar uma resposta significa enviar o prompt, o contexto que você anexou e a saída resultante ao provedor que você escolheu: OpenCode, OpenAI, Anthropic, Gemini, o gateway nativo ZylaraAI ou qualquer outro provedor configurado, inclusive um endpoint local compatível com OpenAI.",
+          "Nessa troca, o provedor trata o conteúdo sob a política de privacidade dele e, quando você usa a sua própria conta, como controlador independente. No ZylaraAI, o zylara-api encaminha prompts ao provedor upstream, mantém metadados de cobrança e não registra o conteúdo de prompts ou respostas nos logs operacionais. Suas chaves e tokens de provedores externos ficam armazenados localmente e não são enviados para nós.",
           "Conteúdo enviado a um provedor pode ser armazenado ou revisado por ele conforme a política e as configurações da sua conta. Leia antes de colar credenciais, dados pessoais ou código de terceiros."
         ]
       },
       {
         "title": "Cookies e armazenamento local",
         "body": [
-          "Este site define um único cookie, NEXT_LOCALE, que guarda o idioma escolhido para a próxima visita abrir nele. Ele dura até um ano e pode ser removido ao limpar os dados do site no navegador.",
+          "Este site define NEXT_LOCALE para guardar o idioma escolhido (até um ano). Se você usar o console ZylaraAI, o zylara-api define um cookie de sessão HttpOnly e SameSite=Lax no domínio da API, válido por até 30 dias e renovado enquanto você usa. Ambos podem ser removidos ao limpar os dados do site no navegador.",
           "Não há analytics, pixel de publicidade nem rastreador de terceiros. Se isso mudar, esta política é atualizada antes e o consentimento é pedido onde a lei exigir."
         ]
       },
       {
         "title": "Segurança",
         "body": [
-          "Suas conversas nunca passam por um serviço de armazenamento nosso, o que elimina a causa mais comum de vazamento. O que resta é o seu dispositivo e o provedor que você escolheu.",
+          "A menos que você use o provedor nativo ZylaraAI, suas conversas nunca passam por um serviço de armazenamento nosso. O ZylaraAI encaminha prompts ao provedor upstream sem registrar o conteúdo; os logs operacionais guardam apenas metadados sanitizados. O que resta é o seu dispositivo e o provedor que você escolheu.",
           "Nenhum sistema é perfeito. Se você encontrar uma vulnerabilidade, relate de forma privada pelo canal de segurança do repositório em vez de abrir uma issue pública."
         ]
       },
       {
         "title": "Conta, login único e busca do site",
         "body": [
-          "Entrar usa OpenID Connect: o provedor de identidade (Google, Microsoft, GitHub ou o IdP da sua organização) autentica você e devolve o e-mail verificado. Não guardamos nada disso — a sessão é um cookie cifrado no seu navegador, válido por até 30 dias, e some ao sair ou ao limpar os dados do site.",
+          "Entrar no site com login único usa OpenID Connect: o provedor de identidade (Google, Microsoft, GitHub ou o IdP da sua organização) autentica você e devolve o e-mail verificado; guardamos apenas um cookie de sessão cifrado no seu navegador, válido por até 30 dias. Se você usar o console ZylaraAI, ele tem uma conta separada gerenciada pelo zylara-api (Google ou e-mail e senha), que guarda e-mail, nome, metadados de uso, histórico de créditos, registros de compra e metadados de API keys para fornecer créditos, API keys e inferência.",
           "As páginas da busca são indexadas no build e a consulta roda no seu navegador; ela não é enviada para nós. Só ao pedir uma resposta com IA o site envia a pergunta e trechos da documentação pública ao provedor de modelo configurado para este site — nada identificável acompanha o pedido, e a pergunta não é vinculada à sua conta."
         ]
       },
@@ -690,8 +699,8 @@
           {
             "title": "O que coletamos",
             "body": [
-              "Identificadores: endereço IP e e-mail, quando você escreve para nós. Atividade na internet: páginas pedidas e horário do pedido, nos logs do servidor. Dados de conta: o nome de usuário do GitHub ligado a uma issue pública.",
-              "Não coletamos informações pessoais sensíveis, geolocalização precisa, dados biométricos nem informações comerciais como histórico de compras — hoje não há compra."
+              "Identificadores: endereço IP e e-mail, quando você escreve para nós; em uma conta ZylaraAI, e-mail, nome e identificador da conta. Atividade na internet: páginas pedidas e horário do pedido, nos logs do servidor, mais metadados de uso da API (modelo, tokens, custo, latência, status). Dados de conta: o nome de usuário do GitHub ligado a uma issue pública; no ZylaraAI, prefixo/últimos quatro caracteres de API keys e registros de compra.",
+              "Não coletamos informações pessoais sensíveis, geolocalização precisa nem dados biométricos. Informações comerciais se limitam às compras de créditos ZylaraAI processadas pelo Stripe e ao histórico de créditos resultante."
             ]
           },
           {
@@ -1009,7 +1018,7 @@
   "Cost": {
     "eyebrow": "Custo",
     "title": "O app é grátis. A IA é a que você já paga.",
-    "subtitle": "Sem markup de token, sem assinatura do Zylara e sem plano hospedado. Conecte o plano ou a chave do provedor que você escolher.",
+    "subtitle": "Sem markup de token, sem assinatura do Zylara e sem plano hospedado. Conecte o plano ou a chave do provedor que você escolher — ou use os créditos ZylaraAI opcionais pelo preço de tabela da API.",
     "rows": [
       {
         "title": "Aplicativo",
@@ -1018,7 +1027,7 @@
       },
       {
         "title": "Uso do modelo",
-        "description": "Cobrado pelo provedor que você conectar — assinatura, créditos ou chave de API.",
+        "description": "Cobrado pelo provedor que você conectar — assinatura, créditos ou chave de API. No ZylaraAI, créditos em dólar pelo preço de tabela da API.",
         "value": "Do seu provedor"
       },
       {
@@ -1027,7 +1036,7 @@
         "value": "Local"
       }
     ],
-    "note": "Hoje não existe plano pago nem computador na nuvem do Zylara. Se isso mudar, muda aqui e nos Termos.",
+    "note": "Não existe assinatura do Zylara nem computador na nuvem. Provedores externos cobram direto de você; os créditos do provedor nativo ZylaraAI são opcionais e vendidos em dólar via Stripe.",
     "ctaFaq": "Dúvidas sobre custo",
     "ctaReleases": "Todas as versões",
     "ctaDownload": "Baixar"
@@ -1564,7 +1573,7 @@
           },
           {
             "question": "O Zylara revende tokens ou cobra markup?",
-            "answer": "Não. O app é MIT e não intermedeia cobrança. O provedor cobra direto na sua conta, com o preço que ele publica."
+            "answer": "Não há markup por token. Em provedores externos, você paga direto na sua conta. O provedor nativo ZylaraAI vende créditos em dólar (1:1, via Stripe) e cobra o uso pelo preço de tabela da API."
           },
           {
             "question": "O que acontece se eu ficar sem créditos?",
@@ -1775,7 +1784,7 @@
         "title": "O modelo que você já paga",
         "subtitle": "OpenCode, OpenAI, Anthropic, Gemini, xAI e mais de 20 provedores por chave — ou um endpoint local compatível com OpenAI.",
         "body": [
-          "O catálogo embutido lista 26 provedores e 464 modelos com contexto, saída máxima, preço e suporte a visão e raciocínio. Você conecta o plano ou a chave que preferir e paga direto ao provedor, sem markup.",
+          "O catálogo embutido lista 26 provedores e 464 modelos com contexto, saída máxima, preço e suporte a visão e raciocínio. Você conecta o plano ou a chave que preferir e paga direto ao provedor, sem markup. O provedor nativo ZylaraAI é opcional e usa créditos em dólar pelo preço de tabela da API.",
           "Cada agente escolhe o próprio modelo e um fallback; nos layouts Code e Agentes dá para trocar de modelo entre turnos. O app também aceita Ollama, LM Studio, vLLM ou qualquer endpoint OpenAI-compatible."
         ],
         "points": [
@@ -1876,11 +1885,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "Preços — app grátis, modelo do seu provedor",
-    "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Não há assinatura do app nem markup de tokens: você paga o provedor de modelo que conectar e usa o plano ou a chave que já tem.",
+    "metaTitle": "Preços — app grátis, modelo do seu provedor ou créditos ZylaraAI",
+    "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Sem assinatura do app nem markup por token: use o plano ou a chave que já tem nos provedores externos ou compre créditos ZylaraAI opcionais em dólar pelo preço de tabela da API.",
     "eyebrow": "Preços",
     "title": "Grátis para baixar. O modelo é o que você já paga.",
-    "subtitle": "Sem assinatura do Zylara, sem markup por token e sem plano hospedado. Baixe o app, conecte o provedor que preferir e pague o uso direto a ele.",
+    "subtitle": "Sem assinatura do Zylara e sem plano hospedado. Baixe o app, conecte o provedor que preferir e pague o uso direto a ele — ou use o provedor nativo ZylaraAI com créditos em dólar.",
     "quickNavLabel": "Nesta página",
     "included": {
       "eyebrow": "Incluído",
@@ -1900,7 +1909,7 @@
     "paid": {
       "eyebrow": "Pago separadamente",
       "title": "O que você paga direto ao provedor",
-      "subtitle": "O Zylara não intermedeia cobrança nem vende tokens.",
+      "subtitle": "Provedores externos cobram direto de você. Opcionalmente, o ZylaraAI vende créditos em dólar (1:1, via Stripe) para o provedor nativo, sem markup por token.",
       "items": [
         {
           "title": "Uso do modelo",
@@ -1915,8 +1924,8 @@
           "description": "Python/Node para execução de código e Docker para computer use são gratuitos e instalados por você."
         },
         {
-          "title": "Plano pago do Zylara",
-          "description": "Não existe hoje. Se um plano for criado, preço e condições aparecem aqui e nos Termos antes de qualquer compra."
+          "title": "Créditos ZylaraAI (opcional)",
+          "description": "Provedor nativo com modelos de fronteira pagos em dólar pelo preço de tabela da API. Compre créditos em zylara.dev/billing; o app continua sem assinatura."
         }
       ]
     },
@@ -1924,11 +1933,11 @@
     "faq": [
       {
         "question": "O Zylara cobra assinatura?",
-        "answer": "Não. O aplicativo é gratuito e licenciado sob MIT. A única cobrança é a do provedor de modelo que você conectar, direto na sua conta."
+        "answer": "Não. O aplicativo é gratuito e licenciado sob MIT. Provedores externos cobram direto na sua conta; o provedor nativo ZylaraAI é opcional e usa créditos comprados em dólar, sem assinatura."
       },
       {
         "question": "O Zylara revende tokens ou cobra markup?",
-        "answer": "Não. O app não intermedeia cobrança e não fica entre você e o provedor. O preço é o que o provedor publica para a sua conta."
+        "answer": "Não há markup por token. Em provedores externos você paga direto a eles; no ZylaraAI, os créditos são vendidos 1:1 em dólar (US$ 1,00 = 1 crédito) e o uso é cobrado pelo preço de tabela da API do modelo."
       },
       {
         "question": "Dá para usar sem pagar nada por modelo?",
@@ -1939,7 +1948,174 @@
         "answer": "Não. O Zylara roda no seu computador e não vende horas de computador na nuvem. Rotinas e agentes param quando o app fecha."
       }
     ],
-    "note": "Os valores cobrados por modelos, assinaturas e créditos são definidos por cada provedor e podem mudar sem aviso. O Zylara não tem acesso a esses preços além do catálogo embutido."
+    "note": "Os valores cobrados por modelos, assinaturas e créditos são definidos por cada provedor e podem mudar sem aviso. No ZylaraAI, o preço de uso vem do catálogo sincronizado do models.dev; o app não tem acesso a preços fora do catálogo embutido."
+  },
+  "ZylaraConsole": {
+    "meta": {
+      "billingTitle": "ZylaraAI — créditos e cobrança",
+      "apiKeysTitle": "ZylaraAI — API keys",
+      "usageTitle": "ZylaraAI — uso"
+    },
+    "common": {
+      "eyebrow": "ZylaraAI",
+      "title": "Console ZylaraAI",
+      "tabsLabel": "Seções do console ZylaraAI",
+      "tabBilling": "Créditos e cobrança",
+      "tabApiKeys": "API keys",
+      "tabUsage": "Uso",
+      "sessionChecking": "Verificando sua sessão…",
+      "signOut": "Sair",
+      "signingOut": "Saindo…",
+      "signedInAs": "Conectado como {email}",
+      "unconfiguredTitle": "O console ZylaraAI não está conectado",
+      "unconfiguredBody": "Esta instalação não tem ZYLARA_API_URL configurada. Defina a URL pública do zylara-api para usar créditos, API keys e uso.",
+      "loginTitle": "Entre na sua conta ZylaraAI",
+      "loginBody": "Use Google ou e-mail e senha para gerenciar créditos, API keys e uso do provedor nativo. A sessão fica no domínio da API ZylaraAI.",
+      "signIn": "Entrar no ZylaraAI",
+      "signUp": "Criar conta ZylaraAI",
+      "loginNote": "Depois de entrar você volta para esta página.",
+      "errorTitle": "Não foi possível carregar o console",
+      "errorBody": "A API ZylaraAI não respondeu. Sua sessão não foi alterada — tente de novo.",
+      "retry": "Tentar de novo",
+      "refresh": "Atualizar",
+      "footerHint": "A conta e os dados do ZylaraAI ficam no serviço zylara-api; o site só usa a sessão do navegador."
+    },
+    "errors": {
+      "network": "Não foi possível falar com a API ZylaraAI. Verifique a conexão e tente de novo.",
+      "unauthorized": "Sua sessão expirou. Entre novamente para continuar.",
+      "forbidden": "A requisição foi recusada por segurança. Recarregue a página e tente de novo.",
+      "email_unverified": "Verifique seu e-mail antes de continuar.",
+      "billing_unavailable": "A cobrança ainda não está configurada no servidor do ZylaraAI.",
+      "no_billing_customer": "Esta conta ainda não tem um cliente de cobrança. Compre créditos uma vez para abrir o portal.",
+      "too_many_api_keys": "Você atingiu o limite de 20 API keys ativas. Revogue uma antes de criar outra.",
+      "invalid_name": "Dê um nome para a API key.",
+      "invalid_quota": "Informe um valor em dólar válido dentro do limite permitido.",
+      "invalid_pack": "Este pacote de créditos não está mais disponível. Recarregue a página.",
+      "api_key_not_found": "Esta API key já foi revogada ou não existe.",
+      "invalid_filter": "Os filtros informados não são válidos. Ajuste o período ou os campos e tente de novo.",
+      "rate_limited": "Muitas requisições seguidas. Aguarde alguns instantes e tente de novo.",
+      "server": "O servidor do ZylaraAI teve um erro temporário. Tente de novo em instantes.",
+      "unknown": "Algo deu errado. Tente de novo."
+    },
+    "billing": {
+      "eyebrow": "Créditos e cobrança",
+      "title": "Seu saldo e pagamentos",
+      "subtitle": "1 crédito = US$ 1,00. O uso é cobrado pelo preço de tabela da API do modelo; compras são processadas pelo Stripe Checkout.",
+      "balance": "Saldo atual",
+      "available": "Disponível",
+      "held": "Reservado",
+      "lowBalance": "Seu saldo está baixo. Compre créditos para evitar requisições interrompidas.",
+      "buyTitle": "Comprar créditos",
+      "buySubtitle": "Os créditos entram na conta assim que o Stripe confirmar o pagamento.",
+      "packCredits": "{amount} em créditos",
+      "buy": "Comprar",
+      "buying": "Abrindo…",
+      "portal": "Portal de cobrança",
+      "openingPortal": "Abrindo…",
+      "billingUnavailable": "A cobrança ainda não está configurada no servidor do ZylaraAI.",
+      "packsEmpty": "Nenhum pacote de créditos disponível no momento.",
+      "loadingPacks": "Carregando pacotes…",
+      "checkoutSuccess": "Pagamento recebido. Os créditos entram na conta assim que o Stripe confirmar — o saldo abaixo é atualizado automaticamente.",
+      "checkoutCancel": "Compra cancelada. Nenhum valor foi cobrado.",
+      "ledgerTitle": "Histórico de créditos",
+      "ledgerEmpty": "Nenhuma movimentação de créditos ainda.",
+      "ledgerLoadMore": "Carregar mais",
+      "ledgerBalanceAfter": "saldo {amount}",
+      "quotaTitle": "Cota mensal e alerta",
+      "quotaSubtitle": "O servidor aplica o limite antes de cada requisição. Deixe o limite vazio para não ter teto mensal.",
+      "quotaMonthly": "Limite mensal de gasto (US$)",
+      "quotaMonthlyPlaceholder": "Sem limite",
+      "quotaThreshold": "Alerta de saldo baixo (US$)",
+      "quotaThresholdPlaceholder": "Padrão (US$ 2,00)",
+      "quotaSpent": "Gasto no mês",
+      "quotaRemaining": "Restante",
+      "quotaUnlimited": "Sem limite",
+      "quotaResets": "O período renova em {date}.",
+      "quotaSave": "Salvar cota",
+      "quotaSaving": "Salvando…",
+      "quotaSaved": "Cota atualizada.",
+      "quotaInvalid": "Informe um valor em dólar válido, por exemplo 25 ou 25,50.",
+      "quotaTooHigh": "Este valor excede o máximo permitido pelo servidor.",
+      "kind": {
+        "purchase": "Compra de créditos",
+        "usage": "Uso de modelo",
+        "refund": "Reembolso",
+        "dispute": "Contestação de pagamento",
+        "dispute_won": "Contestação ganha",
+        "other": "Ajuste"
+      }
+    },
+    "apiKeys": {
+      "verifyEmailNotice": "Verifique seu e-mail para criar ou revogar API keys.",
+      "eyebrow": "API keys",
+      "title": "Chaves de inferência",
+      "subtitle": "A API key zyl_sk_… autentica o provedor ZylaraAI no app desktop e em chamadas próprias. Ela aparece completa só na criação e expira em 365 dias.",
+      "createTitle": "Criar API key",
+      "nameLabel": "Nome da chave",
+      "namePlaceholder": "Ex.: Notebook do trabalho",
+      "create": "Criar API key",
+      "creating": "Criando…",
+      "createdTitle": "Copie sua nova API key agora",
+      "createdBody": "Esta chave não será exibida de novo. Guarde-a em um lugar seguro.",
+      "copySecret": "Copiar chave",
+      "copied": "Chave copiada",
+      "dismissSecret": "Já copiei, fechar",
+      "listTitle": "Chaves ativas",
+      "listEmpty": "Nenhuma API key ativa ainda. Crie uma acima para conectar o app.",
+      "loading": "Carregando chaves…",
+      "createdAt": "Criada em {date}",
+      "lastUsed": "Último uso em {date}",
+      "neverUsed": "Ainda não usada",
+      "expiresAt": "Expira em {date}",
+      "scopeInference": "Inferência",
+      "revoke": "Revogar",
+      "revoking": "Revogando…",
+      "confirmRevoke": "Confirmar revogação",
+      "cancelRevoke": "Cancelar",
+      "revoked": "API key revogada.",
+      "enabledInApp": "No app, cole a chave em Configurações → ZylaraAI ou crie uma por lá; ela fica salva só no backend do app."
+    },
+    "usage": {
+      "eyebrow": "Uso",
+      "title": "Requisições e gasto",
+      "subtitle": "Acompanhe requests, tokens e custo em dólar com filtros por período, modelo, provedor upstream e status.",
+      "filtersLabel": "Filtros de uso",
+      "period": "Período",
+      "period7d": "Últimos 7 dias",
+      "period30d": "Últimos 30 dias",
+      "period90d": "Últimos 90 dias",
+      "periodAll": "Todo o período",
+      "model": "Modelo",
+      "modelPlaceholder": "ID do modelo (ex.: gpt-…)",
+      "allModels": "Todos os modelos",
+      "provider": "Provedor upstream",
+      "allProviders": "Todos os provedores",
+      "status": "Status",
+      "allStatuses": "Todos os status",
+      "statusCompleted": "Concluído",
+      "statusError": "Erro",
+      "statusCancelled": "Cancelado",
+      "spent": "Gasto",
+      "requests": "Requisições",
+      "tokens": "Tokens",
+      "failed": "Falhas",
+      "chartTitle": "Gasto diário",
+      "chartAria": "Gráfico de barras do gasto diário em dólar no período selecionado",
+      "chartEmpty": "Nenhum uso neste período.",
+      "tableTitle": "Requisições",
+      "tableDate": "Data",
+      "tableModel": "Modelo",
+      "tableProvider": "Provedor",
+      "tableStatus": "Status",
+      "tableTokens": "Tokens",
+      "tableCost": "Custo",
+      "tableLatency": "Latência",
+      "empty": "Nenhuma requisição corresponde a estes filtros.",
+      "loading": "Carregando uso…",
+      "loadMore": "Carregar mais",
+      "estimated": "estimado",
+      "summaryLabel": "Resumo de uso"
+    }
   },
   "ChangelogPage": {
     "metaTitle": "Changelog — versões publicadas do Zylara",

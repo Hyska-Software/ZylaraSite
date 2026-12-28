@@ -1,0 +1,162 @@
+/**
+ * Contrato JSON do console ZylaraAI (zylara-api). Espelha docs/API.md do
+ * serviço: dinheiro sempre em micro-USD inteiro, datas em ISO/RFC3339.
+ */
+
+export type ZylaraAccountProfile = {
+  id: string;
+  email: string;
+  name: string;
+  emailVerified: boolean;
+  createdAt: string;
+};
+
+export type ZylaraCredits = {
+  balanceMicros: number;
+  heldMicros: number;
+  availableMicros: number;
+  currency: string;
+  lowBalance: boolean;
+  lowBalanceThresholdMicros: number;
+};
+
+export type ZylaraQuota = {
+  monthlyLimitMicros: number | null;
+  monthlySpentMicros: number;
+  monthlyHeldMicros: number;
+  monthlyRemainingMicros: number | null;
+  periodStart: string;
+  periodEnd: string;
+};
+
+export type ZylaraOverview = {
+  account: ZylaraAccountProfile;
+  credits: ZylaraCredits;
+  quota: ZylaraQuota;
+  apiKeyConfigured: boolean;
+  billingConfigured: boolean;
+};
+
+export type ZylaraQuotaInput = {
+  monthlyLimitMicros: number | null;
+  lowBalanceThresholdMicros: number | null;
+};
+
+export type ZylaraLedgerItem = {
+  id: number;
+  kind: string;
+  amountMicros: number;
+  balanceAfterMicros: number;
+  referenceType?: string | null;
+  referenceId?: string | null;
+  metadata?: Record<string, unknown>;
+  createdAt: string;
+};
+
+export type ZylaraLedgerPage = {
+  items: ZylaraLedgerItem[];
+  nextCursor?: string | null;
+};
+
+export type ZylaraApiKey = {
+  id: string;
+  name: string;
+  keyPrefix: string;
+  lastFour: string;
+  scopes: string[];
+  createdAt: string;
+  lastUsedAt?: string | null;
+  expiresAt?: string | null;
+  revokedAt?: string | null;
+};
+
+export type ZylaraCreatedKey = {
+  key: ZylaraApiKey;
+  secret: string;
+};
+
+export type ZylaraCreditPack = {
+  id: string;
+  name: string;
+  description?: string;
+  amountCents: number;
+  creditsMicroUsd: number;
+};
+
+export type ZylaraPacksResponse = {
+  currency: string;
+  packs: ZylaraCreditPack[];
+};
+
+export type ZylaraCheckoutResponse = {
+  purchaseId: string;
+  sessionId: string;
+  url: string;
+  packId: string;
+  amountCents: number;
+  creditsMicroUsd: number;
+  currency: string;
+};
+
+export type ZylaraPortalResponse = {
+  url: string;
+};
+
+export type ZylaraUsageGroupBy = 'day' | 'model' | 'provider';
+
+export type ZylaraUsageParams = {
+  from?: string;
+  to?: string;
+  model?: string;
+  provider?: string;
+  status?: string;
+  limit?: number;
+  cursor?: string;
+  groupBy?: ZylaraUsageGroupBy;
+};
+
+export type ZylaraUsageItem = {
+  id: string;
+  requestId: string;
+  modelId: string;
+  upstreamProvider: string;
+  protocol: string;
+  status: string;
+  inputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  outputTokens: number;
+  costMicros: number;
+  usageEstimated: boolean;
+  latencyMs?: number | null;
+  ttftMs?: number | null;
+  errorCode?: string | null;
+  createdAt: string;
+};
+
+export type ZylaraUsageTotals = {
+  requests: number;
+  failedRequests: number;
+  inputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  outputTokens: number;
+  costMicros: number;
+};
+
+export type ZylaraUsageGroup = ZylaraUsageTotals & {
+  key: string;
+};
+
+export type ZylaraUsagePage = {
+  items: ZylaraUsageItem[];
+  nextCursor?: string | null;
+};
+
+export type ZylaraUsageSummary = {
+  totals: ZylaraUsageTotals;
+  groups: ZylaraUsageGroup[];
+  groupBy?: string | null;
+  from?: string | null;
+  to?: string | null;
+};

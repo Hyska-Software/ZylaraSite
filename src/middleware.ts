@@ -5,6 +5,7 @@ import type { NextRequest } from 'next/server';
 import { routing } from './i18n/routing';
 import { hasSessionCookie, isProtectedPath, signInPath } from './lib/authPaths';
 import { localeFromPath, stripLocale } from './lib/locale';
+import { buildNonceCsp, isSensitivePage, withNonceCsp } from './lib/security/csp';
 
 /**
  * Proxy de entrada do site.
@@ -32,11 +33,19 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(target, request.nextUrl));
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+  if (isSensitivePage(pathname) && response.status === 200) {
+    const isDev = process.env.NODE_ENV !== 'production';
+    const nonce = Buffer.from(crypto.randomUUID()).toString('base64');
+    const policy = buildNonceCsp({ nonce, isDev });
+    return withNonceCsp(request, response, policy, nonce);
+  }
+  return response;
 }
 
 export const config = {
   // `/api` fica de fora: o Auth.js responde sozinho e as rotas de busca já
-  // validam a própria origem. Arquivos com ponto são estáticos.
-  matcher: '/((?!api|_next|_vercel|.*\\..*).*)',
+  // validam a própria origem. `/oauth/authorize` é o route handler de ponte do
+  // OAuth desktop (sem idioma). Arquivos com ponto são estáticos.
+  matcher: '/((?!api|oauth|_next|_vercel|.*\\..*).*)',
 };

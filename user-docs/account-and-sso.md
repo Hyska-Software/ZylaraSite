@@ -3,13 +3,15 @@ title: Account and single sign-on
 description: Sign in with Google, Microsoft, GitHub or your organization provider, read your plan, license and devices, and download test builds.
 ---
 
-The Zylara website has exactly one private area: your account. The documentation, the download page
-and the landing page stay open to everyone — no e-mail, no cookie and no wall.
+The Zylara website has two private areas: the site account and the ZylaraAI console. The
+documentation, the download page and the landing page stay open to everyone — no e-mail, no cookie
+and no wall.
 
 ## How the sign-in works
 
-Zylara does not create a password and does not keep a user record. The site delegates the whole
-authentication to an identity provider and only keeps a session cookie in your browser.
+For the site account, Zylara does not create a password and does not keep a user record. The site
+delegates the whole authentication to an identity provider and only keeps a session cookie in your
+browser.
 
 1. You pick a provider on the sign-in page.
 2. The provider authenticates you and returns your verified e-mail.
@@ -42,9 +44,22 @@ explains what is missing instead of showing a button that cannot work.
 This data comes from the account service, not from the cookie. When the service is not configured in
 this deployment, the page says so — it never fills the space with sample data.
 
+## ZylaraAI account and console
+
+The ZylaraAI provider has its own account, separate from the site SSO above. It is managed by the
+`zylara-api` service and you sign in with Google or with e-mail and password.
+
+- **Console**: `/billing`, `/api-keys` and `/usage` show credits, credit packs, billing portal, API keys and usage history for the ZylaraAI provider.
+- **Credits**: 1 credit = US$ 1.00. Pack purchases use Stripe Checkout and usage is charged at the model API list price.
+- **API keys**: the full `zyl_sk_…` key is shown only when you create it and expires after 365 days. You can create one in the console or directly in **Settings → ZylaraAI** in the app.
+- **Session**: the console uses an HttpOnly session cookie on the ZylaraAI API domain; signing out on the console or in the app revokes it independently of the site SSO session.
+
+The ZylaraAI console needs the site to be configured with `ZYLARA_API_URL`. When it is not
+configured, the console pages explain what is missing instead of showing sample data.
+
 ## Sessions
 
-A session lasts up to 30 days and is renewed while you use the site. Signing out deletes the cookie
+A site session lasts up to 30 days and is renewed while you use the site. Signing out deletes the cookie
 in this browser only: other browsers and devices keep their own sessions until they expire.
 
 ## Test builds

@@ -7,8 +7,12 @@ import { Suspense } from 'react';
 import { SignInPanel } from '@/components/account/SignInPanel';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { ButtonLink } from '@/components/ui/Button';
 import { signInProviders } from '@/auth.config';
 import { routing } from '@/i18n/routing';
+
+// A CSP com nonce do middleware exige renderização dinâmica por requisição.
+export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -53,6 +57,18 @@ export default async function SignInPage({ params }: Props) {
           <Suspense fallback={<div className="ui-well mt-8 h-10 w-full" />}>
             <SignInPanel providers={providers} />
           </Suspense>
+
+          <div className="ui-info-card mt-6 p-5">
+            <p className="text-sm font-medium text-foreground">{t('zylaraAiTitle')}</p>
+            <p className="mt-2 text-xs leading-relaxed text-foreground-muted">
+              {t('zylaraAiBody')}
+            </p>
+            <div className="mt-3">
+              <ButtonLink href="/billing" variant="secondary" size="sm">
+                {t('zylaraAiCta')}
+              </ButtonLink>
+            </div>
+          </div>
 
           <p className="mt-6 text-xs leading-relaxed text-foreground-muted">{t('termsNote')}</p>
         </div>

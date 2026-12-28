@@ -39,7 +39,10 @@
     "errorAccountNotLinked": "该邮箱已通过另一个提供方登录。请使用第一次登录时使用的提供方。",
     "errorOAuth": "身份提供方没有完成登录，请稍后重试。",
     "errorConfiguration": "服务器端的登录配置有误。如果你是管理员，请检查提供方凭据。",
-    "errorUnknown": "登录过程中出现错误，请重试。"
+    "errorUnknown": "登录过程中出现错误，请重试。",
+    "zylaraAiTitle": "ZylaraAI 账号",
+    "zylaraAiBody": "原生服务商的额度、API 密钥和使用记录位于独立控制台，使用 ZylaraAI 自己的账号登录。",
+    "zylaraAiCta": "打开 ZylaraAI 控制台"
   },
   "Account": {
     "eyebrow": "账号",
@@ -74,7 +77,10 @@
     "unavailableTitle": "无法加载账号数据",
     "unavailableBody": "账号服务没有响应。你的会话仍然有效——请稍后重试。",
     "retry": "重试",
-    "support": "联系支持"
+    "support": "联系支持",
+    "zylaraAiTitle": "ZylaraAI",
+    "zylaraAiBody": "原生服务商的额度、API 密钥和使用历史位于 ZylaraAI 控制台，使用你的 ZylaraAI 账号。",
+    "zylaraAiCta": "打开 ZylaraAI 控制台"
   },
   "Search": {
     "label": "搜索",
@@ -295,7 +301,7 @@
       },
       {
         "title": "不包含模型接入",
-        "description": "你连接服务商并直接向其付费。应用不转售令牌，也不自带模型。"
+        "description": "你连接服务商并直接向其付费，或使用原生 ZylaraAI 服务商和美元额度。应用不自带模型。"
       },
       {
         "title": "没有手机应用或网页版",
@@ -329,7 +335,7 @@
       },
       {
         "question": "我需要再买一份订阅吗？",
-        "answer": "不需要。应用免费且采用 MIT 许可。连接你已有的方案或密钥——OpenCode Go、OpenCode Zen、ChatGPT 方案、OpenAI API 密钥、Anthropic、Gemini 或其他兼容服务商——直接向它付费，没有加价。"
+        "answer": "不需要。应用免费且采用 MIT 许可。连接你已有的方案或密钥——OpenCode Go、OpenCode Zen、ChatGPT 方案、OpenAI API 密钥、Anthropic、Gemini 或其他兼容服务商——直接向它付费，没有加价；原生 ZylaraAI 服务商是可选项，使用以美元购买的额度。"
       },
       {
         "question": "我可以使用哪些模型？",
@@ -386,7 +392,10 @@
     "positioning": "为什么选择 Zylara",
     "license": "开源 · MIT",
     "pricing": "价格",
-    "changelog": "更新日志"
+    "changelog": "更新日志",
+    "zylaraAiBilling": "ZylaraAI 额度",
+    "zylaraAiApiKeys": "ZylaraAI API 密钥",
+    "zylaraAiUsage": "ZylaraAI 用量"
   },
   "Legal": {
     "eyebrow": "法律",
@@ -407,7 +416,7 @@
     "title": "服务条款",
     "subtitle": "下载和使用 Zylara 的规则。你的文件、记忆和智能体留在你的电脑上，代码以 MIT 许可开源，智能体产出的任何内容都不能替代你的审查。",
     "summary": [
-      "Zylara 可免费下载，打开无需账号。模型使用费由你连接的服务商收取。",
+      "Zylara 可免费下载，打开无需账号。外部模型使用费由你连接的服务商收取；可选的 ZylaraAI 服务商使用以美元购买的额度。",
       "应用在你的电脑上运行。我们不托管你的对话、记忆、产物或文件。",
       "模型输出可能有误。接受前请阅读计划、批准重要事项并审查结果。"
     ],
@@ -433,8 +442,8 @@
       {
         "title": "账号与模型服务商",
         "body": [
-          "应用打开无需账号。只有在接入模型时才需要登录：OpenCode Go、OpenCode Zen、通过 ChatGPT 方案或 API 密钥接入的 OpenAI、Anthropic、Gemini，以及你配置的其他服务商。",
-          "用量与计费属于你选择的服务商。当你用自己的凭据接入账号时，该服务商按其自身条款和隐私政策处理你的提示词；我们仅作为你机器上的客户端。"
+          "应用打开无需账号。只有在接入模型时才需要登录——OpenCode Go、OpenCode Zen、通过 ChatGPT 方案或 API 密钥接入的 OpenAI、Anthropic、Gemini，以及你配置的其他服务商——或者可选地管理带额度、API 密钥和使用历史的 ZylaraAI 账号。",
+          "用量与计费属于你选择的服务商。当你用自己的凭据接入账号时，该服务商按其自身条款和隐私政策处理你的提示词；我们仅作为你机器上的客户端。使用原生 ZylaraAI 服务商时，zylara-api 服务将请求转发至模型上游，并按 API 标价从通过 Stripe 购买的额度中扣除用量费用。"
         ]
       },
       {
@@ -487,7 +496,7 @@
             "title": "许可与价格",
             "body": [
               "源代码以 MIT 许可授权，该许可授予其文本所述的权利，也是我们就代码授予的唯一许可。",
-              "本应用目前免费。如果将来推出付费方案，其价格和计费条款会在购买前展示，本条款也不构成任何购买义务。"
+              "应用免费且没有订阅。可选的 ZylaraAI 额度以美元预付（1:1，通过 Stripe），并按模型 API 标价消耗；价格和条件会在任何购买前展示。"
             ]
           },
           {
@@ -522,14 +531,14 @@
             "title": "消费者权利",
             "body": [
               "如果你属于消费者，你保留所居住国家的法定权利。本条款不会削减这些权利，任何条款也不得被解读为放弃你不可放弃的权利。",
-              "本应用以免费下载形式提供。如果推出付费方案，欧盟消费者法要求的订立前信息会在购买前展示。"
+              "本应用以免费下载形式提供。可选的 ZylaraAI 额度是单独的付费项目；欧盟消费者法要求的订立前信息会在购买前展示。"
             ]
           },
           {
             "title": "撤销权",
             "body": [
               "对于远程订立的付费合同，你有 14 天时间无需说明理由撤销，期限自合同订立或数字内容交付之时起算。",
-              "对于立即提供的数字内容，该权利在下载开始后终止，前提是你已明确同意并确认知悉失去该权利。本应用目前免费，因此暂不涉及撤销。"
+              "对于立即提供的数字内容，该权利在下载开始后终止，前提是你已明确同意并确认知悉失去该权利。应用本身免费；撤销规则适用于可选的 ZylaraAI 额度购买，具体以结账前展示为准。"
             ]
           },
           {
@@ -563,7 +572,7 @@
           {
             "title": "消费关系",
             "body": [
-              "Zylara 免费分发，无需账号即可使用。与下载及使用本应用者之间的关系受《消费者保护法典》（第 8.078/1990 号法律）、《互联网公民权利框架》（第 12.965/2014 号法律）和 LGPD（第 13.709/2018 号法律）约束。",
+              "Zylara 免费分发，应用无需账号即可使用；可选的 ZylaraAI 额度为预付，与应用分开。与下载及使用本应用者之间的关系受《消费者保护法典》（第 8.078/1990 号法律）、《互联网公民权利框架》（第 12.965/2014 号法律）和 LGPD（第 13.709/2018 号法律）约束。",
               "源码以 MIT 许可授权，就代码的使用而言，该许可优先于这些条款。"
             ]
           },
@@ -571,7 +580,7 @@
             "title": "撤销权",
             "body": [
               "对于在经营场所之外订立的合同，依《消费者保护法典》第 49 条，消费者有 7 天时间自收到产品或开始使用之时起撤销。",
-              "由于下载免费，目前没有可退金额。如果推出付费方案，期限和退款方式会在购买前说明。"
+              "由于应用下载免费，应用本身没有可退金额。可选的 ZylaraAI 额度适用购买前展示的撤销期限和退款方式以及适用的消费者法。"
             ]
           },
           {
@@ -612,16 +621,16 @@
     "subtitle": "Zylara 在你的电脑上保存了什么、实际有哪些内容会到达我们这里，以及你可以要求我们做什么——按司法辖区分述。",
     "summary": [
       "对话、智能体记忆、产物、文件和 API 密钥都保存在你电脑上的数据文件夹。",
-      "本站没有分析、广告或第三方跟踪器。唯一的 cookie 用来记住你的语言。",
-      "提示词、附加的上下文和工具请求只会发送到你配置的模型服务商，并受其政策约束。",
-      "登录使用你所在组织的身份提供方（OpenID Connect）；我们不保存密码，唯一的个人资料是浏览器中的会话 Cookie。"
+      "本站没有分析、广告或第三方跟踪器。Cookie 用于记住你的语言；如果你使用 ZylaraAI 控制台，还用于 zylara-api 域名上的登录会话。",
+      "提示词、附加的上下文和工具请求会发送到你配置的模型服务商，并受其政策约束。如果你选择原生 ZylaraAI 服务商，zylara-api 会将其转发至上游服务商并记录用于计费的用量元数据。",
+      "登录本站使用你所在组织的身份提供方（OpenID Connect）和加密会话 Cookie；可选的 ZylaraAI 账号会在 zylara-api 中保存邮箱、姓名以及用量/购买记录，以提供额度、API 密钥和计费。"
     ],
     "sections": [
       {
         "title": "谁负责",
         "body": [
           "Hyska Software 是此处所述个人数据的控制者。所有请求请发送至 legal@hyska.com.br。",
-          "本政策涵盖本网站和 Zylara 桌面应用。你从应用中接入的服务由其自身政策约束。"
+          "本政策涵盖本网站、Zylara 桌面应用以及可选的 ZylaraAI 账号、额度和 API 网关服务。你从应用中接入的服务由其自身政策约束。"
         ]
       },
       {
@@ -634,36 +643,36 @@
       {
         "title": "什么会到达我们这里",
         "body": [
-          "我们只收到你主动发送的内容：发往 legal@hyska.com.br 的邮件，或仓库中的公开 issue 或拉取请求，后者会带有你的 GitHub 用户名。",
+          "我们只收到你主动发送的内容：发往 legal@hyska.com.br 的邮件，仓库中的公开 issue 或拉取请求（带有你的 GitHub 用户名），以及——如果你创建 ZylaraAI 账号——提供额度、API 密钥和推理所需的数据（静态加密的邮箱和姓名、用量元数据、额度记录和购买记录）。",
           "提供本网站的服务器会保留技术访问记录——IP 地址、用户代理、请求页面和时间——用于维持网站可用并检测滥用。这些记录不会与你其他信息关联。"
         ]
       },
       {
         "title": "模型服务商",
         "body": [
-          "生成回复意味着把提示词、你附加的上下文和生成的输出发送到你选择的服务商：OpenCode、OpenAI、Anthropic、Gemini 或任何其他已配置的服务商，包括本地 OpenAI 兼容端点。",
-          "在这一交换中，服务商按其自身隐私政策处理内容；当你使用自己的账号时，它是独立的控制者。你的密钥和 token 存储在本地，不会发送给我们。",
+          "生成回复意味着把提示词、你附加的上下文和生成的输出发送到你选择的服务商：OpenCode、OpenAI、Anthropic、Gemini、原生 ZylaraAI 网关或任何其他已配置的服务商，包括本地 OpenAI 兼容端点。",
+          "在这一交换中，服务商按其自身隐私政策处理内容；当你使用自己的账号时，它是独立的控制者。使用 ZylaraAI 时，zylara-api 将提示词转发给上游服务商，保留计费元数据，并且不在运维日志中记录提示词或响应内容。你为外部服务商保存的密钥和 token 存储在本地，不会发送给我们。",
           "发送给服务商的内容可能按其政策和你的账号设置被保存或审阅。粘贴凭据、个人数据或第三方代码前，请先阅读这些条款。"
         ]
       },
       {
         "title": "Cookie 与本地存储",
         "body": [
-          "本站只设置一个 cookie：NEXT_LOCALE，用于保存你选择的语言，以便下次访问直接进入该语言。它最长保存一年，可通过清除浏览器中的站点数据删除。",
+          "本站设置 NEXT_LOCALE 以记住你选择的语言（最长一年）。如果你使用 ZylaraAI 控制台，zylara-api 会在 API 域名上设置 HttpOnly、SameSite=Lax 的会话 Cookie，最长 30 天并在使用期间续期。两者都可以通过清除浏览器中的站点数据删除。",
           "没有分析工具、没有广告像素、没有第三方跟踪器。如果这一点将来改变，本政策会先行更新，并在法律要求时征得同意。"
         ]
       },
       {
         "title": "安全",
         "body": [
-          "你的对话从不经过我们的存储服务，这消除了最常见的泄露原因。剩下的风险来自你的设备和你选择的服务商。",
+          "除非你使用原生 ZylaraAI 服务商，你的对话不会经过我们的存储服务。ZylaraAI 将提示词转发给上游模型服务商而不记录其内容；运维日志只保留脱敏元数据。剩下的风险来自你的设备和你选择的服务商。",
           "没有系统是完美的。如果你发现漏洞，请通过仓库的安全渠道私下报告，不要开公开 issue。"
         ]
       },
       {
         "title": "账号、单点登录与站内搜索",
         "body": [
-          "登录使用 OpenID Connect：身份提供方（Google、Microsoft、GitHub 或你所在组织的 IdP）完成认证并返回已验证的邮箱。我们不保存这些信息——会话是浏览器中的加密 Cookie，最长 30 天，退出登录或清除站点数据后即消失。",
+          "登录本站使用 OpenID Connect：身份提供方（Google、Microsoft、GitHub 或你所在组织的 IdP）完成认证并返回已验证的邮箱；我们只在浏览器中保留加密会话 Cookie，最长 30 天。如果你使用 ZylaraAI 控制台，它有一个由 zylara-api 管理的独立账号（Google 或邮箱和密码），会保存邮箱、姓名、用量元数据、额度记录、购买记录和 API 密钥元数据，以提供额度、API 密钥和推理。",
           "搜索所用的页面在构建时建立索引，查询在你的浏览器中执行，不会发送给我们。只有在你请求 AI 回答时，站点才会把问题和公开文档片段发送给本站配置的模型提供方——请求不附带任何身份信息，问题也不会与你的账号关联。"
         ]
       },
@@ -690,8 +699,8 @@
           {
             "title": "我们收集什么",
             "body": [
-              "标识符：IP 地址和电子邮件地址，在你给我们写信时。互联网活动：请求的页面和请求时间，记录在服务器日志中。账号数据：公开 issue 附带的 GitHub 用户名。",
-              "我们不收集敏感个人信息、精确地理位置、生物识别数据或购买历史等商业信息——目前不存在购买行为。"
+              "标识符：你给我们写信时的 IP 地址和电子邮件地址；ZylaraAI 账号的邮箱、姓名和账号标识符。互联网活动：服务器日志中的请求页面和时间，以及 API 用量元数据（模型、token、成本、延迟、状态）。账号数据：公开 issue 附带的 GitHub 用户名；ZylaraAI 的 API 密钥前缀/末四位和购买记录。",
+              "我们不收集敏感个人信息、精确地理位置或生物识别数据。商业信息仅限于通过 Stripe 处理的 ZylaraAI 额度购买及由此产生的额度记录。"
             ]
           },
           {
@@ -1009,7 +1018,7 @@
   "Cost": {
     "eyebrow": "费用",
     "title": "应用免费。AI 用你已经付费的。",
-    "subtitle": "没有令牌加价、没有 Zylara 订阅、没有托管方案。连接你选择的服务商方案或密钥即可。",
+    "subtitle": "没有令牌加价、没有 Zylara 订阅、没有托管方案。连接你选择的服务商方案或密钥——或按 API 标价使用可选的 ZylaraAI 额度。",
     "rows": [
       {
         "title": "应用",
@@ -1018,7 +1027,7 @@
       },
       {
         "title": "模型使用",
-        "description": "由你连接的服务商计费——订阅、额度或 API 密钥。",
+        "description": "由你连接的服务商计费——订阅、额度或 API 密钥。ZylaraAI 使用按 API 标价计费的美元额度。",
         "value": "来自服务商"
       },
       {
@@ -1027,7 +1036,7 @@
         "value": "本地"
       }
     ],
-    "note": "目前没有 Zylara 付费方案或云端电脑。如果将来有变化，会同步更新这里和条款。",
+    "note": "没有 Zylara 订阅，也没有云端电脑。外部服务商直接向你收费；原生 ZylaraAI 服务商的额度是可选项，通过 Stripe 以美元购买。",
     "ctaFaq": "费用相关问题",
     "ctaReleases": "所有版本",
     "ctaDownload": "下载"
@@ -1564,7 +1573,7 @@
           },
           {
             "question": "Zylara 会转售令牌或加价吗？",
-            "answer": "不会。应用采用 MIT 许可，不参与计费。服务商按公布的价格直接向你的账号收费。"
+            "answer": "没有按令牌加价。外部服务商由你直接付费；原生 ZylaraAI 服务商以美元 1:1 出售额度（通过 Stripe），用量按模型 API 标价计费。"
           },
           {
             "question": "额度用完了会怎样？",
@@ -1775,7 +1784,7 @@
         "title": "用你已经付费的模型",
         "subtitle": "OpenCode、OpenAI、Anthropic、Gemini、xAI 以及 20 多个按密钥接入的服务商——或本地 OpenAI 兼容端点。",
         "body": [
-          "内置目录列出 26 个服务商和 464 个模型，包含上下文大小、最大输出、价格以及视觉和推理支持。你连接偏好的方案或密钥，直接向服务商付费，没有加价。",
+          "内置目录列出 26 个服务商和 464 个模型，包含上下文大小、最大输出、价格以及视觉和推理支持。你连接偏好的方案或密钥，直接向服务商付费，没有加价。原生 ZylaraAI 服务商是可选项，按 API 标价使用美元额度。",
           "每个智能体选择自己的模型和回退模型；在代码和智能体布局中可以在轮次之间切换。应用也接受 Ollama、LM Studio、vLLM 或任何 OpenAI 兼容端点。"
         ],
         "points": [
@@ -1876,11 +1885,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "价格 — 应用免费，模型用你的服务商",
-    "metaDescription": "Zylara 免费且开源（MIT）。没有应用订阅，也没有令牌加价：你只需为你连接的服务商付费，使用已有的方案或密钥。",
+    "metaTitle": "价格 — 应用免费，模型用你的服务商或 ZylaraAI 额度",
+    "metaDescription": "Zylara 免费且开源（MIT）。没有应用订阅，也没有令牌加价：在外接服务商使用已有方案或密钥，或按 API 标价购买可选的 ZylaraAI 美元额度。",
     "eyebrow": "价格",
     "title": "下载免费。模型用你已经付费的。",
-    "subtitle": "没有 Zylara 订阅、没有按令牌加价、没有托管方案。下载应用，连接你偏好的服务商，直接向它付费。",
+    "subtitle": "没有 Zylara 订阅，也没有托管方案。下载应用，连接你偏好的服务商直接付费——或使用带美元额度的原生 ZylaraAI 服务商。",
     "quickNavLabel": "本页内容",
     "included": {
       "eyebrow": "已包含",
@@ -1900,7 +1909,7 @@
     "paid": {
       "eyebrow": "单独付费",
       "title": "直接付给服务商的部分",
-      "subtitle": "Zylara 不参与计费，也不出售令牌。",
+      "subtitle": "外部服务商直接向你收费。可选的 ZylaraAI 通过 Stripe 以美元 1:1 出售额度，没有按令牌加价。",
       "items": [
         {
           "title": "模型使用",
@@ -1915,8 +1924,8 @@
           "description": "代码执行所需的 Python/Node 和电脑操作所需的 Docker 均免费，由你自行安装。"
         },
         {
-          "title": "Zylara 付费方案",
-          "description": "目前没有。如果将来推出，价格和条款会在购买前显示在这里和条款中。"
+          "title": "ZylaraAI 额度（可选）",
+          "description": "原生服务商，前沿模型按 API 标价以美元计费。在 zylara.dev/billing 购买额度；应用本身仍然没有订阅。"
         }
       ]
     },
@@ -1924,11 +1933,11 @@
     "faq": [
       {
         "question": "Zylara 收订阅费吗？",
-        "answer": "不收。应用免费并采用 MIT 许可。唯一的费用是你连接的服务商直接向你账号收取的模型使用费。"
+        "answer": "不收。应用免费并采用 MIT 许可。外部服务商直接向你的账号收费；原生 ZylaraAI 服务商是可选项，使用以美元购买的额度，没有订阅。"
       },
       {
         "question": "Zylara 会转售令牌或加价吗？",
-        "answer": "不会。应用不参与计费，也不夹在你和服务商之间。价格就是服务商为你的账号公布的价格。"
+        "answer": "没有按令牌加价。外部服务商由你直接付费；在 ZylaraAI，额度按美元 1:1 出售（1.00 美元 = 1 额度），用量按模型 API 标价计费。"
       },
       {
         "question": "可以完全不付模型费用吗？",
@@ -1939,7 +1948,174 @@
         "answer": "没有。Zylara 在你的电脑上运行，不出售云端电脑时长。应用关闭后例行任务和智能体都会停止。"
       }
     ],
-    "note": "模型、订阅和额度价格由各服务商设定，可能随时变化。除了内置目录，Zylara 无法获取这些价格。"
+    "note": "模型、订阅和额度价格由各服务商设定，可能随时变化。ZylaraAI 的用量价格来自同步的 models.dev 目录；应用无法获取内置目录之外的价格。"
+  },
+  "ZylaraConsole": {
+    "meta": {
+      "billingTitle": "ZylaraAI — 额度与账单",
+      "apiKeysTitle": "ZylaraAI — API 密钥",
+      "usageTitle": "ZylaraAI — 用量"
+    },
+    "common": {
+      "eyebrow": "ZylaraAI",
+      "title": "ZylaraAI 控制台",
+      "tabsLabel": "ZylaraAI 控制台分区",
+      "tabBilling": "额度与账单",
+      "tabApiKeys": "API 密钥",
+      "tabUsage": "用量",
+      "sessionChecking": "正在检查会话…",
+      "signOut": "退出登录",
+      "signingOut": "正在退出…",
+      "signedInAs": "已登录为 {email}",
+      "unconfiguredTitle": "ZylaraAI 控制台尚未接入",
+      "unconfiguredBody": "此部署没有配置 ZYLARA_API_URL。设置 zylara-api 的公开地址后即可使用额度、API 密钥和用量。",
+      "loginTitle": "登录你的 ZylaraAI 账号",
+      "loginBody": "使用 Google 或邮箱和密码管理原生服务商的额度、API 密钥和用量。会话保存在 ZylaraAI API 的域名下。",
+      "signIn": "登录 ZylaraAI",
+      "signUp": "创建 ZylaraAI 账号",
+      "loginNote": "登录后会回到此页面。",
+      "errorTitle": "无法加载控制台",
+      "errorBody": "ZylaraAI API 没有响应。你的会话未受影响——请重试。",
+      "retry": "重试",
+      "refresh": "刷新",
+      "footerHint": "ZylaraAI 账号与数据位于 zylara-api 服务中；本站只使用浏览器会话。"
+    },
+    "errors": {
+      "network": "无法连接 ZylaraAI API。请检查网络后重试。",
+      "unauthorized": "会话已过期，请重新登录。",
+      "forbidden": "请求因安全原因被拒绝。请刷新页面后重试。",
+      "email_unverified": "请先验证邮箱再继续。",
+      "billing_unavailable": "ZylaraAI 服务器尚未配置支付。",
+      "no_billing_customer": "此账号还没有账单客户。先购买一次额度即可打开发票门户。",
+      "too_many_api_keys": "已达 20 个有效 API 密钥的上限。请先撤销一个再创建。",
+      "invalid_name": "请为 API 密钥填写名称。",
+      "invalid_quota": "请输入合法的美元金额且在允许范围内。",
+      "invalid_pack": "此额度包已不可用，请刷新页面。",
+      "api_key_not_found": "此 API 密钥已撤销或不存在。",
+      "invalid_filter": "筛选条件无效。请调整时间范围或字段后重试。",
+      "rate_limited": "短时间内请求过多，请稍候再试。",
+      "server": "ZylaraAI 服务器出现临时错误，请稍后重试。",
+      "unknown": "出现错误，请重试。"
+    },
+    "billing": {
+      "eyebrow": "额度与账单",
+      "title": "余额与支付",
+      "subtitle": "1 额度 = 1.00 美元。用量按模型 API 标价计费；购买通过 Stripe Checkout 处理。",
+      "balance": "当前余额",
+      "available": "可用",
+      "held": "预留",
+      "lowBalance": "余额偏低。购买额度以免请求中断。",
+      "buyTitle": "购买额度",
+      "buySubtitle": "Stripe 确认付款后，额度会立即计入账号。",
+      "packCredits": "{amount} 额度",
+      "buy": "购买",
+      "buying": "正在打开…",
+      "portal": "发票门户",
+      "openingPortal": "正在打开…",
+      "billingUnavailable": "ZylaraAI 服务器尚未配置支付。",
+      "packsEmpty": "当前没有可用的额度包。",
+      "loadingPacks": "正在加载额度包…",
+      "checkoutSuccess": "已收到付款。Stripe 确认后额度会计入账号——下方余额会自动刷新。",
+      "checkoutCancel": "购买已取消，未扣除任何费用。",
+      "ledgerTitle": "额度记录",
+      "ledgerEmpty": "还没有额度变动。",
+      "ledgerLoadMore": "加载更多",
+      "ledgerBalanceAfter": "余额 {amount}",
+      "quotaTitle": "每月额度与提醒",
+      "quotaSubtitle": "服务器会在每次请求前应用该限制。留空表示不设每月上限。",
+      "quotaMonthly": "每月支出上限（美元）",
+      "quotaMonthlyPlaceholder": "不设上限",
+      "quotaThreshold": "低余额提醒阈值（美元）",
+      "quotaThresholdPlaceholder": "默认（2.00 美元）",
+      "quotaSpent": "本月已用",
+      "quotaRemaining": "剩余",
+      "quotaUnlimited": "不设上限",
+      "quotaResets": "周期将于 {date} 重置。",
+      "quotaSave": "保存额度设置",
+      "quotaSaving": "正在保存…",
+      "quotaSaved": "额度设置已更新。",
+      "quotaInvalid": "请输入合法的美元金额，例如 25 或 25.50。",
+      "quotaTooHigh": "该金额超过服务器允许的上限。",
+      "kind": {
+        "purchase": "购买额度",
+        "usage": "模型用量",
+        "refund": "退款",
+        "dispute": "支付争议",
+        "dispute_won": "争议胜诉",
+        "other": "调整"
+      }
+    },
+    "apiKeys": {
+      "verifyEmailNotice": "验证邮箱后才能创建或撤销 API 密钥。",
+      "eyebrow": "API 密钥",
+      "title": "推理密钥",
+      "subtitle": "zyl_sk_… API 密钥用于在桌面应用和自有调用中认证 ZylaraAI 服务商。完整密钥只在创建时显示一次，365 天后过期。",
+      "createTitle": "创建 API 密钥",
+      "nameLabel": "密钥名称",
+      "namePlaceholder": "例如：工作笔记本",
+      "create": "创建 API 密钥",
+      "creating": "正在创建…",
+      "createdTitle": "请立即复制新的 API 密钥",
+      "createdBody": "此密钥不会再次显示，请妥善保管。",
+      "copySecret": "复制密钥",
+      "copied": "密钥已复制",
+      "dismissSecret": "我已复制，关闭",
+      "listTitle": "有效密钥",
+      "listEmpty": "还没有有效的 API 密钥。在上方创建一个即可连接应用。",
+      "loading": "正在加载密钥…",
+      "createdAt": "创建于 {date}",
+      "lastUsed": "最后使用于 {date}",
+      "neverUsed": "尚未使用",
+      "expiresAt": "过期于 {date}",
+      "scopeInference": "推理",
+      "revoke": "撤销",
+      "revoking": "正在撤销…",
+      "confirmRevoke": "确认撤销",
+      "cancelRevoke": "取消",
+      "revoked": "API 密钥已撤销。",
+      "enabledInApp": "在应用的“设置 → ZylaraAI”中粘贴密钥或直接创建；它只保存在应用后端。"
+    },
+    "usage": {
+      "eyebrow": "用量",
+      "title": "请求与支出",
+      "subtitle": "按时间段、模型、上游服务商和状态筛选，查看请求数、token 与美元成本。",
+      "filtersLabel": "用量筛选",
+      "period": "时间段",
+      "period7d": "最近 7 天",
+      "period30d": "最近 30 天",
+      "period90d": "最近 90 天",
+      "periodAll": "全部时间",
+      "model": "模型",
+      "modelPlaceholder": "模型 ID（例如 gpt-…）",
+      "allModels": "全部模型",
+      "provider": "上游服务商",
+      "allProviders": "全部服务商",
+      "status": "状态",
+      "allStatuses": "全部状态",
+      "statusCompleted": "已完成",
+      "statusError": "错误",
+      "statusCancelled": "已取消",
+      "spent": "支出",
+      "requests": "请求数",
+      "tokens": "Token",
+      "failed": "失败",
+      "chartTitle": "每日支出",
+      "chartAria": "所选时间段每日美元支出的柱状图",
+      "chartEmpty": "此时间段没有用量。",
+      "tableTitle": "请求明细",
+      "tableDate": "时间",
+      "tableModel": "模型",
+      "tableProvider": "服务商",
+      "tableStatus": "状态",
+      "tableTokens": "Token",
+      "tableCost": "成本",
+      "tableLatency": "延迟",
+      "empty": "没有请求符合这些筛选条件。",
+      "loading": "正在加载用量…",
+      "loadMore": "加载更多",
+      "estimated": "估算",
+      "summaryLabel": "用量摘要"
+    }
   },
   "ChangelogPage": {
     "metaTitle": "更新日志 — 已发布的 Zylara 版本",

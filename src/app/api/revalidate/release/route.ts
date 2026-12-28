@@ -36,7 +36,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'not_configured' }, { status: 503 });
   }
 
+  const contentLength = Number(request.headers.get('content-length') ?? '');
+  if (Number.isFinite(contentLength) && contentLength > 1024 * 1024) {
+    return NextResponse.json({ error: 'payload_too_large' }, { status: 413 });
+  }
   const body = await request.text();
+  if (body.length > 1024 * 1024) {
+    return NextResponse.json({ error: 'payload_too_large' }, { status: 413 });
+  }
   const signature = request.headers.get('x-hub-signature-256');
   if (!signature || !signatureMatches(body, signature, secret)) {
     return NextResponse.json({ error: 'invalid_signature' }, { status: 401 });

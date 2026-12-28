@@ -3,13 +3,13 @@ title: Conta e login único
 description: Entre com Google, Microsoft, GitHub ou o provedor da sua organização, veja plano, licença e dispositivos, e baixe builds de teste.
 ---
 
-O site do Zylara tem exatamente uma área privada: a sua conta. A documentação, a página de download
-e a landing continuam abertas para todo mundo — sem e-mail, sem cookie e sem muro.
+O site do Zylara tem duas áreas privadas: a conta do site e o console ZylaraAI. A documentação, a
+página de download e a landing continuam abertas para todo mundo — sem e-mail, sem cookie e sem muro.
 
 ## Como a entrada funciona
 
-O Zylara não cria senha e não guarda cadastro. O site delega toda a autenticação a um provedor de
-identidade e mantém apenas um cookie de sessão no seu navegador.
+Para a conta do site, o Zylara não cria senha e não guarda cadastro. O site delega toda a autenticação
+a um provedor de identidade e mantém apenas um cookie de sessão no seu navegador.
 
 1. Você escolhe um provedor na página de entrada.
 2. O provedor autentica você e devolve o e-mail verificado.
@@ -41,9 +41,22 @@ de entrada explica o que falta em vez de mostrar um botão que não funcionaria.
 Esses dados vêm do serviço de conta, não do cookie. Quando o serviço não está configurado nesta
 instalação, a página avisa — nunca preenche o espaço com dado de exemplo.
 
+## Conta ZylaraAI e console
+
+O provedor ZylaraAI tem uma conta própria, separada do SSO do site acima. Ela é gerenciada pelo
+serviço `zylara-api` e a entrada é com Google ou com e-mail e senha.
+
+- **Console**: `/billing`, `/api-keys` e `/usage` mostram créditos, pacotes, portal de cobrança, API keys e histórico de uso do provedor ZylaraAI.
+- **Créditos**: 1 crédito = US$ 1,00. As compras de pacotes usam o Stripe Checkout e o uso é cobrado pelo preço de tabela da API do modelo.
+- **API keys**: a chave `zyl_sk_…` completa aparece só na criação e expira em 365 dias. Dá para criar no console ou direto em **Configurações → ZylaraAI** no app.
+- **Sessão**: o console usa um cookie de sessão HttpOnly no domínio da API ZylaraAI; sair no console ou no app revoga essa sessão de forma independente do SSO do site.
+
+O console ZylaraAI precisa que o site esteja configurado com `ZYLARA_API_URL`. Quando não está, as
+páginas do console explicam o que falta em vez de mostrar dados de exemplo.
+
 ## Sessões
 
-Uma sessão dura até 30 dias e é renovada enquanto você usa o site. Sair apaga o cookie somente neste
+Uma sessão do site dura até 30 dias e é renovada enquanto você usa o site. Sair apaga o cookie somente neste
 navegador: outros navegadores e dispositivos mantêm as próprias sessões até expirarem.
 
 ## Builds de teste

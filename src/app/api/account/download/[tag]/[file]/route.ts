@@ -34,7 +34,12 @@ export async function GET(
   }
 
   const { tag, file } = await context.params;
-  const decodedFile = decodeURIComponent(file);
+  let decodedFile: string;
+  try {
+    decodedFile = decodeURIComponent(file);
+  } catch {
+    return NextResponse.json({ error: 'not_found' }, { status: 404 });
+  }
 
   if (!TAG_PATTERN.test(tag) || !FILE_PATTERN.test(decodedFile)) {
     return NextResponse.json({ error: 'not_found' }, { status: 404 });

@@ -13,7 +13,7 @@ import {
 import { SignOutButton } from '@/components/account/SignOutButton';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { buttonClassName } from '@/components/ui/Button';
+import { ButtonLink, buttonClassName } from '@/components/ui/Button';
 import { routing } from '@/i18n/routing';
 import { getAccountSnapshot, type LicenseStatus } from '@/lib/account';
 import { requireSession } from '@/lib/auth';
@@ -123,7 +123,18 @@ export default async function AccountPage({ params }: Props) {
             />
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-6">
+            <Panel title={t('zylaraAiTitle')}>
+              <p className="text-xs leading-relaxed text-foreground-muted">{t('zylaraAiBody')}</p>
+              <div className="mt-3">
+                <ButtonLink href="/billing" variant="secondary" size="sm">
+                  {t('zylaraAiCta')}
+                </ButtonLink>
+              </div>
+            </Panel>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Panel title={t('profileTitle')}>
               <KeyValueList
                 items={[
