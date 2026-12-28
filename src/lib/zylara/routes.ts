@@ -7,6 +7,7 @@ export const consolePaths = {
   billing: '/billing',
   apiKeys: '/api-keys',
   usage: '/usage',
+  analytics: '/analytics',
 } as const;
 
 export type ConsoleTab = keyof typeof consolePaths;

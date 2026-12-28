@@ -51,7 +51,7 @@ this deployment, the page says so — it never fills the space with sample data.
 The ZylaraAI provider has its own account, separate from the site SSO above. It is managed by the
 `zylara-api` service and you sign in with Google or with e-mail and password.
 
-- **Console**: `/billing`, `/api-keys` and `/usage` show credits, credit packs, billing portal, API keys and usage history for the ZylaraAI provider.
+- **Console**: `/billing`, `/api-keys`, `/usage` and `/analytics` show credits, credit packs, billing portal, API keys, usage history and detailed usage analytics by period, model, provider and API key for the ZylaraAI provider.
 - **Credits**: 1 credit = US$ 1.00. Pack purchases use Stripe Checkout and usage is charged at the model API list price.
 - **API keys**: the full `zyl_sk_…` key is shown only when you create it and expires after 365 days. You can create one in the console or directly in **Settings → ZylaraAI** in the app.
 - **Session**: the console uses an HttpOnly session cookie on the ZylaraAI API domain; signing out on the console or in the app revokes it independently of the site SSO session.

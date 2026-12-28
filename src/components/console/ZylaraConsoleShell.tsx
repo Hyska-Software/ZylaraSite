@@ -202,6 +202,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
     { id: 'billing' as const, href: consolePaths.billing, label: t('common.tabBilling') },
     { id: 'apiKeys' as const, href: consolePaths.apiKeys, label: t('common.tabApiKeys') },
     { id: 'usage' as const, href: consolePaths.usage, label: t('common.tabUsage') },
+    { id: 'analytics' as const, href: consolePaths.analytics, label: t('common.tabAnalytics') },
   ];
 
   return (

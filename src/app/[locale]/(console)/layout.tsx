@@ -10,7 +10,7 @@ import { routing } from '@/i18n/routing';
 import { zylaraApiUrl } from '@/lib/zylara/config';
 
 /**
- * Casca do console ZylaraAI (`/billing`, `/api-keys`, `/usage`).
+ * Casca do console ZylaraAI (`/billing`, `/api-keys`, `/usage`, `/analytics`).
  *
  * Dinâmica de propósito: `ZYLARA_API_URL` é lida no runtime do servidor e o
  * console depende da sessão do zylara-api (cookie no domínio da API), não do

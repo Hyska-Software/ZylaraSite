@@ -43,7 +43,7 @@ Zylara 网站有两个私有区域：站点账号和 ZylaraAI 控制台。文档
 
 ZylaraAI 提供商有独立账号，与上方站点 SSO 分开。它由 `zylara-api` 服务管理，使用 Google 或邮箱和密码登录。
 
-- **控制台**：`/billing`、`/api-keys` 和 `/usage` 显示 ZylaraAI 提供商的额度、额度包、账单门户、API 密钥和使用历史。
+- **控制台**：`/billing`、`/api-keys`、`/usage` 和 `/analytics` 显示 ZylaraAI 提供商的额度、额度包、账单门户、API 密钥、使用历史，以及按时间段、模型、服务商和 API 密钥细分的用量分析。
 - **额度**：1 额度 = 1.00 美元。额度包购买使用 Stripe Checkout，用量按模型 API 标价计费。
 - **API 密钥**：完整的 `zyl_sk_…` 密钥只在创建时显示，365 天后过期。可以在控制台创建，也可以直接在应用的 **设置 → ZylaraAI** 中创建。
 - **会话**：控制台在 ZylaraAI API 域名上使用 HttpOnly 会话 Cookie；在控制台或应用退出登录会独立于站点 SSO 会话吊销它。

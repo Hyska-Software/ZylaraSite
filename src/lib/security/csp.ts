@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from 'next/server';
  * requisição. As demais páginas continuam estáticas com a CSP baseline de
  * `next.config.ts`.
  */
-const SENSITIVE_PATHS = ['/billing', '/api-keys', '/usage', '/account', '/signin'];
+const SENSITIVE_PATHS = ['/billing', '/api-keys', '/usage', '/analytics', '/account', '/signin'];
 
 export function isSensitivePage(pathname: string): boolean {
   return SENSITIVE_PATHS.some(

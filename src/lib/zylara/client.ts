@@ -16,6 +16,7 @@ import type {
   ZylaraPacksResponse,
   ZylaraPortalResponse,
   ZylaraQuotaInput,
+  ZylaraUsageFacets,
   ZylaraUsagePage,
   ZylaraUsageParams,
   ZylaraUsageSummary,
@@ -171,6 +172,7 @@ function usageQuery(params: ZylaraUsageParams): Record<string, QueryValue> {
     model: params.model,
     provider: params.provider,
     status: params.status,
+    apiKeyId: params.apiKeyId,
     limit: params.limit,
     cursor: params.cursor,
     groupBy: params.groupBy,
@@ -223,6 +225,9 @@ export const zylaraApi = {
     zylaraFetch<ZylaraUsageSummary>(apiUrl, '/v1/account/usage/summary', {
       query: usageQuery(params),
     }),
+
+  usageFacets: (apiUrl: string) =>
+    zylaraFetch<ZylaraUsageFacets>(apiUrl, '/v1/account/usage/facets'),
 
   logout: (apiUrl: string) =>
     zylaraFetch<{ ok: boolean }>(apiUrl, '/v1/auth/logout', { method: 'POST', body: {} }),

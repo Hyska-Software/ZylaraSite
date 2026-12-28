@@ -48,7 +48,7 @@ instalação, a página avisa — nunca preenche o espaço com dado de exemplo.
 O provedor ZylaraAI tem uma conta própria, separada do SSO do site acima. Ela é gerenciada pelo
 serviço `zylara-api` e a entrada é com Google ou com e-mail e senha.
 
-- **Console**: `/billing`, `/api-keys` e `/usage` mostram créditos, pacotes, portal de cobrança, API keys e histórico de uso do provedor ZylaraAI.
+- **Console**: `/billing`, `/api-keys`, `/usage` e `/analytics` mostram créditos, pacotes, portal de cobrança, API keys, histórico de uso e análise detalhada de uso por período, modelo, provedor e API key do provedor ZylaraAI.
 - **Créditos**: 1 crédito = US$ 1,00. As compras de pacotes usam o Stripe Checkout e o uso é cobrado pelo preço de tabela da API do modelo.
 - **API keys**: a chave `zyl_sk_…` completa aparece só na criação e expira em 365 dias. Dá para criar no console ou direto em **Configurações → ZylaraAI** no app.
 - **Sessão**: o console usa um cookie de sessão HttpOnly no domínio da API ZylaraAI; sair no console ou no app revoga essa sessão de forma independente do SSO do site.

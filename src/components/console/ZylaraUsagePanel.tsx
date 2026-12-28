@@ -20,6 +20,7 @@ import {
 import type {
   ZylaraUsageItem,
   ZylaraUsageParams,
+  ZylaraUsageProviderFacet,
   ZylaraUsageSummary,
 } from '@/lib/zylara/types';
 
@@ -49,6 +50,31 @@ export function ZylaraUsagePanel() {
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+  const [providerFacets, setProviderFacets] = useState<ZylaraUsageProviderFacet[] | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    zylaraApi
+      .usageFacets(apiUrl)
+      .then((data) => {
+        if (active) setProviderFacets(data.providers);
+      })
+      .catch(() => {
+        /* fallback: fixed provider list below */
+      });
+    return () => {
+      active = false;
+    };
+  }, [apiUrl]);
+
+  const providerOptions: ZylaraUsageProviderFacet[] =
+    providerFacets ??
+    UPSTREAM_PROVIDER_IDS.map((id) => ({ id, requests: 0, enabled: true }));
+  const providerLabel = (id: string) => {
+    const option = providerOptions.find((item) => item.id === id);
+    const label = upstreamProviderLabel(id);
+    return option && !option.enabled ? `${label} (${t('common.providerDisabled')})` : label;
+  };
 
   const filterParams = useCallback((): ZylaraUsageParams => {
     const params: ZylaraUsageParams = { ...usagePresetRange(period) };
@@ -167,9 +193,9 @@ export function ZylaraUsagePanel() {
               onChange={(event) => setProvider(event.target.value)}
             >
               <option value="">{t('usage.allProviders')}</option>
-              {UPSTREAM_PROVIDER_IDS.map((id) => (
-                <option key={id} value={id}>
-                  {upstreamProviderLabel(id)}
+              {providerOptions.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {providerLabel(option.id)}
                 </option>
               ))}
             </select>
@@ -311,7 +337,7 @@ export function ZylaraUsagePanel() {
                       {item.modelId}
                     </td>
                     <td className="whitespace-nowrap py-2 pr-3 text-foreground-muted">
-                      {upstreamProviderLabel(item.upstreamProvider)}
+                      {providerLabel(item.upstreamProvider)}
                     </td>
                     <td className="whitespace-nowrap py-2 pr-3">
                       <Badge

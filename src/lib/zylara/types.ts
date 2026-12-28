@@ -102,7 +102,7 @@ export type ZylaraPortalResponse = {
   url: string;
 };
 
-export type ZylaraUsageGroupBy = 'day' | 'model' | 'provider';
+export type ZylaraUsageGroupBy = 'hour' | 'day' | 'model' | 'provider' | 'apiKey';
 
 export type ZylaraUsageParams = {
   from?: string;
@@ -110,6 +110,7 @@ export type ZylaraUsageParams = {
   model?: string;
   provider?: string;
   status?: string;
+  apiKeyId?: string;
   limit?: number;
   cursor?: string;
   groupBy?: ZylaraUsageGroupBy;
@@ -121,6 +122,10 @@ export type ZylaraUsageItem = {
   modelId: string;
   upstreamProvider: string;
   protocol: string;
+  apiKeyId?: string | null;
+  apiKeyName?: string | null;
+  apiKeyPrefix?: string | null;
+  apiKeyLastFour?: string | null;
   status: string;
   inputTokens: number;
   cacheReadTokens: number;
@@ -132,6 +137,29 @@ export type ZylaraUsageItem = {
   ttftMs?: number | null;
   errorCode?: string | null;
   createdAt: string;
+};
+
+export type ZylaraUsageFacetCount = {
+  id: string;
+  requests: number;
+};
+
+export type ZylaraUsageProviderFacet = ZylaraUsageFacetCount & {
+  enabled: boolean;
+};
+
+export type ZylaraUsageApiKeyFacet = {
+  id: string;
+  name: string;
+  keyPrefix: string;
+  lastFour: string;
+  revoked: boolean;
+};
+
+export type ZylaraUsageFacets = {
+  models: ZylaraUsageFacetCount[];
+  providers: ZylaraUsageProviderFacet[];
+  apiKeys: ZylaraUsageApiKeyFacet[];
 };
 
 export type ZylaraUsageTotals = {
