@@ -24,7 +24,8 @@
     "mainNav": "主导航",
     "mobileNav": "移动端导航",
     "signIn": "登录",
-    "account": "账号"
+    "account": "账号",
+    "accountSignedIn": "账号：{email}"
   },
   "Auth": {
     "title": "登录",

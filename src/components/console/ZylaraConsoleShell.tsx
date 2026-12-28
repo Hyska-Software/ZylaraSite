@@ -69,6 +69,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
     if (key === 'errors.unauthorized') {
       setOverview(null);
       setStatus('signed-out');
+      window.dispatchEvent(new Event('zylara:session-changed'));
       return;
     }
     setErrorKey(key);
@@ -110,6 +111,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
   const onUnauthorized = useCallback(() => {
     setOverview(null);
     setStatus('signed-out');
+    window.dispatchEvent(new Event('zylara:session-changed'));
   }, []);
 
   const contextValue = useMemo<ConsoleContextValue | null>(
@@ -140,6 +142,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
       await zylaraApi.logout(apiUrl);
       setOverview(null);
       setStatus('signed-out');
+      window.dispatchEvent(new Event('zylara:session-changed'));
     } catch (error) {
       setActionError(consoleErrorKey(error));
     } finally {

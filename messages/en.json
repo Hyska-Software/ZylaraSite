@@ -24,7 +24,8 @@
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
     "signIn": "Sign in",
-    "account": "Account"
+    "account": "Account",
+    "accountSignedIn": "Account: {email}"
   },
   "Auth": {
     "title": "Sign in",

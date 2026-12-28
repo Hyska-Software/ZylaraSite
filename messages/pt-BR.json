@@ -24,7 +24,8 @@
     "mainNav": "Navegação principal",
     "mobileNav": "Navegação móvel",
     "signIn": "Entrar",
-    "account": "Conta"
+    "account": "Conta",
+    "accountSignedIn": "Conta de {email}"
   },
   "Auth": {
     "title": "Entrar",
