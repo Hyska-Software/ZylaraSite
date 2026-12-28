@@ -47,5 +47,7 @@ export const config = {
   // `/api` fica de fora: o Auth.js responde sozinho e as rotas de busca já
   // validam a própria origem. `/oauth/authorize` é o route handler de ponte do
   // OAuth desktop (sem idioma). Arquivos com ponto são estáticos.
-  matcher: '/((?!api|oauth|_next|_vercel|.*\\..*).*)',
+  // A exclusão usa o segmento inteiro (`api/` ou `api` exato) para não capturar
+  // também a página do console `/api-keys`.
+  matcher: '/((?!api(?:/|$)|oauth(?:/|$)|_next|_vercel|.*\\..*).*)',
 };
