@@ -8,18 +8,27 @@
  */
 
 import type {
+  ZylaraAccountProfile,
+  ZylaraAccountSessions,
   ZylaraApiKey,
   ZylaraCheckoutResponse,
   ZylaraCreatedKey,
+  ZylaraDeleteAccountInput,
+  ZylaraEmailChangeResponse,
   ZylaraLedgerPage,
   ZylaraOverview,
   ZylaraPacksResponse,
+  ZylaraPasswordChangeInput,
   ZylaraPortalResponse,
   ZylaraQuotaInput,
+  ZylaraRevokeOthersResponse,
+  ZylaraRevokeSessionResponse,
   ZylaraUsageFacets,
   ZylaraUsagePage,
   ZylaraUsageParams,
   ZylaraUsageSummary,
+  ZylaraVerificationCodeResponse,
+  ZylaraVerificationPurpose,
 } from '@/lib/zylara/types';
 
 export class ZylaraApiError extends Error {
@@ -182,6 +191,57 @@ function usageQuery(params: ZylaraUsageParams): Record<string, QueryValue> {
 export const zylaraApi = {
   overview: (apiUrl: string) => zylaraFetch<ZylaraOverview>(apiUrl, '/v1/account/overview'),
 
+  updateProfile: (apiUrl: string, name: string) =>
+    zylaraFetch<ZylaraAccountProfile>(apiUrl, '/v1/account/profile', {
+      method: 'PATCH',
+      body: { name },
+    }),
+
+  changePassword: (apiUrl: string, input: ZylaraPasswordChangeInput) =>
+    zylaraFetch<ZylaraAccountProfile>(apiUrl, '/v1/account/password', {
+      method: 'POST',
+      body: input,
+    }),
+
+  requestEmailChange: (apiUrl: string, newEmail: string, currentPassword: string) =>
+    zylaraFetch<ZylaraEmailChangeResponse>(apiUrl, '/v1/account/email-change', {
+      method: 'POST',
+      body: { newEmail, currentPassword },
+    }),
+
+  confirmEmailChange: (apiUrl: string, code: string) =>
+    zylaraFetch<ZylaraAccountProfile>(apiUrl, '/v1/account/email-change/confirm', {
+      method: 'POST',
+      body: { code },
+    }),
+
+  sendVerificationCode: (apiUrl: string, purpose: ZylaraVerificationPurpose) =>
+    zylaraFetch<ZylaraVerificationCodeResponse>(apiUrl, '/v1/account/verification-codes', {
+      method: 'POST',
+      body: { purpose },
+    }),
+
+  deleteAccount: (apiUrl: string, input: ZylaraDeleteAccountInput) =>
+    zylaraFetch<{ deleted: boolean }>(apiUrl, '/v1/account', {
+      method: 'DELETE',
+      body: input,
+    }),
+
+  sessions: (apiUrl: string) => zylaraFetch<ZylaraAccountSessions>(apiUrl, '/v1/account/sessions'),
+
+  revokeSession: (apiUrl: string, sessionId: string) =>
+    zylaraFetch<ZylaraRevokeSessionResponse>(
+      apiUrl,
+      `/v1/account/sessions/${encodeURIComponent(sessionId)}`,
+      { method: 'DELETE' },
+    ),
+
+  revokeOtherSessions: (apiUrl: string) =>
+    zylaraFetch<ZylaraRevokeOthersResponse>(apiUrl, '/v1/account/sessions/revoke-others', {
+      method: 'POST',
+      body: {},
+    }),
+
   setQuota: (apiUrl: string, input: ZylaraQuotaInput) =>
     zylaraFetch<ZylaraOverview>(apiUrl, '/v1/account/quota', { method: 'PATCH', body: input }),
 
@@ -242,8 +302,9 @@ export function zylaraErrorKey(error: unknown): string {
   if (!(error instanceof ZylaraApiError)) return 'unknown';
   if (error.code === 'network' || error.status === 0) return 'network';
   if (error.status === 401 || error.code === 'invalid_token') return 'unauthorized';
-  if (error.code === 'invalid_csrf' || error.status === 403) return 'forbidden';
   switch (error.code) {
+    case 'invalid_csrf':
+      return 'forbidden';
     case 'email_unverified':
       return 'email_unverified';
     case 'billing_unavailable':
@@ -254,6 +315,32 @@ export function zylaraErrorKey(error: unknown): string {
       return 'too_many_api_keys';
     case 'invalid_name':
       return 'invalid_name';
+    case 'invalid_profile_name':
+      return 'invalid_profile_name';
+    case 'invalid_password':
+      return 'invalid_password';
+    case 'invalid_current_password':
+      return 'invalid_current_password';
+    case 'password_unchanged':
+      return 'password_unchanged';
+    case 'verification_required':
+      return 'verification_required';
+    case 'verification_not_required':
+      return 'verification_not_required';
+    case 'invalid_verification_code':
+      return 'invalid_verification_code';
+    case 'verification_expired':
+      return 'verification_expired';
+    case 'verification_send_failed':
+      return 'verification_send_failed';
+    case 'invalid_email':
+      return 'invalid_email';
+    case 'email_unavailable':
+      return 'email_unavailable';
+    case 'email_managed_by_provider':
+      return 'email_managed_by_provider';
+    case 'session_not_found':
+      return 'session_not_found';
     case 'invalid_quota':
       return 'invalid_quota';
     case 'invalid_pack':
@@ -268,6 +355,8 @@ export function zylaraErrorKey(error: unknown): string {
     case 'rate_limited':
       return 'rate_limited';
     default:
-      return error.status >= 500 ? 'server' : 'unknown';
+      break;
   }
+  if (error.status === 403) return 'forbidden';
+  return error.status >= 500 ? 'server' : 'unknown';
 }

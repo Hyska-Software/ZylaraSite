@@ -4,6 +4,7 @@ import { localizedPath, stripLocale } from '@/lib/locale';
 
 /** Rotas do console ZylaraAI no site (sem prefixo de idioma). */
 export const consolePaths = {
+  profile: '/profile',
   billing: '/billing',
   apiKeys: '/api-keys',
   usage: '/usage',

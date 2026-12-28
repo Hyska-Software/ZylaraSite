@@ -9,6 +9,55 @@ export type ZylaraAccountProfile = {
   name: string;
   emailVerified: boolean;
   createdAt: string;
+  hasPassword: boolean;
+  authMethods: string[];
+  pendingEmail?: string | null;
+};
+
+export type ZylaraAccountSession = {
+  id: string;
+  current: boolean;
+  userAgent?: string | null;
+  createdAt: string;
+  lastSeenAt: string;
+  expiresAt: string;
+};
+
+export type ZylaraAccountSessions = {
+  items: ZylaraAccountSession[];
+};
+
+export type ZylaraVerificationPurpose = 'delete_account' | 'set_password';
+
+export type ZylaraVerificationCodeResponse = {
+  sent: boolean;
+  expiresInSeconds: number;
+};
+
+export type ZylaraEmailChangeResponse = {
+  sent: boolean;
+  email: string;
+  expiresInSeconds: number;
+};
+
+export type ZylaraPasswordChangeInput = {
+  currentPassword?: string;
+  newPassword: string;
+  code?: string;
+};
+
+export type ZylaraDeleteAccountInput = {
+  password?: string;
+  code?: string;
+};
+
+export type ZylaraRevokeSessionResponse = {
+  revoked: boolean;
+  current?: boolean;
+};
+
+export type ZylaraRevokeOthersResponse = {
+  revoked: number;
 };
 
 export type ZylaraCredits = {

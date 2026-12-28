@@ -51,7 +51,9 @@ this deployment, the page says so — it never fills the space with sample data.
 The ZylaraAI provider has its own account, separate from the site SSO above. It is managed by the
 `zylara-api` service and you sign in with Google or with e-mail and password.
 
-- **Console**: `/billing`, `/api-keys`, `/usage` and `/analytics` show credits, credit packs, billing portal, API keys, usage history and detailed usage analytics by period, model, provider and API key for the ZylaraAI provider.
+- **Console**: `/profile`, `/billing`, `/api-keys`, `/usage` and `/analytics` show profile, credits, credit packs, billing portal, API keys, usage history and detailed usage analytics by period, model, provider and API key for the ZylaraAI provider.
+- **Profile**: on `/profile` (or through the menu that opens from the header avatar) you change your name, change or set a password, change the e-mail when the account has a password, end active sessions and delete the account. The profile picture cannot be changed yet; the avatar uses the initials of the name or e-mail.
+- **Additional verification**: changing the password, changing the e-mail and deleting the account ask for the current password; Google-only accounts receive a 6-digit code by e-mail. Deletion is permanent, revokes API keys and sessions and removes access.
 - **Credits**: 1 credit = US$ 1.00. Pack purchases use Stripe Checkout and usage is charged at the model API list price.
 - **API keys**: the full `zyl_sk_…` key is shown only when you create it and expires after 365 days. You can create one in the console or directly in **Settings → ZylaraAI** in the app.
 - **Session**: the console uses an HttpOnly session cookie on the ZylaraAI API domain; signing out on the console or in the app revokes it independently of the site SSO session.
