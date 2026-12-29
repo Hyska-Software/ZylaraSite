@@ -234,6 +234,14 @@
   }
 }
 
+/* Faixa livre no fim da barra para o seletor de idioma, que fica no canto
+ * direito fora do `container-page`. Encolhe conforme o gutter que sobra fora
+ * do container (100cqw = largura da barra, já sem a barra de rolagem) e zera
+ * quando o próprio gutter já comporta o controle. */
+@utility locale-rail-clearance {
+  padding-right: max(0px, calc(6rem - max(0px, (100cqw - 76rem) / 2)));
+}
+
 /* Padrão de grade sutil do hero — linhas de 1px, sem neon, sem gradiente de luz. */
 @utility bg-grid {
   background-image:

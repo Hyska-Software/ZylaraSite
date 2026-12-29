@@ -34,9 +34,11 @@ function isActive(pathname: string, href: string) {
 
 /**
  * Cabeçalho do site: marca à esquerda, navegação principal centralizada e ações
- * à direita (idioma, GitHub, conta e Download). O tema é fixo em escuro; não há seletor
- * de tema. No mobile, a navegação abre em um painel sobreposto com os mesmos
- * links e os controles de idioma/GitHub/conta.
+ * à direita (GitHub, conta e Download). O seletor de idioma fica no canto
+ * direito da barra, fora do container central; a faixa que ele ocupa é
+ * reservada pelas ações (`sm:locale-rail-clearance`). O tema é fixo em escuro;
+ * não há seletor de tema. No mobile, a navegação abre em um painel sobreposto
+ * com os mesmos links e os controles de idioma/GitHub/conta.
  */
 export function SiteHeader() {
   const t = useTranslations('Nav');
@@ -115,7 +117,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md [container-type:inline-size]">
         <div className="container-page relative grid h-16 grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-4 lg:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"
@@ -145,9 +147,7 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="flex items-center justify-end justify-self-end gap-1.5 sm:gap-2">
-            <LocaleSwitcher className="hidden sm:block" bordered={false} align="end" />
-
+          <div className="flex items-center justify-end justify-self-end gap-1.5 sm:gap-2 sm:locale-rail-clearance">
             <span className="hidden sm:inline-flex">
               <ExternalButtonLink href={site.repoUrl} variant="ghost" size="md">
                 <GitHubIcon />
@@ -179,6 +179,12 @@ export function SiteHeader() {
               {open ? <CloseIcon /> : <MenuIcon />}
             </IconButton>
           </div>
+        </div>
+
+        {/* Utilitário do canto: o seletor de idioma sai do container central e
+            fica ancorado à direita da barra, fora do conteúdo principal. */}
+        <div className="pointer-events-none absolute right-0 top-0 hidden h-16 items-center pr-3 sm:flex md:pr-4">
+          <LocaleSwitcher className="pointer-events-auto" bordered={false} align="end" />
         </div>
 
         <AnimatePresence initial={false}>
