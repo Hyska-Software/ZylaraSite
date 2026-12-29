@@ -3,6 +3,7 @@ export const adminPaths = {
   home: '/admin',
   monitoring: '/admin/monitoring',
   performance: '/admin/performance',
+  providers: '/admin/providers',
   users: '/admin/users',
   apiKeys: '/admin/api-keys',
   models: '/admin/models',

@@ -291,6 +291,52 @@ export type AdminSyncJob = {
   lastSuccessAt?: string | null;
 };
 
+export type AdminProviderKey = {
+  id: string;
+  upstream: string;
+  label: string;
+  source: 'admin' | 'env';
+  keyPrefix: string;
+  lastFour: string;
+  status: 'active' | 'disabled';
+  createdAt: string;
+  createdByLabel?: string | null;
+  lastUsedAt?: string | null;
+  lastSuccessAt?: string | null;
+  lastErrorAt?: string | null;
+  lastErrorCode?: string | null;
+  consecutiveFailures: number;
+  cooldownUntil?: string | null;
+  coolingDown: boolean;
+};
+
+export type AdminProviderPool = {
+  id: string;
+  protocol: string;
+  configuredEnabled: boolean;
+  adminEnabled: boolean;
+  effectiveEnabled: boolean;
+  envKeyVar: string;
+  keys: AdminProviderKey[];
+  counts: {
+    active: number;
+    ready: number;
+    coolingDown: number;
+    disabled: number;
+  };
+};
+
+export type AdminProvidersResponse = {
+  generatedAt: string;
+  limits: {
+    inferenceConcurrency: number;
+    inferenceRpmPerKey: number;
+    dbPoolMaxConnections: number;
+    maxKeysPerUpstream: number;
+  };
+  providers: AdminProviderPool[];
+};
+
 export type AdminModelsResponse = {
   providers: AdminProvider[];
   models: AdminModel[];

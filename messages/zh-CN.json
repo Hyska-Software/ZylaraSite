@@ -2299,7 +2299,8 @@
       "securityTitle": "管理 — 安全",
       "apiKeysTitle": "管理 — API 密钥",
       "monitoringTitle": "管理 — 监控",
-      "performanceTitle": "管理 — 性能"
+      "performanceTitle": "管理 — 性能",
+      "providersTitle": "管理 — 提供商"
     },
     "unconfigured": {
       "title": "管理控制台不可用",
@@ -2322,6 +2323,7 @@
       "dashboard": "概览",
       "users": "用户",
       "models": "模型",
+      "providers": "提供商",
       "audit": "审计",
       "security": "安全",
       "apiKeys": "API 密钥",
@@ -2384,7 +2386,11 @@
       "invalid_update": "请至少提供一项要保存的更改。",
       "api_key_not_found": "未找到 API 密钥。",
       "api_key_revoked": "此 API 密钥已被撤销，无法修改。",
-      "alert_not_found": "未找到告警或告警已解决。"
+      "alert_not_found": "未找到告警或告警已解决。",
+      "provider_key_not_found": "未找到提供商密钥。",
+      "provider_key_duplicate": "该密钥已为此提供商注册或已撤销。",
+      "provider_key_limit_reached": "此提供商已达到 20 个密钥的上限。",
+      "invalid_provider_key": "请输入有效标签和 8–512 个字符且不含空格的 API 密钥。"
     },
     "notices": {
       "adjustApplied": "额度调整已应用并记入流水。",
@@ -3094,6 +3100,91 @@
         "inputTokens": "输入",
         "outputTokens": "输出",
         "cacheReadTokens": "缓存读取"
+      }
+    },
+    "providers": {
+      "title": "提供商与 API 密钥",
+      "subtitle": "管理提供商的凭据池。添加密钥可提升容量并支持多账号故障切换；密钥保存后不会再显示。",
+      "errorTitle": "无法加载提供商",
+      "loading": "正在加载提供商…",
+      "limitsTitle": "当前容量",
+      "limitsDescription": "当前 API 实例的有效限制。新增提供商密钥可提升上游吞吐量，但不会改变每个客户端 API 密钥的请求限制。",
+      "limits": {
+        "concurrency": "推理并发",
+        "concurrencyHint": "API 进程内同时进行的流",
+        "rpm": "每个 API 密钥限制",
+        "rpmValue": "{count} / 分钟",
+        "rpmHint": "每个客户端密钥 60 秒窗口",
+        "dbPool": "PostgreSQL 连接池",
+        "dbPoolHint": "每个实例的最大连接数",
+        "maxKeys": "每个提供商的密钥数",
+        "maxKeysHint": "未撤销密钥的最大数量"
+      },
+      "securityNote": "提供商密钥以静态加密（AES-256-GCM）保存，API 永不返回密钥，仅显示掩码。创建、停用或删除需要管理员重新认证并记录审计；环境变量密钥会自动导入为“环境”来源。",
+      "updatedAt": "更新于 {date}",
+      "autoRefresh": "每 10 秒自动刷新",
+      "providerDescription": "协议 {protocol} · 环境变量密钥：{envVar}",
+      "configuredOn": "已配置",
+      "configuredOff": "服务器已停用",
+      "effectiveOn": "已生效",
+      "effectiveOff": "不可用",
+      "addKey": "添加密钥",
+      "cancel": "取消",
+      "confirm": "确认",
+      "confirmRevoke": "删除密钥“{label}”？密钥内容将被清除且无法再次使用。",
+      "counts": {
+        "ready": "{count} 个可用",
+        "coolingDown": "{count} 个冷却中",
+        "disabled": "{count} 个已停用"
+      },
+      "limitHint": "{used} / {max} 个密钥",
+      "noKeys": "此提供商尚未注册密钥。",
+      "source": {
+        "env": "环境",
+        "admin": "控制台"
+      },
+      "columns": {
+        "key": "密钥",
+        "source": "来源",
+        "status": "状态",
+        "lastUsed": "最近使用",
+        "created": "创建",
+        "actions": "操作"
+      },
+      "key": {
+        "status": {
+          "active": "有效",
+          "disabled": "已停用",
+          "coolingDown": "冷却中",
+          "error": "错误"
+        },
+        "error": {
+          "rate_limited": "提供商限流",
+          "unauthorized": "凭据被拒绝",
+          "quota_exceeded": "配额耗尽"
+        },
+        "cooldownUntil": "冷却至 {date}",
+        "lastError": "最近错误：{code}",
+        "lastUsedValue": "使用：{date}",
+        "lastSuccessValue": "成功：{date}",
+        "disable": "停用",
+        "enable": "启用",
+        "revoke": "删除"
+      },
+      "form": {
+        "title": "为提供商 {provider} 添加密钥",
+        "label": "标签",
+        "labelPlaceholder": "例如：主账号",
+        "secret": "提供商 API 密钥",
+        "secretPlaceholder": "在此粘贴密钥",
+        "secretHint": "密钥以静态加密保存，之后不会再次显示。保存需要管理员重新认证。",
+        "submit": "保存密钥"
+      },
+      "notices": {
+        "created": "密钥已安全保存。",
+        "enabled": "密钥已重新启用。",
+        "disabled": "密钥已停用。",
+        "revoked": "密钥已删除，密钥内容已清除。"
       }
     }
   },

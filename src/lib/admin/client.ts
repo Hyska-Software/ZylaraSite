@@ -24,6 +24,8 @@ import type {
   AdminOverview,
   AdminPerformanceRange,
   AdminPerformanceSnapshot,
+  AdminProviderKey,
+  AdminProvidersResponse,
   AdminQuotaPatch,
   AdminSessionItem,
   AdminSessionPayload,
@@ -320,6 +322,46 @@ export const adminApi = {
       { method: 'PATCH', csrfToken, body: input },
     ),
 
+  providers: (apiUrl: string) =>
+    adminFetch<AdminProvidersResponse>(apiUrl, '/v1/admin/providers'),
+
+  createProviderKey: (
+    apiUrl: string,
+    csrfToken: string,
+    upstream: string,
+    input: { label: string; secret: string },
+  ) =>
+    adminFetch<{ key: AdminProviderKey }>(
+      apiUrl,
+      `/v1/admin/providers/${encodeURIComponent(upstream)}/keys`,
+      { method: 'POST', csrfToken, body: input },
+    ),
+
+  updateProviderKey: (
+    apiUrl: string,
+    csrfToken: string,
+    upstream: string,
+    keyId: string,
+    input: { label?: string; enabled?: boolean },
+  ) =>
+    adminFetch<{ key: AdminProviderKey }>(
+      apiUrl,
+      `/v1/admin/providers/${encodeURIComponent(upstream)}/keys/${encodeURIComponent(keyId)}`,
+      { method: 'PATCH', csrfToken, body: input },
+    ),
+
+  revokeProviderKey: (
+    apiUrl: string,
+    csrfToken: string,
+    upstream: string,
+    keyId: string,
+  ) =>
+    adminFetch<{ revoked: boolean; alreadyRevoked?: boolean; keyId: string }>(
+      apiUrl,
+      `/v1/admin/providers/${encodeURIComponent(upstream)}/keys/${encodeURIComponent(keyId)}`,
+      { method: 'DELETE', csrfToken },
+    ),
+
   audit: (apiUrl: string, params: AdminAuditQueryParams = {}) =>
     adminFetch<AdminAuditPage>(apiUrl, '/v1/admin/audit', {
       query: {
@@ -408,6 +450,14 @@ export function adminErrorKey(error: unknown): string {
       return 'errors.provider_not_configured';
     case 'provider_disabled_in_config':
       return 'errors.provider_disabled_in_config';
+    case 'provider_key_not_found':
+      return 'errors.provider_key_not_found';
+    case 'provider_key_duplicate':
+      return 'errors.provider_key_duplicate';
+    case 'provider_key_limit_reached':
+      return 'errors.provider_key_limit_reached';
+    case 'invalid_provider_key':
+      return 'errors.invalid_provider_key';
     case 'session_not_found':
       return 'errors.session_not_found';
     default:

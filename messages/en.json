@@ -2299,7 +2299,8 @@
       "securityTitle": "Administration — security",
       "apiKeysTitle": "Administration — API keys",
       "monitoringTitle": "Administration — monitoring",
-      "performanceTitle": "Administration — performance"
+      "performanceTitle": "Administration — performance",
+      "providersTitle": "Administration — providers"
     },
     "unconfigured": {
       "title": "Admin console unavailable",
@@ -2322,6 +2323,7 @@
       "dashboard": "Overview",
       "users": "Users",
       "models": "Models",
+      "providers": "Providers",
       "audit": "Audit",
       "security": "Security",
       "apiKeys": "API keys",
@@ -2384,7 +2386,11 @@
       "invalid_update": "Provide at least one change to save.",
       "api_key_not_found": "API key not found.",
       "api_key_revoked": "This API key has been revoked and cannot be changed.",
-      "alert_not_found": "Alert not found or already resolved."
+      "alert_not_found": "Alert not found or already resolved.",
+      "provider_key_not_found": "Provider key not found.",
+      "provider_key_duplicate": "This key was already registered or revoked for this provider.",
+      "provider_key_limit_reached": "This provider already has the maximum of 20 registered keys.",
+      "invalid_provider_key": "Enter a valid label and an API key between 8 and 512 characters with no spaces."
     },
     "notices": {
       "adjustApplied": "Credit adjustment applied and recorded in the ledger.",
@@ -3094,6 +3100,91 @@
         "inputTokens": "Input",
         "outputTokens": "Output",
         "cacheReadTokens": "Cache read"
+      }
+    },
+    "providers": {
+      "title": "Providers and API keys",
+      "subtitle": "Manage the provider credential pool. Additional keys increase capacity and failover across accounts; the secret is never shown after creation.",
+      "errorTitle": "Could not load providers",
+      "loading": "Loading providers…",
+      "limitsTitle": "Current capacity",
+      "limitsDescription": "Effective limits for this API instance. Additional provider keys expand upstream throughput, but do not change the per-client API key request limit.",
+      "limits": {
+        "concurrency": "Inference concurrency",
+        "concurrencyHint": "Simultaneous streams in the API process",
+        "rpm": "Limit per API key",
+        "rpmValue": "{count} / min",
+        "rpmHint": "60 s window per client key",
+        "dbPool": "PostgreSQL pool",
+        "dbPoolHint": "Maximum connections per instance",
+        "maxKeys": "Keys per provider",
+        "maxKeysHint": "Maximum non-revoked keys"
+      },
+      "securityNote": "Provider keys are encrypted at rest (AES-256-GCM), never returned by the API, and only shown masked. Creating, disabling, or removing requires admin reauthentication and is audited; environment keys are imported automatically with the Environment source.",
+      "updatedAt": "Updated at {date}",
+      "autoRefresh": "Refreshes automatically every 10 s",
+      "providerDescription": "Protocol {protocol} · environment key: {envVar}",
+      "configuredOn": "Configured",
+      "configuredOff": "Disabled on server",
+      "effectiveOn": "Effective",
+      "effectiveOff": "Unavailable",
+      "addKey": "Add key",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "confirmRevoke": "Remove key “{label}”? The secret will be erased and the key cannot be reused.",
+      "counts": {
+        "ready": "{count} ready",
+        "coolingDown": "{count} cooling down",
+        "disabled": "{count} disabled"
+      },
+      "limitHint": "{used} of {max} keys",
+      "noKeys": "No keys registered for this provider.",
+      "source": {
+        "env": "Environment",
+        "admin": "Console"
+      },
+      "columns": {
+        "key": "Key",
+        "source": "Source",
+        "status": "Status",
+        "lastUsed": "Last used",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "key": {
+        "status": {
+          "active": "Active",
+          "disabled": "Disabled",
+          "coolingDown": "Cooling down",
+          "error": "Error"
+        },
+        "error": {
+          "rate_limited": "Provider rate limit",
+          "unauthorized": "Credential rejected",
+          "quota_exceeded": "Quota exhausted"
+        },
+        "cooldownUntil": "Cooldown until {date}",
+        "lastError": "Last error: {code}",
+        "lastUsedValue": "Used: {date}",
+        "lastSuccessValue": "Success: {date}",
+        "disable": "Disable",
+        "enable": "Enable",
+        "revoke": "Remove"
+      },
+      "form": {
+        "title": "Add key to provider {provider}",
+        "label": "Label",
+        "labelPlaceholder": "e.g. Primary account",
+        "secret": "Provider API key",
+        "secretPlaceholder": "Paste the key here",
+        "secretHint": "The key is encrypted at rest and will never be displayed again. Saving requires admin reauthentication.",
+        "submit": "Save key"
+      },
+      "notices": {
+        "created": "Key saved securely.",
+        "enabled": "Key re-enabled.",
+        "disabled": "Key disabled.",
+        "revoked": "Key removed and secret erased."
       }
     }
   },

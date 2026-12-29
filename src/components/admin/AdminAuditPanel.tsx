@@ -34,6 +34,11 @@ const AUDIT_ACTIONS = [
   'admin.quota.updated',
   'admin.model.availability_changed',
   'admin.provider.availability_changed',
+  'admin.provider_key.created',
+  'admin.provider_key.updated',
+  'admin.provider_key.disabled',
+  'admin.provider_key.enabled',
+  'admin.provider_key.revoked',
 ];
 
 export function AdminAuditPanel() {

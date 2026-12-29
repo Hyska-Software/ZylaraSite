@@ -296,6 +296,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
     { id: 'users' as const, href: adminPaths.users, label: t('nav.users') },
     { id: 'apiKeys' as const, href: adminPaths.apiKeys, label: t('nav.apiKeys') },
     { id: 'models' as const, href: adminPaths.models, label: t('nav.models') },
+    { id: 'providers' as const, href: adminPaths.providers, label: t('nav.providers') },
     { id: 'audit' as const, href: adminPaths.audit, label: t('nav.audit') },
     { id: 'security' as const, href: adminPaths.security, label: t('nav.security') },
   ];

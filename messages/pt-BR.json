@@ -2299,7 +2299,8 @@
       "securityTitle": "Administração — segurança",
       "apiKeysTitle": "Administração — API keys",
       "monitoringTitle": "Administração — monitoramento",
-      "performanceTitle": "Administração — desempenho"
+      "performanceTitle": "Administração — desempenho",
+      "providersTitle": "Administração — provedores"
     },
     "unconfigured": {
       "title": "Console administrativo indisponível",
@@ -2322,6 +2323,7 @@
       "dashboard": "Visão geral",
       "users": "Usuários",
       "models": "Modelos",
+      "providers": "Provedores",
       "audit": "Auditoria",
       "security": "Segurança",
       "apiKeys": "API keys",
@@ -2384,7 +2386,11 @@
       "invalid_update": "Informe ao menos uma alteração para salvar.",
       "api_key_not_found": "API key não encontrada.",
       "api_key_revoked": "Esta API key foi revogada e não pode ser modificada.",
-      "alert_not_found": "Alerta não encontrado ou já resolvido."
+      "alert_not_found": "Alerta não encontrado ou já resolvido.",
+      "provider_key_not_found": "Chave de provedor não encontrada.",
+      "provider_key_duplicate": "Esta chave já foi cadastrada ou revogada para este provedor.",
+      "provider_key_limit_reached": "Este provedor já atingiu o máximo de 20 chaves cadastradas.",
+      "invalid_provider_key": "Informe um rótulo válido e uma chave de API entre 8 e 512 caracteres, sem espaços."
     },
     "notices": {
       "adjustApplied": "Ajuste de créditos aplicado e registrado no extrato.",
@@ -3094,6 +3100,91 @@
         "inputTokens": "Entrada",
         "outputTokens": "Saída",
         "cacheReadTokens": "Cache lido"
+      }
+    },
+    "providers": {
+      "title": "Provedores e chaves de API",
+      "subtitle": "Gerencie o pool de credenciais dos provedores. Chaves adicionais aumentam a capacidade e o failover entre contas; o segredo nunca é exibido depois do cadastro.",
+      "errorTitle": "Não foi possível carregar os provedores",
+      "loading": "Carregando provedores…",
+      "limitsTitle": "Capacidade atual",
+      "limitsDescription": "Limites efetivos desta instância da API. Chaves de provedor adicionais ampliam a vazão permitida pelo upstream, mas não alteram o limite de requisições por API key do cliente.",
+      "limits": {
+        "concurrency": "Concorrência de inferência",
+        "concurrencyHint": "Streams simultâneos no processo da API",
+        "rpm": "Limite por API key",
+        "rpmValue": "{count} / min",
+        "rpmHint": "Janela de 60 s por chave de cliente",
+        "dbPool": "Pool PostgreSQL",
+        "dbPoolHint": "Conexões máximas por instância",
+        "maxKeys": "Chaves por provedor",
+        "maxKeysHint": "Máximo de chaves não revogadas"
+      },
+      "securityNote": "As chaves de provedor são cifradas em repouso (AES-256-GCM), nunca são devolvidas pela API e só aparecem mascaradas. Cadastrar, desativar ou remover exige reautenticação administrativa e fica registrado na auditoria; chaves de ambiente são importadas automaticamente como origem Ambiente.",
+      "updatedAt": "Atualizado em {date}",
+      "autoRefresh": "Atualização automática a cada 10 s",
+      "providerDescription": "Protocolo {protocol} · chave de ambiente: {envVar}",
+      "configuredOn": "Configurado",
+      "configuredOff": "Desativado no servidor",
+      "effectiveOn": "Efetivo",
+      "effectiveOff": "Indisponível",
+      "addKey": "Adicionar chave",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "confirmRevoke": "Remover a chave “{label}”? O segredo será apagado e a chave não poderá ser reutilizada.",
+      "counts": {
+        "ready": "{count} prontas",
+        "coolingDown": "{count} em cooldown",
+        "disabled": "{count} desativadas"
+      },
+      "limitHint": "{used} de {max} chaves",
+      "noKeys": "Nenhuma chave cadastrada para este provedor.",
+      "source": {
+        "env": "Ambiente",
+        "admin": "Painel"
+      },
+      "columns": {
+        "key": "Chave",
+        "source": "Origem",
+        "status": "Status",
+        "lastUsed": "Último uso",
+        "created": "Cadastro",
+        "actions": "Ações"
+      },
+      "key": {
+        "status": {
+          "active": "Ativa",
+          "disabled": "Desativada",
+          "coolingDown": "Em cooldown",
+          "error": "Com erro"
+        },
+        "error": {
+          "rate_limited": "Rate limit do provedor",
+          "unauthorized": "Credencial recusada",
+          "quota_exceeded": "Cota esgotada"
+        },
+        "cooldownUntil": "Cooldown até {date}",
+        "lastError": "Último erro: {code}",
+        "lastUsedValue": "Uso: {date}",
+        "lastSuccessValue": "Sucesso: {date}",
+        "disable": "Desativar",
+        "enable": "Reativar",
+        "revoke": "Remover"
+      },
+      "form": {
+        "title": "Adicionar chave ao provedor {provider}",
+        "label": "Rótulo",
+        "labelPlaceholder": "Ex.: Conta principal",
+        "secret": "Chave de API do provedor",
+        "secretPlaceholder": "Cole a chave aqui",
+        "secretHint": "A chave é cifrada em repouso e nunca será exibida novamente. O cadastro exige reautenticação administrativa.",
+        "submit": "Salvar chave"
+      },
+      "notices": {
+        "created": "Chave cadastrada com segurança.",
+        "enabled": "Chave reativada.",
+        "disabled": "Chave desativada.",
+        "revoked": "Chave removida e segredo apagado."
       }
     }
   },
