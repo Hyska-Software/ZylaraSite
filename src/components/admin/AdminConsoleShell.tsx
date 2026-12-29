@@ -292,6 +292,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
   const tabs = [
     { id: 'home' as const, href: adminPaths.home, label: t('nav.dashboard') },
     { id: 'monitoring' as const, href: adminPaths.monitoring, label: t('nav.monitoring') },
+    { id: 'performance' as const, href: adminPaths.performance, label: t('nav.performance') },
     { id: 'users' as const, href: adminPaths.users, label: t('nav.users') },
     { id: 'apiKeys' as const, href: adminPaths.apiKeys, label: t('nav.apiKeys') },
     { id: 'models' as const, href: adminPaths.models, label: t('nav.models') },

@@ -22,6 +22,8 @@ import type {
   AdminMonitoringRange,
   AdminMonitoringSnapshot,
   AdminOverview,
+  AdminPerformanceRange,
+  AdminPerformanceSnapshot,
   AdminQuotaPatch,
   AdminSessionItem,
   AdminSessionPayload,
@@ -159,6 +161,11 @@ export const adminApi = {
 
   monitoring: (apiUrl: string, range: AdminMonitoringRange) =>
     adminFetch<AdminMonitoringSnapshot>(apiUrl, '/v1/admin/monitoring', {
+      query: { range },
+    }),
+
+  performance: (apiUrl: string, range: AdminPerformanceRange) =>
+    adminFetch<AdminPerformanceSnapshot>(apiUrl, '/v1/admin/performance', {
       query: { range },
     }),
 

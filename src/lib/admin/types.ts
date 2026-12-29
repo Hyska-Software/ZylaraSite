@@ -484,6 +484,115 @@ export type AdminMonitoringAckResponse = {
   alert: AdminMonitoringAlert;
 };
 
+export type AdminPerformanceRange = '1h' | '24h' | '7d';
+
+export type AdminPerformanceHostLatest = {
+  collectedAt: string;
+  ageSeconds: number;
+  stale: boolean;
+  cores: number;
+  cpuPercent: number | null;
+  load1: number | null;
+  load5: number | null;
+  load15: number | null;
+  memoryTotalBytes: number;
+  memoryUsedBytes: number;
+  memoryUsedPercent: number | null;
+  swapTotalBytes: number;
+  swapUsedBytes: number;
+  diskTotalBytes: number;
+  diskUsedBytes: number;
+  diskUsedPercent: number | null;
+  diskReadBytesPerSec: number | null;
+  diskWriteBytesPerSec: number | null;
+  netRxBytesPerSec: number | null;
+  netTxBytesPerSec: number | null;
+  uptimeSeconds: number | null;
+};
+
+export type AdminPerformanceHostSeriesPoint = {
+  bucketStart: string;
+  cpuPercent: number | null;
+  memoryUsedPercent: number | null;
+  diskUsedPercent: number | null;
+  load1: number | null;
+  diskReadBytesPerSec: number | null;
+  diskWriteBytesPerSec: number | null;
+  netRxBytesPerSec: number | null;
+  netTxBytesPerSec: number | null;
+};
+
+export type AdminPerformanceHost = {
+  configured: boolean;
+  latest: AdminPerformanceHostLatest | null;
+  series: AdminPerformanceHostSeriesPoint[];
+};
+
+export type AdminPerformanceAppSummary = {
+  requests: number;
+  successful: number;
+  failed: number;
+  serverErrors: number;
+  successRate: number;
+  avgLatencyMs: number | null;
+  p95LatencyMs: number | null;
+  ttftP95Ms: number | null;
+  usageRecords: number;
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  totalTokens: number;
+  cacheHitRate: number;
+  outputTokensPerSecond: number | null;
+  costMicros: number;
+  costPer1kTokensMicros: number | null;
+};
+
+export type AdminPerformanceAppSeriesPoint = {
+  bucketStart: string;
+  requests: number;
+  failed: number;
+  serverErrors: number;
+  avgLatencyMs: number | null;
+  p95LatencyMs: number | null;
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  costMicros: number;
+  ttftP95Ms: number | null;
+};
+
+export type AdminPerformanceModel = {
+  modelId: string;
+  provider: string;
+  requests: number;
+  failed: number;
+  inputTokens: number;
+  outputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  costMicros: number;
+  avgLatencyMs: number | null;
+  p95LatencyMs: number | null;
+  ttftP95Ms: number | null;
+};
+
+export type AdminPerformanceSnapshot = {
+  generatedAt: string;
+  range: AdminPerformanceRange;
+  rangeStart: string;
+  bucketSecs: number;
+  bucketCount: number;
+  host: AdminPerformanceHost;
+  app: {
+    summary: AdminPerformanceAppSummary;
+    series: AdminPerformanceAppSeriesPoint[];
+    models: AdminPerformanceModel[];
+  };
+};
+
 export type AdminUsersQueryParams = {
   query?: string;
   status?: string;
