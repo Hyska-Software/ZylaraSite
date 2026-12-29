@@ -172,12 +172,15 @@ export type ZylaraLedgerPage = {
   nextCursor?: string | null;
 };
 
+export type ZylaraApiKeyStatus = 'active' | 'expired' | 'disabled';
+
 export type ZylaraApiKey = {
   id: string;
   name: string;
   keyPrefix: string;
   lastFour: string;
   scopes: string[];
+  status: ZylaraApiKeyStatus;
   createdAt: string;
   lastUsedAt?: string | null;
   expiresAt?: string | null;
@@ -187,6 +190,16 @@ export type ZylaraApiKey = {
 export type ZylaraCreatedKey = {
   key: ZylaraApiKey;
   secret: string;
+};
+
+export type ZylaraCreateApiKeyInput = {
+  name: string;
+  expiresAt: string | null;
+};
+
+export type ZylaraUpdateApiKeyInput = {
+  name?: string;
+  expiresAt?: string | null;
 };
 
 export type ZylaraCreditPack = {

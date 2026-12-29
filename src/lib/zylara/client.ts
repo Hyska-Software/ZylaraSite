@@ -14,6 +14,7 @@ import type {
   ZylaraBillingCatalog,
   ZylaraCheckoutInput,
   ZylaraCheckoutResponse,
+  ZylaraCreateApiKeyInput,
   ZylaraCreatedKey,
   ZylaraDeleteAccountInput,
   ZylaraEmailChangeResponse,
@@ -29,6 +30,7 @@ import type {
   ZylaraTeamMemberUpdateInput,
   ZylaraTeamModels,
   ZylaraTeamOverview,
+  ZylaraUpdateApiKeyInput,
   ZylaraUsageFacets,
   ZylaraUsagePage,
   ZylaraUsageParams,
@@ -51,7 +53,7 @@ export class ZylaraApiError extends Error {
   }
 }
 
-type QueryValue = string | number | undefined | null;
+type QueryValue = string | number | boolean | undefined | null;
 
 type RequestOptions = {
   method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
@@ -76,7 +78,8 @@ function parseError(status: number, raw: string, payload: unknown): ZylaraApiErr
   const nested = body?.error;
   if (nested && typeof nested === 'object') {
     const error = nested as Record<string, unknown>;
-    const code = typeof error.code === 'string' && error.code.trim() ? error.code.trim() : `http_${status}`;
+    const code =
+      typeof error.code === 'string' && error.code.trim() ? error.code.trim() : `http_${status}`;
     const message =
       typeof error.message === 'string' && error.message.trim()
         ? error.message.trim()
@@ -129,11 +132,7 @@ export async function zylaraFetch<T>(
 }
 
 /** URL absoluta do login/cadastro do zylara-api, preservando o retorno. */
-export function zylaraAuthUrl(
-  apiUrl: string,
-  mode: 'login' | 'signup',
-  returnTo: string,
-): string {
+export function zylaraAuthUrl(apiUrl: string, mode: 'login' | 'signup', returnTo: string): string {
   const url = new URL(`${apiUrl.replace(/\/+$/, '')}/${mode}`);
   url.searchParams.set('return_to', returnTo);
   return url.toString();
@@ -159,8 +158,7 @@ export function safeExternalUrl(
     const url = new URL(raw);
     const production = process.env.NODE_ENV === 'production';
     const https = url.protocol === 'https:';
-    const localDevHttp =
-      !production && url.protocol === 'http:' && isLocalDevHost(url.hostname);
+    const localDevHttp = !production && url.protocol === 'http:' && isLocalDevHost(url.hostname);
     if (!https && !localDevHttp) return null;
     if (url.username || url.password) return null;
     if (allowedHosts && !allowedHosts.includes(url.hostname.toLowerCase())) return null;
@@ -273,11 +271,9 @@ export const zylaraApi = {
     ),
 
   removeTeamMember: (apiUrl: string, userId: string) =>
-    zylaraFetch<{ removed: boolean }>(
-      apiUrl,
-      `/v1/team/members/${encodeURIComponent(userId)}`,
-      { method: 'DELETE' },
-    ),
+    zylaraFetch<{ removed: boolean }>(apiUrl, `/v1/team/members/${encodeURIComponent(userId)}`, {
+      method: 'DELETE',
+    }),
 
   leaveTeam: (apiUrl: string) =>
     zylaraFetch<{ left: boolean }>(apiUrl, '/v1/team/leave', { method: 'POST', body: {} }),
@@ -295,8 +291,7 @@ export const zylaraApi = {
       query: { beforeId: beforeId ?? undefined, limit },
     }),
 
-  catalog: (apiUrl: string) =>
-    zylaraFetch<ZylaraBillingCatalog>(apiUrl, '/v1/billing/catalog'),
+  catalog: (apiUrl: string) => zylaraFetch<ZylaraBillingCatalog>(apiUrl, '/v1/billing/catalog'),
 
   createCheckout: (apiUrl: string, input: ZylaraCheckoutInput) =>
     zylaraFetch<ZylaraCheckoutResponse>(apiUrl, '/v1/billing/checkout-sessions', {
@@ -310,14 +305,30 @@ export const zylaraApi = {
       body: {},
     }),
 
-  listApiKeys: (apiUrl: string) =>
-    zylaraFetch<{ items: ZylaraApiKey[] }>(apiUrl, '/v1/account/api-keys'),
+  listApiKeys: (apiUrl: string, includeExpired = false) =>
+    zylaraFetch<{ items: ZylaraApiKey[] }>(apiUrl, '/v1/account/api-keys', {
+      query: { includeExpired: includeExpired ? true : undefined },
+    }),
 
-  createApiKey: (apiUrl: string, name: string) =>
+  createApiKey: (apiUrl: string, input: ZylaraCreateApiKeyInput) =>
     zylaraFetch<ZylaraCreatedKey>(apiUrl, '/v1/account/api-keys', {
       method: 'POST',
-      body: { name },
+      body: input,
     }),
+
+  updateApiKey: (apiUrl: string, keyId: string, input: ZylaraUpdateApiKeyInput) =>
+    zylaraFetch<{ key: ZylaraApiKey }>(
+      apiUrl,
+      `/v1/account/api-keys/${encodeURIComponent(keyId)}`,
+      { method: 'PATCH', body: input },
+    ),
+
+  rotateApiKey: (apiUrl: string, keyId: string) =>
+    zylaraFetch<ZylaraCreatedKey>(
+      apiUrl,
+      `/v1/account/api-keys/${encodeURIComponent(keyId)}/rotate`,
+      { method: 'POST' },
+    ),
 
   revokeApiKey: (apiUrl: string, keyId: string) =>
     zylaraFetch<{ revoked: boolean }>(apiUrl, `/v1/account/api-keys/${encodeURIComponent(keyId)}`, {
@@ -361,6 +372,14 @@ export function zylaraErrorKey(error: unknown): string {
       return 'too_many_api_keys';
     case 'invalid_name':
       return 'invalid_name';
+    case 'invalid_expiry':
+      return 'invalid_expiry';
+    case 'invalid_update':
+      return 'invalid_update';
+    case 'api_key_expired':
+      return 'api_key_expired';
+    case 'api_key_disabled':
+      return 'api_key_disabled';
     case 'invalid_profile_name':
       return 'invalid_profile_name';
     case 'invalid_password':
