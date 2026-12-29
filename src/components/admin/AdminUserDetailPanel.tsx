@@ -45,7 +45,7 @@ const LEDGER_KINDS = new Set([
 ]);
 
 function ledgerKindKey(kind: string): string {
-  return `ledger.kind.${LEDGER_KINDS.has(kind) ? kind : 'other'}`;
+  return `user.ledger.kind.${LEDGER_KINDS.has(kind) ? kind : 'other'}`;
 }
 
 function parseOptionalUsd(raw: string): { value: number | null; invalid: boolean } {
@@ -747,7 +747,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                         {key.keyPrefix}…{key.lastFour}
                       </td>
                       <td className="py-2.5 pr-3">
-                        <AdminStatusBadge status={status} label={t(`keys.status.${status}`)} />
+                        <AdminStatusBadge status={status} label={t(`user.keys.status.${status}`)} />
                       </td>
                       <td className="py-2.5 pr-3 tabular-nums text-foreground-muted">
                         {key.lastUsedAt
