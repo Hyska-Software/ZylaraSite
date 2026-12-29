@@ -17,6 +17,7 @@ import {
   type CreditTierId,
 } from '@/lib/pricing';
 import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
+import { CustomBusinessCard } from './CustomBusinessCard';
 import { FloatingBot } from './FloatingBot';
 import { usePricingMode, type PricingMode } from './PricingModeContext';
 
@@ -334,6 +335,8 @@ export function PricingPlans() {
             <ArrowDownIcon />
           </a>
         </div>
+
+        <CustomBusinessCard />
       </div>
     </section>
   );
