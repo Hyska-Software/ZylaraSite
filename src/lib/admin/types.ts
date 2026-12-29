@@ -305,6 +305,185 @@ export type AdminAuditPage = {
   total: number;
 };
 
+export type AdminMonitoringRange = '24h' | '7d';
+
+export type AdminMonitoringSeverity = 'critical' | 'warning';
+
+export type AdminMonitoringAlertStatus = 'open' | 'acknowledged' | 'resolved';
+
+export type AdminMonitoringAlert = {
+  ruleKey: string;
+  severity: AdminMonitoringSeverity;
+  status: AdminMonitoringAlertStatus;
+  metadata: Record<string, unknown>;
+  firstDetectedAt: string;
+  lastDetectedAt: string;
+  lastNotifiedAt?: string | null;
+  acknowledgedAt?: string | null;
+  acknowledgedByLabel?: string | null;
+  resolvedAt?: string | null;
+};
+
+export type AdminMonitoringSyncJob = {
+  status: string;
+  lastRunStatus?: string | null;
+  lastFinishedAt?: string | null;
+  lastSuccessAt?: string | null;
+  nextRunAt?: string | null;
+};
+
+export type AdminMonitoringHealth = {
+  status: string;
+  service?: string;
+  version?: string;
+  environment?: string;
+  timestamp?: string;
+  startedAt?: string;
+  uptimeSeconds?: number;
+  db?: string;
+  checks?: {
+    database?: {
+      status: string;
+      latencyMs: number;
+      pool: { size: number; idle: number; max: number };
+    };
+    migrations?: { status: string };
+    catalog?: { status: string; modelsEnabled: number; modelsPriced: number };
+    sync?: {
+      status: string;
+      catalog?: AdminMonitoringSyncJob;
+      prices?: AdminMonitoringSyncJob;
+    };
+    cleanup?: { status: string; lastRunAt?: string | null };
+    inference?: { status: string; availableSlots: number; concurrencyLimit: number };
+  };
+};
+
+export type AdminMonitoringJobs = {
+  sync: { catalog: AdminMonitoringSyncJob; prices: AdminMonitoringSyncJob };
+  stripe: {
+    pending: number;
+    processing: number;
+    stuck: number;
+    failed24h: number;
+    oldestPendingSecs: number;
+  };
+  holds: {
+    active: number;
+    activeMicros: number;
+    expiringSoon: number;
+    stale: number;
+    staleMicros: number;
+  };
+  cleanup: { status: string; lastRunAt?: string | null };
+};
+
+export type AdminMonitoringTraffic = {
+  summary: {
+    requests: number;
+    errors: number;
+    errorRate: number;
+    clientErrors: number;
+    serverErrors: number;
+    latencyP50Ms: number | null;
+    latencyP95Ms: number | null;
+    latencyP99Ms: number | null;
+    ttftP95Ms: number | null;
+    costMicros: number;
+    inputTokens: number;
+    outputTokens: number;
+    billedRequests: number;
+    failedRequests: number;
+  };
+  series: Array<{
+    bucketStart: string;
+    requests: number;
+    errors: number;
+    serverErrors: number;
+    costMicros: number;
+  }>;
+  errorCodes: Array<{ code: string; count: number }>;
+  models: Array<{
+    modelId: string;
+    provider: string;
+    requests: number;
+    errors: number;
+    costMicros: number;
+  }>;
+  providers: Array<{
+    provider: string;
+    requests: number;
+    errors: number;
+    costMicros: number;
+  }>;
+};
+
+export type AdminMonitoringCredits = {
+  totalBalanceMicros: number;
+  totalHeldMicros: number;
+  totalAvailableMicros: number;
+  spent: {
+    last1hMicros: number;
+    last24hMicros: number;
+    last7dMicros: number;
+    last30dMicros: number;
+    rangeMicros: number;
+  };
+  averageDailyBurnMicros: number;
+  runwayDays: number | null;
+  purchases: { paidCount: number; amountCents: number; creditsMicros: number };
+  series: Array<{
+    bucketStart: string;
+    spentMicros: number;
+    purchasedMicros: number;
+    purchasedCents: number;
+  }>;
+  reconciliation: { checkedWallets: number; mismatches: number };
+};
+
+export type AdminMonitoringEvaluation = {
+  lastStartedAt: string;
+  lastFinishedAt?: string | null;
+  status: string;
+  alertsOpen: number;
+  notificationsSent: number;
+};
+
+export type AdminMonitoringAlerts = {
+  evaluation: AdminMonitoringEvaluation | null;
+  notifications: {
+    emailRecipients: number;
+    webhookConfigured: boolean;
+    cooldownSecs: number;
+    evalIntervalSecs: number;
+  };
+  counts: { critical: number; warning: number; open: number; acknowledged: number };
+  items: AdminMonitoringAlert[];
+  recentResolved: AdminMonitoringAlert[];
+};
+
+export type AdminMonitoringSnapshot = {
+  generatedAt: string;
+  range: AdminMonitoringRange;
+  rangeStart: string;
+  bucket: 'hour' | 'day';
+  health: AdminMonitoringHealth;
+  jobs: AdminMonitoringJobs;
+  traffic: AdminMonitoringTraffic;
+  credits: AdminMonitoringCredits;
+  alerts: AdminMonitoringAlerts;
+};
+
+export type AdminMonitoringEvaluateResponse = {
+  ok: boolean;
+  alertsOpen: number;
+  notificationsSent: number;
+};
+
+export type AdminMonitoringAckResponse = {
+  alert: AdminMonitoringAlert;
+};
+
 export type AdminUsersQueryParams = {
   query?: string;
   status?: string;

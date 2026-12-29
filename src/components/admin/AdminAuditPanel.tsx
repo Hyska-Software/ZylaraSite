@@ -29,6 +29,7 @@ const AUDIT_ACTIONS = [
   'admin.api_key.disabled',
   'admin.api_key.enabled',
   'admin.api_key.revoked',
+  'admin.monitoring.alert_acknowledged',
   'admin.credits.adjusted',
   'admin.quota.updated',
   'admin.model.availability_changed',

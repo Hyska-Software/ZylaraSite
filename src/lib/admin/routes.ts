@@ -1,6 +1,7 @@
 /** Rotas do console administrativo privado no site (sem prefixo de idioma). */
 export const adminPaths = {
   home: '/admin',
+  monitoring: '/admin/monitoring',
   users: '/admin/users',
   apiKeys: '/admin/api-keys',
   models: '/admin/models',

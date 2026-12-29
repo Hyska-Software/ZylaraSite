@@ -2297,7 +2297,8 @@
       "modelsTitle": "Administração — modelos",
       "auditTitle": "Administração — auditoria",
       "securityTitle": "Administração — segurança",
-      "apiKeysTitle": "Administração — API keys"
+      "apiKeysTitle": "Administração — API keys",
+      "monitoringTitle": "Administração — monitoramento"
     },
     "unconfigured": {
       "title": "Console administrativo indisponível",
@@ -2322,7 +2323,8 @@
       "models": "Modelos",
       "audit": "Auditoria",
       "security": "Segurança",
-      "apiKeys": "API keys"
+      "apiKeys": "API keys",
+      "monitoring": "Monitoramento"
     },
     "pagination": {
       "previous": "Anterior",
@@ -2379,7 +2381,8 @@
       "invalid_usage_limit": "Informe um limite de uso válido e um período entre diário, mensal ou total.",
       "invalid_update": "Informe ao menos uma alteração para salvar.",
       "api_key_not_found": "API key não encontrada.",
-      "api_key_revoked": "Esta API key foi revogada e não pode ser modificada."
+      "api_key_revoked": "Esta API key foi revogada e não pode ser modificada.",
+      "alert_not_found": "Alerta não encontrado ou já resolvido."
     },
     "notices": {
       "adjustApplied": "Ajuste de créditos aplicado e registrado no extrato.",
@@ -2423,6 +2426,220 @@
       "recentAuditBody": "Últimas ações administrativas registradas.",
       "openAudit": "Abrir auditoria",
       "noAudit": "Nenhuma ação administrativa registrada ainda."
+    },
+    "monitoring": {
+      "title": "Monitoramento",
+      "subtitle": "Saúde da API, jobs, tráfego de inferência, créditos e alertas essenciais em um só lugar.",
+      "rangeLabel": "Período",
+      "range": {
+        "24h": "24 h",
+        "7d": "7 dias"
+      },
+      "verifyNow": "Verificar alertas agora",
+      "verifying": "Verificando…",
+      "loading": "Carregando monitoramento…",
+      "errorTitle": "Não foi possível carregar o monitoramento",
+      "updatedAt": "Atualizado em {date}",
+      "autoRefresh": "Atualização automática a cada 30 s com a aba visível",
+      "uptimeValue": "{days}d {hours}h {minutes}min",
+      "status": {
+        "ok": "OK",
+        "failed": "Falhou",
+        "stale": "Desatualizado",
+        "never": "Nunca executou",
+        "pending": "Pendente",
+        "unavailable": "Indisponível",
+        "degraded": "Degradado",
+        "not_ready": "Não pronto"
+      },
+      "notices": {
+        "evaluated": "Verificação concluída: {open} alerta(s) ativo(s), {sent} notificação(ões) enviada(s).",
+        "acknowledged": "Alerta reconhecido."
+      },
+      "alerts": {
+        "title": "Alertas essenciais",
+        "subtitle": "Regras avaliadas automaticamente a cada {interval} s; notificações externas dependem dos canais configurados.",
+        "counts": {
+          "critical": "Críticos",
+          "warning": "Avisos",
+          "open": "Abertos",
+          "acknowledged": "Reconhecidos"
+        },
+        "evaluatedAt": "Última verificação: {date}",
+        "neverEvaluated": "Ainda não avaliado",
+        "evaluationError": "A última verificação de alertas falhou. Os estados exibidos podem estar desatualizados.",
+        "notificationsDisabled": "Notificações externas desabilitadas; os alertas ficam visíveis apenas no painel.",
+        "emailCount": "{count} destinatário(s) de e-mail",
+        "webhookOn": "webhook ativo",
+        "webhookOff": "webhook desativado",
+        "cooldown": "Cooldown de {minutes} min",
+        "none": "Nenhum alerta ativo.",
+        "severity": {
+          "critical": "Crítico",
+          "warning": "Atenção"
+        },
+        "status": {
+          "open": "Aberto",
+          "acknowledged": "Reconhecido"
+        },
+        "firstDetected": "Detectado em",
+        "lastDetected": "Última detecção",
+        "lastNotified": "Última notificação",
+        "notNotified": "Ainda não notificado",
+        "acknowledge": "Reconhecer",
+        "acknowledging": "Reconhecendo…",
+        "acknowledgedBy": "Reconhecido por {label} em {date}",
+        "recentResolvedTitle": "Resolvidos recentemente",
+        "resolvedAt": "Resolvido em {date}"
+      },
+      "rules": {
+        "stripe_events_unhealthy": {
+          "title": "Webhooks do Stripe com falha",
+          "description": "Eventos recentes falharam ou ficaram presos em processamento por mais de 10 minutos.",
+          "summary": "Falhas em 24 h: {failed} · presos: {stuck}"
+        },
+        "sync_catalog_unhealthy": {
+          "title": "Sincronização do catálogo com problema",
+          "description": "A última sincronização de modelos falhou, está desatualizada ou indisponível.",
+          "summary": "Status do sync de catálogo: {status}"
+        },
+        "sync_prices_unhealthy": {
+          "title": "Sincronização de preços com problema",
+          "description": "A última sincronização de preços falhou, está desatualizada ou indisponível.",
+          "summary": "Status do sync de preços: {status}"
+        },
+        "cleanup_unhealthy": {
+          "title": "Limpeza periódica degradada",
+          "description": "A rotina de limpeza de dados transitórios falhou ou está atrasada.",
+          "summary": "Status da limpeza: {status}"
+        },
+        "inference_5xx_rate_high": {
+          "title": "Taxa de erros 5xx na inferência",
+          "description": "Mais de 5% das requisições de inferência nos últimos 15 minutos retornaram erro 5xx (mínimo de 20 requisições).",
+          "summary": "{errors} erros 5xx em {requests} requisições ({rate})"
+        },
+        "credit_holds_stale": {
+          "title": "Holds de crédito expirados há muito tempo",
+          "description": "Existem reservas de crédito ainda marcadas como ativas mais de 1 hora após a expiração.",
+          "summary": "{count} hold(s) · {amount}"
+        },
+        "wallet_ledger_mismatch": {
+          "title": "Divergência entre carteira e extrato",
+          "description": "O saldo de uma ou mais carteiras difere do último lançamento do extrato.",
+          "summary": "{mismatches} carteira(s) divergente(s)"
+        },
+        "admin_login_failures_high": {
+          "title": "Muitas falhas de login administrativo",
+          "description": "Cinco ou mais tentativas de login administrativo falharam nos últimos 15 minutos.",
+          "summary": "{count} falha(s) nos últimos 15 minutos"
+        }
+      },
+      "health": {
+        "title": "Saúde e jobs",
+        "description": "Checagens internas da API, fila de webhooks, holds de crédito e sincronizações agendadas.",
+        "overall": "Status geral",
+        "databaseHint": "Banco de dados: {status}",
+        "uptime": "Uptime",
+        "versionValue": "versão {version} · {environment}",
+        "database": "Banco de dados",
+        "poolValue": "pool {size}/{max} · {idle} livre(s)",
+        "inference": "Inferência",
+        "inferenceHint": "slots livres para requisições simultâneas",
+        "migrations": "Migrations",
+        "catalog": "Catálogo",
+        "catalogValue": "{priced} com preço de {enabled} ativos",
+        "cleanup": "Limpeza",
+        "lastRunValue": "última execução em {date}",
+        "neverRun": "nunca executou",
+        "syncTitle": "Sincronizações diárias",
+        "columns": {
+          "job": "Job",
+          "status": "Status",
+          "lastRun": "Última execução",
+          "lastSuccess": "Último sucesso",
+          "nextRun": "Próxima execução"
+        },
+        "jobs": {
+          "catalog": "Catálogo (modelos)",
+          "prices": "Preços (models.dev)"
+        },
+        "stripeTitle": "Fila de webhooks do Stripe",
+        "stripePending": "Pendentes",
+        "stripeProcessing": "Processando",
+        "stripeStuck": "Presos (> 10 min)",
+        "stripeFailed": "Falhas em 24 h",
+        "stripeOldest": "Mais antigo pendente",
+        "secondsValue": "{seconds} s",
+        "holdsTitle": "Holds de crédito",
+        "holdsActive": "Ativos",
+        "holdsActiveAmount": "Valor ativo",
+        "holdsExpiring": "Expirando em 5 min",
+        "holdsStale": "Expirados não liberados",
+        "holdsStaleAmount": "Valor expirado"
+      },
+      "traffic": {
+        "title": "Tráfego e erros de inferência",
+        "description": "Requisições nas rotas de inferência, erros, latência, consumo e principais modelos/provedores no período.",
+        "requests": "Requisições",
+        "requestsHint": "{billed} cobradas · {failed} com falha",
+        "errorRate": "Taxa de erro",
+        "errorRateHint": "4xx: {client} · 5xx: {server}",
+        "serverErrors": "Erros 5xx",
+        "serverErrorsHint": "falhas de gateway ou do provedor",
+        "latencyP95": "Latência p95",
+        "latencyHint": "p50: {p50} · p99: {p99}",
+        "ttftP95": "TTFT p95",
+        "ttftHint": "tempo até o primeiro token (uso registrado)",
+        "cost": "Custo no período",
+        "tokensValue": "{input} entrada · {output} saída",
+        "errorCodesTitle": "Principais códigos de erro",
+        "noErrors": "Nenhum erro no período.",
+        "errorCode": "Código",
+        "count": "Qtd.",
+        "providersTitle": "Provedores",
+        "empty": "Sem dados de uso no período.",
+        "provider": "Provedor",
+        "requestsShort": "Req.",
+        "errorsShort": "Erros",
+        "costShort": "Custo",
+        "modelsTitle": "Modelos com mais requisições",
+        "model": "Modelo"
+      },
+      "charts": {
+        "trafficAria": "Requisições e erros 5xx por intervalo — {range}",
+        "creditsAria": "Gasto e compras de créditos por intervalo — {range}",
+        "requests": "Requisições",
+        "serverErrors": "Erros 5xx",
+        "spent": "Gasto",
+        "purchased": "Compras (créditos)",
+        "trafficEmpty": "Sem requisições no período.",
+        "creditsEmpty": "Sem movimentação de créditos no período."
+      },
+      "credits": {
+        "title": "Créditos e faturamento",
+        "description": "Saldos, consumo, burn rate, compras pagas e conciliação entre carteira e extrato.",
+        "balance": "Saldo em carteira",
+        "held": "Reservado em holds",
+        "available": "Disponível",
+        "spentRange": "Gasto no período",
+        "spentRangeHint": "Período selecionado: {range}",
+        "burn": "Burn rate médio (7 d)",
+        "burnHint": "Média diária de gasto nos últimos 7 dias",
+        "runway": "Runway estimado",
+        "noRunway": "Sem consumo",
+        "runwayValue": "{days} dias",
+        "runwayHint": "Estimativa pelo disponível e burn rate de 7 dias",
+        "spent1h": "Gasto em 1 h",
+        "spent24h": "Gasto em 24 h",
+        "spent7d": "Gasto em 7 dias",
+        "spent30d": "Gasto em 30 dias",
+        "purchasesTitle": "Compras pagas no período",
+        "purchasesValue": "{count} compra(s) · {amount}",
+        "purchasesCredits": "{credits} em créditos",
+        "reconciliationTitle": "Conciliação carteira × extrato",
+        "mismatchesValue": "{mismatches} divergência(s) em {checked} carteira(s)",
+        "mismatchesOk": "Tudo conciliado em {checked} carteira(s)"
+      }
     },
     "users": {
       "title": "Usuários",

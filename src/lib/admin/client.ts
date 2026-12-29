@@ -17,6 +17,10 @@ import type {
   AdminCreditAdjustResponse,
   AdminLedgerPage,
   AdminModelsResponse,
+  AdminMonitoringAckResponse,
+  AdminMonitoringEvaluateResponse,
+  AdminMonitoringRange,
+  AdminMonitoringSnapshot,
   AdminOverview,
   AdminQuotaPatch,
   AdminSessionItem,
@@ -152,6 +156,25 @@ export const adminApi = {
     ),
 
   overview: (apiUrl: string) => adminFetch<AdminOverview>(apiUrl, '/v1/admin/overview'),
+
+  monitoring: (apiUrl: string, range: AdminMonitoringRange) =>
+    adminFetch<AdminMonitoringSnapshot>(apiUrl, '/v1/admin/monitoring', {
+      query: { range },
+    }),
+
+  evaluateMonitoring: (apiUrl: string, csrfToken: string) =>
+    adminFetch<AdminMonitoringEvaluateResponse>(apiUrl, '/v1/admin/monitoring/evaluate', {
+      method: 'POST',
+      csrfToken,
+      body: {},
+    }),
+
+  acknowledgeMonitoringAlert: (apiUrl: string, csrfToken: string, ruleKey: string) =>
+    adminFetch<AdminMonitoringAckResponse>(
+      apiUrl,
+      `/v1/admin/monitoring/alerts/${encodeURIComponent(ruleKey)}/acknowledge`,
+      { method: 'POST', csrfToken, body: {} },
+    ),
 
   users: (apiUrl: string, params: AdminUsersQueryParams = {}) =>
     adminFetch<AdminUsersPage>(apiUrl, '/v1/admin/users', {
@@ -358,6 +381,8 @@ export function adminErrorKey(error: unknown): string {
       return 'errors.api_key_not_found';
     case 'api_key_revoked':
       return 'errors.api_key_revoked';
+    case 'alert_not_found':
+      return 'errors.alert_not_found';
     case 'invalid_name':
       return 'errors.invalid_name';
     case 'invalid_expiry':

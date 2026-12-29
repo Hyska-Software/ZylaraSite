@@ -2297,7 +2297,8 @@
       "modelsTitle": "管理 — 模型",
       "auditTitle": "管理 — 审计",
       "securityTitle": "管理 — 安全",
-      "apiKeysTitle": "管理 — API 密钥"
+      "apiKeysTitle": "管理 — API 密钥",
+      "monitoringTitle": "管理 — 监控"
     },
     "unconfigured": {
       "title": "管理控制台不可用",
@@ -2322,7 +2323,8 @@
       "models": "模型",
       "audit": "审计",
       "security": "安全",
-      "apiKeys": "API 密钥"
+      "apiKeys": "API 密钥",
+      "monitoring": "监控"
     },
     "pagination": {
       "previous": "上一页",
@@ -2379,7 +2381,8 @@
       "invalid_usage_limit": "请输入有效的使用限额，并选择每日、每月或总计周期。",
       "invalid_update": "请至少提供一项要保存的更改。",
       "api_key_not_found": "未找到 API 密钥。",
-      "api_key_revoked": "此 API 密钥已被撤销，无法修改。"
+      "api_key_revoked": "此 API 密钥已被撤销，无法修改。",
+      "alert_not_found": "未找到告警或告警已解决。"
     },
     "notices": {
       "adjustApplied": "额度调整已应用并记入流水。",
@@ -2423,6 +2426,220 @@
       "recentAuditBody": "最近记录的管理操作。",
       "openAudit": "打开审计",
       "noAudit": "暂无管理操作记录。"
+    },
+    "monitoring": {
+      "title": "监控",
+      "subtitle": "集中查看 API 健康状态、任务、推理流量、额度和关键告警。",
+      "rangeLabel": "时间范围",
+      "range": {
+        "24h": "24 小时",
+        "7d": "7 天"
+      },
+      "verifyNow": "立即检查告警",
+      "verifying": "正在检查…",
+      "loading": "正在加载监控…",
+      "errorTitle": "无法加载监控",
+      "updatedAt": "更新于 {date}",
+      "autoRefresh": "页面可见时每 30 秒自动刷新",
+      "uptimeValue": "{days}天 {hours}小时 {minutes}分",
+      "status": {
+        "ok": "OK",
+        "failed": "失败",
+        "stale": "已过期",
+        "never": "从未运行",
+        "pending": "等待中",
+        "unavailable": "不可用",
+        "degraded": "降级",
+        "not_ready": "未就绪"
+      },
+      "notices": {
+        "evaluated": "检查完成：{open} 个活动告警，已发送 {sent} 条通知。",
+        "acknowledged": "告警已确认。"
+      },
+      "alerts": {
+        "title": "关键告警",
+        "subtitle": "规则每 {interval} 秒自动评估；外部通知取决于已配置的渠道。",
+        "counts": {
+          "critical": "严重",
+          "warning": "警告",
+          "open": "待处理",
+          "acknowledged": "已确认"
+        },
+        "evaluatedAt": "最近检查：{date}",
+        "neverEvaluated": "尚未评估",
+        "evaluationError": "上次告警评估失败，当前显示的状态可能已过期。",
+        "notificationsDisabled": "外部通知未启用；告警仅在此面板显示。",
+        "emailCount": "{count} 个邮件收件人",
+        "webhookOn": "Webhook 已启用",
+        "webhookOff": "Webhook 未启用",
+        "cooldown": "冷却时间 {minutes} 分钟",
+        "none": "没有活动告警。",
+        "severity": {
+          "critical": "严重",
+          "warning": "警告"
+        },
+        "status": {
+          "open": "待处理",
+          "acknowledged": "已确认"
+        },
+        "firstDetected": "首次发现",
+        "lastDetected": "最近发现",
+        "lastNotified": "最近通知",
+        "notNotified": "尚未通知",
+        "acknowledge": "确认",
+        "acknowledging": "正在确认…",
+        "acknowledgedBy": "由 {label} 于 {date} 确认",
+        "recentResolvedTitle": "最近已解决",
+        "resolvedAt": "解决于 {date}"
+      },
+      "rules": {
+        "stripe_events_unhealthy": {
+          "title": "Stripe Webhook 失败",
+          "description": "最近 24 小时内有事件失败，或有事件在处理中停留超过 10 分钟。",
+          "summary": "24 小时内失败：{failed} · 卡住：{stuck}"
+        },
+        "sync_catalog_unhealthy": {
+          "title": "目录同步异常",
+          "description": "最近一次模型同步失败、过期或不可用。",
+          "summary": "目录同步状态：{status}"
+        },
+        "sync_prices_unhealthy": {
+          "title": "价格同步异常",
+          "description": "最近一次价格同步失败、过期或不可用。",
+          "summary": "价格同步状态：{status}"
+        },
+        "cleanup_unhealthy": {
+          "title": "定期清理降级",
+          "description": "临时数据清理任务失败或延迟。",
+          "summary": "清理状态：{status}"
+        },
+        "inference_5xx_rate_high": {
+          "title": "推理 5xx 错误率偏高",
+          "description": "最近 15 分钟内超过 5% 的推理请求返回 5xx 错误（至少 20 个请求）。",
+          "summary": "{requests} 个请求中有 {errors} 个 5xx 错误（{rate}）"
+        },
+        "credit_holds_stale": {
+          "title": "信用额度占用过期未释放",
+          "description": "存在到期超过 1 小时仍标记为活动的额度占用。",
+          "summary": "{count} 个占用 · {amount}"
+        },
+        "wallet_ledger_mismatch": {
+          "title": "钱包与账本不一致",
+          "description": "一个或多个钱包余额与账本最后一笔记录不一致。",
+          "summary": "{mismatches} 个钱包存在差异"
+        },
+        "admin_login_failures_high": {
+          "title": "管理员登录失败次数过多",
+          "description": "最近 15 分钟内有五次或更多管理员登录失败。",
+          "summary": "最近 15 分钟失败 {count} 次"
+        }
+      },
+      "health": {
+        "title": "健康与任务",
+        "description": "API 内部检查、Webhook 队列、额度占用和定时同步。",
+        "overall": "总体状态",
+        "databaseHint": "数据库：{status}",
+        "uptime": "运行时间",
+        "versionValue": "版本 {version} · {environment}",
+        "database": "数据库",
+        "poolValue": "连接池 {size}/{max} · {idle} 空闲",
+        "inference": "推理",
+        "inferenceHint": "可用于并发请求的槽位",
+        "migrations": "数据库迁移",
+        "catalog": "目录",
+        "catalogValue": "{enabled} 个启用模型中有 {priced} 个已定价",
+        "cleanup": "清理",
+        "lastRunValue": "上次运行于 {date}",
+        "neverRun": "从未运行",
+        "syncTitle": "每日同步任务",
+        "columns": {
+          "job": "任务",
+          "status": "状态",
+          "lastRun": "上次运行",
+          "lastSuccess": "上次成功",
+          "nextRun": "下次运行"
+        },
+        "jobs": {
+          "catalog": "目录（模型）",
+          "prices": "价格（models.dev）"
+        },
+        "stripeTitle": "Stripe Webhook 队列",
+        "stripePending": "待处理",
+        "stripeProcessing": "处理中",
+        "stripeStuck": "卡住（> 10 分钟）",
+        "stripeFailed": "24 小时内失败",
+        "stripeOldest": "最早待处理",
+        "secondsValue": "{seconds} 秒",
+        "holdsTitle": "额度占用",
+        "holdsActive": "活动",
+        "holdsActiveAmount": "活动金额",
+        "holdsExpiring": "5 分钟内到期",
+        "holdsStale": "已过期未释放",
+        "holdsStaleAmount": "过期金额"
+      },
+      "traffic": {
+        "title": "推理流量与错误",
+        "description": "所选时间范围内推理路由的请求、错误、延迟、消耗及主要模型/提供商。",
+        "requests": "请求数",
+        "requestsHint": "计费 {billed} · 失败 {failed}",
+        "errorRate": "错误率",
+        "errorRateHint": "4xx: {client} · 5xx: {server}",
+        "serverErrors": "5xx 错误",
+        "serverErrorsHint": "网关或提供商失败",
+        "latencyP95": "p95 延迟",
+        "latencyHint": "p50: {p50} · p99: {p99}",
+        "ttftP95": "p95 首 token 时间",
+        "ttftHint": "首 token 时间（已记录用量）",
+        "cost": "期间费用",
+        "tokensValue": "输入 {input} · 输出 {output}",
+        "errorCodesTitle": "主要错误代码",
+        "noErrors": "此期间没有错误。",
+        "errorCode": "代码",
+        "count": "次数",
+        "providersTitle": "提供商",
+        "empty": "此期间没有用量数据。",
+        "provider": "提供商",
+        "requestsShort": "请求",
+        "errorsShort": "错误",
+        "costShort": "费用",
+        "modelsTitle": "请求最多的模型",
+        "model": "模型"
+      },
+      "charts": {
+        "trafficAria": "各时间段请求数与 5xx 错误 — {range}",
+        "creditsAria": "各时间段额度消耗与购买 — {range}",
+        "requests": "请求数",
+        "serverErrors": "5xx 错误",
+        "spent": "消耗",
+        "purchased": "购买（额度）",
+        "trafficEmpty": "此期间没有请求。",
+        "creditsEmpty": "此期间没有额度变动。"
+      },
+      "credits": {
+        "title": "额度与计费",
+        "description": "余额、消耗、消耗速度、已付款购买以及钱包与账本核对。",
+        "balance": "钱包余额",
+        "held": "占用中",
+        "available": "可用",
+        "spentRange": "期间消耗",
+        "spentRangeHint": "所选范围：{range}",
+        "burn": "平均消耗速度（7 天）",
+        "burnHint": "最近 7 天平均每日消耗",
+        "runway": "预计可用天数",
+        "noRunway": "无消耗",
+        "runwayValue": "{days} 天",
+        "runwayHint": "根据可用余额和 7 天消耗速度估算",
+        "spent1h": "1 小时消耗",
+        "spent24h": "24 小时消耗",
+        "spent7d": "7 天消耗",
+        "spent30d": "30 天消耗",
+        "purchasesTitle": "期间已付款购买",
+        "purchasesValue": "{count} 笔购买 · {amount}",
+        "purchasesCredits": "{credits} 额度",
+        "reconciliationTitle": "钱包与账本核对",
+        "mismatchesValue": "{checked} 个钱包中有 {mismatches} 个不一致",
+        "mismatchesOk": "{checked} 个钱包全部一致"
+      }
     },
     "users": {
       "title": "用户",

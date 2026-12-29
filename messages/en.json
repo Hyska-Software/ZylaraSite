@@ -2297,7 +2297,8 @@
       "modelsTitle": "Administration — models",
       "auditTitle": "Administration — audit",
       "securityTitle": "Administration — security",
-      "apiKeysTitle": "Administration — API keys"
+      "apiKeysTitle": "Administration — API keys",
+      "monitoringTitle": "Administration — monitoring"
     },
     "unconfigured": {
       "title": "Admin console unavailable",
@@ -2322,7 +2323,8 @@
       "models": "Models",
       "audit": "Audit",
       "security": "Security",
-      "apiKeys": "API keys"
+      "apiKeys": "API keys",
+      "monitoring": "Monitoring"
     },
     "pagination": {
       "previous": "Previous",
@@ -2379,7 +2381,8 @@
       "invalid_usage_limit": "Enter a valid usage limit and a period of daily, monthly or total.",
       "invalid_update": "Provide at least one change to save.",
       "api_key_not_found": "API key not found.",
-      "api_key_revoked": "This API key has been revoked and cannot be changed."
+      "api_key_revoked": "This API key has been revoked and cannot be changed.",
+      "alert_not_found": "Alert not found or already resolved."
     },
     "notices": {
       "adjustApplied": "Credit adjustment applied and recorded in the ledger.",
@@ -2423,6 +2426,220 @@
       "recentAuditBody": "Latest administrative actions recorded.",
       "openAudit": "Open audit",
       "noAudit": "No administrative actions recorded yet."
+    },
+    "monitoring": {
+      "title": "Monitoring",
+      "subtitle": "API health, jobs, inference traffic, credits and essential alerts in one place.",
+      "rangeLabel": "Range",
+      "range": {
+        "24h": "24 h",
+        "7d": "7 days"
+      },
+      "verifyNow": "Check alerts now",
+      "verifying": "Checking…",
+      "loading": "Loading monitoring…",
+      "errorTitle": "Could not load monitoring",
+      "updatedAt": "Updated at {date}",
+      "autoRefresh": "Auto-refresh every 30 s while the tab is visible",
+      "uptimeValue": "{days}d {hours}h {minutes}m",
+      "status": {
+        "ok": "OK",
+        "failed": "Failed",
+        "stale": "Stale",
+        "never": "Never ran",
+        "pending": "Pending",
+        "unavailable": "Unavailable",
+        "degraded": "Degraded",
+        "not_ready": "Not ready"
+      },
+      "notices": {
+        "evaluated": "Check finished: {open} active alert(s), {sent} notification(s) sent.",
+        "acknowledged": "Alert acknowledged."
+      },
+      "alerts": {
+        "title": "Essential alerts",
+        "subtitle": "Rules are evaluated automatically every {interval} s; external notifications depend on configured channels.",
+        "counts": {
+          "critical": "Critical",
+          "warning": "Warnings",
+          "open": "Open",
+          "acknowledged": "Acknowledged"
+        },
+        "evaluatedAt": "Last check: {date}",
+        "neverEvaluated": "Not evaluated yet",
+        "evaluationError": "The last alert evaluation failed. The states shown may be stale.",
+        "notificationsDisabled": "External notifications are disabled; alerts are visible only in the console.",
+        "emailCount": "{count} e-mail recipient(s)",
+        "webhookOn": "webhook enabled",
+        "webhookOff": "webhook disabled",
+        "cooldown": "Cooldown {minutes} min",
+        "none": "No active alerts.",
+        "severity": {
+          "critical": "Critical",
+          "warning": "Warning"
+        },
+        "status": {
+          "open": "Open",
+          "acknowledged": "Acknowledged"
+        },
+        "firstDetected": "Detected at",
+        "lastDetected": "Last detected",
+        "lastNotified": "Last notified",
+        "notNotified": "Not notified yet",
+        "acknowledge": "Acknowledge",
+        "acknowledging": "Acknowledging…",
+        "acknowledgedBy": "Acknowledged by {label} at {date}",
+        "recentResolvedTitle": "Recently resolved",
+        "resolvedAt": "Resolved at {date}"
+      },
+      "rules": {
+        "stripe_events_unhealthy": {
+          "title": "Failed Stripe webhooks",
+          "description": "Recent events failed or stayed stuck in processing for more than 10 minutes.",
+          "summary": "Failures in 24 h: {failed} · stuck: {stuck}"
+        },
+        "sync_catalog_unhealthy": {
+          "title": "Catalog sync issue",
+          "description": "The last model synchronization failed, is stale or unavailable.",
+          "summary": "Catalog sync status: {status}"
+        },
+        "sync_prices_unhealthy": {
+          "title": "Price sync issue",
+          "description": "The last price synchronization failed, is stale or unavailable.",
+          "summary": "Price sync status: {status}"
+        },
+        "cleanup_unhealthy": {
+          "title": "Periodic cleanup degraded",
+          "description": "The transient-data cleanup routine failed or is late.",
+          "summary": "Cleanup status: {status}"
+        },
+        "inference_5xx_rate_high": {
+          "title": "Inference 5xx error rate",
+          "description": "More than 5% of inference requests in the last 15 minutes returned 5xx errors (minimum 20 requests).",
+          "summary": "{errors} 5xx errors out of {requests} requests ({rate})"
+        },
+        "credit_holds_stale": {
+          "title": "Long-expired credit holds",
+          "description": "Some credit holds are still marked as active more than 1 hour after expiry.",
+          "summary": "{count} hold(s) · {amount}"
+        },
+        "wallet_ledger_mismatch": {
+          "title": "Wallet and ledger mismatch",
+          "description": "The balance of one or more wallets differs from the latest ledger entry.",
+          "summary": "{mismatches} mismatched wallet(s)"
+        },
+        "admin_login_failures_high": {
+          "title": "Too many admin login failures",
+          "description": "Five or more admin login attempts failed in the last 15 minutes.",
+          "summary": "{count} failed attempt(s) in the last 15 minutes"
+        }
+      },
+      "health": {
+        "title": "Health and jobs",
+        "description": "Internal API checks, webhook queue, credit holds and scheduled syncs.",
+        "overall": "Overall status",
+        "databaseHint": "Database: {status}",
+        "uptime": "Uptime",
+        "versionValue": "version {version} · {environment}",
+        "database": "Database",
+        "poolValue": "pool {size}/{max} · {idle} idle",
+        "inference": "Inference",
+        "inferenceHint": "slots available for concurrent requests",
+        "migrations": "Migrations",
+        "catalog": "Catalog",
+        "catalogValue": "{priced} priced of {enabled} enabled",
+        "cleanup": "Cleanup",
+        "lastRunValue": "last run at {date}",
+        "neverRun": "never ran",
+        "syncTitle": "Daily sync jobs",
+        "columns": {
+          "job": "Job",
+          "status": "Status",
+          "lastRun": "Last run",
+          "lastSuccess": "Last success",
+          "nextRun": "Next run"
+        },
+        "jobs": {
+          "catalog": "Catalog (models)",
+          "prices": "Prices (models.dev)"
+        },
+        "stripeTitle": "Stripe webhook queue",
+        "stripePending": "Pending",
+        "stripeProcessing": "Processing",
+        "stripeStuck": "Stuck (> 10 min)",
+        "stripeFailed": "Failed in 24 h",
+        "stripeOldest": "Oldest pending",
+        "secondsValue": "{seconds} s",
+        "holdsTitle": "Credit holds",
+        "holdsActive": "Active",
+        "holdsActiveAmount": "Active amount",
+        "holdsExpiring": "Expiring within 5 min",
+        "holdsStale": "Expired not released",
+        "holdsStaleAmount": "Expired amount"
+      },
+      "traffic": {
+        "title": "Inference traffic and errors",
+        "description": "Requests on inference routes, errors, latency, spend and top models/providers for the period.",
+        "requests": "Requests",
+        "requestsHint": "{billed} billed · {failed} failed",
+        "errorRate": "Error rate",
+        "errorRateHint": "4xx: {client} · 5xx: {server}",
+        "serverErrors": "5xx errors",
+        "serverErrorsHint": "gateway or provider failures",
+        "latencyP95": "p95 latency",
+        "latencyHint": "p50: {p50} · p99: {p99}",
+        "ttftP95": "p95 TTFT",
+        "ttftHint": "time to first token (recorded usage)",
+        "cost": "Cost in period",
+        "tokensValue": "{input} input · {output} output",
+        "errorCodesTitle": "Top error codes",
+        "noErrors": "No errors in this period.",
+        "errorCode": "Code",
+        "count": "Count",
+        "providersTitle": "Providers",
+        "empty": "No usage data for this period.",
+        "provider": "Provider",
+        "requestsShort": "Req.",
+        "errorsShort": "Errors",
+        "costShort": "Cost",
+        "modelsTitle": "Top models by requests",
+        "model": "Model"
+      },
+      "charts": {
+        "trafficAria": "Requests and 5xx errors per bucket — {range}",
+        "creditsAria": "Credit spend and purchases per bucket — {range}",
+        "requests": "Requests",
+        "serverErrors": "5xx errors",
+        "spent": "Spend",
+        "purchased": "Purchases (credits)",
+        "trafficEmpty": "No requests in this period.",
+        "creditsEmpty": "No credit movements in this period."
+      },
+      "credits": {
+        "title": "Credits and billing",
+        "description": "Balances, spend, burn rate, paid purchases and wallet vs. ledger reconciliation.",
+        "balance": "Wallet balance",
+        "held": "Held in holds",
+        "available": "Available",
+        "spentRange": "Spend in period",
+        "spentRangeHint": "Selected range: {range}",
+        "burn": "Average burn rate (7 d)",
+        "burnHint": "Average daily spend over the last 7 days",
+        "runway": "Estimated runway",
+        "noRunway": "No spend",
+        "runwayValue": "{days} days",
+        "runwayHint": "Estimate from available balance and 7-day burn rate",
+        "spent1h": "Spend in 1 h",
+        "spent24h": "Spend in 24 h",
+        "spent7d": "Spend in 7 days",
+        "spent30d": "Spend in 30 days",
+        "purchasesTitle": "Paid purchases in period",
+        "purchasesValue": "{count} purchase(s) · {amount}",
+        "purchasesCredits": "{credits} in credits",
+        "reconciliationTitle": "Wallet vs. ledger reconciliation",
+        "mismatchesValue": "{mismatches} mismatch(es) across {checked} wallet(s)",
+        "mismatchesOk": "All reconciled across {checked} wallet(s)"
+      }
     },
     "users": {
       "title": "Users",
