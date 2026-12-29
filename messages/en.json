@@ -2296,7 +2296,8 @@
       "userTitle": "Administration — user detail",
       "modelsTitle": "Administration — models",
       "auditTitle": "Administration — audit",
-      "securityTitle": "Administration — security"
+      "securityTitle": "Administration — security",
+      "apiKeysTitle": "Administration — API keys"
     },
     "unconfigured": {
       "title": "Admin console unavailable",
@@ -2320,7 +2321,8 @@
       "users": "Users",
       "models": "Models",
       "audit": "Audit",
-      "security": "Security"
+      "security": "Security",
+      "apiKeys": "API keys"
     },
     "pagination": {
       "previous": "Previous",
@@ -2371,7 +2373,13 @@
       "provider_disabled_in_config": "The provider is disabled in the server configuration. Enable it in config/upstreams.toml and restart the API.",
       "session_not_found": "Admin session not found or already ended.",
       "server": "The ZylaraAI server had a temporary error. Try again in a moment.",
-      "unknown": "Something went wrong. Try again."
+      "unknown": "Something went wrong. Try again.",
+      "invalid_name": "Enter a name between 1 and 64 characters, without control characters.",
+      "invalid_expiry": "Enter a valid expiry date.",
+      "invalid_usage_limit": "Enter a valid usage limit and a period of daily, monthly or total.",
+      "invalid_update": "Provide at least one change to save.",
+      "api_key_not_found": "API key not found.",
+      "api_key_revoked": "This API key has been revoked and cannot be changed."
     },
     "notices": {
       "adjustApplied": "Credit adjustment applied and recorded in the ledger.",
@@ -2385,7 +2393,11 @@
       "modelEnabled": "Model re-enabled in the gateway.",
       "providerEnabled": "Provider re-enabled in the gateway.",
       "providerDisabled": "Provider disabled in the gateway.",
-      "sessionRevoked": "Admin session ended."
+      "sessionRevoked": "Admin session ended.",
+      "apiKeyUpdated": "API key updated.",
+      "apiKeyDisabled": "API key disabled. New requests will be blocked.",
+      "apiKeyEnabled": "API key reactivated.",
+      "apiKeyRevoked": "API key permanently revoked."
     },
     "dashboard": {
       "title": "Overview",
@@ -2531,7 +2543,9 @@
         "status": {
           "active": "Active",
           "revoked": "Revoked",
-          "deleted": "Expired"
+          "deleted": "Expired",
+          "disabled": "Disabled",
+          "expired": "Expired"
         }
       },
       "sessionsTitle": "Web sessions",
@@ -2555,7 +2569,97 @@
       "confirmDeleteTitle": "Final deletion confirmation",
       "confirmDeleteBody": "Permanently delete {email}? This action cannot be undone.",
       "deleting": "Deleting…",
-      "confirmDelete": "Delete account"
+      "confirmDelete": "Delete account",
+      "manageKeys": "Manage API keys"
+    },
+    "apiKeys": {
+      "title": "API keys",
+      "subtitle": "Manage every inference key in the database without access to the secret. The full value is never stored in plaintext or shown by the console; only the prefix, last four characters and lifecycle/usage options are available here.",
+      "loading": "Loading API keys…",
+      "errorTitle": "Could not load API keys",
+      "empty": "No API keys match these filters.",
+      "queryLabel": "Search",
+      "queryHint": "Key name, prefix, last 4 characters, key/user UUID or the user full e-mail.",
+      "queryPlaceholder": "teste01, 5abf0b09, UUID or e-mail",
+      "statusLabel": "Status",
+      "statusAll": "All",
+      "filter": "Filter",
+      "clearFilters": "Clear filters",
+      "userFilter": "Active filter: user {userId}",
+      "counts": {
+        "active": "Active",
+        "disabled": "Disabled",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      },
+      "columns": {
+        "name": "Name / prefix",
+        "user": "User",
+        "status": "Status",
+        "limit": "Usage limit",
+        "lastUsed": "Last used",
+        "created": "Created",
+        "actions": "Actions"
+      },
+      "noLimit": "No limit",
+      "limitSpentOf": "{spent} of {limit}",
+      "limitExceeded": "Limit reached",
+      "period": {
+        "daily": "Daily (UTC)",
+        "monthly": "Monthly (UTC)",
+        "total": "Total"
+      },
+      "manage": "Manage",
+      "close": "Close",
+      "manageTitle": "Manage API key",
+      "manageSubtitle": "Metadata only. The full secret for this key is unknown to the server and cannot be displayed.",
+      "owner": "User",
+      "viewUser": "View user",
+      "keyPrefix": "Prefix",
+      "scopes": "Scopes",
+      "createdAt": "Created at",
+      "lastUsedAt": "Last used",
+      "neverUsed": "Never used",
+      "expiresAt": "Expires at",
+      "noExpiry": "No expiry",
+      "disabledAt": "Disabled at",
+      "disabledReason": "Disabled reason",
+      "revokedAt": "Revoked at",
+      "revokedNotice": "This API key was permanently revoked and can no longer be changed.",
+      "inactiveOwnerWarning": "The key itself is active, but its owner account is not active; inference will remain blocked.",
+      "usageTitle": "Usage and limit",
+      "usageCurrent": "Spent in the current period: {spent} · {requests} request(s)",
+      "usage30d": "Last 30 days: {spent} · {requests} request(s) · {input} input tokens · {output} output tokens",
+      "limitResetAt": "The limit resets at {date}.",
+      "limitTotal": "The total limit covers the entire history of this key.",
+      "editTitle": "Edit key",
+      "nameLabel": "Name",
+      "nameHint": "1 to 64 characters.",
+      "enabledLabel": "Availability",
+      "enabledOn": "Active",
+      "enabledOff": "Disabled",
+      "expiresLabel": "Expiry (optional)",
+      "expiresHint": "Leave empty for no expiry. Past dates expire the key immediately.",
+      "limitLabel": "Spend limit (USD, optional)",
+      "limitHint": "Leave empty for no limit. Zero blocks any paid usage.",
+      "periodLabel": "Limit period",
+      "reasonLabel": "Reason for change",
+      "reasonPlaceholder": "E.g. abuse detected, limit agreed with the customer",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "revokeTitle": "Revoke permanently",
+      "revokeBody": "Revocation is irreversible and blocks the key immediately. Usage history is kept for auditing.",
+      "revokeReasonPlaceholder": "Reason for revocation",
+      "revoke": "Revoke API key",
+      "revoking": "Revoking…",
+      "confirmRevoke": "Confirm revocation",
+      "cancel": "Cancel",
+      "statusOptions": {
+        "active": "Active",
+        "disabled": "Disabled",
+        "expired": "Expired",
+        "revoked": "Revoked"
+      }
     },
     "models": {
       "title": "Models and providers",

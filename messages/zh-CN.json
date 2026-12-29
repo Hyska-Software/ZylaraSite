@@ -2296,7 +2296,8 @@
       "userTitle": "管理 — 用户详情",
       "modelsTitle": "管理 — 模型",
       "auditTitle": "管理 — 审计",
-      "securityTitle": "管理 — 安全"
+      "securityTitle": "管理 — 安全",
+      "apiKeysTitle": "管理 — API 密钥"
     },
     "unconfigured": {
       "title": "管理控制台不可用",
@@ -2320,7 +2321,8 @@
       "users": "用户",
       "models": "模型",
       "audit": "审计",
-      "security": "安全"
+      "security": "安全",
+      "apiKeys": "API 密钥"
     },
     "pagination": {
       "previous": "上一页",
@@ -2371,7 +2373,13 @@
       "provider_disabled_in_config": "该提供商在服务器配置中已禁用。请在 config/upstreams.toml 中启用并重启 API。",
       "session_not_found": "未找到管理会话或会话已结束。",
       "server": "ZylaraAI 服务器暂时出错。请稍后重试。",
-      "unknown": "出错了。请重试。"
+      "unknown": "出错了。请重试。",
+      "invalid_name": "请输入 1 到 64 个字符的名称，且不能包含控制字符。",
+      "invalid_expiry": "请输入有效的过期日期。",
+      "invalid_usage_limit": "请输入有效的使用限额，并选择每日、每月或总计周期。",
+      "invalid_update": "请至少提供一项要保存的更改。",
+      "api_key_not_found": "未找到 API 密钥。",
+      "api_key_revoked": "此 API 密钥已被撤销，无法修改。"
     },
     "notices": {
       "adjustApplied": "额度调整已应用并记入流水。",
@@ -2385,7 +2393,11 @@
       "modelEnabled": "模型已在网关中重新启用。",
       "providerEnabled": "提供商已在网关中重新启用。",
       "providerDisabled": "提供商已在网关中禁用。",
-      "sessionRevoked": "管理会话已结束。"
+      "sessionRevoked": "管理会话已结束。",
+      "apiKeyUpdated": "API 密钥已更新。",
+      "apiKeyDisabled": "API 密钥已停用。新的请求将被阻止。",
+      "apiKeyEnabled": "API 密钥已重新启用。",
+      "apiKeyRevoked": "API 密钥已永久撤销。"
     },
     "dashboard": {
       "title": "概览",
@@ -2531,7 +2543,9 @@
         "status": {
           "active": "有效",
           "revoked": "已撤销",
-          "deleted": "已过期"
+          "deleted": "已过期",
+          "disabled": "已停用",
+          "expired": "已过期"
         }
       },
       "sessionsTitle": "网页会话",
@@ -2555,7 +2569,97 @@
       "confirmDeleteTitle": "最终删除确认",
       "confirmDeleteBody": "永久删除 {email}？此操作无法撤销。",
       "deleting": "正在删除…",
-      "confirmDelete": "删除账户"
+      "confirmDelete": "删除账户",
+      "manageKeys": "管理 API 密钥"
+    },
+    "apiKeys": {
+      "title": "API 密钥",
+      "subtitle": "管理数据库中的所有推理密钥，但无法访问密钥明文。完整密钥不会以明文存储，也不会由控制台显示；这里仅提供前缀、末四位以及生命周期和使用限额选项。",
+      "loading": "正在加载 API 密钥…",
+      "errorTitle": "无法加载 API 密钥",
+      "empty": "没有符合筛选条件的 API 密钥。",
+      "queryLabel": "搜索",
+      "queryHint": "密钥名称、前缀、末 4 位、密钥/用户 UUID 或用户完整邮箱。",
+      "queryPlaceholder": "teste01、5abf0b09、UUID 或邮箱",
+      "statusLabel": "状态",
+      "statusAll": "全部",
+      "filter": "筛选",
+      "clearFilters": "清除筛选",
+      "userFilter": "当前筛选：用户 {userId}",
+      "counts": {
+        "active": "启用",
+        "disabled": "已停用",
+        "expired": "已过期",
+        "revoked": "已撤销"
+      },
+      "columns": {
+        "name": "名称 / 前缀",
+        "user": "用户",
+        "status": "状态",
+        "limit": "使用限额",
+        "lastUsed": "最后使用",
+        "created": "创建时间",
+        "actions": "操作"
+      },
+      "noLimit": "无限制",
+      "limitSpentOf": "{spent} / {limit}",
+      "limitExceeded": "已达限额",
+      "period": {
+        "daily": "每日（UTC）",
+        "monthly": "每月（UTC）",
+        "total": "总计"
+      },
+      "manage": "管理",
+      "close": "关闭",
+      "manageTitle": "管理 API 密钥",
+      "manageSubtitle": "仅元数据。服务器不知道此密钥的完整值，也无法显示。",
+      "owner": "用户",
+      "viewUser": "查看用户",
+      "keyPrefix": "前缀",
+      "scopes": "作用域",
+      "createdAt": "创建时间",
+      "lastUsedAt": "最后使用",
+      "neverUsed": "从未使用",
+      "expiresAt": "过期时间",
+      "noExpiry": "永不过期",
+      "disabledAt": "停用时间",
+      "disabledReason": "停用原因",
+      "revokedAt": "撤销时间",
+      "revokedNotice": "此 API 密钥已被永久撤销，无法再修改。",
+      "inactiveOwnerWarning": "密钥本身处于启用状态，但其所属用户未激活；推理请求仍会被阻止。",
+      "usageTitle": "用量与限额",
+      "usageCurrent": "当前周期已用：{spent} · {requests} 次请求",
+      "usage30d": "最近 30 天：{spent} · {requests} 次请求 · 输入 {input} 个 token · 输出 {output} 个 token",
+      "limitResetAt": "限额将于 {date} 重置。",
+      "limitTotal": "总限额涵盖此密钥的全部历史使用。",
+      "editTitle": "编辑密钥",
+      "nameLabel": "名称",
+      "nameHint": "1 到 64 个字符。",
+      "enabledLabel": "可用状态",
+      "enabledOn": "启用",
+      "enabledOff": "停用",
+      "expiresLabel": "过期时间（可选）",
+      "expiresHint": "留空表示不过期。过去的日期会使密钥立即过期。",
+      "limitLabel": "支出限额（USD，可选）",
+      "limitHint": "留空表示不限制。0 表示阻止任何付费使用。",
+      "periodLabel": "限额周期",
+      "reasonLabel": "更改原因",
+      "reasonPlaceholder": "例如：检测到滥用、与客户约定的限额",
+      "save": "保存更改",
+      "saving": "正在保存…",
+      "revokeTitle": "永久撤销",
+      "revokeBody": "撤销不可逆，并会立即阻止该密钥。使用记录会保留用于审计。",
+      "revokeReasonPlaceholder": "撤销原因",
+      "revoke": "撤销 API 密钥",
+      "revoking": "正在撤销…",
+      "confirmRevoke": "确认撤销",
+      "cancel": "取消",
+      "statusOptions": {
+        "active": "启用",
+        "disabled": "已停用",
+        "expired": "已过期",
+        "revoked": "已撤销"
+      }
     },
     "models": {
       "title": "模型与提供商",

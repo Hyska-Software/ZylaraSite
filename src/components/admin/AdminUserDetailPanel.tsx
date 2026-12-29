@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClassName } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { Link, useRouter } from '@/i18n/navigation';
 import {
@@ -13,6 +13,7 @@ import {
   isAdminUnauthorized,
   newAdminIdempotencyKey,
 } from '@/lib/admin/client';
+import { adminPaths } from '@/lib/admin/routes';
 import type {
   AdminLedgerItem,
   AdminUserDetail,
@@ -695,16 +696,24 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
         title={t('user.keysTitle')}
         description={t('user.keysDescription')}
         action={
-          apiKeys.length > 0 ? (
-            <Button
-              variant="danger"
-              size="sm"
-              disabled={busy !== null}
-              onClick={() => setPendingRevoke('keys')}
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={`${adminPaths.apiKeys}?userId=${encodeURIComponent(user.id)}`}
+              className={buttonClassName({ variant: 'secondary', size: 'sm' })}
             >
-              {t('user.revokeAllKeys')}
-            </Button>
-          ) : null
+              {t('user.manageKeys')}
+            </Link>
+            {apiKeys.length > 0 ? (
+              <Button
+                variant="danger"
+                size="sm"
+                disabled={busy !== null}
+                onClick={() => setPendingRevoke('keys')}
+              >
+                {t('user.revokeAllKeys')}
+              </Button>
+            ) : null}
+          </div>
         }
       >
         {pendingRevoke === 'keys' ? (
@@ -739,7 +748,14 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                 {apiKeys.map((key) => {
                   const revoked = Boolean(key.revokedAt);
                   const expired = key.expiresAt ? Date.parse(key.expiresAt) < Date.now() : false;
-                  const status = revoked ? 'revoked' : expired ? 'deleted' : 'active';
+                  const disabled = Boolean(key.adminDisabledAt);
+                  const status = revoked
+                    ? 'revoked'
+                    : expired
+                      ? 'expired'
+                      : disabled
+                        ? 'disabled'
+                        : 'active';
                   return (
                     <tr key={key.id} className="border-b border-border last:border-0">
                       <td className="py-2.5 pr-3 text-foreground">{key.name}</td>
@@ -747,7 +763,10 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                         {key.keyPrefix}…{key.lastFour}
                       </td>
                       <td className="py-2.5 pr-3">
-                        <AdminStatusBadge status={status} label={t(`user.keys.status.${status}`)} />
+                        <AdminStatusBadge
+                          status={status === 'disabled' ? 'suspended' : status}
+                          label={t(`user.keys.status.${status}`)}
+                        />
                       </td>
                       <td className="py-2.5 pr-3 tabular-nums text-foreground-muted">
                         {key.lastUsedAt

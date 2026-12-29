@@ -8,6 +8,10 @@
  */
 
 import type {
+  AdminApiKeyDetail,
+  AdminApiKeyUpdate,
+  AdminApiKeysPage,
+  AdminApiKeysQueryParams,
   AdminAuditPage,
   AdminAuditQueryParams,
   AdminCreditAdjustResponse,
@@ -163,6 +167,42 @@ export const adminApi = {
   user: (apiUrl: string, userId: string) =>
     adminFetch<AdminUserDetail>(apiUrl, `/v1/admin/users/${encodeURIComponent(userId)}`),
 
+  apiKeys: (apiUrl: string, params: AdminApiKeysQueryParams = {}) =>
+    adminFetch<AdminApiKeysPage>(apiUrl, '/v1/admin/api-keys', {
+      query: {
+        query: params.query,
+        status: params.status,
+        userId: params.userId,
+        page: params.page,
+        perPage: params.perPage,
+      },
+    }),
+
+  apiKey: (apiUrl: string, keyId: string) =>
+    adminFetch<AdminApiKeyDetail>(
+      apiUrl,
+      `/v1/admin/api-keys/${encodeURIComponent(keyId)}`,
+    ),
+
+  updateApiKey: (
+    apiUrl: string,
+    csrfToken: string,
+    keyId: string,
+    input: AdminApiKeyUpdate,
+  ) =>
+    adminFetch<AdminApiKeyDetail>(
+      apiUrl,
+      `/v1/admin/api-keys/${encodeURIComponent(keyId)}`,
+      { method: 'PATCH', csrfToken, body: input },
+    ),
+
+  revokeApiKey: (apiUrl: string, csrfToken: string, keyId: string, reason: string) =>
+    adminFetch<{ revoked: boolean; id: string }>(
+      apiUrl,
+      `/v1/admin/api-keys/${encodeURIComponent(keyId)}/revoke`,
+      { method: 'POST', csrfToken, body: { reason } },
+    ),
+
   ledger: (apiUrl: string, userId: string, beforeId?: number | null, limit = 20) =>
     adminFetch<AdminLedgerPage>(apiUrl, `/v1/admin/users/${encodeURIComponent(userId)}/ledger`, {
       query: { beforeId: beforeId ?? undefined, limit },
@@ -314,6 +354,18 @@ export function adminErrorKey(error: unknown): string {
       return 'errors.user_not_found';
     case 'user_deleted':
       return 'errors.user_deleted';
+    case 'api_key_not_found':
+      return 'errors.api_key_not_found';
+    case 'api_key_revoked':
+      return 'errors.api_key_revoked';
+    case 'invalid_name':
+      return 'errors.invalid_name';
+    case 'invalid_expiry':
+      return 'errors.invalid_expiry';
+    case 'invalid_usage_limit':
+      return 'errors.invalid_usage_limit';
+    case 'invalid_update':
+      return 'errors.invalid_update';
     case 'insufficient_available_credits':
       return 'errors.insufficient_available_credits';
     case 'idempotency_conflict':

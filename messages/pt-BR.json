@@ -2296,7 +2296,8 @@
       "userTitle": "Administração — detalhe do usuário",
       "modelsTitle": "Administração — modelos",
       "auditTitle": "Administração — auditoria",
-      "securityTitle": "Administração — segurança"
+      "securityTitle": "Administração — segurança",
+      "apiKeysTitle": "Administração — API keys"
     },
     "unconfigured": {
       "title": "Console administrativo indisponível",
@@ -2320,7 +2321,8 @@
       "users": "Usuários",
       "models": "Modelos",
       "audit": "Auditoria",
-      "security": "Segurança"
+      "security": "Segurança",
+      "apiKeys": "API keys"
     },
     "pagination": {
       "previous": "Anterior",
@@ -2371,7 +2373,13 @@
       "provider_disabled_in_config": "O provedor está desativado na configuração do servidor. Reative-o em config/upstreams.toml e reinicie a API.",
       "session_not_found": "Sessão administrativa não encontrada ou já encerrada.",
       "server": "O servidor ZylaraAI teve um erro temporário. Tente de novo em instantes.",
-      "unknown": "Algo deu errado. Tente de novo."
+      "unknown": "Algo deu errado. Tente de novo.",
+      "invalid_name": "Informe um nome de 1 a 64 caracteres, sem caracteres de controle.",
+      "invalid_expiry": "Informe uma data de expiração válida.",
+      "invalid_usage_limit": "Informe um limite de uso válido e um período entre diário, mensal ou total.",
+      "invalid_update": "Informe ao menos uma alteração para salvar.",
+      "api_key_not_found": "API key não encontrada.",
+      "api_key_revoked": "Esta API key foi revogada e não pode ser modificada."
     },
     "notices": {
       "adjustApplied": "Ajuste de créditos aplicado e registrado no extrato.",
@@ -2385,7 +2393,11 @@
       "modelEnabled": "Modelo reativado no gateway.",
       "providerEnabled": "Provedor reativado no gateway.",
       "providerDisabled": "Provedor desativado no gateway.",
-      "sessionRevoked": "Sessão administrativa encerrada."
+      "sessionRevoked": "Sessão administrativa encerrada.",
+      "apiKeyUpdated": "API key atualizada.",
+      "apiKeyDisabled": "API key desativada. Novas requisições serão bloqueadas.",
+      "apiKeyEnabled": "API key reativada.",
+      "apiKeyRevoked": "API key revogada permanentemente."
     },
     "dashboard": {
       "title": "Visão geral",
@@ -2531,7 +2543,9 @@
         "status": {
           "active": "Ativa",
           "revoked": "Revogada",
-          "deleted": "Expirada"
+          "deleted": "Expirada",
+          "disabled": "Desativada",
+          "expired": "Expirada"
         }
       },
       "sessionsTitle": "Sessões web",
@@ -2555,7 +2569,97 @@
       "confirmDeleteTitle": "Confirmação final de exclusão",
       "confirmDeleteBody": "Excluir permanentemente {email}? Esta ação não pode ser desfeita.",
       "deleting": "Excluindo…",
-      "confirmDelete": "Excluir conta"
+      "confirmDelete": "Excluir conta",
+      "manageKeys": "Gerenciar API keys"
+    },
+    "apiKeys": {
+      "title": "API keys",
+      "subtitle": "Gerencie todas as chaves de inferência do banco sem acesso ao segredo. O valor completo nunca é armazenado em texto claro nem exibido pelo console; aqui ficam apenas prefixo, últimos quatro caracteres e opções de ciclo de vida e uso.",
+      "loading": "Carregando API keys…",
+      "errorTitle": "Não foi possível carregar as API keys",
+      "empty": "Nenhuma API key encontrada com estes filtros.",
+      "queryLabel": "Buscar",
+      "queryHint": "Nome, prefixo, últimos 4 caracteres, UUID da chave/usuário ou e-mail completo do usuário.",
+      "queryPlaceholder": "teste01, 5abf0b09, UUID ou e-mail",
+      "statusLabel": "Status",
+      "statusAll": "Todas",
+      "filter": "Filtrar",
+      "clearFilters": "Limpar filtros",
+      "userFilter": "Filtro ativo: usuário {userId}",
+      "counts": {
+        "active": "Ativas",
+        "disabled": "Desativadas",
+        "expired": "Expiradas",
+        "revoked": "Revogadas"
+      },
+      "columns": {
+        "name": "Nome / prefixo",
+        "user": "Usuário",
+        "status": "Status",
+        "limit": "Limite de uso",
+        "lastUsed": "Último uso",
+        "created": "Criada em",
+        "actions": "Ações"
+      },
+      "noLimit": "Sem limite",
+      "limitSpentOf": "{spent} de {limit}",
+      "limitExceeded": "Limite atingido",
+      "period": {
+        "daily": "Diário (UTC)",
+        "monthly": "Mensal (UTC)",
+        "total": "Total"
+      },
+      "manage": "Gerenciar",
+      "close": "Fechar",
+      "manageTitle": "Gerenciar API key",
+      "manageSubtitle": "Somente metadados. O segredo completo desta chave não é conhecido pelo servidor e não pode ser exibido.",
+      "owner": "Usuário",
+      "viewUser": "Ver usuário",
+      "keyPrefix": "Prefixo",
+      "scopes": "Escopos",
+      "createdAt": "Criada em",
+      "lastUsedAt": "Último uso",
+      "neverUsed": "Nunca usada",
+      "expiresAt": "Expira em",
+      "noExpiry": "Sem expiração",
+      "disabledAt": "Desativada em",
+      "disabledReason": "Motivo da desativação",
+      "revokedAt": "Revogada em",
+      "revokedNotice": "Esta API key foi revogada permanentemente e não pode mais ser modificada.",
+      "inactiveOwnerWarning": "A chave está ativa, mas o usuário não está ativo; a inferência continuará bloqueada.",
+      "usageTitle": "Uso e limite",
+      "usageCurrent": "Gasto no período atual: {spent} · {requests} requisição(ões)",
+      "usage30d": "Últimos 30 dias: {spent} · {requests} requisição(ões) · {input} tokens de entrada · {output} de saída",
+      "limitResetAt": "O limite reinicia em {date}.",
+      "limitTotal": "O limite total considera todo o histórico da chave.",
+      "editTitle": "Editar chave",
+      "nameLabel": "Nome",
+      "nameHint": "De 1 a 64 caracteres.",
+      "enabledLabel": "Disponibilidade",
+      "enabledOn": "Ativa",
+      "enabledOff": "Desativada",
+      "expiresLabel": "Expiração (opcional)",
+      "expiresHint": "Deixe vazio para não expirar. Datas passadas expiram a chave imediatamente.",
+      "limitLabel": "Limite de gasto (US$, opcional)",
+      "limitHint": "Deixe vazio para não limitar. Zero bloqueia qualquer uso pago.",
+      "periodLabel": "Período do limite",
+      "reasonLabel": "Motivo da alteração",
+      "reasonPlaceholder": "Ex.: abuso detectado, limite acordado com o cliente",
+      "save": "Salvar alterações",
+      "saving": "Salvando…",
+      "revokeTitle": "Revogar permanentemente",
+      "revokeBody": "A revogação é irreversível e bloqueia a chave imediatamente. O histórico de uso permanece para auditoria.",
+      "revokeReasonPlaceholder": "Motivo da revogação",
+      "revoke": "Revogar API key",
+      "revoking": "Revogando…",
+      "confirmRevoke": "Confirmar revogação",
+      "cancel": "Cancelar",
+      "statusOptions": {
+        "active": "Ativa",
+        "disabled": "Desativada",
+        "expired": "Expirada",
+        "revoked": "Revogada"
+      }
     },
     "models": {
       "title": "Modelos e provedores",

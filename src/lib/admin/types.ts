@@ -146,16 +146,76 @@ export type AdminUserDetail = {
   sessions: AdminUserSession[];
 };
 
-export type AdminUserApiKey = {
+export type AdminApiKeyPeriod = 'daily' | 'monthly' | 'total';
+
+export type AdminApiKeyStatus = 'active' | 'disabled' | 'expired' | 'revoked';
+
+export type AdminApiKeyItem = {
   id: string;
+  userId: string;
+  userEmailMasked?: string | null;
+  userStatus: string;
   name: string;
   keyPrefix: string;
   lastFour: string;
   scopes: string[];
+  status: AdminApiKeyStatus;
+  effectiveActive: boolean;
+  adminDisabledAt?: string | null;
+  adminDisabledReason?: string | null;
+  usageLimitMicros: number | null;
+  usageLimitPeriod: AdminApiKeyPeriod;
+  usageSpentMicros: number;
+  usageRequests: number;
+  usageRemainingMicros: number | null;
+  limitExceeded: boolean;
   createdAt: string;
   lastUsedAt?: string | null;
   expiresAt?: string | null;
   revokedAt?: string | null;
+};
+
+export type AdminUserApiKey = AdminApiKeyItem;
+
+export type AdminApiKeysPage = {
+  items: AdminApiKeyItem[];
+  page: number;
+  perPage: number;
+  total: number;
+  counts: { active: number; disabled: number; expired: number; revoked: number };
+  generatedAt: string;
+};
+
+export type AdminApiKeyDetail = {
+  key: AdminApiKeyItem;
+  usage: {
+    currentPeriodMicros: number;
+    currentPeriodRequests: number;
+    limitResetAt?: string | null;
+    last30d: {
+      spentMicros: number;
+      requests: number;
+      inputTokens: number;
+      outputTokens: number;
+    };
+  };
+};
+
+export type AdminApiKeysQueryParams = {
+  query?: string;
+  status?: string;
+  userId?: string;
+  page?: number;
+  perPage?: number;
+};
+
+export type AdminApiKeyUpdate = {
+  name?: string;
+  enabled?: boolean;
+  expiresAt?: string | null;
+  usageLimitMicros?: number | null;
+  usageLimitPeriod?: AdminApiKeyPeriod;
+  reason: string;
 };
 
 export type AdminUserSession = {
