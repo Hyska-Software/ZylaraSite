@@ -28,7 +28,7 @@ function formatDateTime(value: string | null | undefined, locale: string): strin
 export function AdminProvidersPanel() {
   const t = useTranslations('AdminConsole');
   const locale = useLocale();
-  const { apiUrl, run, onUnauthorized } = useAdminConsole();
+  const { apiUrl, run, onUnauthorized, isOwner } = useAdminConsole();
 
   const [data, setData] = useState<AdminProvidersResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -265,6 +265,9 @@ export function AdminProvidersPanel() {
                 />
               </div>
               <ConsoleNotice tone="neutral">{t('providers.securityNote')}</ConsoleNotice>
+              {!isOwner ? (
+                <ConsoleNotice tone="neutral">{t('providers.ownerOnlyHint')}</ConsoleNotice>
+              ) : null}
               <p className="text-2xs text-foreground-subtle">
                 {t('providers.updatedAt', {
                   date: formatDateTime(data.generatedAt, locale),
@@ -303,21 +306,23 @@ export function AdminProvidersPanel() {
                           : t('providers.effectiveOff')
                       }
                     />
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      disabled={busy !== null || limitReached}
-                      onClick={() => {
-                        setPendingRevoke(null);
-                        setActionError(null);
-                        setNotice(null);
-                        setLabel('');
-                        setSecret('');
-                        setAddFor(isAdding ? null : provider.id);
-                      }}
-                    >
-                      {t('providers.addKey')}
-                    </Button>
+                    {isOwner ? (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        disabled={busy !== null || limitReached}
+                        onClick={() => {
+                          setPendingRevoke(null);
+                          setActionError(null);
+                          setNotice(null);
+                          setLabel('');
+                          setSecret('');
+                          setAddFor(isAdding ? null : provider.id);
+                        }}
+                      >
+                        {t('providers.addKey')}
+                      </Button>
+                    ) : null}
                   </div>
                 }
               >
@@ -342,7 +347,7 @@ export function AdminProvidersPanel() {
                     </span>
                   </div>
 
-                  {isAdding ? (
+                  {isOwner && isAdding ? (
                     <form
                       className="rounded-2xl bg-surface px-4 py-3 ring-1 ring-inset ring-border"
                       onSubmit={(event) => {
@@ -415,7 +420,7 @@ export function AdminProvidersPanel() {
                     </form>
                   ) : null}
 
-                  {pendingRevoke?.upstream === provider.id ? (
+                  {isOwner && pendingRevoke?.upstream === provider.id ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-danger-soft px-4 py-3 text-xs text-danger-ink ring-1 ring-inset ring-danger/25">
                       <p className="font-medium">
                         {t('providers.confirmRevoke', { label: pendingRevoke.label })}
@@ -529,38 +534,42 @@ export function AdminProvidersPanel() {
                                   </p>
                                 </td>
                                 <td className="py-2.5">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <Button
-                                      variant="secondary"
-                                      size="sm"
-                                      disabled={busy !== null}
-                                      onClick={() => void toggleKey(provider, key)}
-                                    >
-                                      {busy === `key:${key.id}` ? <Spinner /> : null}
-                                      {isDisabled
-                                        ? t('providers.key.enable')
-                                        : t('providers.key.disable')}
-                                    </Button>
-                                    <Button
-                                      variant="danger"
-                                      size="sm"
-                                      disabled={busy !== null}
-                                      onClick={() => {
-                                        setAddFor(null);
-                                        setLabel('');
-                                        setSecret('');
-                                        setActionError(null);
-                                        setNotice(null);
-                                        setPendingRevoke({
-                                          upstream: provider.id,
-                                          keyId: key.id,
-                                          label: key.label,
-                                        });
-                                      }}
-                                    >
-                                      {t('providers.key.revoke')}
-                                    </Button>
-                                  </div>
+                                  {isOwner ? (
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <Button
+                                        variant="secondary"
+                                        size="sm"
+                                        disabled={busy !== null}
+                                        onClick={() => void toggleKey(provider, key)}
+                                      >
+                                        {busy === `key:${key.id}` ? <Spinner /> : null}
+                                        {isDisabled
+                                          ? t('providers.key.enable')
+                                          : t('providers.key.disable')}
+                                      </Button>
+                                      <Button
+                                        variant="danger"
+                                        size="sm"
+                                        disabled={busy !== null}
+                                        onClick={() => {
+                                          setAddFor(null);
+                                          setLabel('');
+                                          setSecret('');
+                                          setActionError(null);
+                                          setNotice(null);
+                                          setPendingRevoke({
+                                            upstream: provider.id,
+                                            keyId: key.id,
+                                            label: key.label,
+                                          });
+                                        }}
+                                      >
+                                        {t('providers.key.revoke')}
+                                      </Button>
+                                    </div>
+                                  ) : (
+                                    <span className="text-foreground-subtle">—</span>
+                                  )}
                                 </td>
                               </tr>
                             );

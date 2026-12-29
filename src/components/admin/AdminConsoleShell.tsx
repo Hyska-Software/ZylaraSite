@@ -10,7 +10,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 import { adminApi, adminErrorKey, AdminApiError } from '@/lib/admin/client';
 import { adminPaths } from '@/lib/admin/routes';
-import type { AdminSessionPayload } from '@/lib/admin/types';
+import type { AdminRole, AdminSessionPayload } from '@/lib/admin/types';
 
 import { ConsoleCard, ConsoleNotice } from '@/components/console/ZylaraConsoleUi';
 import { AdminLoginPanel } from './AdminLoginPanel';
@@ -19,6 +19,9 @@ import { AdminReauthDialog } from './AdminReauthDialog';
 type AdminConsoleContextValue = {
   apiUrl: string;
   session: AdminSessionPayload;
+  role: AdminRole;
+  canWrite: boolean;
+  isOwner: boolean;
   run<T>(action: (csrfToken: string) => Promise<T>): Promise<T>;
   refreshSession: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -238,6 +241,9 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
         ? {
             apiUrl,
             session,
+            role: session.admin.role,
+            canWrite: session.admin.role !== 'read_only',
+            isOwner: session.admin.role === 'owner',
             run,
             refreshSession,
             signOut,
@@ -289,7 +295,7 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
     );
   }
 
-  const tabs = [
+  const allTabs = [
     { id: 'home' as const, href: adminPaths.home, label: t('nav.dashboard') },
     { id: 'monitoring' as const, href: adminPaths.monitoring, label: t('nav.monitoring') },
     { id: 'performance' as const, href: adminPaths.performance, label: t('nav.performance') },
@@ -297,9 +303,19 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
     { id: 'apiKeys' as const, href: adminPaths.apiKeys, label: t('nav.apiKeys') },
     { id: 'models' as const, href: adminPaths.models, label: t('nav.models') },
     { id: 'providers' as const, href: adminPaths.providers, label: t('nav.providers') },
+    { id: 'operators' as const, href: adminPaths.operators, label: t('nav.operators') },
     { id: 'audit' as const, href: adminPaths.audit, label: t('nav.audit') },
     { id: 'security' as const, href: adminPaths.security, label: t('nav.security') },
   ];
+  const tabs = allTabs.filter(
+    (tab) => tab.id !== 'operators' || session.admin.role === 'owner',
+  );
+  const roleLabel =
+    session.admin.role === 'owner'
+      ? t('roles.owner')
+      : session.admin.role === 'operator'
+        ? t('roles.operator')
+        : t('roles.read_only');
 
   return (
     <AdminConsoleContext.Provider value={contextValue}>
@@ -310,8 +326,11 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
               {t('shell.title')}
             </h1>
-            <p className="mt-1 text-xs text-foreground-muted">
-              {t('shell.signedInAs', { label: session.admin.label })}
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-foreground-muted">
+              <span>{t('shell.signedInAs', { label: session.admin.label })}</span>
+              <span className="rounded-full bg-surface px-2 py-0.5 text-2xs font-medium text-foreground-muted ring-1 ring-inset ring-border">
+                {roleLabel}
+              </span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -365,6 +384,12 @@ function ConfiguredShell({ apiUrl, children }: { apiUrl: string; children: React
         {actionError ? (
           <ConsoleNotice tone="danger" role="alert">
             {t(actionError)}
+          </ConsoleNotice>
+        ) : null}
+
+        {!contextValue.canWrite ? (
+          <ConsoleNotice tone="neutral" role="status">
+            {t('shell.readOnlyNotice')}
           </ConsoleNotice>
         ) : null}
 

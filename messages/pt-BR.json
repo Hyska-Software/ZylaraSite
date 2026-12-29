@@ -2300,7 +2300,8 @@
       "apiKeysTitle": "Administração — API keys",
       "monitoringTitle": "Administração — monitoramento",
       "performanceTitle": "Administração — desempenho",
-      "providersTitle": "Administração — provedores"
+      "providersTitle": "Administração — provedores",
+      "operatorsTitle": "Administração — operadores"
     },
     "unconfigured": {
       "title": "Console administrativo indisponível",
@@ -2312,6 +2313,7 @@
       "errorTitle": "Não foi possível verificar a sessão administrativa",
       "retry": "Tentar de novo",
       "signedInAs": "Operador: {label}",
+      "readOnlyNotice": "Modo somente leitura: seu papel permite consultar o painel, mas não alterar dados.",
       "sessionMinutes": "Sessão expira em {count} min",
       "refresh": "Atualizar",
       "signOut": "Sair",
@@ -2324,6 +2326,7 @@
       "users": "Usuários",
       "models": "Modelos",
       "providers": "Provedores",
+      "operators": "Operadores",
       "audit": "Auditoria",
       "security": "Segurança",
       "apiKeys": "API keys",
@@ -2390,7 +2393,14 @@
       "provider_key_not_found": "Chave de provedor não encontrada.",
       "provider_key_duplicate": "Esta chave já foi cadastrada ou revogada para este provedor.",
       "provider_key_limit_reached": "Este provedor já atingiu o máximo de 20 chaves cadastradas.",
-      "invalid_provider_key": "Informe um rótulo válido e uma chave de API entre 8 e 512 caracteres, sem espaços."
+      "invalid_provider_key": "Informe um rótulo válido e uma chave de API entre 8 e 512 caracteres, sem espaços.",
+      "role_forbidden": "Seu papel administrativo não permite esta ação.",
+      "operator_not_found": "Operador não encontrado.",
+      "operator_revoked": "Este operador foi revogado e não pode ser modificado.",
+      "last_owner_required": "É necessário manter ao menos um owner ativo.",
+      "cannot_modify_self": "Você não pode revogar seu próprio acesso ou suas próprias sessões por este painel.",
+      "invalid_role": "Papel inválido. Escolha owner, operador ou somente leitura.",
+      "invalid_operator_label": "Informe um rótulo de operador entre 1 e 80 caracteres, sem caracteres de controle."
     },
     "notices": {
       "adjustApplied": "Ajuste de créditos aplicado e registrado no extrato.",
@@ -3121,6 +3131,7 @@
         "maxKeysHint": "Máximo de chaves não revogadas"
       },
       "securityNote": "As chaves de provedor são cifradas em repouso (AES-256-GCM), nunca são devolvidas pela API e só aparecem mascaradas. Cadastrar, desativar ou remover exige reautenticação administrativa e fica registrado na auditoria; chaves de ambiente são importadas automaticamente como origem Ambiente.",
+      "ownerOnlyHint": "Apenas operadores com papel Owner podem alterar chaves de provedores.",
       "updatedAt": "Atualizado em {date}",
       "autoRefresh": "Atualização automática a cada 10 s",
       "providerDescription": "Protocolo {protocol} · chave de ambiente: {envVar}",
@@ -3186,6 +3197,68 @@
         "disabled": "Chave desativada.",
         "revoked": "Chave removida e segredo apagado."
       }
+    },
+    "roles": {
+      "owner": "Owner",
+      "operator": "Operador",
+      "read_only": "Somente leitura"
+    },
+    "operators": {
+      "title": "Operadores e papéis",
+      "subtitle": "Gerencie quem acessa o console administrativo e o que cada papel pode fazer. Criação, mudança de papel e revogação exigem reautenticação e ficam na auditoria.",
+      "errorTitle": "Não foi possível carregar os operadores",
+      "loading": "Carregando operadores…",
+      "empty": "Nenhum operador cadastrado.",
+      "securityNote": "Credenciais (K1 e TOTP) são exibidas uma única vez no cadastro e nunca mais são retornadas. Alterar o papel de outro operador encerra as sessões dele; o papel é relido do banco a cada requisição.",
+      "createTitle": "Novo operador",
+      "createDescription": "Gere um par de credenciais para a pessoa operar o console.",
+      "createHint": "As credenciais serão exibidas uma única vez após salvar, apenas em memória. Guarde K1 e K2 em locais separados.",
+      "form": {
+        "label": "Rótulo",
+        "labelPlaceholder": "Ex.: Suporte N1",
+        "role": "Papel",
+        "submit": "Criar operador"
+      },
+      "listTitle": "Equipe administrativa",
+      "listDescription": "Somente owners veem e gerenciam operadores. Papéis: owner (tudo), operador (operações do dia a dia) e somente leitura (apenas consulta).",
+      "add": "Adicionar operador",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "confirmRevoke": "Revogar o operador “{label}”? Todas as sessões serão encerradas e as credenciais deixarão de funcionar.",
+      "createdAt": "Criado em {date}",
+      "you": "Você",
+      "saveRole": "Salvar papel",
+      "revokeSessions": "Revogar sessões",
+      "revoke": "Revogar",
+      "status": {
+        "active": "Ativo",
+        "revoked": "Revogado"
+      },
+      "columns": {
+        "operator": "Operador",
+        "role": "Papel",
+        "status": "Status",
+        "lastLogin": "Último login",
+        "sessions": "Sessões ativas",
+        "actions": "Ações"
+      },
+      "credentials": {
+        "title": "Credenciais do operador",
+        "warning": "Estas credenciais são exibidas uma única vez. Copie agora para um local seguro; não serão mostradas novamente.",
+        "forLabel": "Operador: {label}",
+        "accessKey": "Chave de acesso (K1)",
+        "totpSecret": "Segredo TOTP (K2)",
+        "otpauthUri": "URI otpauth",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "dismiss": "Ocultar credenciais"
+      },
+      "notices": {
+        "roleUpdated": "Papel atualizado. A mudança vale imediatamente.",
+        "sessionsRevoked": "Sessões do operador revogadas.",
+        "revoked": "Operador revogado e sessões encerradas."
+      },
+      "copyError": "Não foi possível copiar. Selecione o texto manualmente."
     }
   },
   "ChangelogPage": {

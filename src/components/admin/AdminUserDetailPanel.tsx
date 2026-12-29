@@ -61,7 +61,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
   const t = useTranslations('AdminConsole');
   const locale = useLocale();
   const router = useRouter();
-  const { apiUrl, run, onUnauthorized } = useAdminConsole();
+  const { apiUrl, run, onUnauthorized, canWrite, isOwner } = useAdminConsole();
 
   const [detail, setDetail] = useState<AdminUserDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -463,6 +463,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
       </ConsoleCard>
 
       {/* Credits adjustment + quota */}
+      {isOwner ? (
       <div className="grid gap-4 lg:grid-cols-2">
         <ConsoleCard title={t('user.adjustTitle')} description={t('user.adjustDescription')}>
           <form className="flex flex-col gap-3" onSubmit={previewAdjustment}>
@@ -615,6 +616,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
           </form>
         </ConsoleCard>
       </div>
+      ) : null}
 
       {/* Ledger */}
       <ConsoleCard
@@ -703,7 +705,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
             >
               {t('user.manageKeys')}
             </Link>
-            {apiKeys.length > 0 ? (
+            {canWrite && apiKeys.length > 0 ? (
               <Button
                 variant="danger"
                 size="sm"
@@ -716,7 +718,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
           </div>
         }
       >
-        {pendingRevoke === 'keys' ? (
+        {canWrite && pendingRevoke === 'keys' ? (
           <div className="mb-3 rounded-2xl bg-danger-soft px-4 py-3 text-xs text-danger-ink ring-1 ring-inset ring-danger/25">
             <p className="font-medium">{t('user.confirmRevokeKeys')}</p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -791,7 +793,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
           title={t('user.sessionsTitle')}
           description={t('user.sessionsDescription')}
           action={
-            sessions.length > 0 ? (
+            canWrite && sessions.length > 0 ? (
               <Button
                 variant="danger"
                 size="sm"
@@ -803,7 +805,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
             ) : null
           }
         >
-          {pendingRevoke === 'sessions' ? (
+          {canWrite && pendingRevoke === 'sessions' ? (
             <div className="mb-3 rounded-2xl bg-danger-soft px-4 py-3 text-xs text-danger-ink ring-1 ring-inset ring-danger/25">
               <p className="font-medium">{t('user.confirmRevokeSessions')}</p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -841,6 +843,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
           )}
         </ConsoleCard>
 
+        {canWrite ? (
         <ConsoleCard title={t('user.statusTitle')} description={t('user.statusDescription')}>
           <div className="flex flex-col gap-3">
             <div>
@@ -894,9 +897,11 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
             )}
           </div>
         </ConsoleCard>
+        ) : null}
       </div>
 
       {/* Danger zone */}
+      {isOwner ? (
       <AdminSection title={t('user.dangerTitle')} description={t('user.dangerDescription')}>
         {!deleteOpen ? (
           <div className="flex flex-col gap-3">
@@ -951,6 +956,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
           </div>
         )}
       </AdminSection>
+      ) : null}
     </div>
   );
 }

@@ -21,12 +21,16 @@ import type {
   AdminMonitoringEvaluateResponse,
   AdminMonitoringRange,
   AdminMonitoringSnapshot,
+  AdminOperator,
+  AdminOperatorCreateResponse,
+  AdminOperatorsResponse,
   AdminOverview,
   AdminPerformanceRange,
   AdminPerformanceSnapshot,
   AdminProviderKey,
   AdminProvidersResponse,
   AdminQuotaPatch,
+  AdminRole,
   AdminSessionItem,
   AdminSessionPayload,
   AdminUserDetail,
@@ -325,6 +329,51 @@ export const adminApi = {
   providers: (apiUrl: string) =>
     adminFetch<AdminProvidersResponse>(apiUrl, '/v1/admin/providers'),
 
+  operators: (apiUrl: string) =>
+    adminFetch<AdminOperatorsResponse>(apiUrl, '/v1/admin/operators'),
+
+  createOperator: (
+    apiUrl: string,
+    csrfToken: string,
+    input: { label: string; role: AdminRole },
+  ) =>
+    adminFetch<AdminOperatorCreateResponse>(apiUrl, '/v1/admin/operators', {
+      method: 'POST',
+      csrfToken,
+      body: input,
+    }),
+
+  updateOperator: (
+    apiUrl: string,
+    csrfToken: string,
+    operatorId: string,
+    input: { label?: string; role?: AdminRole },
+  ) =>
+    adminFetch<{ operator: AdminOperator; sessionsRevoked: number }>(
+      apiUrl,
+      `/v1/admin/operators/${encodeURIComponent(operatorId)}`,
+      { method: 'PATCH', csrfToken, body: input },
+    ),
+
+  revokeOperator: (
+    apiUrl: string,
+    csrfToken: string,
+    operatorId: string,
+    reason?: string,
+  ) =>
+    adminFetch<{ revoked: boolean; sessionsRevoked: number }>(
+      apiUrl,
+      `/v1/admin/operators/${encodeURIComponent(operatorId)}/revoke`,
+      { method: 'POST', csrfToken, body: reason ? { reason } : {} },
+    ),
+
+  revokeOperatorSessions: (apiUrl: string, csrfToken: string, operatorId: string) =>
+    adminFetch<{ revoked: number }>(
+      apiUrl,
+      `/v1/admin/operators/${encodeURIComponent(operatorId)}/revoke-sessions`,
+      { method: 'POST', csrfToken, body: {} },
+    ),
+
   createProviderKey: (
     apiUrl: string,
     csrfToken: string,
@@ -399,6 +448,7 @@ export function adminErrorKey(error: unknown): string {
   if (error.code === 'reauth_cancelled') return 'errors.reauth_cancelled';
   if (error.code === 'admin_reauth_required') return 'errors.reauth_required';
   if (error.code === 'invalid_admin_credentials') return 'errors.invalid_credentials';
+  if (error.code === 'admin_role_forbidden') return 'errors.role_forbidden';
   if (error.status === 401 || error.code === 'admin_session_invalid') return 'errors.unauthorized';
   if (
     error.status === 403 ||
@@ -458,6 +508,18 @@ export function adminErrorKey(error: unknown): string {
       return 'errors.provider_key_limit_reached';
     case 'invalid_provider_key':
       return 'errors.invalid_provider_key';
+    case 'operator_not_found':
+      return 'errors.operator_not_found';
+    case 'operator_revoked':
+      return 'errors.operator_revoked';
+    case 'last_owner_required':
+      return 'errors.last_owner_required';
+    case 'cannot_modify_self':
+      return 'errors.cannot_modify_self';
+    case 'invalid_role':
+      return 'errors.invalid_role';
+    case 'invalid_operator_label':
+      return 'errors.invalid_operator_label';
     case 'session_not_found':
       return 'errors.session_not_found';
     default:

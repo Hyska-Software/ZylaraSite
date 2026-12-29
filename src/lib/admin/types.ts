@@ -3,11 +3,42 @@
  * Dinheiro em micro-USD inteiro; datas em ISO/RFC3339.
  */
 
+export type AdminRole = 'owner' | 'operator' | 'read_only';
+
 export type AdminView = {
   id: string;
   label: string;
+  role: AdminRole;
   createdAt: string;
   lastLoginAt?: string | null;
+};
+
+export type AdminOperator = {
+  id: string;
+  label: string;
+  role: AdminRole;
+  status: 'active' | 'revoked';
+  createdAt: string;
+  updatedAt: string;
+  lastLoginAt?: string | null;
+  lockedUntil?: string | null;
+  activeSessions: number;
+  current: boolean;
+};
+
+export type AdminOperatorsResponse = {
+  items: AdminOperator[];
+};
+
+export type AdminOperatorCredentials = {
+  accessKey: string;
+  totpSecret: string;
+  otpauthUri: string;
+};
+
+export type AdminOperatorCreateResponse = {
+  operator: AdminOperator;
+  credentials: AdminOperatorCredentials;
 };
 
 export type AdminSessionPayload = {

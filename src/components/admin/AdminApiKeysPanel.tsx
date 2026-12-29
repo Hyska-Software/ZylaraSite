@@ -59,7 +59,7 @@ function parseOptionalLimit(raw: string): { value: number | null; invalid: boole
 export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string }) {
   const t = useTranslations('AdminConsole');
   const locale = useLocale();
-  const { apiUrl, run, onUnauthorized } = useAdminConsole();
+  const { apiUrl, run, onUnauthorized, canWrite } = useAdminConsole();
 
   const [queryInput, setQueryInput] = useState('');
   const [appliedQuery, setAppliedQuery] = useState('');
@@ -475,7 +475,7 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
                 ) : null}
               </dl>
 
-              {detail.key.status !== 'revoked' ? (
+              {canWrite && detail.key.status !== 'revoked' ? (
                 <>
                   <div className="border-t border-border pt-4">
                     <h4 className="text-sm font-medium text-foreground">

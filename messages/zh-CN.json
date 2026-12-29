@@ -2300,7 +2300,8 @@
       "apiKeysTitle": "管理 — API 密钥",
       "monitoringTitle": "管理 — 监控",
       "performanceTitle": "管理 — 性能",
-      "providersTitle": "管理 — 提供商"
+      "providersTitle": "管理 — 提供商",
+      "operatorsTitle": "管理 — 操作员"
     },
     "unconfigured": {
       "title": "管理控制台不可用",
@@ -2312,6 +2313,7 @@
       "errorTitle": "无法验证管理会话",
       "retry": "重试",
       "signedInAs": "操作员：{label}",
+      "readOnlyNotice": "只读模式：您的角色可以查看面板，但不能更改数据。",
       "sessionMinutes": "会话将在 {count} 分钟后过期",
       "refresh": "刷新",
       "signOut": "退出",
@@ -2324,6 +2326,7 @@
       "users": "用户",
       "models": "模型",
       "providers": "提供商",
+      "operators": "操作员",
       "audit": "审计",
       "security": "安全",
       "apiKeys": "API 密钥",
@@ -2390,7 +2393,14 @@
       "provider_key_not_found": "未找到提供商密钥。",
       "provider_key_duplicate": "该密钥已为此提供商注册或已撤销。",
       "provider_key_limit_reached": "此提供商已达到 20 个密钥的上限。",
-      "invalid_provider_key": "请输入有效标签和 8–512 个字符且不含空格的 API 密钥。"
+      "invalid_provider_key": "请输入有效标签和 8–512 个字符且不含空格的 API 密钥。",
+      "role_forbidden": "您的管理角色不允许此操作。",
+      "operator_not_found": "未找到操作员。",
+      "operator_revoked": "该操作员已被撤销，无法修改。",
+      "last_owner_required": "必须至少保留一名有效的 owner。",
+      "cannot_modify_self": "不能通过此面板撤销自己的访问权限或会话。",
+      "invalid_role": "角色无效。请选择 owner、操作员或只读。",
+      "invalid_operator_label": "请输入 1 到 80 个字符且不含控制字符的操作员标签。"
     },
     "notices": {
       "adjustApplied": "额度调整已应用并记入流水。",
@@ -3121,6 +3131,7 @@
         "maxKeysHint": "未撤销密钥的最大数量"
       },
       "securityNote": "提供商密钥以静态加密（AES-256-GCM）保存，API 永不返回密钥，仅显示掩码。创建、停用或删除需要管理员重新认证并记录审计；环境变量密钥会自动导入为“环境”来源。",
+      "ownerOnlyHint": "只有 Owner 角色可以更改提供商密钥。",
       "updatedAt": "更新于 {date}",
       "autoRefresh": "每 10 秒自动刷新",
       "providerDescription": "协议 {protocol} · 环境变量密钥：{envVar}",
@@ -3186,6 +3197,68 @@
         "disabled": "密钥已停用。",
         "revoked": "密钥已删除，密钥内容已清除。"
       }
+    },
+    "roles": {
+      "owner": "Owner",
+      "operator": "操作员",
+      "read_only": "只读"
+    },
+    "operators": {
+      "title": "操作员与角色",
+      "subtitle": "管理谁可以访问管理控制台以及每个角色可以做什么。创建、更改角色和撤销需要重新认证并记录审计。",
+      "errorTitle": "无法加载操作员",
+      "loading": "正在加载操作员…",
+      "empty": "尚未注册操作员。",
+      "securityNote": "凭据（K1 和 TOTP）仅在创建时显示一次，之后不再返回。更改其他操作员的角色会结束其会话；每次请求都会从数据库重新读取角色。",
+      "createTitle": "新建操作员",
+      "createDescription": "为操作控制台的人员生成一对凭据。",
+      "createHint": "保存后凭据仅显示一次，只保存在内存中。请将 K1 和 K2 分开保管。",
+      "form": {
+        "label": "标签",
+        "labelPlaceholder": "例如：支持 N1",
+        "role": "角色",
+        "submit": "创建操作员"
+      },
+      "listTitle": "管理团队",
+      "listDescription": "只有 owner 可以查看和管理操作员。角色：owner（全部权限）、操作员（日常操作）和只读（仅查看）。",
+      "add": "添加操作员",
+      "cancel": "取消",
+      "confirm": "确认",
+      "confirmRevoke": "撤销操作员“{label}”？所有会话将结束，凭据将失效。",
+      "createdAt": "创建于 {date}",
+      "you": "您",
+      "saveRole": "保存角色",
+      "revokeSessions": "撤销会话",
+      "revoke": "撤销",
+      "status": {
+        "active": "有效",
+        "revoked": "已撤销"
+      },
+      "columns": {
+        "operator": "操作员",
+        "role": "角色",
+        "status": "状态",
+        "lastLogin": "最近登录",
+        "sessions": "活动会话",
+        "actions": "操作"
+      },
+      "credentials": {
+        "title": "操作员凭据",
+        "warning": "这些凭据仅显示一次。请立即复制到安全位置；之后不会再次显示。",
+        "forLabel": "操作员：{label}",
+        "accessKey": "访问密钥（K1）",
+        "totpSecret": "TOTP 密钥（K2）",
+        "otpauthUri": "otpauth URI",
+        "copy": "复制",
+        "copied": "已复制",
+        "dismiss": "隐藏凭据"
+      },
+      "notices": {
+        "roleUpdated": "角色已更新，立即生效。",
+        "sessionsRevoked": "操作员会话已撤销。",
+        "revoked": "操作员已撤销，会话已结束。"
+      },
+      "copyError": "无法复制。请手动选择文本。"
     }
   },
   "ChangelogPage": {

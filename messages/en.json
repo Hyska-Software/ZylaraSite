@@ -2300,7 +2300,8 @@
       "apiKeysTitle": "Administration — API keys",
       "monitoringTitle": "Administration — monitoring",
       "performanceTitle": "Administration — performance",
-      "providersTitle": "Administration — providers"
+      "providersTitle": "Administration — providers",
+      "operatorsTitle": "Administration — operators"
     },
     "unconfigured": {
       "title": "Admin console unavailable",
@@ -2312,6 +2313,7 @@
       "errorTitle": "Could not verify the administrative session",
       "retry": "Try again",
       "signedInAs": "Operator: {label}",
+      "readOnlyNotice": "Read-only mode: your role can view the panel but cannot change data.",
       "sessionMinutes": "Session expires in {count} min",
       "refresh": "Refresh",
       "signOut": "Sign out",
@@ -2324,6 +2326,7 @@
       "users": "Users",
       "models": "Models",
       "providers": "Providers",
+      "operators": "Operators",
       "audit": "Audit",
       "security": "Security",
       "apiKeys": "API keys",
@@ -2390,7 +2393,14 @@
       "provider_key_not_found": "Provider key not found.",
       "provider_key_duplicate": "This key was already registered or revoked for this provider.",
       "provider_key_limit_reached": "This provider already has the maximum of 20 registered keys.",
-      "invalid_provider_key": "Enter a valid label and an API key between 8 and 512 characters with no spaces."
+      "invalid_provider_key": "Enter a valid label and an API key between 8 and 512 characters with no spaces.",
+      "role_forbidden": "Your admin role does not allow this action.",
+      "operator_not_found": "Operator not found.",
+      "operator_revoked": "This operator has been revoked and cannot be modified.",
+      "last_owner_required": "At least one active owner must remain.",
+      "cannot_modify_self": "You cannot revoke your own access or sessions from this panel.",
+      "invalid_role": "Invalid role. Choose owner, operator or read-only.",
+      "invalid_operator_label": "Enter an operator label between 1 and 80 characters without control characters."
     },
     "notices": {
       "adjustApplied": "Credit adjustment applied and recorded in the ledger.",
@@ -3121,6 +3131,7 @@
         "maxKeysHint": "Maximum non-revoked keys"
       },
       "securityNote": "Provider keys are encrypted at rest (AES-256-GCM), never returned by the API, and only shown masked. Creating, disabling, or removing requires admin reauthentication and is audited; environment keys are imported automatically with the Environment source.",
+      "ownerOnlyHint": "Only operators with the Owner role can change provider keys.",
       "updatedAt": "Updated at {date}",
       "autoRefresh": "Refreshes automatically every 10 s",
       "providerDescription": "Protocol {protocol} · environment key: {envVar}",
@@ -3186,6 +3197,68 @@
         "disabled": "Key disabled.",
         "revoked": "Key removed and secret erased."
       }
+    },
+    "roles": {
+      "owner": "Owner",
+      "operator": "Operator",
+      "read_only": "Read-only"
+    },
+    "operators": {
+      "title": "Operators and roles",
+      "subtitle": "Manage who can access the admin console and what each role can do. Creation, role changes and revocation require reauthentication and are audited.",
+      "errorTitle": "Could not load operators",
+      "loading": "Loading operators…",
+      "empty": "No operators registered.",
+      "securityNote": "Credentials (K1 and TOTP) are shown once at creation and never returned again. Changing another operator's role ends their sessions; the role is re-read from the database on every request.",
+      "createTitle": "New operator",
+      "createDescription": "Generate a credential pair for the person operating the console.",
+      "createHint": "Credentials are shown once after saving and kept in memory only. Store K1 and K2 separately.",
+      "form": {
+        "label": "Label",
+        "labelPlaceholder": "e.g. Support L1",
+        "role": "Role",
+        "submit": "Create operator"
+      },
+      "listTitle": "Admin team",
+      "listDescription": "Only owners can see and manage operators. Roles: owner (everything), operator (day-to-day operations) and read-only (view only).",
+      "add": "Add operator",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "confirmRevoke": "Revoke operator “{label}”? All sessions end and the credentials stop working.",
+      "createdAt": "Created at {date}",
+      "you": "You",
+      "saveRole": "Save role",
+      "revokeSessions": "Revoke sessions",
+      "revoke": "Revoke",
+      "status": {
+        "active": "Active",
+        "revoked": "Revoked"
+      },
+      "columns": {
+        "operator": "Operator",
+        "role": "Role",
+        "status": "Status",
+        "lastLogin": "Last login",
+        "sessions": "Active sessions",
+        "actions": "Actions"
+      },
+      "credentials": {
+        "title": "Operator credentials",
+        "warning": "These credentials are shown once. Copy them to a safe place now; they will not be shown again.",
+        "forLabel": "Operator: {label}",
+        "accessKey": "Access key (K1)",
+        "totpSecret": "TOTP secret (K2)",
+        "otpauthUri": "otpauth URI",
+        "copy": "Copy",
+        "copied": "Copied",
+        "dismiss": "Hide credentials"
+      },
+      "notices": {
+        "roleUpdated": "Role updated. The change takes effect immediately.",
+        "sessionsRevoked": "Operator sessions revoked.",
+        "revoked": "Operator revoked and sessions ended."
+      },
+      "copyError": "Could not copy. Select the text manually."
     }
   },
   "ChangelogPage": {

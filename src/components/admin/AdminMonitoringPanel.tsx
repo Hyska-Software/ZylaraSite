@@ -109,7 +109,7 @@ function MetricRow({ label, value }: { label: string; value: string }) {
 export function AdminMonitoringPanel() {
   const t = useTranslations('AdminConsole');
   const locale = useLocale();
-  const { apiUrl, run, onUnauthorized } = useAdminConsole();
+  const { apiUrl, run, onUnauthorized, canWrite } = useAdminConsole();
 
   const [range, setRange] = useState<AdminMonitoringRange>('24h');
   const [data, setData] = useState<AdminMonitoringSnapshot | null>(null);
@@ -286,7 +286,7 @@ export function AdminMonitoringPanel() {
         <Button
           variant="primary"
           size="sm"
-          disabled={busy !== null || loading}
+          disabled={!canWrite || busy !== null || loading}
           onClick={() => void evaluateNow()}
         >
           {busy === 'evaluate' ? <Spinner /> : null}
@@ -476,7 +476,7 @@ export function AdminMonitoringPanel() {
                           <Button
                             variant="secondary"
                             size="sm"
-                            disabled={busy !== null}
+                            disabled={!canWrite || busy !== null}
                             onClick={() => void acknowledge(alert.ruleKey)}
                           >
                             {busy === `ack:${alert.ruleKey}` ? <Spinner /> : null}

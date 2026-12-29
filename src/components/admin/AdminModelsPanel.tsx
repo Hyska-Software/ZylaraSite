@@ -24,7 +24,7 @@ function modelStateKey(model: AdminModel): { status: string; labelKey: string } 
 export function AdminModelsPanel() {
   const t = useTranslations('AdminConsole');
   const locale = useLocale();
-  const { apiUrl, run, onUnauthorized } = useAdminConsole();
+  const { apiUrl, run, onUnauthorized, canWrite } = useAdminConsole();
   const [data, setData] = useState<AdminModelsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorKey, setErrorKey] = useState<string | null>(null);
@@ -259,7 +259,7 @@ export function AdminModelsPanel() {
                         <Button
                           variant={provider.effectiveEnabled ? 'danger' : 'secondary'}
                           size="sm"
-                          disabled={busy !== null || !provider.configuredEnabled}
+                          disabled={!canWrite || busy !== null || !provider.configuredEnabled}
                           onClick={() =>
                             setPendingProvider({
                               upstream: provider.id,
@@ -389,7 +389,7 @@ export function AdminModelsPanel() {
                             <Button
                               variant={model.adminEnabled ? 'danger' : 'secondary'}
                               size="sm"
-                              disabled={busy !== null}
+                              disabled={!canWrite || busy !== null}
                               onClick={() => void toggleModel(model)}
                             >
                               {busy === `model:${model.publicId}` ? <Spinner /> : null}
