@@ -72,12 +72,14 @@ function formatBucket(
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   if (bucket === 'hour') {
-    return new Intl.DateTimeFormat(locale, {
-      ...(long ? { dateStyle: 'short' as const } : {}),
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: 'UTC',
-    }).format(date) + ' UTC';
+    return (
+      new Intl.DateTimeFormat(locale, {
+        ...(long ? { month: '2-digit', day: '2-digit' } : {}),
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'UTC',
+      }).format(date) + ' UTC'
+    );
   }
   return new Intl.DateTimeFormat(locale, {
     ...(long ? { dateStyle: 'medium' as const } : { day: '2-digit', month: '2-digit' }),
