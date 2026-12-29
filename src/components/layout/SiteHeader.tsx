@@ -19,13 +19,15 @@ import { site } from '@/lib/site';
  * `/product`, `/pricing` e `/changelog`; Docs mantém o destino atual. Como essas
  * rotas ainda não existem, só Docs recebe prefetch (evita 404 em cada página).
  * Os rótulos vivem em `messages/*` (`Nav.product`, `Nav.pricing`, `Nav.docs`,
- * `Nav.changelog`) para acompanhar o idioma ativo.
+ * `Nav.changelog`, `Nav.console`) para acompanhar o idioma ativo. Console leva
+ * o usuário ao console de créditos e cobrança (`/billing`).
  */
 const NAV_ITEMS = [
   { key: 'product', href: '/product' },
   { key: 'pricing', href: '/pricing' },
   { key: 'docs', href: '/docs' },
   { key: 'changelog', href: '/changelog' },
+  { key: 'console', href: '/billing' },
 ] as const;
 
 function isActive(pathname: string, href: string) {
