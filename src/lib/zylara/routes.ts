@@ -6,6 +6,7 @@ import { localizedPath, stripLocale } from '@/lib/locale';
 export const consolePaths = {
   profile: '/profile',
   billing: '/billing',
+  team: '/team',
   apiKeys: '/api-keys',
   usage: '/usage',
   analytics: '/analytics',

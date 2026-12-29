@@ -18,8 +18,8 @@ import {
   type UsageMetric,
 } from '@/lib/zylara/analytics';
 import {
+  formatCredits,
   formatTokens,
-  formatUsdMicros,
   totalUsageTokens,
   upstreamProviderLabel,
 } from '@/lib/zylara/format';
@@ -379,7 +379,7 @@ export function ZylaraAnalyticsPanel() {
           <div className="grid gap-3 sm:grid-cols-3" aria-label={t('analytics.summaryLabel')}>
             <ConsoleStat
               label={t('analytics.cost')}
-              value={formatUsdMicros(totals?.costMicros ?? 0, locale)}
+              value={formatCredits(totals?.costMicroCredits ?? 0, locale)}
             />
             <ConsoleStat
               label={t('analytics.requests')}

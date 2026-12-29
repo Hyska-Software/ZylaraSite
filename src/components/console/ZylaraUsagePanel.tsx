@@ -8,9 +8,9 @@ import { Button } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { zylaraApi } from '@/lib/zylara/client';
 import {
+  formatCredits,
   formatDate,
   formatTokens,
-  formatUsdMicros,
   totalUsageTokens,
   UPSTREAM_PROVIDER_IDS,
   upstreamProviderLabel,
@@ -143,7 +143,7 @@ export function ZylaraUsagePanel() {
 
   const totals = summary?.totals;
   const groups = summary?.groups ?? [];
-  const maxCost = Math.max(1, ...groups.map((group) => group.costMicros));
+  const maxCost = Math.max(1, ...groups.map((group) => group.costMicroCredits));
   const labelStep = Math.max(1, Math.ceil(groups.length / 7));
   const totalTokens = totals ? totalUsageTokens(totals) : 0;
 
@@ -237,7 +237,7 @@ export function ZylaraUsagePanel() {
       </ConsoleCard>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label={t('usage.summaryLabel')}>
-        <ConsoleStat label={t('usage.spent')} value={formatUsdMicros(totals?.costMicros ?? 0, locale)} />
+        <ConsoleStat label={t('usage.spent')} value={formatCredits(totals?.costMicroCredits ?? 0, locale)} />
         <ConsoleStat label={t('usage.requests')} value={formatTokens(totals?.requests ?? 0, locale)} />
         <ConsoleStat label={t('usage.tokens')} value={formatTokens(totalTokens, locale)} />
         <ConsoleStat label={t('usage.failed')} value={formatTokens(totals?.failedRequests ?? 0, locale)} />
@@ -255,14 +255,14 @@ export function ZylaraUsagePanel() {
           <div className="ui-well px-3 py-3">
             <div role="img" aria-label={t('usage.chartAria')} className="flex h-32 items-end gap-1">
               {groups.map((group, index) => {
-                const height = Math.max(2, Math.round((group.costMicros / maxCost) * 100));
+                const height = Math.max(2, Math.round((group.costMicroCredits / maxCost) * 100));
                 const showLabel =
                   index === 0 || index === groups.length - 1 || index % labelStep === 0;
                 return (
                   <div
                     key={group.key}
                     className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
-                    title={`${group.key}: ${formatUsdMicros(group.costMicros, locale)}`}
+                    title={`${group.key}: ${formatCredits(group.costMicroCredits, locale)}`}
                   >
                     <div
                       className="w-full max-w-8 rounded-t bg-accent/70"
@@ -361,7 +361,7 @@ export function ZylaraUsagePanel() {
                       {formatTokens(totalUsageTokens(item), locale)}
                     </td>
                     <td className="whitespace-nowrap py-2 pr-3 text-right font-medium tabular-nums text-foreground">
-                      {formatUsdMicros(item.costMicros, locale)}
+                      {formatCredits(item.costMicroCredits, locale)}
                     </td>
                     <td className="whitespace-nowrap py-2 text-right tabular-nums text-foreground-muted">
                       {item.latencyMs != null ? `${formatTokens(item.latencyMs, locale)} ms` : '—'}

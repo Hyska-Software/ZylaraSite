@@ -1,6 +1,6 @@
 /**
  * Contrato JSON do console administrativo privado (`/v1/admin/*`).
- * Dinheiro em micro-USD inteiro; datas em ISO/RFC3339.
+ * Cota em micro-créditos inteiros; custo de provedor em micro-USD; datas em ISO/RFC3339.
  */
 
 export type AdminRole = 'owner' | 'operator' | 'read_only';
@@ -104,10 +104,10 @@ export type AdminOverview = {
     new30d: number;
   };
   credits: {
-    totalBalanceMicros: number;
-    totalHeldMicros: number;
-    totalAvailableMicros: number;
-    spent30dMicros: number;
+    totalBalanceMicroCredits: number;
+    totalHeldMicroCredits: number;
+    totalAvailableMicroCredits: number;
+    spent30dMicroCredits: number;
   };
   apiKeys: { active: number };
   models: { total: number; effectiveEnabled: number };
@@ -123,8 +123,8 @@ export type AdminUserListItem = {
   status: string;
   emailVerified: boolean;
   createdAt: string;
-  balanceMicros: number;
-  availableMicros: number;
+  balanceMicroCredits: number;
+  availableMicroCredits: number;
   activeApiKeys: number;
 };
 
@@ -150,18 +150,18 @@ export type AdminUserDetail = {
     pendingEmailRequestedAt?: string | null;
   };
   credits: {
-    balanceMicros: number;
-    heldMicros: number;
-    availableMicros: number;
-    currency: string;
+    balanceMicroCredits: number;
+    heldMicroCredits: number;
+    availableMicroCredits: number;
     lowBalance: boolean;
-    lowBalanceThresholdMicros: number;
+    lowBalanceThresholdMicroCredits: number;
+    creditValueMicroUsd: number;
   };
   quota: {
-    monthlyLimitMicros: number | null;
-    monthlySpentMicros: number;
-    monthlyHeldMicros: number;
-    monthlyRemainingMicros: number | null;
+    monthlyLimitMicroCredits: number | null;
+    monthlySpentMicroCredits: number;
+    monthlyHeldMicroCredits: number;
+    monthlyRemainingMicroCredits: number | null;
     periodStart: string;
     periodEnd: string;
   };
@@ -170,7 +170,7 @@ export type AdminUserDetail = {
     failedRequests: number;
     inputTokens: number;
     outputTokens: number;
-    costMicros: number;
+    costMicroCredits: number;
   };
   counts: { activeSessions: number; apiKeys: number };
   apiKeys: AdminUserApiKey[];
@@ -194,11 +194,11 @@ export type AdminApiKeyItem = {
   effectiveActive: boolean;
   adminDisabledAt?: string | null;
   adminDisabledReason?: string | null;
-  usageLimitMicros: number | null;
+  usageLimitMicroCredits: number | null;
   usageLimitPeriod: AdminApiKeyPeriod;
-  usageSpentMicros: number;
+  usageSpentMicroCredits: number;
   usageRequests: number;
-  usageRemainingMicros: number | null;
+  usageRemainingMicroCredits: number | null;
   limitExceeded: boolean;
   createdAt: string;
   lastUsedAt?: string | null;
@@ -220,11 +220,11 @@ export type AdminApiKeysPage = {
 export type AdminApiKeyDetail = {
   key: AdminApiKeyItem;
   usage: {
-    currentPeriodMicros: number;
+    currentPeriodMicroCredits: number;
     currentPeriodRequests: number;
     limitResetAt?: string | null;
     last30d: {
-      spentMicros: number;
+      spentMicroCredits: number;
       requests: number;
       inputTokens: number;
       outputTokens: number;
@@ -244,7 +244,7 @@ export type AdminApiKeyUpdate = {
   name?: string;
   enabled?: boolean;
   expiresAt?: string | null;
-  usageLimitMicros?: number | null;
+  usageLimitMicroCredits?: number | null;
   usageLimitPeriod?: AdminApiKeyPeriod;
   reason: string;
 };
@@ -260,8 +260,8 @@ export type AdminUserSession = {
 export type AdminLedgerItem = {
   id: number;
   kind: string;
-  amountMicros: number;
-  balanceAfterMicros: number;
+  amountMicroCredits: number;
+  balanceAfterMicroCredits: number;
   referenceType?: string | null;
   referenceId?: string | null;
   metadata?: Record<string, unknown>;
@@ -276,18 +276,18 @@ export type AdminLedgerPage = {
 export type AdminCreditAdjustResponse = {
   applied: boolean;
   ledgerId: number;
-  balanceAfterMicros: number;
-  amountMicros: number;
+  balanceAfterMicroCredits: number;
+  amountMicroCredits: number;
   wallet: {
-    balanceMicros: number;
-    heldMicros: number;
-    availableMicros: number;
+    balanceMicroCredits: number;
+    heldMicroCredits: number;
+    availableMicroCredits: number;
   };
 };
 
 export type AdminQuotaPatch = {
-  monthlyLimitMicros: number | null;
-  lowBalanceThresholdMicros: number | null;
+  monthlyLimitMicroCredits: number | null;
+  lowBalanceThresholdMicroCredits: number | null;
 };
 
 export type AdminProvider = {
@@ -447,10 +447,10 @@ export type AdminMonitoringJobs = {
   };
   holds: {
     active: number;
-    activeMicros: number;
+    activeMicroCredits: number;
     expiringSoon: number;
     stale: number;
-    staleMicros: number;
+    staleMicroCredits: number;
   };
   cleanup: { status: string; lastRunAt?: string | null };
 };
@@ -496,23 +496,23 @@ export type AdminMonitoringTraffic = {
 };
 
 export type AdminMonitoringCredits = {
-  totalBalanceMicros: number;
-  totalHeldMicros: number;
-  totalAvailableMicros: number;
+  totalBalanceMicroCredits: number;
+  totalHeldMicroCredits: number;
+  totalAvailableMicroCredits: number;
   spent: {
-    last1hMicros: number;
-    last24hMicros: number;
-    last7dMicros: number;
-    last30dMicros: number;
-    rangeMicros: number;
+    last1hMicroCredits: number;
+    last24hMicroCredits: number;
+    last7dMicroCredits: number;
+    last30dMicroCredits: number;
+    rangeMicroCredits: number;
   };
-  averageDailyBurnMicros: number;
+  averageDailyBurnMicroCredits: number;
   runwayDays: number | null;
-  purchases: { paidCount: number; amountCents: number; creditsMicros: number };
+  purchases: { paidCount: number; amountCents: number; creditsMicroCredits: number };
   series: Array<{
     bucketStart: string;
-    spentMicros: number;
-    purchasedMicros: number;
+    spentMicroCredits: number;
+    purchasedMicroCredits: number;
     purchasedCents: number;
   }>;
   reconciliation: { checkedWallets: number; mismatches: number };

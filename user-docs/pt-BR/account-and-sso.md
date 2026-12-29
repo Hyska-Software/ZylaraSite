@@ -48,10 +48,11 @@ instalação, a página avisa — nunca preenche o espaço com dado de exemplo.
 O provedor ZylaraAI tem uma conta própria, separada do SSO do site acima. Ela é gerenciada pelo
 serviço `zylara-api` e a entrada é com Google ou com e-mail e senha.
 
-- **Console**: `/profile`, `/billing`, `/api-keys`, `/usage` e `/analytics` mostram perfil, créditos, pacotes, portal de cobrança, API keys, histórico de uso e análise detalhada de uso por período, modelo, provedor e API key do provedor ZylaraAI.
+- **Console**: `/profile`, `/billing`, `/team`, `/api-keys`, `/usage` e `/analytics` mostram perfil, créditos, pacotes, portal de cobrança, gestão de time, API keys, histórico de uso e análise detalhada de uso por período, modelo, provedor e API key do provedor ZylaraAI.
 - **Perfil**: em `/profile` (ou pelo menu que abre ao clicar no avatar do cabeçalho) você altera o nome, troca ou define a senha, altera o e-mail quando a conta tem senha, encerra sessões ativas e exclui a conta. A foto de perfil ainda não pode ser alterada; o avatar usa as iniciais do nome ou do e-mail.
 - **Verificação adicional**: mudar senha, alterar e-mail e excluir a conta pedem a senha atual; contas só Google recebem um código de 6 dígitos no e-mail. A exclusão é permanente, revoga API keys e sessões e remove o acesso.
-- **Créditos**: 1 crédito = US$ 1,00. As compras de pacotes usam o Stripe Checkout e o uso é cobrado pelo preço de tabela da API do modelo.
+- **Créditos**: 1.000 créditos cobrem US$ 0,93 de uso do modelo pelo preço de tabela da API (1 crédito = US$ 0,00093 de custo). Compre pacotes avulsos (US$ 10 → 8.000 créditos; US$ 25 → 20.500; US$ 50 → 41.500; US$ 100 → 83.000) ou planos mensais com os mesmos créditos a cada mês pago pelo Stripe Checkout; os créditos não expiram.
+- **Plano Business**: US$ 149/mês dá 120.000 créditos por mês compartilhados por até 10 pessoas. O owner convida contas existentes e verificadas em `/team`, define o limite mensal de créditos de cada membro e escolhe quais modelos o time pode usar. Membros ativos usam o pool compartilhado com as próprias API keys; o acesso dos membros exige a assinatura Business ativa, enquanto os créditos já concedidos ficam com o owner.
 - **API keys**: a chave `zyl_sk_…` completa aparece só na criação e expira em 365 dias. Dá para criar no console ou direto em **Configurações → ZylaraAI** no app.
 - **Sessão**: o console usa um cookie de sessão HttpOnly no domínio da API ZylaraAI; sair no console ou no app revoga essa sessão de forma independente do SSO do site.
 

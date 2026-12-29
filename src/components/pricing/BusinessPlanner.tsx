@@ -1,0 +1,260 @@
+'use client';
+
+import { useId, useState, type CSSProperties } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { AgentBadge, AgentIcon } from '@/components/agents/AgentIcon';
+import { Badge } from '@/components/ui/Badge';
+import { buttonClassName } from '@/components/ui/Button';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Link } from '@/i18n/navigation';
+import { agentIconIds, type AgentIconId } from '@/lib/agentIcons';
+import { BUSINESS_PLAN, creditMicros } from '@/lib/pricing';
+import { cn } from '@/lib/cn';
+import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
+
+type BusinessCopy = {
+  name: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  seatsLabel: string;
+  seatsAria: string;
+  seatsCount: string;
+  rosterTitle: string;
+  ownerLabel: string;
+  memberLabel: string;
+  emptySeat: string;
+  statPrice: string;
+  statCredits: string;
+  statPerSeat: string;
+  perSeatValue: string;
+  poolNote: string;
+  featuresTitle: string;
+  features: { title: string; description: string }[];
+  rulesTitle: string;
+  rules: string[];
+  cta: string;
+  consoleCta: string;
+};
+
+const OWNER_ICON: AgentIconId = 'architect';
+const MEMBER_ICONS: readonly AgentIconId[] = agentIconIds.filter((id) => id !== OWNER_ICON);
+const FEATURE_ICONS: readonly AgentIconId[] = ['architect', 'guardian', 'ops', 'assistant'];
+
+/**
+ * Seção do plano Business: simulador de assentos com o roster de bots e a
+ * lista do que está incluído. O slider é um `<input type="range">` nativo
+ * (teclado e leitor de tela funcionam sem script extra) e os ícones dos
+ * assentos novos entram com um pop curto; com movimento reduzido, ficam fixos.
+ */
+export function BusinessPlanner() {
+  const t = useTranslations('PricingPage');
+  const locale = useLocale();
+  const business = t.raw('business') as BusinessCopy;
+  const offers = t.raw('offers') as { perMonth: string };
+  const rangeId = useId();
+  const [seats, setSeats] = useState(5);
+
+  const maxSeats = BUSINESS_PLAN.maxMembers;
+  const seatsText = business.seatsCount
+    .replace('{used}', String(seats))
+    .replace('{total}', String(maxSeats));
+  const sliderFill = maxSeats > 1 ? ((seats - 1) / (maxSeats - 1)) * 100 : 100;
+  const perSeat = formatUsdFromCents(BUSINESS_PLAN.amountCents / seats, locale);
+
+  return (
+    <section
+      id="business"
+      aria-labelledby="business-title"
+      className="scroll-mt-24 py-16 md:py-20"
+    >
+      <div className="container-page">
+        <SectionHeading
+          eyebrow={business.eyebrow}
+          title={business.title}
+          subtitle={business.subtitle}
+          id="business-title"
+        />
+
+        <div className="mt-10 grid items-start gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-6">
+          <div data-agent-collider className="ui-card p-5 md:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-foreground-muted">
+                  {business.rosterTitle}
+                </p>
+                <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">
+                  {seats}
+                  <span className="text-base font-normal text-foreground-muted"> / {maxSeats}</span>
+                </p>
+              </div>
+              <Badge tone="accent">{business.name}</Badge>
+            </div>
+
+            <ul
+              aria-label={business.rosterTitle}
+              className="mt-4 grid grid-cols-5 gap-2"
+            >
+              {Array.from({ length: maxSeats }, (_, index) => {
+                const active = index < seats;
+                const isOwner = index === 0;
+                const icon = isOwner ? OWNER_ICON : MEMBER_ICONS[index - 1];
+                const label = isOwner
+                  ? business.ownerLabel
+                  : active
+                    ? business.memberLabel
+                    : business.emptySeat;
+
+                return (
+                  <li
+                    key={index}
+                    className={cn(
+                      'flex min-h-[4.75rem] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center ring-1 ring-inset',
+                      !active && 'bg-surface opacity-60 ring-border',
+                      active && isOwner && 'bg-accent-soft text-accent-ink ring-accent/30',
+                      active && !isOwner && 'bg-surface-hover text-foreground ring-border-strong',
+                    )}
+                  >
+                    {active && icon ? (
+                      <span key={`${index}-active`} className="pricing-seat-pop inline-flex">
+                        <AgentIcon id={icon} size={36} decorative />
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex size-9 items-center justify-center text-base text-foreground-muted"
+                      >
+                        +
+                      </span>
+                    )}
+                    <span className="max-w-full truncate text-2xs font-medium">{label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor={rangeId} className="text-sm font-medium text-foreground">
+                  {business.seatsLabel}
+                </label>
+                <span className="ui-pill h-7 px-2.5 font-mono text-2xs tabular-nums text-foreground-muted">
+                  {seatsText}
+                </span>
+              </div>
+              <input
+                id={rangeId}
+                type="range"
+                min={1}
+                max={maxSeats}
+                step={1}
+                value={seats}
+                onChange={(event) => setSeats(Number(event.target.value))}
+                aria-label={business.seatsAria}
+                aria-valuetext={seatsText}
+                className="pricing-range mt-3"
+                style={{ '--pricing-range-fill': `${sliderFill}%` } as CSSProperties}
+              />
+              <div
+                aria-hidden="true"
+                className="mt-1 flex justify-between font-mono text-2xs text-foreground-muted"
+              >
+                <span>1</span>
+                <span>{maxSeats}</span>
+              </div>
+            </div>
+
+            <dl className="mt-5 grid gap-2 sm:grid-cols-3">
+              <div className="ui-well p-3">
+                <dt className="text-2xs text-foreground-muted">{business.statPrice}</dt>
+                <dd className="mt-1 flex flex-wrap items-baseline gap-x-1 font-mono text-lg font-medium text-foreground tabular-nums">
+                  {formatUsdFromCents(BUSINESS_PLAN.amountCents, locale)}
+                  <span className="font-sans text-2xs font-normal text-foreground-muted">
+                    {offers.perMonth}
+                  </span>
+                </dd>
+              </div>
+              <div className="ui-well p-3">
+                <dt className="text-2xs text-foreground-muted">{business.statCredits}</dt>
+                <dd className="mt-1 font-mono text-lg font-medium text-foreground tabular-nums">
+                  {formatCredits(creditMicros(BUSINESS_PLAN.credits), locale)}
+                </dd>
+              </div>
+              <div className="ui-well p-3">
+                <dt className="text-2xs text-foreground-muted">{business.statPerSeat}</dt>
+                <dd className="mt-1 font-mono text-lg font-medium text-foreground tabular-nums">
+                  {business.perSeatValue.replace('{price}', perSeat)}
+                </dd>
+              </div>
+            </dl>
+
+            <p className="mt-3 text-xs text-foreground-muted">{business.poolNote}</p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <Link
+                href="/billing"
+                className={buttonClassName({ variant: 'primary', size: 'md' })}
+              >
+                {business.cta}
+                <ArrowRightIcon />
+              </Link>
+              <Link
+                href="/team"
+                className={buttonClassName({ variant: 'secondary', size: 'md' })}
+              >
+                {business.consoleCta}
+              </Link>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-medium text-foreground">{business.featuresTitle}</h3>
+            <ul className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {business.features.map((feature, index) => (
+                <li
+                  key={feature.title}
+                  className="flex items-start gap-3 border-t border-border pt-4"
+                >
+                  <AgentBadge id={FEATURE_ICONS[index] ?? 'assistant'} size={24} />
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-medium text-foreground">{feature.title}</h4>
+                    <p className="mt-1 text-sm text-foreground-muted">{feature.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="ui-well mt-5 p-4">
+              <h4 className="text-xs font-medium text-foreground-muted">{business.rulesTitle}</h4>
+              <ul className="mt-2.5 flex flex-col gap-2">
+                {business.rules.map((rule) => (
+                  <li key={rule} className="flex items-start gap-2.5 text-xs text-foreground-muted">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent"
+                    />
+                    <span>{rule}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0">
+      <path
+        d="M2.5 6h7m0 0L6.75 3.25M9.5 6 6.75 8.75"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

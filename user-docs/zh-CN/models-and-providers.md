@@ -3,7 +3,7 @@ title: 模型与提供商
 description: 连接 OpenCode、OpenAI、Anthropic、Gemini 和另外 21 个提供商，选择模型，控制思考，并查看用量与费用。
 ---
 
-Zylara 不内置模型访问能力。你连接一个提供商，请求会带着你的凭据从你的机器直接发送到该提供商的 API。可选的 **ZylaraAI** 原生提供商是个例外：请求经过 `zylara-api` 网关，并使用以美元购买的额度付费。
+Zylara 不内置模型访问能力。你连接一个提供商，请求会带着你的凭据从你的机器直接发送到该提供商的 API。可选的 **ZylaraAI** 原生提供商是个例外：请求经过 `zylara-api` 网关，并使用以美元购买的预付额度（一次性额度包或月度方案）付费。
 
 ## 支持的提供商
 
@@ -22,11 +22,11 @@ Zylara 不内置模型访问能力。你连接一个提供商，请求会带着�
 
 ### ZylaraAI 提供商
 
-ZylaraAI 是原生提供商：你在 ZylaraAI 控制台创建账号、购买额度并创建推理 API 密钥（`zyl_sk_…`）。模型列表、能力和价格从 API 加载，而不是内置在目录中。
+ZylaraAI 是原生提供商：你在 ZylaraAI 控制台创建账号、购买额度配额（一次性额度包或月度方案）并创建推理 API 密钥（`zyl_sk_…`）。模型列表、能力和价格从 API 加载，而不是内置在目录中。
 
 1. 在 **设置 → ZylaraAI** 中按 **登录 ZylaraAI**，并在浏览器中授权桌面应用。
 2. 按 **创建 API 密钥**（密钥只保存在 `secrets.json`），或粘贴在 `zylara.dev/api-keys` 创建的密钥。
-3. 使用 **购买**（Stripe Checkout）购买额度，或在 `zylara.dev/billing` 和 `zylara.dev/usage` 管理账单与用量。
+3. 使用 **购买额度**（Stripe Checkout）购买额度或订阅月度方案，或在 `zylara.dev/billing` 和 `zylara.dev/usage` 管理账单与用量。
 
 首次账号登录和站点控制台使用你的 ZylaraAI 账号（Google 或邮箱和密码）。[账号与单点登录](/docs/account-and-sso) 中描述的站点 SSO 账号是独立的。
 

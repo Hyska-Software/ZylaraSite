@@ -13,6 +13,7 @@ import type {
   AdminMonitoringSnapshot,
 } from '@/lib/admin/types';
 import {
+  formatCredits,
   formatDate,
   formatTokens,
   formatUsdFromCents,
@@ -239,7 +240,7 @@ export function AdminMonitoringPanel() {
       case 'credit_holds_stale':
         return t('monitoring.rules.credit_holds_stale.summary', {
           count: metaNumber(metadata, 'count'),
-          amount: formatUsdMicros(metaNumber(metadata, 'amountMicros'), locale),
+          amount: formatCredits(metaNumber(metadata, 'amountMicroCredits'), locale),
         });
       case 'wallet_ledger_mismatch':
         return t('monitoring.rules.wallet_ledger_mismatch.summary', {
@@ -722,7 +723,7 @@ export function AdminMonitoringPanel() {
                   />
                   <MetricRow
                     label={t('monitoring.health.holdsActiveAmount')}
-                    value={formatUsdMicros(jobs.holds.activeMicros, locale)}
+                    value={formatCredits(jobs.holds.activeMicroCredits, locale)}
                   />
                   <MetricRow
                     label={t('monitoring.health.holdsExpiring')}
@@ -734,7 +735,7 @@ export function AdminMonitoringPanel() {
                   />
                   <MetricRow
                     label={t('monitoring.health.holdsStaleAmount')}
-                    value={formatUsdMicros(jobs.holds.staleMicros, locale)}
+                    value={formatCredits(jobs.holds.staleMicroCredits, locale)}
                   />
                 </dl>
               </div>
@@ -971,26 +972,26 @@ export function AdminMonitoringPanel() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <ConsoleStat
                 label={t('monitoring.credits.balance')}
-                value={formatUsdMicros(credits.totalBalanceMicros, locale)}
+                value={formatCredits(credits.totalBalanceMicroCredits, locale)}
               />
               <ConsoleStat
                 label={t('monitoring.credits.held')}
-                value={formatUsdMicros(credits.totalHeldMicros, locale)}
+                value={formatCredits(credits.totalHeldMicroCredits, locale)}
               />
               <ConsoleStat
                 label={t('monitoring.credits.available')}
-                value={formatUsdMicros(credits.totalAvailableMicros, locale)}
+                value={formatCredits(credits.totalAvailableMicroCredits, locale)}
               />
               <ConsoleStat
                 label={t('monitoring.credits.spentRange')}
-                value={formatUsdMicros(credits.spent.rangeMicros, locale)}
+                value={formatCredits(credits.spent.rangeMicroCredits, locale)}
                 hint={t('monitoring.credits.spentRangeHint', {
                   range: t(`monitoring.range.${data.range}`),
                 })}
               />
               <ConsoleStat
                 label={t('monitoring.credits.burn')}
-                value={formatUsdMicros(credits.averageDailyBurnMicros, locale)}
+                value={formatCredits(credits.averageDailyBurnMicroCredits, locale)}
                 hint={t('monitoring.credits.burnHint')}
               />
               <ConsoleStat
@@ -1007,19 +1008,19 @@ export function AdminMonitoringPanel() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <ConsoleStat
                 label={t('monitoring.credits.spent1h')}
-                value={formatUsdMicros(credits.spent.last1hMicros, locale)}
+                value={formatCredits(credits.spent.last1hMicroCredits, locale)}
               />
               <ConsoleStat
                 label={t('monitoring.credits.spent24h')}
-                value={formatUsdMicros(credits.spent.last24hMicros, locale)}
+                value={formatCredits(credits.spent.last24hMicroCredits, locale)}
               />
               <ConsoleStat
                 label={t('monitoring.credits.spent7d')}
-                value={formatUsdMicros(credits.spent.last7dMicros, locale)}
+                value={formatCredits(credits.spent.last7dMicroCredits, locale)}
               />
               <ConsoleStat
                 label={t('monitoring.credits.spent30d')}
-                value={formatUsdMicros(credits.spent.last30dMicros, locale)}
+                value={formatCredits(credits.spent.last30dMicroCredits, locale)}
               />
             </div>
 
@@ -1036,7 +1037,7 @@ export function AdminMonitoringPanel() {
                 </p>
                 <p className="text-2xs text-foreground-subtle">
                   {t('monitoring.credits.purchasesCredits', {
-                    credits: formatUsdMicros(credits.purchases.creditsMicros, locale),
+                    credits: formatCredits(credits.purchases.creditsMicroCredits, locale),
                   })}
                 </p>
               </div>
@@ -1074,16 +1075,16 @@ export function AdminMonitoringPanel() {
               series={[
                 {
                   label: t('monitoring.charts.spent'),
-                  values: credits.series.map((point) => point.spentMicros),
+                  values: credits.series.map((point) => point.spentMicroCredits),
                   tone: 'accent',
                 },
                 {
                   label: t('monitoring.charts.purchased'),
-                  values: credits.series.map((point) => point.purchasedMicros),
+                  values: credits.series.map((point) => point.purchasedMicroCredits),
                   tone: 'neutral',
                 },
               ]}
-              formatValue={(value) => formatUsdMicros(Math.round(value), locale)}
+              formatValue={(value) => formatCredits(Math.round(value), locale)}
               emptyLabel={t('monitoring.charts.creditsEmpty')}
             />
           </div>

@@ -11,18 +11,24 @@ import type {
   ZylaraAccountProfile,
   ZylaraAccountSessions,
   ZylaraApiKey,
+  ZylaraBillingCatalog,
+  ZylaraCheckoutInput,
   ZylaraCheckoutResponse,
   ZylaraCreatedKey,
   ZylaraDeleteAccountInput,
   ZylaraEmailChangeResponse,
   ZylaraLedgerPage,
   ZylaraOverview,
-  ZylaraPacksResponse,
   ZylaraPasswordChangeInput,
   ZylaraPortalResponse,
   ZylaraQuotaInput,
   ZylaraRevokeOthersResponse,
   ZylaraRevokeSessionResponse,
+  ZylaraTeamInfo,
+  ZylaraTeamMember,
+  ZylaraTeamMemberUpdateInput,
+  ZylaraTeamModels,
+  ZylaraTeamOverview,
   ZylaraUsageFacets,
   ZylaraUsagePage,
   ZylaraUsageParams,
@@ -48,7 +54,7 @@ export class ZylaraApiError extends Error {
 type QueryValue = string | number | undefined | null;
 
 type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   body?: unknown;
   query?: Record<string, QueryValue>;
 };
@@ -245,17 +251,57 @@ export const zylaraApi = {
   setQuota: (apiUrl: string, input: ZylaraQuotaInput) =>
     zylaraFetch<ZylaraOverview>(apiUrl, '/v1/account/quota', { method: 'PATCH', body: input }),
 
+  team: (apiUrl: string) => zylaraFetch<ZylaraTeamOverview>(apiUrl, '/v1/team'),
+
+  updateTeam: (apiUrl: string, name: string) =>
+    zylaraFetch<{ team: ZylaraTeamInfo }>(apiUrl, '/v1/team', {
+      method: 'PATCH',
+      body: { name },
+    }),
+
+  addTeamMember: (apiUrl: string, email: string, monthlyLimitMicroCredits?: number | null) =>
+    zylaraFetch<{ member: ZylaraTeamMember }>(apiUrl, '/v1/team/members', {
+      method: 'POST',
+      body: { email, monthlyLimitMicroCredits: monthlyLimitMicroCredits ?? null },
+    }),
+
+  updateTeamMember: (apiUrl: string, userId: string, input: ZylaraTeamMemberUpdateInput) =>
+    zylaraFetch<{ member: ZylaraTeamMember }>(
+      apiUrl,
+      `/v1/team/members/${encodeURIComponent(userId)}`,
+      { method: 'PATCH', body: input },
+    ),
+
+  removeTeamMember: (apiUrl: string, userId: string) =>
+    zylaraFetch<{ removed: boolean }>(
+      apiUrl,
+      `/v1/team/members/${encodeURIComponent(userId)}`,
+      { method: 'DELETE' },
+    ),
+
+  leaveTeam: (apiUrl: string) =>
+    zylaraFetch<{ left: boolean }>(apiUrl, '/v1/team/leave', { method: 'POST', body: {} }),
+
+  teamModels: (apiUrl: string) => zylaraFetch<ZylaraTeamModels>(apiUrl, '/v1/team/models'),
+
+  setTeamModels: (apiUrl: string, allowedModels: string[] | null) =>
+    zylaraFetch<ZylaraTeamModels>(apiUrl, '/v1/team/models', {
+      method: 'PUT',
+      body: { allowedModels },
+    }),
+
   ledger: (apiUrl: string, beforeId?: number | null, limit = 20) =>
     zylaraFetch<ZylaraLedgerPage>(apiUrl, '/v1/account/credits/ledger', {
       query: { beforeId: beforeId ?? undefined, limit },
     }),
 
-  packs: (apiUrl: string) => zylaraFetch<ZylaraPacksResponse>(apiUrl, '/v1/billing/packs'),
+  catalog: (apiUrl: string) =>
+    zylaraFetch<ZylaraBillingCatalog>(apiUrl, '/v1/billing/catalog'),
 
-  createCheckout: (apiUrl: string, packId: string) =>
+  createCheckout: (apiUrl: string, input: ZylaraCheckoutInput) =>
     zylaraFetch<ZylaraCheckoutResponse>(apiUrl, '/v1/billing/checkout-sessions', {
       method: 'POST',
-      body: { packId },
+      body: input,
     }),
 
   createPortal: (apiUrl: string) =>
@@ -345,7 +391,41 @@ export function zylaraErrorKey(error: unknown): string {
       return 'invalid_quota';
     case 'invalid_pack':
     case 'pack_not_found':
+    case 'plan_not_found':
+    case 'invalid_offer':
       return 'invalid_pack';
+    case 'subscription_exists':
+      return 'subscription_exists';
+    case 'team_not_found':
+      return 'team_not_found';
+    case 'team_forbidden':
+      return 'team_forbidden';
+    case 'team_inactive':
+      return 'team_inactive';
+    case 'team_full':
+      return 'team_full';
+    case 'already_in_team':
+      return 'already_in_team';
+    case 'user_owns_team':
+      return 'user_owns_team';
+    case 'member_has_subscription':
+      return 'member_has_subscription';
+    case 'member_not_found':
+      return 'member_not_found';
+    case 'cannot_add_self':
+      return 'cannot_add_self';
+    case 'team_member_not_found':
+      return 'team_member_not_found';
+    case 'invalid_team_name':
+      return 'invalid_team_name';
+    case 'invalid_status':
+      return 'invalid_status';
+    case 'member_quota_managed':
+      return 'member_quota_managed';
+    case 'team_member_cannot_purchase':
+      return 'team_member_cannot_purchase';
+    case 'model_not_found':
+      return 'model_not_found';
     case 'api_key_not_found':
       return 'api_key_not_found';
     case 'invalid_filter':

@@ -9,7 +9,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { Link } from '@/i18n/navigation';
 import { adminApi, adminErrorKey, isAdminUnauthorized } from '@/lib/admin/client';
 import type { AdminUsersPage } from '@/lib/admin/types';
-import { formatDate, formatUsdMicros } from '@/lib/zylara/format';
+import { formatCredits, formatDate } from '@/lib/zylara/format';
 import {
   ConsoleLabel,
   ConsoleNotice,
@@ -216,7 +216,7 @@ export function AdminUsersPanel() {
                         </div>
                       </td>
                       <td className="py-2.5 pr-3 tabular-nums text-foreground">
-                        {formatUsdMicros(item.balanceMicros, locale)}
+                        {formatCredits(item.balanceMicroCredits, locale)}
                       </td>
                       <td className="py-2.5 pr-3 tabular-nums text-foreground-muted">
                         {item.activeApiKeys}

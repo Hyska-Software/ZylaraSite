@@ -875,6 +875,89 @@
   }
 }
 
+/* Sliders das páginas de conteúdo (simulador de créditos e assentos do
+ * Business): trilho tonal com preenchimento accent controlado pela variável
+ * `--pricing-range-fill`, definida no próprio input. */
+.pricing-range {
+  width: 100%;
+  height: 1.5rem;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+
+.pricing-range:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+.pricing-range::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background-image: linear-gradient(
+    90deg,
+    var(--accent) 0 var(--pricing-range-fill, 0%),
+    var(--surface-hover) var(--pricing-range-fill, 0%) 100%
+  );
+  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--shadow-tint) 45%, transparent);
+}
+
+.pricing-range::-webkit-slider-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: -0.375rem;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--accent);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--accent) 24%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 30%, transparent);
+  transition: box-shadow 150ms var(--ease-out-soft);
+}
+
+.pricing-range:hover::-webkit-slider-thumb,
+.pricing-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 5px color-mix(in oklab, var(--accent) 24%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+.pricing-range::-moz-range-track {
+  height: 0.375rem;
+  border-radius: 999px;
+  background-image: linear-gradient(
+    90deg,
+    var(--accent) 0 var(--pricing-range-fill, 0%),
+    var(--surface-hover) var(--pricing-range-fill, 0%) 100%
+  );
+  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--shadow-tint) 45%, transparent);
+}
+
+.pricing-range::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--accent);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--accent) 24%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 30%, transparent);
+  transition: box-shadow 150ms var(--ease-out-soft);
+}
+
+.pricing-range:hover::-moz-range-thumb,
+.pricing-range:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 5px color-mix(in oklab, var(--accent) 24%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+.pricing-seat-pop {
+  animation: agent-tab-pop 260ms var(--ease-swift) both;
+}
+
 /* ---------------------------------------------------------------------------
  * Footer: as palavras dos links rolam para cima no hover.
  * ------------------------------------------------------------------------- */

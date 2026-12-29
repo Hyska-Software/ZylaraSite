@@ -1,6 +1,7 @@
 /**
  * Contrato JSON do console ZylaraAI (zylara-api). Espelha docs/API.md do
- * serviço: dinheiro sempre em micro-USD inteiro, datas em ISO/RFC3339.
+ * serviço: cota em micro-créditos inteiros, preços em centavos de USD e datas
+ * em ISO/RFC3339.
  */
 
 export type ZylaraAccountProfile = {
@@ -61,41 +62,105 @@ export type ZylaraRevokeOthersResponse = {
 };
 
 export type ZylaraCredits = {
-  balanceMicros: number;
-  heldMicros: number;
-  availableMicros: number;
-  currency: string;
+  balanceMicroCredits: number;
+  heldMicroCredits: number;
+  availableMicroCredits: number;
   lowBalance: boolean;
-  lowBalanceThresholdMicros: number;
+  lowBalanceThresholdMicroCredits: number;
+  /** Valor de custo do provedor por crédito, em micro-USD (930 = US$ 0,93/1.000). */
+  creditValueMicroUsd: number;
 };
 
 export type ZylaraQuota = {
-  monthlyLimitMicros: number | null;
-  monthlySpentMicros: number;
-  monthlyHeldMicros: number;
-  monthlyRemainingMicros: number | null;
+  monthlyLimitMicroCredits: number | null;
+  monthlySpentMicroCredits: number;
+  monthlyHeldMicroCredits: number;
+  monthlyRemainingMicroCredits: number | null;
   periodStart: string;
   periodEnd: string;
+};
+
+export type ZylaraSubscription = {
+  planId: string;
+  status: string;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+};
+
+export type ZylaraTeamRole = 'owner' | 'member';
+
+export type ZylaraTeamInfo = {
+  id: string;
+  name: string;
+  role: ZylaraTeamRole;
+  planId: string;
+  maxMembers: number;
+  seatsUsed: number;
+  active: boolean;
+  subscriptionStatus: string | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  memberStatus?: 'active' | 'suspended' | null;
+  monthlyLimitMicroCredits?: number | null;
+  monthlySpentMicroCredits?: number | null;
+  monthlyHeldMicroCredits?: number | null;
+  monthlyRemainingMicroCredits?: number | null;
+};
+
+export type ZylaraTeamMember = {
+  userId: string;
+  name: string;
+  email: string;
+  status: 'active' | 'suspended';
+  monthlyLimitMicroCredits: number | null;
+  monthlySpentMicroCredits: number;
+  monthlyHeldMicroCredits: number;
+  monthlyRemainingMicroCredits: number | null;
+  joinedAt: string;
+};
+
+export type ZylaraTeamOverview = {
+  team: ZylaraTeamInfo | null;
+  members: ZylaraTeamMember[];
+  allowedModels: string[] | null;
+};
+
+export type ZylaraTeamModel = {
+  id: string;
+  name: string;
+  upstream: string;
+  enabled: boolean;
+};
+
+export type ZylaraTeamModels = {
+  items: ZylaraTeamModel[];
+};
+
+export type ZylaraTeamMemberUpdateInput = {
+  monthlyLimitMicroCredits?: number | null;
+  status?: 'active' | 'suspended';
 };
 
 export type ZylaraOverview = {
   account: ZylaraAccountProfile;
   credits: ZylaraCredits;
   quota: ZylaraQuota;
+  team?: ZylaraTeamInfo | null;
+  subscription?: ZylaraSubscription | null;
   apiKeyConfigured: boolean;
   billingConfigured: boolean;
 };
 
 export type ZylaraQuotaInput = {
-  monthlyLimitMicros: number | null;
-  lowBalanceThresholdMicros: number | null;
+  monthlyLimitMicroCredits: number | null;
+  lowBalanceThresholdMicroCredits: number | null;
 };
 
 export type ZylaraLedgerItem = {
   id: number;
   kind: string;
-  amountMicros: number;
-  balanceAfterMicros: number;
+  amountMicroCredits: number;
+  balanceAfterMicroCredits: number;
   referenceType?: string | null;
   referenceId?: string | null;
   metadata?: Record<string, unknown>;
@@ -129,21 +194,41 @@ export type ZylaraCreditPack = {
   name: string;
   description?: string;
   amountCents: number;
-  creditsMicroUsd: number;
+  credits: number;
 };
 
-export type ZylaraPacksResponse = {
+export type ZylaraCreditPlan = {
+  id: string;
+  name: string;
+  description?: string;
+  amountCents: number;
+  credits: number;
+  interval: string;
+  /** Total seats for business plans (owner included); absent on individual plans. */
+  maxMembers?: number | null;
+};
+
+export type ZylaraBillingCatalog = {
   currency: string;
+  creditValueMicroUsd: number;
   packs: ZylaraCreditPack[];
+  plans: ZylaraCreditPlan[];
+};
+
+export type ZylaraCheckoutInput = {
+  packId?: string;
+  planId?: string;
 };
 
 export type ZylaraCheckoutResponse = {
-  purchaseId: string;
+  mode: 'payment' | 'subscription' | string;
+  purchaseId?: string | null;
   sessionId: string;
   url: string;
-  packId: string;
+  packId?: string | null;
+  planId?: string | null;
   amountCents: number;
-  creditsMicroUsd: number;
+  credits: number;
   currency: string;
 };
 
@@ -180,7 +265,7 @@ export type ZylaraUsageItem = {
   cacheReadTokens: number;
   cacheWriteTokens: number;
   outputTokens: number;
-  costMicros: number;
+  costMicroCredits: number;
   usageEstimated: boolean;
   latencyMs?: number | null;
   ttftMs?: number | null;
@@ -218,7 +303,7 @@ export type ZylaraUsageTotals = {
   cacheReadTokens: number;
   cacheWriteTokens: number;
   outputTokens: number;
-  costMicros: number;
+  costMicroCredits: number;
 };
 
 export type ZylaraUsageGroup = ZylaraUsageTotals & {

@@ -1,6 +1,6 @@
 'use client';
 
-import { formatTokens, formatUsdMicros, totalUsageTokens } from '@/lib/zylara/format';
+import { formatCredits, formatTokens, totalUsageTokens } from '@/lib/zylara/format';
 import {
   formatUsageBucketLabel,
   formatUsageCompact,
@@ -42,7 +42,7 @@ export function UsageEmptyState({ title, body }: { title: string; body?: string 
 }
 
 function formatMetricValue(value: number, metric: UsageMetric, locale: string): string {
-  return metric === 'cost' ? formatUsdMicros(value, locale) : formatTokens(value, locale);
+  return metric === 'cost' ? formatCredits(value, locale) : formatTokens(value, locale);
 }
 
 export function UsageTimeSeriesChart({
@@ -198,7 +198,7 @@ export function UsageBreakdownList({
         const meta = `${formatTokens(group.requests, locale)} ${labels.requests} · ${formatTokens(
           totalUsageTokens(group),
           locale,
-        )} ${labels.tokens} · ${formatUsdMicros(group.costMicros, locale)}`;
+        )} ${labels.tokens} · ${formatCredits(group.costMicroCredits, locale)}`;
         return (
           <li key={group.key} className="flex flex-col gap-1.5">
             <div className="flex items-baseline justify-between gap-3">

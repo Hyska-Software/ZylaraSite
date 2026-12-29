@@ -248,7 +248,7 @@ export const adminApi = {
     apiUrl: string,
     csrfToken: string,
     userId: string,
-    input: { amountMicros: number; reason: string; idempotencyKey: string },
+    input: { amountMicroCredits: number; reason: string; idempotencyKey: string },
   ) =>
     adminFetch<AdminCreditAdjustResponse>(
       apiUrl,
@@ -257,7 +257,7 @@ export const adminApi = {
     ),
 
   updateQuota: (apiUrl: string, csrfToken: string, userId: string, patch: AdminQuotaPatch) =>
-    adminFetch<{ quota: AdminUserDetail['quota']; lowBalanceThresholdMicros: number }>(
+    adminFetch<{ quota: AdminUserDetail['quota']; lowBalanceThresholdMicroCredits: number }>(
       apiUrl,
       `/v1/admin/users/${encodeURIComponent(userId)}/quota`,
       { method: 'PATCH', csrfToken, body: patch },

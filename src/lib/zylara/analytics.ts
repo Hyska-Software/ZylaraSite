@@ -6,7 +6,7 @@
  * `window` nem de React.
  */
 
-import { MICROS_PER_USD, totalUsageTokens } from '@/lib/zylara/format';
+import { MICRO_PER_CREDIT, totalUsageTokens } from '@/lib/zylara/format';
 import type { ZylaraUsageGroup } from '@/lib/zylara/types';
 
 export type AnalyticsPeriodPreset = '24h' | '7d' | '30d' | '90d' | 'all' | 'custom';
@@ -121,7 +121,7 @@ function zeroGroup(key: string): ZylaraUsageGroup {
     cacheReadTokens: 0,
     cacheWriteTokens: 0,
     outputTokens: 0,
-    costMicros: 0,
+    costMicroCredits: 0,
   };
 }
 
@@ -190,7 +190,7 @@ export function fillUsageSeries(
 
 export function usageMetricValue(group: ZylaraUsageGroup, metric: UsageMetric): number {
   if (metric === 'tokens') return totalUsageTokens(group);
-  return Math.max(0, group.costMicros);
+  return Math.max(0, group.costMicroCredits);
 }
 
 export function sortUsageGroups(
@@ -240,7 +240,7 @@ export function formatUsageBucketLabel(
   }
 }
 
-/** Rótulo curto para eixos do gráfico (valores monetários em micro-USD). */
+/** Rótulo curto para eixos do gráfico (custo em micro-créditos). */
 export function formatUsageCompact(
   value: number,
   metric: UsageMetric,
@@ -249,27 +249,23 @@ export function formatUsageCompact(
   if (!Number.isFinite(value)) return '—';
   try {
     if (metric === 'cost') {
-      const usd = value / MICROS_PER_USD;
-      if (usd > 0 && usd < 0.01) {
+      const credits = value / MICRO_PER_CREDIT;
+      if (credits > 0 && credits < 1) {
         return new Intl.NumberFormat(locale, {
-          style: 'currency',
-          currency: 'USD',
-          minimumFractionDigits: 2,
+          minimumFractionDigits: 0,
           maximumFractionDigits: 6,
-        }).format(usd);
+        }).format(credits);
       }
       return new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency: 'USD',
         notation: 'compact',
         maximumFractionDigits: 2,
-      }).format(usd);
+      }).format(credits);
     }
     return new Intl.NumberFormat(locale, {
       notation: 'compact',
       maximumFractionDigits: 1,
     }).format(value);
   } catch {
-    return metric === 'cost' ? `$${(value / MICROS_PER_USD).toFixed(2)}` : String(value);
+    return metric === 'cost' ? (value / MICRO_PER_CREDIT).toFixed(2) : String(value);
   }
 }

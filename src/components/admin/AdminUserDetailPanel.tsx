@@ -19,12 +19,12 @@ import type {
   AdminUserDetail,
 } from '@/lib/admin/types';
 import {
+  formatCredits,
   formatDate,
   formatTokens,
-  formatUsdMicros,
-  MAX_LIMIT_MICROS,
-  microsToUsdInput,
-  parseUsdInputToMicros,
+  MAX_LIMIT_MICRO_CREDITS,
+  microCreditsToInput,
+  parseCreditsInputToMicros,
 } from '@/lib/zylara/format';
 import {
   ConsoleCard,
@@ -38,6 +38,7 @@ import { AdminSection, AdminStatusBadge, AdminTableWrap } from './AdminUi';
 
 const LEDGER_KINDS = new Set([
   'purchase',
+  'subscription_grant',
   'usage',
   'refund',
   'dispute',
@@ -49,11 +50,11 @@ function ledgerKindKey(kind: string): string {
   return `user.ledger.kind.${LEDGER_KINDS.has(kind) ? kind : 'other'}`;
 }
 
-function parseOptionalUsd(raw: string): { value: number | null; invalid: boolean } {
+function parseOptionalCredits(raw: string): { value: number | null; invalid: boolean } {
   const trimmed = raw.trim();
   if (!trimmed) return { value: null, invalid: false };
-  const parsed = parseUsdInputToMicros(trimmed);
-  if (parsed == null || parsed > MAX_LIMIT_MICROS) return { value: null, invalid: true };
+  const parsed = parseCreditsInputToMicros(trimmed);
+  if (parsed == null || parsed > MAX_LIMIT_MICRO_CREDITS) return { value: null, invalid: true };
   return { value: parsed, invalid: false };
 }
 
@@ -79,7 +80,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
   const [amountInput, setAmountInput] = useState('');
   const [adjustReason, setAdjustReason] = useState('');
   const [adjustConfirm, setAdjustConfirm] = useState<{
-    amountMicros: number;
+    amountMicroCredits: number;
     reason: string;
     idempotencyKey: string;
   } | null>(null);
@@ -116,9 +117,11 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
       const data = await adminApi.user(apiUrl, userId);
       setDetail(data);
       setMonthlyInput(
-        data.quota.monthlyLimitMicros == null ? '' : microsToUsdInput(data.quota.monthlyLimitMicros),
+        data.quota.monthlyLimitMicroCredits == null
+          ? ''
+          : microCreditsToInput(data.quota.monthlyLimitMicroCredits),
       );
-      setThresholdInput(microsToUsdInput(data.credits.lowBalanceThresholdMicros));
+      setThresholdInput(microCreditsToInput(data.credits.lowBalanceThresholdMicroCredits));
     } catch (error) {
       if (isAdminUnauthorized(error)) {
         onUnauthorized();
@@ -167,7 +170,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
     event.preventDefault();
     setActionError(null);
     setNotice(null);
-    const parsed = parseUsdInputToMicros(amountInput);
+    const parsed = parseCreditsInputToMicros(amountInput);
     if (parsed == null || parsed <= 0) {
       setActionError('errors.invalid_adjustment');
       return;
@@ -178,7 +181,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
     }
     idempotencyRef.current ??= newAdminIdempotencyKey();
     setAdjustConfirm({
-      amountMicros: adjustMode === 'debit' ? -parsed : parsed,
+      amountMicroCredits: adjustMode === 'debit' ? -parsed : parsed,
       reason: adjustReason.trim(),
       idempotencyKey: idempotencyRef.current,
     });
@@ -211,8 +214,8 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
     event.preventDefault();
     setActionError(null);
     setNotice(null);
-    const monthly = parseOptionalUsd(monthlyInput);
-    const threshold = parseOptionalUsd(thresholdInput);
+    const monthly = parseOptionalCredits(monthlyInput);
+    const threshold = parseOptionalCredits(thresholdInput);
     if (monthly.invalid || threshold.invalid) {
       setActionError('errors.invalid_quota');
       return;
@@ -221,8 +224,8 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
     try {
       await run((csrf) =>
         adminApi.updateQuota(apiUrl, csrf, userId, {
-          monthlyLimitMicros: monthly.value,
-          lowBalanceThresholdMicros: threshold.value,
+          monthlyLimitMicroCredits: monthly.value,
+          lowBalanceThresholdMicroCredits: threshold.value,
         }),
       );
       setNotice('notices.quotaSaved');
@@ -399,15 +402,15 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
       ) : null}
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <ConsoleStat label={t('user.balance')} value={formatUsdMicros(credits.balanceMicros, locale)} />
+        <ConsoleStat label={t('user.balance')} value={formatCredits(credits.balanceMicroCredits, locale)} />
         <ConsoleStat
           label={t('user.available')}
-          value={formatUsdMicros(credits.availableMicros, locale)}
-          hint={t('user.heldHint', { amount: formatUsdMicros(credits.heldMicros, locale) })}
+          value={formatCredits(credits.availableMicroCredits, locale)}
+          hint={t('user.heldHint', { amount: formatCredits(credits.heldMicroCredits, locale) })}
         />
         <ConsoleStat
           label={t('user.spent30d')}
-          value={formatUsdMicros(usage30d.costMicros, locale)}
+          value={formatCredits(usage30d.costMicroCredits, locale)}
           hint={t('user.requests30d', {
             count: formatTokens(usage30d.requests, locale),
             failed: formatTokens(usage30d.failedRequests, locale),
@@ -502,7 +505,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                   type="text"
                   inputMode="decimal"
                   value={amountInput}
-                  placeholder="10.00"
+                  placeholder="1000"
                   autoComplete="off"
                   onChange={(event) => {
                     setAmountInput(event.target.value);
@@ -540,7 +543,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                 <p className="font-medium text-foreground">{t('user.adjustConfirmTitle')}</p>
                 <p className="mt-1 leading-relaxed text-foreground-muted">
                   {t('user.adjustConfirmBody', {
-                    amount: formatUsdMicros(adjustConfirm.amountMicros, locale, { signed: true }),
+                    amount: formatCredits(adjustConfirm.amountMicroCredits, locale, { signed: true }),
                     email: user.email,
                   })}
                 </p>
@@ -592,7 +595,7 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                   type="text"
                   inputMode="decimal"
                   value={thresholdInput}
-                  placeholder="2.00"
+                  placeholder="1000"
                   autoComplete="off"
                   onChange={(event) => setThresholdInput(event.target.value)}
                 />
@@ -600,11 +603,11 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
             </div>
             <p className="text-2xs leading-relaxed text-foreground-subtle">
               {t('user.quotaSpent', {
-                spent: formatUsdMicros(quota.monthlySpentMicros, locale),
+                spent: formatCredits(quota.monthlySpentMicroCredits, locale),
                 remaining:
-                  quota.monthlyRemainingMicros == null
+                  quota.monthlyRemainingMicroCredits == null
                     ? t('user.quotaUnlimited')
-                    : formatUsdMicros(quota.monthlyRemainingMicros, locale),
+                    : formatCredits(quota.monthlyRemainingMicroCredits, locale),
               })}
             </p>
             <div>
@@ -653,10 +656,10 @@ export function AdminUserDetailPanel({ userId }: { userId: string }) {
                     <tr key={item.id} className="border-b border-border last:border-0">
                       <td className="py-2.5 pr-3 text-foreground">{t(ledgerKindKey(item.kind))}</td>
                       <td className="py-2.5 pr-3 tabular-nums text-foreground">
-                        {formatUsdMicros(item.amountMicros, locale, { signed: true })}
+                        {formatCredits(item.amountMicroCredits, locale, { signed: true })}
                       </td>
                       <td className="py-2.5 pr-3 tabular-nums text-foreground-muted">
-                        {formatUsdMicros(item.balanceAfterMicros, locale)}
+                        {formatCredits(item.balanceAfterMicroCredits, locale)}
                       </td>
                       <td className="max-w-[240px] truncate py-2.5 pr-3 text-foreground-muted">
                         {typeof item.metadata?.reason === 'string' ? item.metadata.reason : '—'}

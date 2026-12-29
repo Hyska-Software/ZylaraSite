@@ -308,7 +308,7 @@
       },
       {
         "title": "Não inclui acesso a modelos",
-        "description": "Você conecta um provedor e paga o uso direto a ele, ou usa o provedor nativo ZylaraAI com créditos em dólar. O app não inclui modelo próprio."
+        "description": "Você conecta um provedor e paga o uso direto a ele, ou usa o provedor nativo ZylaraAI com créditos em dólar e planos mensais. O app não inclui modelo próprio."
       },
       {
         "title": "Não tem app móvel nem web",
@@ -342,7 +342,7 @@
       },
       {
         "question": "Preciso de uma nova assinatura?",
-        "answer": "Não. O app é gratuito e MIT. Você conecta o plano ou a chave que já usa — OpenCode Go, OpenCode Zen, plano ChatGPT, API key da OpenAI, Anthropic, Gemini ou outro provedor compatível — e paga o uso direto a ele, sem markup; o provedor nativo ZylaraAI é opcional e usa créditos comprados em dólar."
+        "answer": "Não. O app é gratuito e MIT. Você conecta o plano ou a chave que já usa — OpenCode Go, OpenCode Zen, plano ChatGPT, API key da OpenAI, Anthropic, Gemini ou outro provedor compatível — e paga o uso direto a ele, sem markup. O provedor nativo ZylaraAI é opcional e usa créditos pré-pagos comprados em dólar, em pacotes avulsos ou planos mensais."
       },
       {
         "question": "Quais modelos posso usar?",
@@ -503,7 +503,7 @@
             "title": "Licença e preço",
             "body": [
               "O código-fonte é licenciado sob a licença MIT, que concede os direitos descritos no seu texto e é a única licença que outorgamos sobre o código.",
-              "O app é gratuito e não tem assinatura. Créditos ZylaraAI opcionais são pré-pagos em dólar (1:1, via Stripe) e consumidos pelo preço de tabela da API do modelo; preço e condições são mostrados antes de qualquer compra."
+              "O app é gratuito. Créditos ZylaraAI opcionais são pré-pagos em dólar via Stripe, vendidos em pacotes avulsos ou planos mensais, e consumidos em créditos pelo preço de tabela da API do modelo (1.000 créditos = US$ 0,93 de uso); preço e condições são mostrados antes de qualquer compra."
             ]
           },
           {
@@ -1024,8 +1024,8 @@
   },
   "Cost": {
     "eyebrow": "Custo",
-    "title": "O app é grátis. A IA é a que você já paga.",
-    "subtitle": "Sem markup de token, sem assinatura do Zylara e sem plano hospedado. Conecte o plano ou a chave do provedor que você escolher — ou use os créditos ZylaraAI opcionais pelo preço de tabela da API.",
+    "title": "O app é grátis. A IA é uma cota de créditos que você compra só quando quiser.",
+    "subtitle": "Sem markup por token e sem assinatura obrigatória. Conecte o plano ou a chave do provedor que você já paga — ou compre créditos ZylaraAI em pacotes em dólar ou planos mensais e use como cota pré-paga dentro do app.",
     "rows": [
       {
         "title": "Aplicativo",
@@ -1033,9 +1033,14 @@
         "value": "Grátis"
       },
       {
+        "title": "Créditos ZylaraAI",
+        "description": "US$ 10 compram 8.000 créditos. 1.000 créditos cobrem US$ 0,93 de uso do modelo pelos preços de tabela da API. Pacotes são compra única e os créditos não expiram; planos mensais renovam a mesma cota.",
+        "value": "Cota pré-paga"
+      },
+      {
         "title": "Uso do modelo",
-        "description": "Cobrado pelo provedor que você conectar — assinatura, créditos ou chave de API. No ZylaraAI, créditos em dólar pelo preço de tabela da API.",
-        "value": "Do seu provedor"
+        "description": "Cobrado pelo provedor que você conectar — assinatura, créditos ou chave de API. Quando a cota ZylaraAI acaba, recarregue ou troque para o seu provedor.",
+        "value": "Seu provedor ou créditos"
       },
       {
         "title": "Seus dados",
@@ -1043,7 +1048,7 @@
         "value": "Local"
       }
     ],
-    "note": "Não existe assinatura do Zylara nem computador na nuvem. Provedores externos cobram direto de você; os créditos do provedor nativo ZylaraAI são opcionais e vendidos em dólar via Stripe.",
+    "note": "Não existe computador na nuvem. Provedores externos cobram direto de você; pacotes e planos mensais ZylaraAI são opcionais, vendidos em dólar via Stripe, e o uso é debitado da sua cota de créditos pelos preços de tabela do provedor. Créditos de pacotes e planos mensais não expiram.",
     "ctaFaq": "Dúvidas sobre custo",
     "ctaReleases": "Todas as versões",
     "ctaDownload": "Baixar"
@@ -1580,7 +1585,7 @@
           },
           {
             "question": "O Zylara revende tokens ou cobra markup?",
-            "answer": "Não há markup por token. Em provedores externos, você paga direto na sua conta. O provedor nativo ZylaraAI vende créditos em dólar (1:1, via Stripe) e cobra o uso pelo preço de tabela da API."
+            "answer": "Não há markup por token. Em provedores externos, você paga direto na sua conta. O provedor nativo ZylaraAI vende pacotes de créditos e planos mensais em dólar via Stripe: 1.000 créditos cobrem US$ 0,93 de uso pelo preço de tabela da API do modelo."
           },
           {
             "question": "O que acontece se eu ficar sem créditos?",
@@ -1791,7 +1796,7 @@
         "title": "O modelo que você já paga",
         "subtitle": "OpenCode, OpenAI, Anthropic, Gemini, xAI e mais de 20 provedores por chave — ou um endpoint local compatível com OpenAI.",
         "body": [
-          "O catálogo embutido lista 26 provedores e 464 modelos com contexto, saída máxima, preço e suporte a visão e raciocínio. Você conecta o plano ou a chave que preferir e paga direto ao provedor, sem markup. O provedor nativo ZylaraAI é opcional e usa créditos em dólar pelo preço de tabela da API.",
+          "O catálogo embutido lista 26 provedores e 464 modelos com contexto, saída máxima, preço e suporte a visão e raciocínio. Você conecta o plano ou a chave que preferir e paga direto ao provedor, sem markup. O provedor nativo ZylaraAI é opcional e usa créditos pré-pagos em dólar como cota pelo preço de tabela da API.",
           "Cada agente escolhe o próprio modelo e um fallback; nos layouts Code e Agentes dá para trocar de modelo entre turnos. O app também aceita Ollama, LM Studio, vLLM ou qualquer endpoint OpenAI-compatible."
         ],
         "points": [
@@ -1892,11 +1897,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "Preços — app grátis, modelo do seu provedor ou créditos ZylaraAI",
-    "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Sem assinatura do app nem markup por token: use o plano ou a chave que já tem nos provedores externos ou compre créditos ZylaraAI opcionais em dólar pelo preço de tabela da API.",
+    "metaTitle": "Preços — app grátis, créditos ZylaraAI, planos mensais e Business para times",
+    "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Conecte seu próprio provedor ou compre créditos ZylaraAI em dólar: pacotes avulsos e planos mensais a partir de US$ 10, além do Business por US$ 149/mês com 120.000 créditos e até 10 pessoas compartilhando um pool.",
     "eyebrow": "Preços",
-    "title": "Grátis para baixar. O modelo é o que você já paga.",
-    "subtitle": "Sem assinatura do Zylara e sem plano hospedado. Baixe o app, conecte o provedor que preferir e pague o uso direto a ele — ou use o provedor nativo ZylaraAI com créditos em dólar.",
+    "title": "App grátis. Créditos ZylaraAI quando você quiser o provedor nativo.",
+    "subtitle": "Baixe e use o plano ou a chave do seu provedor sem custo extra. Pacotes de créditos, planos mensais e o plano Business para times, todos opcionais, viram uma cota pré-paga de uso dos modelos dentro do app.",
     "quickNavLabel": "Nesta página",
     "included": {
       "eyebrow": "Incluído",
@@ -1913,14 +1918,72 @@
         "Sem conta para abrir o app e sem analytics no site"
       ]
     },
+    "offers": {
+      "eyebrow": "Créditos ZylaraAI",
+      "title": "Pacotes, planos mensais e Business",
+      "subtitle": "Compre uma vez, renove todo mês ou compartilhe um pool com o time. Os créditos caem na mesma carteira e viram sua cota dentro do app.",
+      "packsTitle": "Pacotes avulsos",
+      "packsHint": "Os créditos não expiram.",
+      "plansTitle": "Planos mensais",
+      "plansHint": "Os mesmos créditos chegam a cada mês pago. Cancele quando quiser no portal de cobrança do Stripe.",
+      "credits": "{credits} créditos",
+      "perMonth": "por mês",
+      "cta": "Comprar créditos",
+      "valueNote": "1.000 créditos = US$ 0,93 de uso do modelo pelos preços de tabela da API.",
+      "businessTitle": "Plano Business",
+      "businessHint": "Um pool de créditos compartilhado para o time, com limite mensal por pessoa e controle dos modelos ativados. Gerenciado no console ZylaraAI.",
+      "businessPrice": "{price} / mês",
+      "businessCredits": "{credits} créditos por mês",
+      "businessSeats": "Até {seats} pessoas",
+      "modeLabel": "Formato de cobrança",
+      "modeOneTime": "Pacote avulso",
+      "modeMonthly": "Plano mensal",
+      "oneTimeShort": "pagamento único",
+      "creditsUnit": "créditos",
+      "ctaBuy": "Comprar créditos",
+      "ctaSubscribe": "Assinar mensal",
+      "usageValue": "≈ {value} em uso de modelos",
+      "features": [
+        "Todos os modelos do gateway pelos preços de tabela",
+        "Créditos não expiram",
+        "Chaves de API e console de uso"
+      ],
+      "tiers": {
+        "starter": {
+          "name": "Starter",
+          "description": "Para testar o ZylaraAI nas tarefas do dia a dia.",
+          "badge": ""
+        },
+        "plus": {
+          "name": "Plus",
+          "description": "Para uso frequente em Chat, Code e Agentes.",
+          "badge": "Mais popular"
+        },
+        "pro": {
+          "name": "Pro",
+          "description": "Para rotinas e fluxos com mais volume.",
+          "badge": ""
+        },
+        "max": {
+          "name": "Max",
+          "description": "Para uso intenso, sem assinatura obrigatória.",
+          "badge": "Maior pacote"
+        }
+      },
+      "businessBannerCta": "Conhecer o Business"
+    },
     "paid": {
       "eyebrow": "Pago separadamente",
-      "title": "O que você paga direto ao provedor",
-      "subtitle": "Provedores externos cobram direto de você. Opcionalmente, o ZylaraAI vende créditos em dólar (1:1, via Stripe) para o provedor nativo, sem markup por token.",
+      "title": "Pelo que você paga",
+      "subtitle": "Provedores externos cobram direto de você. O ZylaraAI é opcional e vendido em pacotes de créditos ou planos mensais via Stripe; o uso é debitado em créditos pelos preços de tabela dos modelos, sem markup por token.",
       "items": [
         {
           "title": "Uso do modelo",
           "description": "Assinatura, créditos ou API key do provedor que você conectar. Preço e limites são os dele."
+        },
+        {
+          "title": "Créditos ZylaraAI (opcional)",
+          "description": "US$ 10 compram 8.000 créditos (US$ 25 → 20.500; US$ 50 → 41.500; US$ 100 → 83.000). O Business custa US$ 149 por mês e dá 120.000 créditos compartilhados por até 10 pessoas. 1.000 créditos cobrem US$ 0,93 de uso do provedor. Pacotes avulsos não expiram; planos mensais renovam a cota enquanto ativos."
         },
         {
           "title": "Computador na nuvem",
@@ -1929,10 +1992,6 @@
         {
           "title": "Dependências opcionais",
           "description": "Python/Node para execução de código e Docker para computer use são gratuitos e instalados por você."
-        },
-        {
-          "title": "Créditos ZylaraAI (opcional)",
-          "description": "Provedor nativo com modelos de fronteira pagos em dólar pelo preço de tabela da API. Compre créditos em zylara.dev/billing; o app continua sem assinatura."
         }
       ]
     },
@@ -1940,11 +1999,15 @@
     "faq": [
       {
         "question": "O Zylara cobra assinatura?",
-        "answer": "Não. O aplicativo é gratuito e licenciado sob MIT. Provedores externos cobram direto na sua conta; o provedor nativo ZylaraAI é opcional e usa créditos comprados em dólar, sem assinatura."
+        "answer": "O app em si não tem assinatura obrigatória e é licenciado sob MIT. Provedores externos cobram direto na sua conta. O ZylaraAI é opcional: compre pacotes avulsos de créditos ou escolha um plano mensal que renova os mesmos créditos todo mês."
       },
       {
-        "question": "O Zylara revende tokens ou cobra markup?",
-        "answer": "Não há markup por token. Em provedores externos você paga direto a eles; no ZylaraAI, os créditos são vendidos 1:1 em dólar (US$ 1,00 = 1 crédito) e o uso é cobrado pelo preço de tabela da API do modelo."
+        "question": "Como funcionam os créditos ZylaraAI?",
+        "answer": "1.000 créditos cobrem US$ 0,93 de uso do provedor pelos preços de tabela da API — cada crédito vale US$ 0,00093 de custo de modelo. Cada requisição consome créditos da sua cota conforme os preços de token do modelo, sem markup por token. Créditos de pacotes e planos mensais não expiram."
+      },
+      {
+        "question": "Quanto custa para começar?",
+        "answer": "O pacote de entrada é US$ 10 por 8.000 créditos. Pacotes maiores dão 20.500 créditos por US$ 25, 41.500 por US$ 50 e 83.000 por US$ 100. Planos mensais entregam os mesmos créditos a cada mês pago, e o Business adiciona 120.000 créditos por mês para até 10 pessoas por US$ 149."
       },
       {
         "question": "Dá para usar sem pagar nada por modelo?",
@@ -1953,9 +2016,179 @@
       {
         "question": "Existe computador na nuvem ou plano hospedado?",
         "answer": "Não. O Zylara roda no seu computador e não vende horas de computador na nuvem. Rotinas e agentes param quando o app fecha."
+      },
+      {
+        "question": "O que é o plano Business e como ele funciona?",
+        "answer": "O Business custa US$ 149 por mês e concede 120.000 créditos por mês ao pool compartilhado do owner, para até 10 pessoas (owner mais 9 membros). O owner adiciona contas Zylara existentes, ativas e verificadas pelo e-mail exato no console, define um limite mensal de créditos por membro e escolhe quais modelos do gateway o time pode usar."
+      },
+      {
+        "question": "O que acontece com os membros se a assinatura Business for cancelada ou falhar?",
+        "answer": "O acesso do time só fica ativo enquanto a assinatura vinculada estiver ativa ou em período de teste. Se ela for cancelada ou ficar em atraso, os membros deixam de usar o pool compartilhado e voltam para as próprias carteiras; os créditos já no pool continuam com o owner. Quando a assinatura volta a ficar ativa, o time é reativado."
+      },
+      {
+        "question": "Um membro pode comprar créditos ou mudar o próprio limite?",
+        "answer": "Não. Enquanto está ativo no plano Business, o membro usa o pool compartilhado, não pode comprar pacotes nem assinaturas e não pode editar a própria cota mensal. O owner pode alterar limites, suspender ou remover o membro, e o membro pode sair do time quando quiser. Cada membro usa as próprias chaves de API."
+      },
+      {
+        "question": "Os créditos expiram?",
+        "answer": "Não. Créditos de pacotes avulsos e planos mensais não expiram. Planos mensais e o Business adicionam seus créditos a cada mês pago, e o saldo não usado fica na carteira. No Business, os créditos já concedidos continuam com o owner se a assinatura terminar."
+      },
+      {
+        "question": "Como cancelo um plano mensal?",
+        "answer": "Cancele quando quiser no portal de cobrança do Stripe. A renovação para e os créditos já no seu saldo continuam, porque não expiram. No Business, o cancelamento também encerra a renovação do time e o acesso dos membros termina quando a assinatura deixa de estar ativa."
       }
     ],
-    "note": "Os valores cobrados por modelos, assinaturas e créditos são definidos por cada provedor e podem mudar sem aviso. No ZylaraAI, o preço de uso vem do catálogo sincronizado do models.dev; o app não tem acesso a preços fora do catálogo embutido."
+    "note": "Os valores cobrados por modelos, assinaturas e créditos são definidos por cada provedor e podem mudar sem aviso. No ZylaraAI, o preço de uso vem do catálogo sincronizado do models.dev; o app debita créditos da sua cota por esses preços de tabela. Taxas de pagamento e a pequena margem do serviço já estão incluídas no preço em dólar do pacote.",
+    "heroPlansCta": "Ver planos",
+    "business": {
+      "name": "Business",
+      "eyebrow": "Plano Business",
+      "title": "Um time, um pool de créditos compartilhado.",
+      "subtitle": "Para empresas que precisam de várias pessoas usando o ZylaraAI em uma única assinatura. O owner mantém o controle total de assentos, limites mensais e modelos ativados, tudo pelo console ZylaraAI.",
+      "seatsLabel": "Quantas pessoas vão usar?",
+      "seatsAria": "Número de assentos no plano Business",
+      "seatsCount": "{used} de {total} assentos em uso",
+      "rosterTitle": "Assentos do time",
+      "ownerLabel": "Owner",
+      "memberLabel": "Membro",
+      "emptySeat": "Livre",
+      "statPrice": "Mensalidade",
+      "statCredits": "Créditos por mês",
+      "statPerSeat": "Custo por pessoa",
+      "perSeatValue": "≈ {price}",
+      "poolNote": "O owner define o limite mensal de cada membro; o pool é compartilhado por todos que estão ativos no time.",
+      "featuresTitle": "O que o Business inclui",
+      "features": [
+        {
+          "title": "Pool de créditos compartilhado",
+          "description": "120.000 créditos entram na carteira do owner a cada mês pago. Os membros ativos usam o mesmo saldo, e cada requisição fica registrada por autor e pagador."
+        },
+        {
+          "title": "Limite mensal por membro",
+          "description": "Defina um teto de créditos para cada pessoa. Quando um membro atinge o limite, as requisições dele pausam sem travar o resto do time."
+        },
+        {
+          "title": "Modelos sob controle",
+          "description": "Escolha quais modelos do gateway o time pode usar. A lista vale para o app e para as chaves de API, e os modelos bloqueados somem da lista de modelos do membro."
+        },
+        {
+          "title": "Gestão completa no console",
+          "description": "Adicione contas Zylara existentes pelo e-mail exato, altere limites, suspenda ou remova membros e acompanhe o uso de cada pessoa na página Time."
+        }
+      ],
+      "rulesTitle": "Vale saber",
+      "rules": [
+        "Até 10 pessoas: o owner mais 9 membros, todos com conta Zylara ativa e verificada.",
+        "Os membros entram pelo e-mail exato e não podem estar em outro time nem ter assinatura aberta.",
+        "Membros ativos não compram pacotes nem assinaturas e não editam a própria cota; usam as próprias chaves de API com o pool compartilhado.",
+        "Se a assinatura Business for cancelada ou ficar em atraso, o acesso dos membros é suspenso. Os créditos já no pool continuam com o owner."
+      ],
+      "cta": "Assinar o Business",
+      "consoleCta": "Abrir console do time"
+    },
+    "compare": {
+      "eyebrow": "Comparação",
+      "title": "Qual plano combina com o seu uso?",
+      "subtitle": "O app para desktop é sempre grátis. O ZylaraAI adiciona um saldo pré-pago de créditos quando você prefere não conectar a chave de um provedor — sozinho, todo mês ou com o time.",
+      "tableLabel": "Comparação entre planos",
+      "featureColumn": "Recurso",
+      "included": "Incluído",
+      "notIncluded": "Não incluído",
+      "columns": [
+        "Grátis / seu provedor",
+        "Pacotes avulsos",
+        "Planos mensais",
+        "Business"
+      ],
+      "rows": [
+        {
+          "label": "Preço",
+          "free": "Grátis, provedor cobra direto",
+          "packs": "US$ 10–100 uma vez",
+          "monthly": "US$ 10–100 por mês",
+          "business": "US$ 149 por mês"
+        },
+        {
+          "label": "Créditos ZylaraAI",
+          "free": false,
+          "packs": "8.000–83.000 créditos",
+          "monthly": "8.000–83.000 créditos por mês",
+          "business": "120.000 créditos por mês"
+        },
+        {
+          "label": "Validade dos créditos",
+          "free": false,
+          "packs": "Nunca",
+          "monthly": "Nunca",
+          "business": "Nunca"
+        },
+        {
+          "label": "Pool compartilhado para o time",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": "Até 10 pessoas"
+        },
+        {
+          "label": "Limite mensal por membro",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": true
+        },
+        {
+          "label": "Acesso a modelos",
+          "free": "Modelos do seu provedor",
+          "packs": "Todos os modelos do gateway",
+          "monthly": "Todos os modelos do gateway",
+          "business": "Owner escolhe"
+        },
+        {
+          "label": "Console ZylaraAI e chaves de API",
+          "free": false,
+          "packs": true,
+          "monthly": true,
+          "business": true
+        },
+        {
+          "label": "Gestão do time no console",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": true
+        },
+        {
+          "label": "Cobrança",
+          "free": "Direto com o provedor",
+          "packs": "Stripe, pagamento único",
+          "monthly": "Stripe, mensal",
+          "business": "Stripe, mensal"
+        },
+        {
+          "label": "Ideal para",
+          "free": "Modelos locais e gratuitos",
+          "packs": "Uso ocasional",
+          "monthly": "Uso pessoal recorrente",
+          "business": "Times com orçamento compartilhado"
+        }
+      ]
+    },
+    "calculator": {
+      "eyebrow": "Simulador de créditos",
+      "title": "De quantos créditos você precisa?",
+      "subtitle": "Arraste o controle até o uso mensal que você espera. Convertemos os créditos em uso equivalente de modelos e indicamos o plano que cobre esse volume.",
+      "usageLabel": "Uso mensal esperado",
+      "sliderAria": "Créditos mensais esperados",
+      "creditsUnit": "créditos",
+      "presetsLabel": "Ir para o tamanho de um plano",
+      "usageValueLabel": "Uso equivalente de modelos",
+      "usageValueHint": "1.000 créditos = US$ 0,93 pelos preços de tabela da API.",
+      "suggestedLabel": "Plano indicado",
+      "planCredits": "Inclui {credits} créditos por mês",
+      "suggestionHint": "Estimativa para uso mensal. Também dá para combinar pacotes avulsos.",
+      "businessNote": "Acima do maior plano individual, o Business é o plano único que cobre esse uso — e ainda pode ser compartilhado com o seu time.",
+      "cta": "Escolher {plan}"
+    }
   },
   "ZylaraConsole": {
     "meta": {
@@ -1963,7 +2196,8 @@
       "apiKeysTitle": "ZylaraAI — API keys",
       "usageTitle": "ZylaraAI — uso",
       "analyticsTitle": "ZylaraAI — análise de uso",
-      "profileTitle": "ZylaraAI — perfil"
+      "profileTitle": "ZylaraAI — perfil",
+      "teamTitle": "ZylaraAI — time"
     },
     "common": {
       "eyebrow": "ZylaraAI",
@@ -1990,7 +2224,8 @@
       "errorBody": "A API ZylaraAI não respondeu. Sua sessão não foi alterada — tente de novo.",
       "retry": "Tentar de novo",
       "refresh": "Atualizar",
-      "footerHint": "A conta e os dados do ZylaraAI ficam no serviço zylara-api; o site só usa a sessão do navegador."
+      "footerHint": "A conta e os dados do ZylaraAI ficam no serviço zylara-api; o site só usa a sessão do navegador.",
+      "tabTeam": "Time"
     },
     "errors": {
       "network": "Não foi possível falar com a API ZylaraAI. Verifique a conexão e tente de novo.",
@@ -2015,13 +2250,29 @@
       "email_unavailable": "Este e-mail já está em uso por outra conta.",
       "email_managed_by_provider": "O e-mail desta conta é gerenciado pelo provedor de login.",
       "session_not_found": "Sessão não encontrada ou já encerrada.",
-      "invalid_quota": "Informe um valor em dólar válido dentro do limite permitido.",
+      "invalid_quota": "Informe uma quantidade de créditos válida dentro do limite permitido.",
       "invalid_pack": "Este pacote de créditos não está mais disponível. Recarregue a página.",
+      "subscription_exists": "Você já tem uma assinatura ZylaraAI em aberto. Gerencie no portal de cobrança.",
       "api_key_not_found": "Esta API key já foi revogada ou não existe.",
       "invalid_filter": "Os filtros informados não são válidos. Ajuste o período ou os campos e tente de novo.",
       "rate_limited": "Muitas requisições seguidas. Aguarde alguns instantes e tente de novo.",
       "server": "O servidor do ZylaraAI teve um erro temporário. Tente de novo em instantes.",
-      "unknown": "Algo deu errado. Tente de novo."
+      "unknown": "Algo deu errado. Tente de novo.",
+      "team_not_found": "Nenhum time Business foi encontrado para esta conta.",
+      "team_forbidden": "Somente o owner do plano pode gerenciar o time.",
+      "team_inactive": "O plano Business do time não está ativo. Reative a assinatura para adicionar membros.",
+      "team_full": "O limite de pessoas do plano Business foi atingido.",
+      "already_in_team": "Esta conta já pertence a um time.",
+      "user_owns_team": "Esta conta já é owner de outro time.",
+      "member_has_subscription": "Esta conta tem uma assinatura aberta e precisa encerrá-la antes de entrar no time.",
+      "member_not_found": "Nenhuma conta ativa e verificada foi encontrada com este e-mail.",
+      "cannot_add_self": "Você já é o owner deste time.",
+      "team_member_not_found": "Membro do time não encontrado.",
+      "invalid_team_name": "Informe um nome de time entre 1 e 80 caracteres, sem caracteres de controle.",
+      "invalid_status": "Status de membro inválido.",
+      "member_quota_managed": "Sua cota mensal é definida pelo owner do time.",
+      "team_member_cannot_purchase": "Você está usando o plano do time. Saia do time para comprar créditos ou assinar um plano próprio.",
+      "model_not_found": "Este modelo não está disponível no gateway."
     },
     "profile": {
       "eyebrow": "Perfil",
@@ -2108,34 +2359,64 @@
     },
     "billing": {
       "eyebrow": "Créditos e cobrança",
-      "title": "Seu saldo e pagamentos",
-      "subtitle": "1 crédito = US$ 1,00. O uso é cobrado pelo preço de tabela da API do modelo; compras são processadas pelo Stripe Checkout.",
-      "balance": "Saldo atual",
+      "title": "Sua cota de créditos e pagamentos",
+      "subtitle": "Compre créditos em pacotes em dólar ou planos mensais. 1.000 créditos cobrem US$ 0,93 de uso do modelo pelos preços de tabela da API; pacotes não expiram.",
+      "balance": "Saldo de créditos",
       "available": "Disponível",
       "held": "Reservado",
-      "lowBalance": "Seu saldo está baixo. Compre créditos para evitar requisições interrompidas.",
-      "buyTitle": "Comprar créditos",
-      "buySubtitle": "Os créditos entram na conta assim que o Stripe confirmar o pagamento.",
-      "packCredits": "{amount} em créditos",
-      "buy": "Comprar",
+      "unit": "créditos",
+      "rateHint": "Taxa de uso: 1.000 créditos = {value} de uso do modelo pelos preços de tabela do provedor.",
+      "lowBalance": "Sua cota de créditos está baixa. Compre créditos para evitar requisições interrompidas.",
+      "buyTitle": "Comprar créditos ou assinar",
+      "buySubtitle": "Os créditos entram na conta assim que o Stripe confirmar o pagamento. Créditos de pacotes não expiram.",
+      "packsTitle": "Pacotes avulsos",
+      "packsHint": "Compre uma vez; os créditos ficam no saldo sem expirar.",
+      "plansTitle": "Planos mensais",
+      "plansHint": "Renova todo mês e adiciona os mesmos créditos à sua cota a cada mês pago. Cancele no portal de cobrança.",
+      "perMonth": "{price} / mês",
+      "packCredits": "{amount} créditos",
+      "buy": "Comprar créditos",
       "buying": "Abrindo…",
+      "subscribe": "Assinar",
+      "subscribing": "Abrindo…",
       "portal": "Portal de cobrança",
       "openingPortal": "Abrindo…",
       "billingUnavailable": "A cobrança ainda não está configurada no servidor do ZylaraAI.",
       "packsEmpty": "Nenhum pacote de créditos disponível no momento.",
       "loadingPacks": "Carregando pacotes…",
-      "checkoutSuccess": "Pagamento recebido. Os créditos entram na conta assim que o Stripe confirmar — o saldo abaixo é atualizado automaticamente.",
+      "checkoutSuccess": "Pagamento confirmado pelo Stripe. Os créditos entram na conta em alguns segundos — o saldo abaixo é atualizado automaticamente.",
       "checkoutCancel": "Compra cancelada. Nenhum valor foi cobrado.",
+      "subscription": {
+        "activeTitle": "Plano mensal ativo",
+        "planLine": "{credits} créditos por mês · {price}",
+        "cancelsOn": "Cancela em {date}.",
+        "cancelScheduled": "Cancelamento agendado para o fim do período atual.",
+        "renewsOn": "Renova em {date}.",
+        "manage": "Gerenciar plano",
+        "alreadyActive": "Você já tem um plano ZylaraAI ativo. Use o portal de cobrança para alterar ou cancelar.",
+        "status": {
+          "pending": "Pendente",
+          "active": "Ativo",
+          "trialing": "Em teste",
+          "past_due": "Pagamento atrasado",
+          "unpaid": "Não pago",
+          "paused": "Pausado",
+          "incomplete": "Incompleto",
+          "canceled": "Cancelado",
+          "other": "Desconhecido"
+        },
+        "teamPlanLine": "{credits} créditos por mês · {price} · até {seats} pessoas"
+      },
       "ledgerTitle": "Histórico de créditos",
       "ledgerEmpty": "Nenhuma movimentação de créditos ainda.",
       "ledgerLoadMore": "Carregar mais",
       "ledgerBalanceAfter": "saldo {amount}",
       "quotaTitle": "Cota mensal e alerta",
       "quotaSubtitle": "O servidor aplica o limite antes de cada requisição. Deixe o limite vazio para não ter teto mensal.",
-      "quotaMonthly": "Limite mensal de gasto (US$)",
+      "quotaMonthly": "Limite mensal de uso (créditos)",
       "quotaMonthlyPlaceholder": "Sem limite",
-      "quotaThreshold": "Alerta de saldo baixo (US$)",
-      "quotaThresholdPlaceholder": "Padrão (US$ 2,00)",
+      "quotaThreshold": "Alerta de cota baixa (créditos)",
+      "quotaThresholdPlaceholder": "Padrão ({amount} créditos)",
       "quotaSpent": "Gasto no mês",
       "quotaRemaining": "Restante",
       "quotaUnlimited": "Sem limite",
@@ -2143,17 +2424,100 @@
       "quotaSave": "Salvar cota",
       "quotaSaving": "Salvando…",
       "quotaSaved": "Cota atualizada.",
-      "quotaInvalid": "Informe um valor em dólar válido, por exemplo 25 ou 25,50.",
+      "quotaInvalid": "Informe uma quantidade de créditos válida, por exemplo 1000 ou 1500,50.",
       "quotaTooHigh": "Este valor excede o máximo permitido pelo servidor.",
       "kind": {
         "purchase": "Compra de créditos",
+        "subscription_grant": "Créditos do plano mensal",
         "usage": "Uso de modelo",
         "refund": "Reembolso",
         "dispute": "Contestação de pagamento",
         "dispute_won": "Contestação ganha",
         "admin_adjustment": "Ajuste administrativo",
         "other": "Ajuste"
+      },
+      "team": {
+        "memberNotice": "Você está usando o pool de créditos compartilhado do time {team}.",
+        "manage": "Gerenciar time",
+        "ownerTitle": "Time {team}",
+        "ownerLine": "{plan} · {seatsUsed} de {maxMembers} pessoas usando",
+        "planSeats": "Até {seats} pessoas",
+        "memberQuotaTitle": "Sua cota mensal no time",
+        "memberQuotaHint": "O pool é compartilhado com o time; o owner define seu limite mensal e os modelos ativados.",
+        "memberLimit": "Limite mensal",
+        "memberSpent": "Gasto no mês",
+        "memberRemaining": "Restante"
       }
+    },
+    "team": {
+      "title": "Time e créditos compartilhados",
+      "subtitle": "Gerencie as pessoas que compartilham o pool de créditos do seu plano Business, os limites mensais e os modelos que podem usar.",
+      "loading": "Carregando time…",
+      "loadErrorTitle": "Não foi possível carregar o time",
+      "emptyTitle": "Nenhum plano de time ainda",
+      "emptyBody": "O plano Business é uma assinatura mensal que compartilha um pool de créditos com até 10 pessoas, com limites por membro e controle de modelos.",
+      "emptyHint": "Assine o plano Business em Créditos e cobrança para criar seu time. Depois volte aqui para adicionar membros.",
+      "goBilling": "Ir para cobrança",
+      "inactiveNotice": "A assinatura Business do time não está ativa. Os membros usam as próprias carteiras até a assinatura ficar ativa novamente.",
+      "planLabel": "Plano",
+      "planSeatsHint": "Até {seats} pessoas",
+      "seatsLabel": "Pessoas",
+      "seatsHint": "Owner mais membros convidados",
+      "statusLabel": "Status",
+      "statusActive": "Ativo",
+      "statusInactive": "Inativo",
+      "cancelsOn": "Cancela em {date}.",
+      "cancelScheduled": "Cancelamento agendado para o fim do período atual.",
+      "renewsOn": "Renova em {date}.",
+      "nameLabel": "Nome do time",
+      "saveName": "Salvar nome",
+      "nameSaved": "Nome do time atualizado.",
+      "membersTitle": "Membros",
+      "membersDescription": "{used} de {max} pessoas usando. Adicione uma conta Zylara existente e verificada pelo e-mail.",
+      "emailLabel": "E-mail do membro",
+      "emailPlaceholder": "pessoa@empresa.com",
+      "limitLabel": "Limite mensal (créditos, opcional)",
+      "limitPlaceholder": "Sem limite",
+      "addMember": "Adicionar membro",
+      "addMemberHint": "A pessoa precisa ter uma conta Zylara verificada, sem assinatura aberta e sem outro time. Deixe o limite vazio para não ter teto individual.",
+      "membersEmpty": "Nenhum membro ainda. Adicione alguém acima para compartilhar o pool.",
+      "memberAdded": "Membro adicionado ao time.",
+      "memberStatus": {
+        "active": "Ativo",
+        "suspended": "Suspenso"
+      },
+      "memberMeta": "{spent} créditos gastos no mês · entrou em {joined}",
+      "noLimit": "Sem limite",
+      "memberRemaining": "{remaining} créditos restantes",
+      "suspend": "Suspender",
+      "reactivate": "Reativar",
+      "remove": "Remover",
+      "confirmRemove": "Remover {name} do time? A pessoa perde o acesso ao pool do time.",
+      "memberUpdated": "Membro atualizado.",
+      "memberRemoved": "Membro removido do time.",
+      "memberLimitLabel": "Limite mensal (créditos)",
+      "saveLimit": "Salvar limite",
+      "invalidLimit": "Informe um valor de créditos válido, por exemplo 1000 ou 1500,50, dentro do máximo permitido.",
+      "modelsTitle": "Modelos ativados",
+      "modelsDescription": "Escolha quais modelos do gateway o time pode usar. Vale para o owner e todos os membros que usam o pool compartilhado.",
+      "modelsSave": "Salvar modelos",
+      "modelsSaved": "Modelos ativados atualizados.",
+      "modelsLoading": "Carregando modelos…",
+      "modelsEmpty": "Nenhum modelo disponível no gateway agora.",
+      "modelCount": "{enabled} de {total} modelos ativados",
+      "selectAll": "Selecionar todos",
+      "clearAll": "Limpar seleção",
+      "memberDescription": "Você é membro deste time. O owner gerencia o pool, os limites de cada membro e os modelos ativados.",
+      "memberPlanLine": "Plano {plan} · até {seats} pessoas · {used} pessoas usando",
+      "leaveTeam": "Sair do time",
+      "leaveConfirm": "Sair deste time? Você volta a usar sua própria carteira e seus créditos.",
+      "leftTeam": "Você saiu do time.",
+      "memberSuspendedNotice": "Seu acesso ao pool do time está suspenso. Você está usando sua carteira pessoal.",
+      "memberInactiveNotice": "A assinatura Business do time não está ativa. Você está usando sua carteira pessoal.",
+      "memberPoolLabel": "Pool de créditos compartilhado",
+      "memberSpentLabel": "Seu gasto no mês",
+      "memberLimitLabelShort": "Seu limite mensal",
+      "memberPoolHint": "Suas requisições consomem o pool do time e contam no seu limite mensal. O histórico de uso mostra suas próprias requisições."
     },
     "apiKeys": {
       "verifyEmailNotice": "Verifique seu e-mail para criar ou revogar API keys.",
@@ -2188,7 +2552,7 @@
     "usage": {
       "eyebrow": "Uso",
       "title": "Requisições e gasto",
-      "subtitle": "Acompanhe requests, tokens e custo em dólar com filtros por período, modelo, provedor upstream e status.",
+      "subtitle": "Acompanhe requests, tokens e gasto em créditos com filtros por período, modelo, provedor upstream e status.",
       "filtersLabel": "Filtros de uso",
       "period": "Período",
       "period7d": "Últimos 7 dias",
@@ -2210,7 +2574,7 @@
       "tokens": "Tokens",
       "failed": "Falhas",
       "chartTitle": "Gasto diário",
-      "chartAria": "Gráfico de barras do gasto diário em dólar no período selecionado",
+      "chartAria": "Gráfico de barras do gasto diário em créditos no período selecionado",
       "chartEmpty": "Nenhum uso neste período.",
       "tableTitle": "Requisições",
       "tableDate": "Data",
@@ -2372,7 +2736,7 @@
       "invalid_confirmation": "O e-mail de confirmação não corresponde ao da conta.",
       "invalid_adjustment": "Informe um valor de ajuste válido e diferente de zero.",
       "invalid_filter": "Os filtros informados não são válidos. Ajuste os campos e tente de novo.",
-      "invalid_quota": "Informe um valor em dólar válido dentro do limite permitido.",
+      "invalid_quota": "Informe uma quantidade de créditos válida dentro do limite permitido.",
       "user_not_found": "Usuário não encontrado.",
       "user_deleted": "Esta conta foi excluída e os dados pessoais foram removidos.",
       "insufficient_available_credits": "O débito deixaria o saldo disponível negativo. Ajuste o valor ou quite os valores reservados primeiro.",
@@ -2720,8 +3084,8 @@
       "adjustModeLabel": "Tipo de ajuste",
       "adjustCredit": "Adicionar crédito",
       "adjustDebit": "Debitar crédito",
-      "amountCreditLabel": "Valor a adicionar (US$)",
-      "amountDebitLabel": "Valor a debitar (US$)",
+      "amountCreditLabel": "Valor a adicionar (créditos)",
+      "amountDebitLabel": "Valor a debitar (créditos)",
       "reasonLabel": "Motivo",
       "reasonPlaceholder": "Ex.: compensação por incidente",
       "reviewAdjustment": "Revisar ajuste",
@@ -2732,8 +3096,8 @@
       "cancel": "Cancelar",
       "quotaTitle": "Cota e alerta de saldo",
       "quotaDescription": "Limite mensal e limiar de saldo baixo aplicados antes de cada requisição. Deixe vazio para remover o limite ou usar o padrão.",
-      "quotaMonthly": "Limite mensal (US$)",
-      "quotaThreshold": "Alerta de saldo baixo (US$)",
+      "quotaMonthly": "Limite mensal (créditos)",
+      "quotaThreshold": "Alerta de saldo baixo (créditos)",
       "quotaUnlimited": "Sem limite",
       "quotaSpent": "Gasto no mês: {spent} · Restante: {remaining}",
       "saving": "Salvando…",
@@ -2753,6 +3117,7 @@
         },
         "kind": {
           "purchase": "Compra de créditos",
+          "subscription_grant": "Créditos do plano mensal",
           "usage": "Uso de modelo",
           "refund": "Reembolso",
           "dispute": "Contestação de pagamento",
@@ -2875,7 +3240,7 @@
       "enabledOff": "Desativada",
       "expiresLabel": "Expiração (opcional)",
       "expiresHint": "Deixe vazio para não expirar. Datas passadas expiram a chave imediatamente.",
-      "limitLabel": "Limite de gasto (US$, opcional)",
+      "limitLabel": "Limite de gasto (créditos, opcional)",
       "limitHint": "Deixe vazio para não limitar. Zero bloqueia qualquer uso pago.",
       "periodLabel": "Período do limite",
       "reasonLabel": "Motivo da alteração",

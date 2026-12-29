@@ -8,7 +8,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { Link } from '@/i18n/navigation';
 import { adminApi, adminErrorKey, isAdminUnauthorized } from '@/lib/admin/client';
 import type { AdminOverview } from '@/lib/admin/types';
-import { formatDate, formatTokens, formatUsdMicros } from '@/lib/zylara/format';
+import { formatCredits, formatDate, formatTokens } from '@/lib/zylara/format';
 import { ConsoleCard, ConsoleNotice, ConsoleStat } from '@/components/console/ZylaraConsoleUi';
 
 import { useAdminConsole } from './AdminConsoleShell';
@@ -94,15 +94,15 @@ export function AdminDashboardPanel() {
         />
         <ConsoleStat
           label={t('dashboard.creditsTotal')}
-          value={formatUsdMicros(data.credits.totalBalanceMicros, locale)}
+          value={formatCredits(data.credits.totalBalanceMicroCredits, locale)}
           hint={t('dashboard.creditsAvailable', {
-            amount: formatUsdMicros(data.credits.totalAvailableMicros, locale),
+            amount: formatCredits(data.credits.totalAvailableMicroCredits, locale),
           })}
         />
         <ConsoleStat
           label={t('dashboard.spent30d')}
-          value={formatUsdMicros(data.credits.spent30dMicros, locale)}
-          hint={t('dashboard.held', { amount: formatUsdMicros(data.credits.totalHeldMicros, locale) })}
+          value={formatCredits(data.credits.spent30dMicroCredits, locale)}
+          hint={t('dashboard.held', { amount: formatCredits(data.credits.totalHeldMicroCredits, locale) })}
         />
         <ConsoleStat
           label={t('dashboard.modelsEnabled')}

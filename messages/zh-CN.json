@@ -308,7 +308,7 @@
       },
       {
         "title": "不包含模型接入",
-        "description": "你连接服务商并直接向其付费，或使用原生 ZylaraAI 服务商和美元额度。应用不自带模型。"
+        "description": "你连接服务商并直接向其付费，或使用原生 ZylaraAI 服务商（美元额度与月度方案）。应用不自带模型。"
       },
       {
         "title": "没有手机应用或网页版",
@@ -503,7 +503,7 @@
             "title": "许可与价格",
             "body": [
               "源代码以 MIT 许可授权，该许可授予其文本所述的权利，也是我们就代码授予的唯一许可。",
-              "应用免费且没有订阅。可选的 ZylaraAI 额度以美元预付（1:1，通过 Stripe），并按模型 API 标价消耗；价格和条件会在任何购买前展示。"
+              "应用免费。可选的 ZylaraAI 额度通过 Stripe 以美元预付，以一次性额度包或月度方案出售，并按模型 API 标价以额度消耗（1,000 额度 = 0.93 美元用量）；价格和条件会在任何购买前展示。"
             ]
           },
           {
@@ -1024,8 +1024,8 @@
   },
   "Cost": {
     "eyebrow": "费用",
-    "title": "应用免费。AI 用你已经付费的。",
-    "subtitle": "没有令牌加价、没有 Zylara 订阅、没有托管方案。连接你选择的服务商方案或密钥——或按 API 标价使用可选的 ZylaraAI 额度。",
+    "title": "应用免费。AI 额度按需购买。",
+    "subtitle": "没有按令牌加价，也没有强制订阅。连接你已付费的服务商方案或密钥——或购买美元计价的 ZylaraAI 一次性额度包或月度方案，在应用内作为预付额度使用。",
     "rows": [
       {
         "title": "应用",
@@ -1033,9 +1033,14 @@
         "value": "免费"
       },
       {
+        "title": "ZylaraAI 额度",
+        "description": "10 美元购买 8,000 额度。1,000 额度可抵扣按 API 标价计算的 0.93 美元模型用量。额度包为一次性购买且额度不过期；月度方案每月续期相同额度。",
+        "value": "预付额度"
+      },
+      {
         "title": "模型使用",
-        "description": "由你连接的服务商计费——订阅、额度或 API 密钥。ZylaraAI 使用按 API 标价计费的美元额度。",
-        "value": "来自服务商"
+        "description": "由你连接的服务商计费——订阅、额度或 API 密钥。ZylaraAI 额度用完后，可以充值或切换到你自己的服务商。",
+        "value": "你的服务商或额度"
       },
       {
         "title": "你的数据",
@@ -1043,7 +1048,7 @@
         "value": "本地"
       }
     ],
-    "note": "没有 Zylara 订阅，也没有云端电脑。外部服务商直接向你收费；原生 ZylaraAI 服务商的额度是可选项，通过 Stripe 以美元购买。",
+    "note": "没有云端电脑。外部服务商直接向你收费；ZylaraAI 额度包和月度方案是可选项，通过 Stripe 以美元出售，用量按服务商标价从你的额度中扣除。额度包和月度方案的额度均不过期。",
     "ctaFaq": "费用相关问题",
     "ctaReleases": "所有版本",
     "ctaDownload": "下载"
@@ -1580,7 +1585,7 @@
           },
           {
             "question": "Zylara 会转售令牌或加价吗？",
-            "answer": "没有按令牌加价。外部服务商由你直接付费；原生 ZylaraAI 服务商以美元 1:1 出售额度（通过 Stripe），用量按模型 API 标价计费。"
+            "answer": "没有按令牌加价。外部服务商由你直接付费；原生 ZylaraAI 服务商通过 Stripe 以美元出售额度包和月度方案：1,000 额度可抵扣按模型 API 标价计算的 0.93 美元用量。"
           },
           {
             "question": "额度用完了会怎样？",
@@ -1791,7 +1796,7 @@
         "title": "用你已经付费的模型",
         "subtitle": "OpenCode、OpenAI、Anthropic、Gemini、xAI 以及 20 多个按密钥接入的服务商——或本地 OpenAI 兼容端点。",
         "body": [
-          "内置目录列出 26 个服务商和 464 个模型，包含上下文大小、最大输出、价格以及视觉和推理支持。你连接偏好的方案或密钥，直接向服务商付费，没有加价。原生 ZylaraAI 服务商是可选项，按 API 标价使用美元额度。",
+          "内置目录列出 26 个服务商和 464 个模型，包含上下文大小、最大输出、价格以及视觉和推理支持。你连接偏好的方案或密钥，直接向服务商付费，没有加价。原生 ZylaraAI 服务商是可选项，按 API 标价以预付美元额度作为可用额度。",
           "每个智能体选择自己的模型和回退模型；在代码和智能体布局中可以在轮次之间切换。应用也接受 Ollama、LM Studio、vLLM 或任何 OpenAI 兼容端点。"
         ],
         "points": [
@@ -1892,11 +1897,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "价格 — 应用免费，模型用你的服务商或 ZylaraAI 额度",
-    "metaDescription": "Zylara 免费且开源（MIT）。没有应用订阅，也没有令牌加价：在外接服务商使用已有方案或密钥，或按 API 标价购买可选的 ZylaraAI 美元额度。",
+    "metaTitle": "价格 — 免费应用、ZylaraAI 额度、月度方案与团队 Business",
+    "metaDescription": "Zylara 免费且开源（MIT）。连接你自己的服务商，或按美元购买 ZylaraAI 额度：一次性额度包与月度方案 10 美元起；Business 为每月 149 美元，含 120,000 额度，最多 10 人共享一个额度池。",
     "eyebrow": "价格",
-    "title": "下载免费。模型用你已经付费的。",
-    "subtitle": "没有 Zylara 订阅，也没有托管方案。下载应用，连接你偏好的服务商直接付费——或使用带美元额度的原生 ZylaraAI 服务商。",
+    "title": "应用免费。需要原生服务商时再购买 ZylaraAI 额度。",
+    "subtitle": "免费下载并使用你自己的服务商方案或密钥。可选的 ZylaraAI 额度包、月度方案和面向团队的 Business 方案，会在应用内成为模型用量的预付额度。",
     "quickNavLabel": "本页内容",
     "included": {
       "eyebrow": "已包含",
@@ -1913,14 +1918,72 @@
         "打开应用无需账号，网站没有分析追踪"
       ]
     },
+    "offers": {
+      "eyebrow": "ZylaraAI 额度",
+      "title": "额度包、月度方案与 Business",
+      "subtitle": "一次购买、每月续期，或与团队共享一个额度池。额度进入同一个钱包，在应用内成为你的可用额度。",
+      "packsTitle": "一次性额度包",
+      "packsHint": "额度不过期。",
+      "plansTitle": "月度方案",
+      "plansHint": "每个已付款月份都会获得相同额度。可随时在 Stripe 账单门户取消。",
+      "credits": "{credits} 额度",
+      "perMonth": "每月",
+      "cta": "购买额度",
+      "valueNote": "1,000 额度 = 按 API 标价计算的 0.93 美元模型用量。",
+      "businessTitle": "Business 方案",
+      "businessHint": "团队共享一个额度池，可设置每位成员的月度上限并控制启用的模型。在 ZylaraAI 控制台中管理。",
+      "businessPrice": "{price} / 月",
+      "businessCredits": "每月 {credits} 额度",
+      "businessSeats": "最多 {seats} 人",
+      "modeLabel": "计费方式",
+      "modeOneTime": "一次性额度包",
+      "modeMonthly": "月度方案",
+      "oneTimeShort": "一次性",
+      "creditsUnit": "额度",
+      "ctaBuy": "购买额度",
+      "ctaSubscribe": "按月订阅",
+      "usageValue": "约合 {value} 模型用量",
+      "features": [
+        "按标价使用网关全部模型",
+        "额度永不过期",
+        "API 密钥与用量控制台"
+      ],
+      "tiers": {
+        "starter": {
+          "name": "Starter",
+          "description": "适合在日常任务中试用 ZylaraAI。",
+          "badge": ""
+        },
+        "plus": {
+          "name": "Plus",
+          "description": "适合在聊天、代码和智能体中经常使用。",
+          "badge": "最受欢迎"
+        },
+        "pro": {
+          "name": "Pro",
+          "description": "适合用量更大的例行任务与工作流。",
+          "badge": ""
+        },
+        "max": {
+          "name": "Max",
+          "description": "适合高强度使用，无需强制订阅。",
+          "badge": "最大额度包"
+        }
+      },
+      "businessBannerCta": "了解 Business"
+    },
     "paid": {
       "eyebrow": "单独付费",
-      "title": "直接付给服务商的部分",
-      "subtitle": "外部服务商直接向你收费。可选的 ZylaraAI 通过 Stripe 以美元 1:1 出售额度，没有按令牌加价。",
+      "title": "你需要支付的部分",
+      "subtitle": "外部服务商直接向你收费。ZylaraAI 是可选项，通过 Stripe 以额度包或月度方案出售；用量按模型 API 标价以额度扣除，没有按令牌加价。",
       "items": [
         {
           "title": "模型使用",
           "description": "你所连接服务商的订阅、额度或 API 密钥。价格和限制由服务商决定。"
+        },
+        {
+          "title": "ZylaraAI 额度（可选）",
+          "description": "10 美元购买 8,000 额度（25 美元 → 20,500；50 美元 → 41,500；100 美元 → 83,000）。Business 每月 149 美元，提供 120,000 额度，最多 10 人共享。1,000 额度可抵扣 0.93 美元的服务商用量。一次性额度包不过期；月度方案在有效期内每月续期额度。"
         },
         {
           "title": "云端电脑",
@@ -1929,10 +1992,6 @@
         {
           "title": "可选依赖",
           "description": "代码执行所需的 Python/Node 和电脑操作所需的 Docker 均免费，由你自行安装。"
-        },
-        {
-          "title": "ZylaraAI 额度（可选）",
-          "description": "原生服务商，前沿模型按 API 标价以美元计费。在 zylara.dev/billing 购买额度；应用本身仍然没有订阅。"
         }
       ]
     },
@@ -1940,11 +1999,15 @@
     "faq": [
       {
         "question": "Zylara 收订阅费吗？",
-        "answer": "不收。应用免费并采用 MIT 许可。外部服务商直接向你的账号收费；原生 ZylaraAI 服务商是可选项，使用以美元购买的额度，没有订阅。"
+        "answer": "应用本身没有强制订阅，并采用 MIT 许可。外部服务商直接向你的账号收费。ZylaraAI 是可选项：可以购买一次性额度包，或选择每月续期相同额度的月度方案。"
       },
       {
-        "question": "Zylara 会转售令牌或加价吗？",
-        "answer": "没有按令牌加价。外部服务商由你直接付费；在 ZylaraAI，额度按美元 1:1 出售（1.00 美元 = 1 额度），用量按模型 API 标价计费。"
+        "question": "ZylaraAI 额度如何工作？",
+        "answer": "1,000 额度可抵扣按 API 标价计算的 0.93 美元服务商用量——每个额度对应 0.00093 美元的模型成本。请求按模型的 token 价格从额度中扣除，没有按令牌加价。额度包和月度方案的额度均不过期。"
+      },
+      {
+        "question": "开始使用要花多少钱？",
+        "answer": "入门包为 10 美元购买 8,000 额度。更大的额度包为 25 美元购买 20,500 额度、50 美元购买 41,500 额度、100 美元购买 83,000 额度。月度方案每个已付款月份获得相同额度；Business 每月 149 美元，为最多 10 人提供每月 120,000 额度。"
       },
       {
         "question": "可以完全不付模型费用吗？",
@@ -1953,9 +2016,179 @@
       {
         "question": "有云端电脑或托管方案吗？",
         "answer": "没有。Zylara 在你的电脑上运行，不出售云端电脑时长。应用关闭后例行任务和智能体都会停止。"
+      },
+      {
+        "question": "什么是 Business 方案，它如何运作？",
+        "answer": "Business 每月 149 美元，每月向所有者的共享额度池发放 120,000 额度，最多可供 10 人使用（所有者加 9 位成员）。所有者在控制台中通过精确邮箱添加已有的、已启用且已验证的 Zylara 账号，为每位成员设置月度额度上限，并选择团队可以使用哪些网关模型。"
+      },
+      {
+        "question": "如果 Business 订阅被取消或扣款失败，成员会怎样？",
+        "answer": "只有当关联订阅处于启用或试用状态时，团队访问才有效。如果订阅被取消或逾期，成员将停止使用共享额度池并回到各自的钱包；额度池中已有的额度仍归所有者所有。订阅重新启用后，团队会恢复。"
+      },
+      {
+        "question": "成员可以自己购买额度或修改自己的上限吗？",
+        "answer": "不可以。成员在 Business 方案启用期间使用共享额度池，不能购买额度包或订阅，也不能修改自己的月度额度。所有者可以调整上限、暂停或移除成员，成员也可以随时退出团队。成员使用自己的 API 密钥。"
+      },
+      {
+        "question": "额度会过期吗？",
+        "answer": "不会。一次性额度包和月度方案的额度都不过期。月度方案和 Business 会在每个已付款月份添加额度，未用完的余额会留在钱包中。对于 Business，订阅结束后已发放的额度仍归所有者所有。"
+      },
+      {
+        "question": "如何取消月度方案？",
+        "answer": "可随时在 Stripe 账单门户取消。取消后续期停止，余额中已有的额度会保留，因为额度不过期。对于 Business，取消还会停止团队续期，成员访问会在订阅不再处于启用状态时结束。"
       }
     ],
-    "note": "模型、订阅和额度价格由各服务商设定，可能随时变化。ZylaraAI 的用量价格来自同步的 models.dev 目录；应用无法获取内置目录之外的价格。"
+    "note": "模型、订阅和额度价格由各服务商设定，可能随时变化。ZylaraAI 的用量价格来自同步的 models.dev 目录；应用按这些标价从你的额度中扣除。支付手续费和小额服务利润已包含在美元的额度包价格中。",
+    "heroPlansCta": "查看方案",
+    "business": {
+      "name": "Business",
+      "eyebrow": "Business 方案",
+      "title": "一个团队，共享一个额度池。",
+      "subtitle": "适合需要多人共用一份 ZylaraAI 订阅的公司。所有者完全掌控席位、月度上限和启用的模型，全部在 ZylaraAI 控制台中管理。",
+      "seatsLabel": "会有多少人使用？",
+      "seatsAria": "Business 方案的席位数",
+      "seatsCount": "已使用 {used}/{total} 个席位",
+      "rosterTitle": "团队席位",
+      "ownerLabel": "所有者",
+      "memberLabel": "成员",
+      "emptySeat": "空位",
+      "statPrice": "月费",
+      "statCredits": "每月额度",
+      "statPerSeat": "每人成本",
+      "perSeatValue": "约 {price}",
+      "poolNote": "每位成员的月度上限由所有者设置；额度池由团队中所有启用成员共享。",
+      "featuresTitle": "Business 包含",
+      "features": [
+        {
+          "title": "共享额度池",
+          "description": "每个已付款月份，120,000 额度进入所有者的钱包。启用成员共用这笔余额，每次请求都会按发起人和付款人分别记录。"
+        },
+        {
+          "title": "按成员设置月度上限",
+          "description": "为每个人设置额度上限。成员达到上限后，其请求会暂停，不会影响团队中的其他人。"
+        },
+        {
+          "title": "模型由你掌控",
+          "description": "选择团队可以使用哪些网关模型。该名单同时作用于应用和 API 密钥，被禁用的模型不会出现在成员的模型列表中。"
+        },
+        {
+          "title": "在控制台完成全部管理",
+          "description": "通过精确邮箱添加已有的 Zylara 账号，调整上限、暂停或移除成员，并在“团队”页面查看每个人的用量。"
+        }
+      ],
+      "rulesTitle": "须知",
+      "rules": [
+        "最多 10 人：所有者加 9 位成员，所有人都需要拥有已启用且已验证的 Zylara 账号。",
+        "成员通过精确邮箱加入，不能已属于其他团队，也不能有未结束的订阅。",
+        "启用成员不能购买额度包或订阅，也不能修改自己的月度上限；成员使用自己的 API 密钥并共用该额度池。",
+        "如果 Business 订阅被取消或逾期，成员的访问会被暂停。额度池中已有的额度仍归所有者所有。"
+      ],
+      "cta": "订阅 Business",
+      "consoleCta": "打开团队控制台"
+    },
+    "compare": {
+      "eyebrow": "方案对比",
+      "title": "哪个方案适合你的用量？",
+      "subtitle": "桌面应用始终免费。如果你不想接入服务商密钥，ZylaraAI 提供预付额度余额——可以个人一次性购买、按月续期，或以团队方式共享。",
+      "tableLabel": "方案对比",
+      "featureColumn": "功能",
+      "included": "包含",
+      "notIncluded": "不包含",
+      "columns": [
+        "免费 / 自有服务商",
+        "一次性额度包",
+        "月度方案",
+        "Business"
+      ],
+      "rows": [
+        {
+          "label": "价格",
+          "free": "应用免费；服务商直接收费",
+          "packs": "一次性 10–100 美元",
+          "monthly": "每月 10–100 美元",
+          "business": "每月 149 美元"
+        },
+        {
+          "label": "ZylaraAI 额度",
+          "free": false,
+          "packs": "8,000–83,000 额度",
+          "monthly": "每月 8,000–83,000 额度",
+          "business": "每月 120,000 额度"
+        },
+        {
+          "label": "额度有效期",
+          "free": false,
+          "packs": "永不过期",
+          "monthly": "永不过期",
+          "business": "永不过期"
+        },
+        {
+          "label": "团队共享额度池",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": "最多 10 人"
+        },
+        {
+          "label": "按成员设置月度上限",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": true
+        },
+        {
+          "label": "模型访问",
+          "free": "你的服务商提供的模型",
+          "packs": "全部网关模型",
+          "monthly": "全部网关模型",
+          "business": "由所有者选择"
+        },
+        {
+          "label": "ZylaraAI 控制台与 API 密钥",
+          "free": false,
+          "packs": true,
+          "monthly": true,
+          "business": true
+        },
+        {
+          "label": "控制台中的团队管理",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": true
+        },
+        {
+          "label": "计费方式",
+          "free": "直接向服务商付费",
+          "packs": "Stripe，一次性",
+          "monthly": "Stripe，按月",
+          "business": "Stripe，按月"
+        },
+        {
+          "label": "适合",
+          "free": "本地与免费模型",
+          "packs": "偶尔使用",
+          "monthly": "个人长期使用",
+          "business": "共用预算的团队"
+        }
+      ]
+    },
+    "calculator": {
+      "eyebrow": "额度模拟器",
+      "title": "你需要多少额度？",
+      "subtitle": "拖动滑块选择预计的月度用量。我们会把额度换算成等效的模型用量，并推荐能够覆盖它的方案。",
+      "usageLabel": "预计每月用量",
+      "sliderAria": "预计每月额度",
+      "creditsUnit": "额度",
+      "presetsLabel": "跳到方案容量",
+      "usageValueLabel": "等效模型用量",
+      "usageValueHint": "按 API 标价，1,000 额度 = 0.93 美元。",
+      "suggestedLabel": "推荐方案",
+      "planCredits": "每月包含 {credits} 额度",
+      "suggestionHint": "按月度使用估算。也可以叠加一次性额度包。",
+      "businessNote": "超过最大个人方案后，Business 是唯一能覆盖该用量的单一份额方案，还可以与团队共享。",
+      "cta": "选择 {plan}"
+    }
   },
   "ZylaraConsole": {
     "meta": {
@@ -1963,7 +2196,8 @@
       "apiKeysTitle": "ZylaraAI — API 密钥",
       "usageTitle": "ZylaraAI — 用量",
       "analyticsTitle": "ZylaraAI — 用量分析",
-      "profileTitle": "ZylaraAI — 个人资料"
+      "profileTitle": "ZylaraAI — 个人资料",
+      "teamTitle": "ZylaraAI — 团队"
     },
     "common": {
       "eyebrow": "ZylaraAI",
@@ -1990,7 +2224,8 @@
       "errorBody": "ZylaraAI API 没有响应。你的会话未受影响——请重试。",
       "retry": "重试",
       "refresh": "刷新",
-      "footerHint": "ZylaraAI 账号与数据位于 zylara-api 服务中；本站只使用浏览器会话。"
+      "footerHint": "ZylaraAI 账号与数据位于 zylara-api 服务中；本站只使用浏览器会话。",
+      "tabTeam": "团队"
     },
     "errors": {
       "network": "无法连接 ZylaraAI API。请检查网络后重试。",
@@ -2015,13 +2250,29 @@
       "email_unavailable": "该邮箱已被其他账号使用。",
       "email_managed_by_provider": "此账号的邮箱由登录服务商管理。",
       "session_not_found": "会话不存在或已结束。",
-      "invalid_quota": "请输入合法的美元金额且在允许范围内。",
+      "invalid_quota": "请输入合法的额度数量且在允许范围内。",
       "invalid_pack": "此额度包已不可用，请刷新页面。",
+      "subscription_exists": "你已有一个未关闭的 ZylaraAI 订阅。请在账单门户中管理。",
       "api_key_not_found": "此 API 密钥已撤销或不存在。",
       "invalid_filter": "筛选条件无效。请调整时间范围或字段后重试。",
       "rate_limited": "短时间内请求过多，请稍候再试。",
       "server": "ZylaraAI 服务器出现临时错误，请稍后重试。",
-      "unknown": "出现错误，请重试。"
+      "unknown": "出现错误，请重试。",
+      "team_not_found": "未找到此账号的 Business 团队。",
+      "team_forbidden": "只有方案所有者可以管理团队。",
+      "team_inactive": "团队的 Business 方案未激活。请续订后再添加成员。",
+      "team_full": "已达到 Business 方案的人数上限。",
+      "already_in_team": "此账号已属于一个团队。",
+      "user_owns_team": "此账号已经拥有一个团队。",
+      "member_has_subscription": "此账号有未结束的订阅，需先取消后才能加入团队。",
+      "member_not_found": "未找到使用此邮箱的活跃且已验证账号。",
+      "cannot_add_self": "您已经是此团队的 owner。",
+      "team_member_not_found": "未找到团队成员。",
+      "invalid_team_name": "请输入 1 到 80 个字符且不含控制字符的团队名称。",
+      "invalid_status": "成员状态无效。",
+      "member_quota_managed": "您的月度配额由团队所有者设置。",
+      "team_member_cannot_purchase": "您正在使用团队方案。请先退出团队再购买额度或订阅自己的方案。",
+      "model_not_found": "此模型在网关上不可用。"
     },
     "profile": {
       "eyebrow": "个人资料",
@@ -2108,34 +2359,64 @@
     },
     "billing": {
       "eyebrow": "额度与账单",
-      "title": "余额与支付",
-      "subtitle": "1 额度 = 1.00 美元。用量按模型 API 标价计费；购买通过 Stripe Checkout 处理。",
-      "balance": "当前余额",
+      "title": "你的额度与支付",
+      "subtitle": "用美元额度包或月度方案购买额度。1,000 额度可抵扣按 API 标价计算的 0.93 美元模型用量；额度包不过期。",
+      "balance": "额度余额",
       "available": "可用",
       "held": "预留",
-      "lowBalance": "余额偏低。购买额度以免请求中断。",
-      "buyTitle": "购买额度",
-      "buySubtitle": "Stripe 确认付款后，额度会立即计入账号。",
+      "unit": "额度",
+      "rateHint": "使用费率：1,000 额度 = 按服务商标价计算的 {value} 模型用量。",
+      "lowBalance": "你的额度偏低。购买额度以免请求中断。",
+      "buyTitle": "购买额度或订阅",
+      "buySubtitle": "Stripe 确认付款后，额度会立即计入账号。额度包不过期。",
+      "packsTitle": "一次性额度包",
+      "packsHint": "一次购买；额度保留在余额中不过期。",
+      "plansTitle": "月度方案",
+      "plansHint": "每月续期，并在每个已付款月份向你的额度加入相同数量。可在账单门户取消。",
+      "perMonth": "{price} / 月",
       "packCredits": "{amount} 额度",
-      "buy": "购买",
+      "buy": "购买额度",
       "buying": "正在打开…",
-      "portal": "发票门户",
+      "subscribe": "订阅",
+      "subscribing": "正在打开…",
+      "portal": "账单门户",
       "openingPortal": "正在打开…",
       "billingUnavailable": "ZylaraAI 服务器尚未配置支付。",
       "packsEmpty": "当前没有可用的额度包。",
       "loadingPacks": "正在加载额度包…",
-      "checkoutSuccess": "已收到付款。Stripe 确认后额度会计入账号——下方余额会自动刷新。",
+      "checkoutSuccess": "Stripe 已确认付款。额度会在几秒内计入账号——下方余额会自动刷新。",
       "checkoutCancel": "购买已取消，未扣除任何费用。",
+      "subscription": {
+        "activeTitle": "有效的月度方案",
+        "planLine": "每月 {credits} 额度 · {price}",
+        "cancelsOn": "将于 {date} 取消。",
+        "cancelScheduled": "已安排在当期结束后取消。",
+        "renewsOn": "将于 {date} 续期。",
+        "manage": "管理方案",
+        "alreadyActive": "你已有一个有效的 ZylaraAI 方案。请使用账单门户更改或取消。",
+        "status": {
+          "pending": "待处理",
+          "active": "生效中",
+          "trialing": "试用中",
+          "past_due": "逾期未付",
+          "unpaid": "未支付",
+          "paused": "已暂停",
+          "incomplete": "未完成",
+          "canceled": "已取消",
+          "other": "未知"
+        },
+        "teamPlanLine": "每月 {credits} 额度 · {price} · 最多 {seats} 人"
+      },
       "ledgerTitle": "额度记录",
       "ledgerEmpty": "还没有额度变动。",
       "ledgerLoadMore": "加载更多",
       "ledgerBalanceAfter": "余额 {amount}",
       "quotaTitle": "每月额度与提醒",
       "quotaSubtitle": "服务器会在每次请求前应用该限制。留空表示不设每月上限。",
-      "quotaMonthly": "每月支出上限（美元）",
+      "quotaMonthly": "每月用量上限（额度）",
       "quotaMonthlyPlaceholder": "不设上限",
-      "quotaThreshold": "低余额提醒阈值（美元）",
-      "quotaThresholdPlaceholder": "默认（2.00 美元）",
+      "quotaThreshold": "低额度提醒阈值（额度）",
+      "quotaThresholdPlaceholder": "默认（{amount} 额度）",
       "quotaSpent": "本月已用",
       "quotaRemaining": "剩余",
       "quotaUnlimited": "不设上限",
@@ -2143,17 +2424,100 @@
       "quotaSave": "保存额度设置",
       "quotaSaving": "正在保存…",
       "quotaSaved": "额度设置已更新。",
-      "quotaInvalid": "请输入合法的美元金额，例如 25 或 25.50。",
+      "quotaInvalid": "请输入合法的额度数量，例如 1000 或 1500.50。",
       "quotaTooHigh": "该金额超过服务器允许的上限。",
       "kind": {
         "purchase": "购买额度",
+        "subscription_grant": "月度方案额度",
         "usage": "模型用量",
         "refund": "退款",
         "dispute": "支付争议",
         "dispute_won": "争议胜诉",
         "admin_adjustment": "管理员调整",
         "other": "调整"
+      },
+      "team": {
+        "memberNotice": "您正在使用团队 {team} 的共享额度池。",
+        "manage": "管理团队",
+        "ownerTitle": "团队 {team}",
+        "ownerLine": "{plan} · 已使用 {seatsUsed}/{maxMembers} 个席位",
+        "planSeats": "最多 {seats} 人",
+        "memberQuotaTitle": "您的团队月度配额",
+        "memberQuotaHint": "额度池与团队共享；所有者设置您的月度上限和启用的模型。",
+        "memberLimit": "月度上限",
+        "memberSpent": "本月已用",
+        "memberRemaining": "剩余"
       }
+    },
+    "team": {
+      "title": "团队与共享额度",
+      "subtitle": "管理共享 Business 方案额度池的成员、他们的月度上限以及可用的模型。",
+      "loading": "正在加载团队…",
+      "loadErrorTitle": "无法加载团队",
+      "emptyTitle": "还没有团队方案",
+      "emptyBody": "Business 方案是月度订阅，可与最多 10 人共享一个额度池，并支持每位成员的上限和模型控制。",
+      "emptyHint": "在“额度与账单”中订阅 Business 方案即可创建团队，然后返回此页添加成员。",
+      "goBilling": "前往账单",
+      "inactiveNotice": "团队的 Business 订阅未激活。在重新激活之前，成员将使用各自的个人钱包。",
+      "planLabel": "方案",
+      "planSeatsHint": "最多 {seats} 人",
+      "seatsLabel": "席位",
+      "seatsHint": "所有者加上受邀成员",
+      "statusLabel": "状态",
+      "statusActive": "启用",
+      "statusInactive": "停用",
+      "cancelsOn": "将于 {date} 取消。",
+      "cancelScheduled": "已安排在当期结束时取消。",
+      "renewsOn": "将于 {date} 续期。",
+      "nameLabel": "团队名称",
+      "saveName": "保存名称",
+      "nameSaved": "团队名称已更新。",
+      "membersTitle": "成员",
+      "membersDescription": "已使用 {used}/{max} 个席位。通过邮箱添加已有的已验证 Zylara 账号。",
+      "emailLabel": "成员邮箱",
+      "emailPlaceholder": "person@company.com",
+      "limitLabel": "月度上限（额度，可选）",
+      "limitPlaceholder": "无上限",
+      "addMember": "添加成员",
+      "addMemberHint": "对方需要拥有已验证的 Zylara 账号、没有未结束的订阅且不属于其他团队。留空则没有个人上限。",
+      "membersEmpty": "还没有成员。在上方添加成员以共享额度池。",
+      "memberAdded": "成员已加入团队。",
+      "memberStatus": {
+        "active": "启用",
+        "suspended": "暂停"
+      },
+      "memberMeta": "本月已用 {spent} 额度 · 加入于 {joined}",
+      "noLimit": "无上限",
+      "memberRemaining": "剩余 {remaining} 额度",
+      "suspend": "暂停",
+      "reactivate": "恢复",
+      "remove": "移除",
+      "confirmRemove": "将 {name} 从团队移除？对方将失去团队额度池的访问权限。",
+      "memberUpdated": "成员已更新。",
+      "memberRemoved": "成员已从团队移除。",
+      "memberLimitLabel": "月度上限（额度）",
+      "saveLimit": "保存上限",
+      "invalidLimit": "请输入有效的额度金额（例如 1000 或 1500.50），且不超过允许的最大值。",
+      "modelsTitle": "启用的模型",
+      "modelsDescription": "选择团队可以使用的网关模型。此设置适用于所有者和使用共享额度池的成员。",
+      "modelsSave": "保存模型",
+      "modelsSaved": "启用的模型已更新。",
+      "modelsLoading": "正在加载模型…",
+      "modelsEmpty": "当前网关没有可用模型。",
+      "modelCount": "已启用 {enabled}/{total} 个模型",
+      "selectAll": "全选",
+      "clearAll": "清空",
+      "memberDescription": "您是该团队的成员。所有者管理额度池、成员上限和启用的模型。",
+      "memberPlanLine": "方案 {plan} · 最多 {seats} 人 · 已使用 {used} 个席位",
+      "leaveTeam": "退出团队",
+      "leaveConfirm": "退出此团队？您将回到使用自己的钱包和额度。",
+      "leftTeam": "您已退出团队。",
+      "memberSuspendedNotice": "您对团队额度池的访问已被暂停，当前使用个人钱包。",
+      "memberInactiveNotice": "团队的 Business 订阅未激活，当前使用个人钱包。",
+      "memberPoolLabel": "共享额度池",
+      "memberSpentLabel": "您本月已用",
+      "memberLimitLabelShort": "您的月度上限",
+      "memberPoolHint": "您的请求会消耗团队额度池并计入月度上限。使用历史只显示您自己的请求。"
     },
     "apiKeys": {
       "verifyEmailNotice": "验证邮箱后才能创建或撤销 API 密钥。",
@@ -2188,7 +2552,7 @@
     "usage": {
       "eyebrow": "用量",
       "title": "请求与支出",
-      "subtitle": "按时间段、模型、上游服务商和状态筛选，查看请求数、token 与美元成本。",
+      "subtitle": "按时间段、模型、上游服务商和状态筛选，查看请求数、token 与额度支出。",
       "filtersLabel": "用量筛选",
       "period": "时间段",
       "period7d": "最近 7 天",
@@ -2210,7 +2574,7 @@
       "tokens": "Token",
       "failed": "失败",
       "chartTitle": "每日支出",
-      "chartAria": "所选时间段每日美元支出的柱状图",
+      "chartAria": "所选时间段每日额度支出的柱状图",
       "chartEmpty": "此时间段没有用量。",
       "tableTitle": "请求明细",
       "tableDate": "时间",
@@ -2372,7 +2736,7 @@
       "invalid_confirmation": "确认邮箱与账户邮箱不一致。",
       "invalid_adjustment": "请输入有效的非零调整金额。",
       "invalid_filter": "筛选条件无效。请调整后重试。",
-      "invalid_quota": "请输入允许范围内的有效美元金额。",
+      "invalid_quota": "请输入允许范围内的有效额度数量。",
       "user_not_found": "未找到用户。",
       "user_deleted": "该账户已删除，个人数据已移除。",
       "insufficient_available_credits": "此次扣减会使可用余额为负。请调整金额或先结清冻结额度。",
@@ -2720,8 +3084,8 @@
       "adjustModeLabel": "调整类型",
       "adjustCredit": "增加额度",
       "adjustDebit": "扣减额度",
-      "amountCreditLabel": "增加金额（USD）",
-      "amountDebitLabel": "扣减金额（USD）",
+      "amountCreditLabel": "增加数量（额度）",
+      "amountDebitLabel": "扣减数量（额度）",
       "reasonLabel": "原因",
       "reasonPlaceholder": "例如：故障补偿",
       "reviewAdjustment": "检查调整",
@@ -2732,8 +3096,8 @@
       "cancel": "取消",
       "quotaTitle": "配额与低余额提醒",
       "quotaDescription": "每次请求前应用的月度上限和低余额阈值。留空可取消上限或使用默认值。",
-      "quotaMonthly": "月度上限（USD）",
-      "quotaThreshold": "低余额提醒（USD）",
+      "quotaMonthly": "月度上限（额度）",
+      "quotaThreshold": "低余额提醒（额度）",
       "quotaUnlimited": "无上限",
       "quotaSpent": "本月已用：{spent} · 剩余：{remaining}",
       "saving": "正在保存…",
@@ -2753,6 +3117,7 @@
         },
         "kind": {
           "purchase": "购买额度",
+          "subscription_grant": "月度方案额度",
           "usage": "模型用量",
           "refund": "退款",
           "dispute": "支付争议",
@@ -2875,7 +3240,7 @@
       "enabledOff": "停用",
       "expiresLabel": "过期时间（可选）",
       "expiresHint": "留空表示不过期。过去的日期会使密钥立即过期。",
-      "limitLabel": "支出限额（USD，可选）",
+      "limitLabel": "支出限额（额度，可选）",
       "limitHint": "留空表示不限制。0 表示阻止任何付费使用。",
       "periodLabel": "限额周期",
       "reasonLabel": "更改原因",

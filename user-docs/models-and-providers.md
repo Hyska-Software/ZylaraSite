@@ -6,7 +6,7 @@ description: Connect OpenCode, OpenAI, Anthropic, Gemini and 21 other providers,
 Zylara does not include model access. You connect a provider, and requests go from your
 machine straight to that provider's API with your credential. The optional native
 **ZylaraAI** provider is the exception: requests go through the `zylara-api` gateway and are
-paid with credits bought in US dollars.
+paid with prepaid credits bought in US dollars as a quota (one-time packs or monthly plans).
 
 ## Supported providers
 
@@ -29,13 +29,13 @@ SambaNova, Scaleway, Novita AI and Venice AI.
 
 ### ZylaraAI provider
 
-ZylaraAI is the native provider: you create an account in the ZylaraAI console, buy credits
-and create an inference API key (`zyl_sk_…`). The model list, capabilities and prices are
-loaded from the API instead of being embedded in the catalog.
+ZylaraAI is the native provider: you create an account in the ZylaraAI console, buy a credit
+quota (a one-time pack or a monthly plan) and create an inference API key (`zyl_sk_…`). The
+model list, capabilities and prices are loaded from the API instead of being embedded in the catalog.
 
 1. In **Settings → ZylaraAI**, press **Sign in to ZylaraAI** and authorize the desktop app in your browser.
 2. Press **Create API key** (the secret is saved only in `secrets.json`) or paste a key created at `zylara.dev/api-keys`.
-3. Buy credits with **Buy** (Stripe Checkout) or manage billing and usage at `zylara.dev/billing` and `zylara.dev/usage`.
+3. Buy credits or subscribe to a monthly plan with **Buy credits** (Stripe Checkout) or manage billing and usage at `zylara.dev/billing` and `zylara.dev/usage`.
 
 The first account sign-in and the site console use your ZylaraAI account (Google or e-mail
 and password). The site SSO account described in [Account and single sign-on](/docs/account-and-sso) is separate.

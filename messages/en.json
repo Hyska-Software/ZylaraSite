@@ -308,7 +308,7 @@
       },
       {
         "title": "It does not include model access",
-        "description": "You connect a provider and pay it directly for usage, or use the native ZylaraAI provider with US-dollar credits. The app does not bundle a model."
+        "description": "You connect a provider and pay it directly for usage, or use the native ZylaraAI provider with US-dollar credits and monthly plans. The app does not bundle a model."
       },
       {
         "title": "No mobile or web app",
@@ -342,7 +342,7 @@
       },
       {
         "question": "Do I need a new subscription?",
-        "answer": "No. The app is free and MIT-licensed. Connect the plan or key you already use — OpenCode Go, OpenCode Zen, a ChatGPT plan, OpenAI API key, Anthropic, Gemini or another compatible provider — and pay for usage directly, with no markup; the native ZylaraAI provider is optional and uses credits bought in US dollars."
+        "answer": "No. The app is free and MIT-licensed. Connect the plan or key you already use — OpenCode Go, OpenCode Zen, a ChatGPT plan, OpenAI API key, Anthropic, Gemini or another compatible provider — and pay for usage directly, with no markup. The native ZylaraAI provider is optional and uses prepaid credits bought in US dollars, with one-time packs or monthly plans."
       },
       {
         "question": "Which models can I use?",
@@ -423,7 +423,7 @@
     "title": "Terms of Service",
     "subtitle": "The rules for downloading and using Zylara. Your files, memories and agents stay on your machine, the code is open under the MIT license, and nothing the agent produces replaces your review.",
     "summary": [
-      "Zylara is free to download and opens without an account. External model usage is billed by the provider you connect; the optional ZylaraAI provider uses credits bought in US dollars.",
+      "Zylara is free to download and opens without an account. External model usage is billed by the provider you connect; the optional ZylaraAI provider uses prepaid credits bought in US dollars.",
       "The app runs on your computer. We do not host your conversations, memories, artifacts or files.",
       "Model output can be wrong. Read the plan, approve what matters and review the result before accepting."
     ],
@@ -503,7 +503,7 @@
             "title": "Licence and price",
             "body": [
               "The source is licensed under the MIT licence, which grants the rights described in its text and is the only licence we grant over the code.",
-              "The app is free and has no subscription. Optional ZylaraAI credits are prepaid in US dollars (1:1, through Stripe) and consumed at the model API list price; price and conditions are shown before any purchase."
+              "The app is free. Optional ZylaraAI credits are prepaid in US dollars through Stripe, sold as one-time packs or monthly plans, and consumed in credits at the model API list price (1,000 credits = US$ 0.93 of usage); price and conditions are shown before any purchase."
             ]
           },
           {
@@ -1024,8 +1024,8 @@
   },
   "Cost": {
     "eyebrow": "Cost",
-    "title": "The app is free. The AI is the one you already pay for.",
-    "subtitle": "No token markup, no Zylara subscription and no hosted plan. Connect the provider plan or key of your choice — or use the optional ZylaraAI credits at the API list price.",
+    "title": "The app is free. AI is a credit quota you buy only when you want.",
+    "subtitle": "No token markup and no mandatory subscription. Connect the provider plan or key you already pay for — or buy ZylaraAI credits in US-dollar packs or monthly plans and use them as a prepaid quota inside the app.",
     "rows": [
       {
         "title": "Application",
@@ -1033,9 +1033,14 @@
         "value": "Free"
       },
       {
+        "title": "ZylaraAI credits",
+        "description": "US$ 10 buys 8,000 credits. 1,000 credits cover US$ 0.93 of model usage at API list prices. Packs are one-time and credits never expire; monthly plans renew the same quota.",
+        "value": "Prepaid quota"
+      },
+      {
         "title": "Model usage",
-        "description": "Billed by the provider you connect — subscription, credits or API key. On ZylaraAI, US-dollar credits at the API list price.",
-        "value": "From your provider"
+        "description": "Billed by the provider you connect — subscription, credits or API key. When your ZylaraAI quota runs out, top up or switch to your own provider.",
+        "value": "Your provider or credits"
       },
       {
         "title": "Your data",
@@ -1043,7 +1048,7 @@
         "value": "Local"
       }
     ],
-    "note": "There is no Zylara subscription or cloud computer. External providers bill you directly; credits for the native ZylaraAI provider are optional and sold in US dollars through Stripe.",
+    "note": "There is no cloud computer. External providers bill you directly; ZylaraAI packs and monthly plans are optional, sold in US dollars through Stripe, and usage is charged from your credit quota at provider list prices. Credits from packs and monthly plans never expire.",
     "ctaFaq": "Cost questions",
     "ctaReleases": "All releases",
     "ctaDownload": "Download"
@@ -1580,7 +1585,7 @@
           },
           {
             "question": "Does Zylara resell tokens or charge a markup?",
-            "answer": "There is no per-token markup. External providers bill your account directly. The native ZylaraAI provider sells credits in US dollars (1:1, through Stripe) and charges usage at the model API list price."
+            "answer": "There is no per-token markup. External providers bill your account directly. The native ZylaraAI provider sells credit packs and monthly plans in US dollars through Stripe: 1,000 credits cover US$ 0.93 of usage at the model API list price."
           },
           {
             "question": "What happens if I run out of credits?",
@@ -1791,7 +1796,7 @@
         "title": "The model you already pay for",
         "subtitle": "OpenCode, OpenAI, Anthropic, Gemini, xAI and 20+ key-based providers — or a local OpenAI-compatible endpoint.",
         "body": [
-          "The bundled catalog lists 26 providers and 464 models with context size, maximum output, price and vision and reasoning support. You connect the plan or key you prefer and pay the provider directly, with no markup. The native ZylaraAI provider is optional and uses US-dollar credits at the API list price.",
+          "The bundled catalog lists 26 providers and 464 models with context size, maximum output, price and vision and reasoning support. You connect the plan or key you prefer and pay the provider directly, with no markup. The native ZylaraAI provider is optional and uses prepaid US-dollar credits as a quota at the API list price.",
           "Each agent picks its own model and a fallback; in Code and Agents layouts you can switch models between turns. The app also accepts Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint."
         ],
         "points": [
@@ -1892,11 +1897,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "Pricing — free app, model from your provider or ZylaraAI credits",
-    "metaDescription": "Zylara is free and open source (MIT). No app subscription and no token markup: use the plan or key you already have with external providers or buy optional ZylaraAI credits in US dollars at the API list price.",
+    "metaTitle": "Pricing — free app, ZylaraAI credits, monthly plans and Business for teams",
+    "metaDescription": "Zylara is free and open source (MIT). Connect your own provider or buy ZylaraAI credits in US dollars: one-time packs and monthly plans from US$ 10, plus Business at US$ 149/month with 120,000 credits and up to 10 people sharing one pool.",
     "eyebrow": "Pricing",
-    "title": "Free to download. The model is the one you already pay for.",
-    "subtitle": "No Zylara subscription and no hosted plan. Download the app, connect the provider you prefer and pay it directly for usage — or use the native ZylaraAI provider with US-dollar credits.",
+    "title": "Free app. ZylaraAI credits when you want the native provider.",
+    "subtitle": "Download and use your own provider plan or key at no extra cost. Optional ZylaraAI credit packs, monthly plans and the Business plan for teams turn into a prepaid quota for model usage inside the app.",
     "quickNavLabel": "On this page",
     "included": {
       "eyebrow": "Included",
@@ -1913,14 +1918,72 @@
         "No account to open the app and no analytics on the site"
       ]
     },
+    "offers": {
+      "eyebrow": "ZylaraAI credits",
+      "title": "Credit packs, monthly plans and Business",
+      "subtitle": "Buy once, renew monthly or share a pool with your team. Credits land in the same wallet and become your quota inside the app.",
+      "packsTitle": "One-time packs",
+      "packsHint": "Credits do not expire.",
+      "plansTitle": "Monthly plans",
+      "plansHint": "The same credits arrive each paid month. Cancel at any time in the Stripe billing portal.",
+      "credits": "{credits} credits",
+      "perMonth": "per month",
+      "cta": "Buy credits",
+      "valueNote": "1,000 credits = US$ 0.93 of model usage at API list prices.",
+      "businessTitle": "Business plan",
+      "businessHint": "One shared credit pool for teams, with per-member monthly limits and control over which models are enabled. Managed in the ZylaraAI console.",
+      "businessPrice": "{price} / month",
+      "businessCredits": "{credits} credits per month",
+      "businessSeats": "Up to {seats} people",
+      "modeLabel": "Billing mode",
+      "modeOneTime": "One-time pack",
+      "modeMonthly": "Monthly plan",
+      "oneTimeShort": "one-time",
+      "creditsUnit": "credits",
+      "ctaBuy": "Buy credits",
+      "ctaSubscribe": "Subscribe monthly",
+      "usageValue": "≈ {value} in model usage",
+      "features": [
+        "All gateway models at list price",
+        "Credits never expire",
+        "API keys and usage console"
+      ],
+      "tiers": {
+        "starter": {
+          "name": "Starter",
+          "description": "To try ZylaraAI on everyday tasks.",
+          "badge": ""
+        },
+        "plus": {
+          "name": "Plus",
+          "description": "For regular use across Chat, Code and Agents.",
+          "badge": "Most popular"
+        },
+        "pro": {
+          "name": "Pro",
+          "description": "For routines and workflows with more volume.",
+          "badge": ""
+        },
+        "max": {
+          "name": "Max",
+          "description": "For heavy use without a mandatory subscription.",
+          "badge": "Largest bundle"
+        }
+      },
+      "businessBannerCta": "Explore Business"
+    },
     "paid": {
       "eyebrow": "Paid separately",
-      "title": "What you pay the provider directly",
-      "subtitle": "External providers bill you directly. Optionally, ZylaraAI sells US-dollar credits (1:1, through Stripe) for the native provider, with no per-token markup.",
+      "title": "What you pay for",
+      "subtitle": "External providers bill you directly. ZylaraAI is optional and sold as credit packs or monthly plans through Stripe; usage is charged in credits at model API list prices with no per-token markup.",
       "items": [
         {
           "title": "Model usage",
           "description": "Subscription, credits or API key from the provider you connect. Price and limits are theirs."
+        },
+        {
+          "title": "ZylaraAI credits (optional)",
+          "description": "US$ 10 buys 8,000 credits (US$ 25 → 20,500; US$ 50 → 41,500; US$ 100 → 83,000). Business is US$ 149 per month for 120,000 credits shared by up to 10 people. 1,000 credits cover US$ 0.93 of provider usage. One-time packs do not expire; monthly plans renew the quota while active."
         },
         {
           "title": "Cloud computer",
@@ -1929,10 +1992,6 @@
         {
           "title": "Optional dependencies",
           "description": "Python/Node for code execution and Docker for computer use are free and installed by you."
-        },
-        {
-          "title": "ZylaraAI credits (optional)",
-          "description": "Native provider with frontier models paid in US dollars at the API list price. Buy credits at zylara.dev/billing; the app itself remains subscription-free."
         }
       ]
     },
@@ -1940,11 +1999,15 @@
     "faq": [
       {
         "question": "Does Zylara charge a subscription?",
-        "answer": "No. The application is free and MIT-licensed. External providers bill your account directly; the native ZylaraAI provider is optional and uses credits bought in US dollars, with no subscription."
+        "answer": "The app itself has no mandatory subscription and is MIT-licensed. External providers bill your account directly. ZylaraAI is optional: buy one-time credit packs or choose a monthly plan that renews the same credits each month."
       },
       {
-        "question": "Does Zylara resell tokens or charge a markup?",
-        "answer": "There is no per-token markup. External providers are paid directly; on ZylaraAI, credits are sold 1:1 in US dollars (US$ 1.00 = 1 credit) and usage is charged at the model API list price."
+        "question": "How do ZylaraAI credits work?",
+        "answer": "1,000 credits cover US$ 0.93 of provider usage at API list prices — each credit is US$ 0.00093 of model cost. Requests consume credits from your quota according to the model's token prices, with no per-token markup. Credits from packs and monthly plans do not expire."
+      },
+      {
+        "question": "How much does it cost to start?",
+        "answer": "The entry pack is US$ 10 for 8,000 credits. Larger packs give 20,500 credits for US$ 25, 41,500 for US$ 50 and 83,000 for US$ 100. Monthly plans grant the same credits every paid month, and Business adds 120,000 credits per month for up to 10 people at US$ 149."
       },
       {
         "question": "Can I use it without paying anything for a model?",
@@ -1953,9 +2016,179 @@
       {
         "question": "Is there a cloud computer or hosted plan?",
         "answer": "No. Zylara runs on your computer and does not sell cloud computer hours. Routines and agents stop when the app closes."
+      },
+      {
+        "question": "What is the Business plan and how does it work?",
+        "answer": "Business costs US$ 149 per month and grants 120,000 credits per month to the owner's shared pool, with up to 10 people (owner plus 9 members). The owner adds existing, active, verified Zylara accounts by exact e-mail in the console, sets a monthly credit limit per member and chooses which gateway models the team can use."
+      },
+      {
+        "question": "What happens to members if the Business subscription is canceled or fails?",
+        "answer": "Team access is only active while the linked subscription is active or trialing. If it is canceled or becomes past due, members stop using the shared pool and fall back to their own wallets; credits already in the pool stay with the owner. When the subscription is active again, the team is reactivated."
+      },
+      {
+        "question": "Can a member buy credits or change their own limit?",
+        "answer": "No. While active on the Business plan, a member uses the shared pool, cannot buy packs or subscriptions and cannot edit their own monthly quota. The owner can change limits, suspend or remove the member, and the member can leave the team at any time. Members use their own API keys."
+      },
+      {
+        "question": "Do credits expire?",
+        "answer": "No. Credits from one-time packs and monthly plans do not expire. Monthly plans and Business add their credits each paid month, and unused balance stays in the wallet. For Business, credits already granted remain with the owner if the subscription ends."
+      },
+      {
+        "question": "How do I cancel a monthly plan?",
+        "answer": "Cancel at any time in the Stripe billing portal. Renewal stops and credits already in your balance remain, since they do not expire. For Business, canceling also stops the team renewal and member access ends when the subscription is no longer active."
       }
     ],
-    "note": "Prices charged by models, subscriptions and credits are set by each provider and may change without notice. On ZylaraAI, usage prices come from the synced models.dev catalog; the app has no access to prices beyond the bundled catalog."
+    "note": "Prices charged by models, subscriptions and credits are set by each provider and may change without notice. On ZylaraAI, usage prices come from the synced models.dev catalog; the app charges credits from your quota at those list prices. Payment fees and the small service margin are already included in the US-dollar pack price.",
+    "heroPlansCta": "See plans",
+    "business": {
+      "name": "Business",
+      "eyebrow": "Business plan",
+      "title": "One team, one shared credit pool.",
+      "subtitle": "For companies that need several people using ZylaraAI under one subscription. The owner keeps full control of seats, monthly limits and enabled models, managed in the ZylaraAI console.",
+      "seatsLabel": "How many people will use it?",
+      "seatsAria": "Number of seats in the Business plan",
+      "seatsCount": "{used} of {total} seats in use",
+      "rosterTitle": "Team seats",
+      "ownerLabel": "Owner",
+      "memberLabel": "Member",
+      "emptySeat": "Open",
+      "statPrice": "Monthly price",
+      "statCredits": "Credits per month",
+      "statPerSeat": "Cost per person",
+      "perSeatValue": "≈ {price}",
+      "poolNote": "The owner sets each member's monthly limit; the pool is shared by everyone active on the team.",
+      "featuresTitle": "What Business includes",
+      "features": [
+        {
+          "title": "Shared credit pool",
+          "description": "120,000 credits land in the owner's wallet every paid month. Active members use that same balance, and each request is tracked by author and payer."
+        },
+        {
+          "title": "Monthly limit per member",
+          "description": "Set a credit limit for each person. When a member reaches their limit, their requests pause without freezing the rest of the team."
+        },
+        {
+          "title": "Models under control",
+          "description": "Choose which gateway models the team can use. The allowlist applies to the app and API keys, and blocked models disappear from the member's model list."
+        },
+        {
+          "title": "Full management in the console",
+          "description": "Add existing Zylara accounts by exact e-mail, change limits, suspend or remove members, and follow each person's usage on the Team page."
+        }
+      ],
+      "rulesTitle": "Good to know",
+      "rules": [
+        "Up to 10 people: the owner plus 9 members, all with an active, verified Zylara account.",
+        "Members join by exact e-mail and cannot belong to another team or have an open subscription.",
+        "Active members do not buy packs or subscriptions and cannot edit their own quota; they use their own API keys with the shared pool.",
+        "If the Business subscription is canceled or becomes past due, member access is suspended. Credits already in the pool stay with the owner."
+      ],
+      "cta": "Subscribe to Business",
+      "consoleCta": "Open team console"
+    },
+    "compare": {
+      "eyebrow": "Compare",
+      "title": "Which plan fits your usage?",
+      "subtitle": "The desktop app is always free. ZylaraAI adds a prepaid credit balance when you prefer not to plug in a provider key — alone, monthly or as a team.",
+      "tableLabel": "Plan comparison",
+      "featureColumn": "Feature",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "columns": [
+        "Free / your provider",
+        "One-time packs",
+        "Monthly plans",
+        "Business"
+      ],
+      "rows": [
+        {
+          "label": "Price",
+          "free": "Free app; provider bills you",
+          "packs": "US$ 10–100 once",
+          "monthly": "US$ 10–100 per month",
+          "business": "US$ 149 per month"
+        },
+        {
+          "label": "ZylaraAI credits",
+          "free": false,
+          "packs": "8,000–83,000 credits",
+          "monthly": "8,000–83,000 credits per month",
+          "business": "120,000 credits per month"
+        },
+        {
+          "label": "Credit expiry",
+          "free": false,
+          "packs": "Never",
+          "monthly": "Never",
+          "business": "Never"
+        },
+        {
+          "label": "Shared pool for a team",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": "Up to 10 people"
+        },
+        {
+          "label": "Monthly limit per member",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": true
+        },
+        {
+          "label": "Model access",
+          "free": "Your provider's models",
+          "packs": "All gateway models",
+          "monthly": "All gateway models",
+          "business": "Owner selects"
+        },
+        {
+          "label": "ZylaraAI console and API keys",
+          "free": false,
+          "packs": true,
+          "monthly": true,
+          "business": true
+        },
+        {
+          "label": "Team management in the console",
+          "free": false,
+          "packs": false,
+          "monthly": false,
+          "business": true
+        },
+        {
+          "label": "Billing",
+          "free": "Direct with the provider",
+          "packs": "Stripe, one time",
+          "monthly": "Stripe, monthly",
+          "business": "Stripe, monthly"
+        },
+        {
+          "label": "Best for",
+          "free": "Local and free models",
+          "packs": "Occasional use",
+          "monthly": "Recurring personal use",
+          "business": "Teams sharing a budget"
+        }
+      ]
+    },
+    "calculator": {
+      "eyebrow": "Credit simulator",
+      "title": "How many credits do you need?",
+      "subtitle": "Move the slider to your expected monthly usage. We convert credits into equivalent model usage and point to the plan that covers it.",
+      "usageLabel": "Expected monthly usage",
+      "sliderAria": "Expected monthly credits",
+      "creditsUnit": "credits",
+      "presetsLabel": "Jump to a plan size",
+      "usageValueLabel": "Equivalent model usage",
+      "usageValueHint": "1,000 credits = US$ 0.93 at API list prices.",
+      "suggestedLabel": "Suggested plan",
+      "planCredits": "Includes {credits} credits per month",
+      "suggestionHint": "Estimate for monthly use. You can also combine one-time packs.",
+      "businessNote": "Above the largest individual plan, Business is the single plan that covers this usage — and it can be shared with your team.",
+      "cta": "Choose {plan}"
+    }
   },
   "ZylaraConsole": {
     "meta": {
@@ -1963,7 +2196,8 @@
       "apiKeysTitle": "ZylaraAI — API keys",
       "usageTitle": "ZylaraAI — usage",
       "analyticsTitle": "ZylaraAI — usage analytics",
-      "profileTitle": "ZylaraAI — profile"
+      "profileTitle": "ZylaraAI — profile",
+      "teamTitle": "ZylaraAI — team"
     },
     "common": {
       "eyebrow": "ZylaraAI",
@@ -1990,7 +2224,8 @@
       "errorBody": "The ZylaraAI API did not answer. Your session was not changed — try again.",
       "retry": "Try again",
       "refresh": "Refresh",
-      "footerHint": "Your ZylaraAI account and data live in the zylara-api service; this site only uses the browser session."
+      "footerHint": "Your ZylaraAI account and data live in the zylara-api service; this site only uses the browser session.",
+      "tabTeam": "Team"
     },
     "errors": {
       "network": "Could not reach the ZylaraAI API. Check your connection and try again.",
@@ -2015,13 +2250,29 @@
       "email_unavailable": "This e-mail is already used by another account.",
       "email_managed_by_provider": "This account's e-mail is managed by its sign-in provider.",
       "session_not_found": "Session not found or already ended.",
-      "invalid_quota": "Enter a valid dollar amount within the allowed limit.",
+      "invalid_quota": "Enter a valid credit amount within the allowed limit.",
       "invalid_pack": "This credit pack is no longer available. Reload the page.",
+      "subscription_exists": "You already have an open ZylaraAI subscription. Manage it in the billing portal.",
       "api_key_not_found": "This API key was already revoked or does not exist.",
       "invalid_filter": "The filters are not valid. Adjust the period or fields and try again.",
       "rate_limited": "Too many requests in a row. Wait a moment and try again.",
       "server": "The ZylaraAI server had a temporary error. Try again in a moment.",
-      "unknown": "Something went wrong. Try again."
+      "unknown": "Something went wrong. Try again.",
+      "team_not_found": "No Business team was found for this account.",
+      "team_forbidden": "Only the plan owner can manage the team.",
+      "team_inactive": "The team Business plan is not active. Reactivate the subscription to add members.",
+      "team_full": "The Business plan seat limit has been reached.",
+      "already_in_team": "This account already belongs to a team.",
+      "user_owns_team": "This account already owns a team.",
+      "member_has_subscription": "This account has an open subscription and must cancel it before joining a team.",
+      "member_not_found": "No active verified account was found with this e-mail.",
+      "cannot_add_self": "You are already the owner of this team.",
+      "team_member_not_found": "Team member not found.",
+      "invalid_team_name": "Enter a team name between 1 and 80 characters without control characters.",
+      "invalid_status": "Invalid member status.",
+      "member_quota_managed": "Your monthly quota is defined by the team owner.",
+      "team_member_cannot_purchase": "You are using the team plan. Leave the team to buy credits or subscribe to your own plan.",
+      "model_not_found": "This model is not available on the gateway."
     },
     "profile": {
       "eyebrow": "Profile",
@@ -2108,34 +2359,64 @@
     },
     "billing": {
       "eyebrow": "Credits and billing",
-      "title": "Your balance and payments",
-      "subtitle": "1 credit = US$ 1.00. Usage is charged at the model API list price; purchases are processed by Stripe Checkout.",
-      "balance": "Current balance",
+      "title": "Your credit quota and payments",
+      "subtitle": "Buy credits in US-dollar packs or monthly plans. 1,000 credits cover US$ 0.93 of model usage at API list prices; packs do not expire.",
+      "balance": "Credit balance",
       "available": "Available",
       "held": "Held",
-      "lowBalance": "Your balance is low. Buy credits to avoid interrupted requests.",
-      "buyTitle": "Buy credits",
-      "buySubtitle": "Credits land in your account as soon as Stripe confirms the payment.",
-      "packCredits": "{amount} in credits",
-      "buy": "Buy",
+      "unit": "credits",
+      "rateHint": "Usage rate: 1,000 credits = {value} of model usage at provider list prices.",
+      "lowBalance": "Your credit quota is low. Buy credits to avoid interrupted requests.",
+      "buyTitle": "Buy credits or subscribe",
+      "buySubtitle": "Credits land in your account as soon as Stripe confirms the payment. Pack credits do not expire.",
+      "packsTitle": "One-time packs",
+      "packsHint": "Buy once; the credits stay in your balance without expiry.",
+      "plansTitle": "Monthly plans",
+      "plansHint": "Renews monthly and adds the same credits to your quota each paid month. Cancel in the billing portal.",
+      "perMonth": "{price} / month",
+      "packCredits": "{amount} credits",
+      "buy": "Buy credits",
       "buying": "Opening…",
+      "subscribe": "Subscribe",
+      "subscribing": "Opening…",
       "portal": "Billing portal",
       "openingPortal": "Opening…",
       "billingUnavailable": "Billing is not configured on the ZylaraAI server yet.",
       "packsEmpty": "No credit packs are available right now.",
       "loadingPacks": "Loading packs…",
-      "checkoutSuccess": "Payment received. Credits land in your account once Stripe confirms — the balance below refreshes automatically.",
+      "checkoutSuccess": "Payment confirmed by Stripe. Credits land in your account in a few seconds — the balance below refreshes automatically.",
       "checkoutCancel": "Purchase cancelled. Nothing was charged.",
+      "subscription": {
+        "activeTitle": "Active monthly plan",
+        "planLine": "{credits} credits per month · {price}",
+        "cancelsOn": "Cancels on {date}.",
+        "cancelScheduled": "Cancellation scheduled at the end of the current period.",
+        "renewsOn": "Renews on {date}.",
+        "manage": "Manage plan",
+        "alreadyActive": "You already have an active ZylaraAI plan. Use the billing portal to change or cancel it.",
+        "status": {
+          "pending": "Pending",
+          "active": "Active",
+          "trialing": "Trialing",
+          "past_due": "Past due",
+          "unpaid": "Unpaid",
+          "paused": "Paused",
+          "incomplete": "Incomplete",
+          "canceled": "Canceled",
+          "other": "Unknown"
+        },
+        "teamPlanLine": "{credits} credits per month · {price} · up to {seats} people"
+      },
       "ledgerTitle": "Credit history",
       "ledgerEmpty": "No credit movements yet.",
       "ledgerLoadMore": "Load more",
       "ledgerBalanceAfter": "balance {amount}",
       "quotaTitle": "Monthly quota and alert",
       "quotaSubtitle": "The server enforces the limit before every request. Leave the limit empty for no monthly cap.",
-      "quotaMonthly": "Monthly spending limit (US$)",
+      "quotaMonthly": "Monthly usage limit (credits)",
       "quotaMonthlyPlaceholder": "No limit",
-      "quotaThreshold": "Low-balance alert threshold (US$)",
-      "quotaThresholdPlaceholder": "Default (US$ 2.00)",
+      "quotaThreshold": "Low-quota alert threshold (credits)",
+      "quotaThresholdPlaceholder": "Default ({amount} credits)",
       "quotaSpent": "Spent this month",
       "quotaRemaining": "Remaining",
       "quotaUnlimited": "No limit",
@@ -2143,17 +2424,100 @@
       "quotaSave": "Save quota",
       "quotaSaving": "Saving…",
       "quotaSaved": "Quota updated.",
-      "quotaInvalid": "Enter a valid dollar amount, for example 25 or 25.50.",
+      "quotaInvalid": "Enter a valid credit amount, for example 1000 or 1500.50.",
       "quotaTooHigh": "This amount exceeds the maximum allowed by the server.",
       "kind": {
         "purchase": "Credit purchase",
+        "subscription_grant": "Monthly plan credits",
         "usage": "Model usage",
         "refund": "Refund",
         "dispute": "Payment dispute",
         "dispute_won": "Dispute won",
         "admin_adjustment": "Administrative adjustment",
         "other": "Adjustment"
+      },
+      "team": {
+        "memberNotice": "You are using the shared credit pool of the team {team}.",
+        "manage": "Manage team",
+        "ownerTitle": "Team {team}",
+        "ownerLine": "{plan} · {seatsUsed} of {maxMembers} seats used",
+        "planSeats": "Up to {seats} people",
+        "memberQuotaTitle": "Your monthly team quota",
+        "memberQuotaHint": "The pool is shared with the team; the owner defines your monthly cap and the enabled models.",
+        "memberLimit": "Monthly limit",
+        "memberSpent": "Spent this month",
+        "memberRemaining": "Remaining"
       }
+    },
+    "team": {
+      "title": "Team and shared credits",
+      "subtitle": "Manage the people who share your Business plan's credit pool, their monthly limits and the models they can use.",
+      "loading": "Loading team…",
+      "loadErrorTitle": "We could not load the team",
+      "emptyTitle": "No team plan yet",
+      "emptyBody": "The Business plan is a monthly subscription that shares one credit pool with up to 10 people, with per-member limits and model controls.",
+      "emptyHint": "Subscribe to the Business plan in Credits and billing to create your team. Then return here to add members.",
+      "goBilling": "Go to billing",
+      "inactiveNotice": "The team Business subscription is not active. Members keep their own wallets until the subscription is active again.",
+      "planLabel": "Plan",
+      "planSeatsHint": "Up to {seats} people",
+      "seatsLabel": "Seats",
+      "seatsHint": "Owner plus invited members",
+      "statusLabel": "Status",
+      "statusActive": "Active",
+      "statusInactive": "Inactive",
+      "cancelsOn": "Cancels on {date}.",
+      "cancelScheduled": "Cancellation scheduled at the end of the current period.",
+      "renewsOn": "Renews on {date}.",
+      "nameLabel": "Team name",
+      "saveName": "Save name",
+      "nameSaved": "Team name updated.",
+      "membersTitle": "Members",
+      "membersDescription": "{used} of {max} seats used. Add an existing verified Zylara account by its e-mail.",
+      "emailLabel": "Member e-mail",
+      "emailPlaceholder": "person@company.com",
+      "limitLabel": "Monthly limit (credits, optional)",
+      "limitPlaceholder": "No limit",
+      "addMember": "Add member",
+      "addMemberHint": "The person must already have a verified Zylara account, no open subscription and no other team. Leave the limit empty for no individual cap.",
+      "membersEmpty": "No members yet. Add someone above to share the credit pool.",
+      "memberAdded": "Member added to the team.",
+      "memberStatus": {
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "memberMeta": "{spent} credits spent this month · joined {joined}",
+      "noLimit": "No limit",
+      "memberRemaining": "{remaining} credits remaining",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "remove": "Remove",
+      "confirmRemove": "Remove {name} from the team? They will lose access to the team pool.",
+      "memberUpdated": "Member updated.",
+      "memberRemoved": "Member removed from the team.",
+      "memberLimitLabel": "Monthly limit (credits)",
+      "saveLimit": "Save limit",
+      "invalidLimit": "Enter a valid credit amount, for example 1000 or 1500.50, within the allowed maximum.",
+      "modelsTitle": "Enabled models",
+      "modelsDescription": "Choose which gateway models the team can use. This applies to the owner and all members using the shared pool.",
+      "modelsSave": "Save models",
+      "modelsSaved": "Enabled models updated.",
+      "modelsLoading": "Loading models…",
+      "modelsEmpty": "No models are available on the gateway right now.",
+      "modelCount": "{enabled} of {total} models enabled",
+      "selectAll": "Select all",
+      "clearAll": "Clear all",
+      "memberDescription": "You are a member of this team. The owner manages the pool, member limits and enabled models.",
+      "memberPlanLine": "Plan {plan} · up to {seats} people · {used} seats in use",
+      "leaveTeam": "Leave team",
+      "leaveConfirm": "Leave this team? You will go back to using your own wallet and credits.",
+      "leftTeam": "You left the team.",
+      "memberSuspendedNotice": "Your access to the team pool is suspended. You are using your personal wallet.",
+      "memberInactiveNotice": "The team's Business subscription is not active. You are using your personal wallet.",
+      "memberPoolLabel": "Shared credit pool",
+      "memberSpentLabel": "Your spending this month",
+      "memberLimitLabelShort": "Your monthly limit",
+      "memberPoolHint": "Your requests consume the team pool and count toward your monthly limit. Usage history shows your own requests."
     },
     "apiKeys": {
       "verifyEmailNotice": "Verify your e-mail to create or revoke API keys.",
@@ -2188,7 +2552,7 @@
     "usage": {
       "eyebrow": "Usage",
       "title": "Requests and spending",
-      "subtitle": "Track requests, tokens and cost in dollars with filters by period, model, upstream provider and status.",
+      "subtitle": "Track requests, tokens and credit spending with filters by period, model, upstream provider and status.",
       "filtersLabel": "Usage filters",
       "period": "Period",
       "period7d": "Last 7 days",
@@ -2210,7 +2574,7 @@
       "tokens": "Tokens",
       "failed": "Failed",
       "chartTitle": "Daily spending",
-      "chartAria": "Bar chart of daily spending in US dollars for the selected period",
+      "chartAria": "Bar chart of daily credit spending for the selected period",
       "chartEmpty": "No usage in this period.",
       "tableTitle": "Requests",
       "tableDate": "Date",
@@ -2372,7 +2736,7 @@
       "invalid_confirmation": "The confirmation e-mail does not match the account.",
       "invalid_adjustment": "Enter a valid, non-zero adjustment amount.",
       "invalid_filter": "The filters are invalid. Adjust the fields and try again.",
-      "invalid_quota": "Enter a valid USD amount within the allowed limit.",
+      "invalid_quota": "Enter a valid credit amount within the allowed limit.",
       "user_not_found": "User not found.",
       "user_deleted": "This account was deleted and its personal data was removed.",
       "insufficient_available_credits": "This debit would make the available balance negative. Adjust the amount or settle reserved holds first.",
@@ -2720,8 +3084,8 @@
       "adjustModeLabel": "Adjustment type",
       "adjustCredit": "Add credit",
       "adjustDebit": "Debit credit",
-      "amountCreditLabel": "Amount to add (USD)",
-      "amountDebitLabel": "Amount to debit (USD)",
+      "amountCreditLabel": "Amount to add (credits)",
+      "amountDebitLabel": "Amount to debit (credits)",
       "reasonLabel": "Reason",
       "reasonPlaceholder": "E.g. incident compensation",
       "reviewAdjustment": "Review adjustment",
@@ -2732,8 +3096,8 @@
       "cancel": "Cancel",
       "quotaTitle": "Quota and low-balance alert",
       "quotaDescription": "Monthly limit and low-balance threshold applied before every request. Leave empty to remove the limit or use the default.",
-      "quotaMonthly": "Monthly limit (USD)",
-      "quotaThreshold": "Low-balance alert (USD)",
+      "quotaMonthly": "Monthly limit (credits)",
+      "quotaThreshold": "Low-balance alert (credits)",
       "quotaUnlimited": "No limit",
       "quotaSpent": "Spent this month: {spent} · Remaining: {remaining}",
       "saving": "Saving…",
@@ -2753,6 +3117,7 @@
         },
         "kind": {
           "purchase": "Credit purchase",
+          "subscription_grant": "Monthly plan credits",
           "usage": "Model usage",
           "refund": "Refund",
           "dispute": "Payment dispute",
@@ -2875,7 +3240,7 @@
       "enabledOff": "Disabled",
       "expiresLabel": "Expiry (optional)",
       "expiresHint": "Leave empty for no expiry. Past dates expire the key immediately.",
-      "limitLabel": "Spend limit (USD, optional)",
+      "limitLabel": "Spend limit (credits, optional)",
       "limitHint": "Leave empty for no limit. Zero blocks any paid usage.",
       "periodLabel": "Limit period",
       "reasonLabel": "Reason for change",

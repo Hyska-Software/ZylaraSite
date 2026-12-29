@@ -3,24 +3,30 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { Button } from '@/components/ui/Button';
+import { Button, ButtonLink } from '@/components/ui/Button';
 import { Spinner } from '@/components/ui/Spinner';
 import { navigateToExternal, STRIPE_BILLING_HOSTS, zylaraApi } from '@/lib/zylara/client';
 import {
+  DEFAULT_LOW_BALANCE_THRESHOLD_MICRO_CREDITS,
+  formatCredits,
   formatDate,
-  formatUsdFromCents,
-  formatUsdMicros,
-  MAX_LIMIT_MICROS,
-  microsToUsdInput,
-  parseUsdInputToMicros,
+  formatUsdCents,
+  MAX_LIMIT_MICRO_CREDITS,
+  microCreditsToInput,
+  parseCreditsInputToMicros,
 } from '@/lib/zylara/format';
-import type { ZylaraCreditPack, ZylaraLedgerItem } from '@/lib/zylara/types';
+import type {
+  ZylaraBillingCatalog,
+  ZylaraCheckoutInput,
+  ZylaraLedgerItem,
+} from '@/lib/zylara/types';
 
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
 import { ConsoleCard, ConsoleLabel, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
 
 const LEDGER_KINDS = new Set([
   'purchase',
+  'subscription_grant',
   'usage',
   'refund',
   'dispute',
@@ -32,16 +38,32 @@ function ledgerKindKey(kind: string): string {
   return `billing.kind.${LEDGER_KINDS.has(kind) ? kind : 'other'}`;
 }
 
+function subscriptionStatusKey(status: string): string {
+  switch (status) {
+    case 'pending':
+    case 'active':
+    case 'trialing':
+    case 'past_due':
+    case 'unpaid':
+    case 'paused':
+    case 'incomplete':
+    case 'canceled':
+      return `billing.subscription.status.${status}`;
+    default:
+      return 'billing.subscription.status.other';
+  }
+}
+
 export function ZylaraBillingPanel() {
   const t = useTranslations('ZylaraConsole');
   const locale = useLocale();
   const { apiUrl, overview, setOverview, refreshOverview, onUnauthorized } = useZylaraConsole();
 
-  const [packs, setPacks] = useState<ZylaraCreditPack[]>([]);
-  const [packsLoading, setPacksLoading] = useState(false);
-  const [packsError, setPacksError] = useState<string | null>(null);
+  const [catalog, setCatalog] = useState<ZylaraBillingCatalog | null>(null);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [busyPack, setBusyPack] = useState<string | null>(null);
+  const [busyOffer, setBusyOffer] = useState<string | null>(null);
   const [busyPortal, setBusyPortal] = useState(false);
 
   const [ledger, setLedger] = useState<ZylaraLedgerItem[]>([]);
@@ -57,6 +79,11 @@ export function ZylaraBillingPanel() {
 
   const [checkoutNotice, setCheckoutNotice] = useState<'success' | 'cancel' | null>(null);
 
+  const team = overview.team ?? null;
+  const activeTeamMember = Boolean(
+    team && team.role === 'member' && team.active && team.memberStatus !== 'suspended',
+  );
+
   const fail = useCallback(
     (error: unknown, setter: (key: string) => void) => {
       const key = consoleErrorKey(error);
@@ -69,7 +96,7 @@ export function ZylaraBillingPanel() {
     [onUnauthorized],
   );
 
-  // Retorno do Stripe Checkout: mostra o aviso e renova o saldo enquanto o
+  // Retorno do Stripe Checkout: mostra o aviso e renova a cota enquanto o
   // webhook confirma o pagamento (que pode chegar alguns segundos depois).
   useEffect(() => {
     const checkout = new URLSearchParams(window.location.search).get('checkout');
@@ -86,23 +113,23 @@ export function ZylaraBillingPanel() {
 
   useEffect(() => {
     if (!overview.billingConfigured) {
-      setPacks([]);
+      setCatalog(null);
       return;
     }
     let active = true;
-    setPacksLoading(true);
-    setPacksError(null);
+    setCatalogLoading(true);
+    setCatalogError(null);
     zylaraApi
-      .packs(apiUrl)
+      .catalog(apiUrl)
       .then((response) => {
         if (!active) return;
-        setPacks(response.packs);
+        setCatalog(response);
       })
       .catch((error: unknown) => {
-        if (active) fail(error, setPacksError);
+        if (active) fail(error, setCatalogError);
       })
       .finally(() => {
-        if (active) setPacksLoading(false);
+        if (active) setCatalogLoading(false);
       });
     return () => {
       active = false;
@@ -127,30 +154,35 @@ export function ZylaraBillingPanel() {
   );
 
   useEffect(() => {
+    if (activeTeamMember) {
+      setLedger([]);
+      setLedgerCursor(null);
+      return;
+    }
     void loadLedger(null);
-  }, [loadLedger]);
+  }, [activeTeamMember, loadLedger]);
 
   useEffect(() => {
     setMonthlyInput(
-      overview.quota.monthlyLimitMicros == null
+      overview.quota.monthlyLimitMicroCredits == null
         ? ''
-        : microsToUsdInput(overview.quota.monthlyLimitMicros),
+        : microCreditsToInput(overview.quota.monthlyLimitMicroCredits),
     );
-    setThresholdInput(microsToUsdInput(overview.credits.lowBalanceThresholdMicros));
-  }, [overview.quota.monthlyLimitMicros, overview.credits.lowBalanceThresholdMicros]);
+    setThresholdInput(microCreditsToInput(overview.credits.lowBalanceThresholdMicroCredits));
+  }, [overview.quota.monthlyLimitMicroCredits, overview.credits.lowBalanceThresholdMicroCredits]);
 
-  const buyPack = async (packId: string) => {
+  const startCheckout = async (offerKey: string, input: ZylaraCheckoutInput) => {
     setActionError(null);
-    setBusyPack(packId);
+    setBusyOffer(offerKey);
     try {
-      const checkout = await zylaraApi.createCheckout(apiUrl, packId);
+      const checkout = await zylaraApi.createCheckout(apiUrl, input);
       if (!navigateToExternal(checkout.url, STRIPE_BILLING_HOSTS)) {
         setActionError('errors.invalid_pack');
       }
     } catch (error) {
       fail(error, setActionError);
     } finally {
-      setBusyPack(null);
+      setBusyOffer(null);
     }
   };
 
@@ -174,12 +206,12 @@ export function ZylaraBillingPanel() {
     setQuotaSaved(false);
     let monthly: number | null = null;
     if (monthlyInput.trim() !== '') {
-      const parsed = parseUsdInputToMicros(monthlyInput);
+      const parsed = parseCreditsInputToMicros(monthlyInput);
       if (parsed == null) {
         setQuotaError('billing.quotaInvalid');
         return;
       }
-      if (parsed > MAX_LIMIT_MICROS) {
+      if (parsed > MAX_LIMIT_MICRO_CREDITS) {
         setQuotaError('billing.quotaTooHigh');
         return;
       }
@@ -187,12 +219,12 @@ export function ZylaraBillingPanel() {
     }
     let threshold: number | null = null;
     if (thresholdInput.trim() !== '') {
-      const parsed = parseUsdInputToMicros(thresholdInput);
+      const parsed = parseCreditsInputToMicros(thresholdInput);
       if (parsed == null) {
         setQuotaError('billing.quotaInvalid');
         return;
       }
-      if (parsed > MAX_LIMIT_MICROS) {
+      if (parsed > MAX_LIMIT_MICRO_CREDITS) {
         setQuotaError('billing.quotaTooHigh');
         return;
       }
@@ -201,8 +233,8 @@ export function ZylaraBillingPanel() {
     setQuotaBusy(true);
     try {
       const updated = await zylaraApi.setQuota(apiUrl, {
-        monthlyLimitMicros: monthly,
-        lowBalanceThresholdMicros: threshold,
+        monthlyLimitMicroCredits: monthly,
+        lowBalanceThresholdMicroCredits: threshold,
       });
       setOverview(updated);
       setQuotaSaved(true);
@@ -220,12 +252,21 @@ export function ZylaraBillingPanel() {
     }
   };
 
-  const quotaLimit = overview.quota.monthlyLimitMicros;
-  const quotaRemaining = overview.quota.monthlyRemainingMicros;
+  const packs = catalog?.packs ?? [];
+  const plans = catalog?.plans ?? [];
+  const subscription = overview.subscription ?? null;
+  const subscriptionPlan = subscription
+    ? plans.find((plan) => plan.id === subscription.planId) ?? null
+    : null;
+  const quotaLimit = overview.quota.monthlyLimitMicroCredits;
+  const quotaRemaining = overview.quota.monthlyRemainingMicroCredits;
   const quotaPercent =
     quotaLimit && quotaLimit > 0
-      ? Math.min(100, Math.round((overview.quota.monthlySpentMicros / quotaLimit) * 100))
+      ? Math.min(100, Math.round((overview.quota.monthlySpentMicroCredits / quotaLimit) * 100))
       : 0;
+  const creditRateCents = Math.round(
+    ((overview.credits.creditValueMicroUsd ?? 930) * 1000) / 10_000,
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -243,6 +284,20 @@ export function ZylaraBillingPanel() {
         </ConsoleNotice>
       ) : null}
 
+      {activeTeamMember && team ? (
+        <ConsoleNotice
+          tone="accent"
+          role="status"
+          action={
+            <ButtonLink href="/team" variant="secondary" size="sm">
+              {t('billing.team.manage')}
+            </ButtonLink>
+          }
+        >
+          {t('billing.team.memberNotice', { team: team.name })}
+        </ConsoleNotice>
+      ) : null}
+
       <ConsoleCard
         title={t('billing.eyebrow')}
         description={t('billing.subtitle')}
@@ -250,24 +305,100 @@ export function ZylaraBillingPanel() {
         <div className="grid gap-3 sm:grid-cols-3">
           <ConsoleStat
             label={t('billing.balance')}
-            value={formatUsdMicros(overview.credits.balanceMicros, locale)}
+            value={`${formatCredits(overview.credits.balanceMicroCredits, locale)} ${t('billing.unit')}`}
           />
           <ConsoleStat
             label={t('billing.available')}
-            value={formatUsdMicros(overview.credits.availableMicros, locale)}
+            value={`${formatCredits(overview.credits.availableMicroCredits, locale)} ${t('billing.unit')}`}
           />
           <ConsoleStat
             label={t('billing.held')}
-            value={formatUsdMicros(overview.credits.heldMicros, locale)}
+            value={`${formatCredits(overview.credits.heldMicroCredits, locale)} ${t('billing.unit')}`}
           />
         </div>
+        <p className="mt-3 text-2xs text-foreground-subtle">
+          {t('billing.rateHint', { value: formatUsdCents(creditRateCents, locale) })}
+        </p>
         {overview.credits.lowBalance ? (
           <ConsoleNotice tone="warning" role="status">
             {t('billing.lowBalance')}
           </ConsoleNotice>
         ) : null}
+        {subscription ? (
+          <div className="ui-well mt-4 flex flex-wrap items-start justify-between gap-3 px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-foreground">
+                {t('billing.subscription.activeTitle')}
+              </p>
+              <p className="mt-1 text-xs text-foreground-muted">
+                {subscriptionPlan
+                  ? subscriptionPlan.maxMembers != null
+                    ? t('billing.subscription.teamPlanLine', {
+                        credits: formatCredits(subscriptionPlan.credits * 1_000_000, locale),
+                        price: formatUsdCents(subscriptionPlan.amountCents, locale),
+                        seats: subscriptionPlan.maxMembers,
+                      })
+                    : t('billing.subscription.planLine', {
+                        credits: formatCredits(subscriptionPlan.credits * 1_000_000, locale),
+                        price: formatUsdCents(subscriptionPlan.amountCents, locale),
+                      })
+                  : subscription.planId}
+                {' · '}
+                {t(subscriptionStatusKey(subscription.status))}
+              </p>
+              {subscription.cancelAtPeriodEnd ? (
+                <p className="mt-1 text-2xs text-warning">
+                  {subscription.currentPeriodEnd
+                    ? t('billing.subscription.cancelsOn', {
+                        date: formatDate(subscription.currentPeriodEnd, locale, {
+                          dateStyle: 'medium',
+                        }),
+                      })
+                    : t('billing.subscription.cancelScheduled')}
+                </p>
+              ) : subscription.currentPeriodEnd ? (
+                <p className="mt-1 text-2xs text-foreground-subtle">
+                  {t('billing.subscription.renewsOn', {
+                    date: formatDate(subscription.currentPeriodEnd, locale, { dateStyle: 'medium' }),
+                  })}
+                </p>
+              ) : null}
+            </div>
+            {overview.billingConfigured && !activeTeamMember ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={busyPortal}
+                onClick={() => void openPortal()}
+              >
+                {busyPortal ? <Spinner /> : null}
+                {t('billing.subscription.manage')}
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+        {team && team.role === 'owner' ? (
+          <div className="ui-well mt-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-foreground">
+                {t('billing.team.ownerTitle', { team: team.name })}
+              </p>
+              <p className="mt-1 text-xs text-foreground-muted">
+                {t('billing.team.ownerLine', {
+                  seatsUsed: team.seatsUsed,
+                  maxMembers: team.maxMembers,
+                  plan: team.planId,
+                })}
+              </p>
+            </div>
+            <ButtonLink href="/team" variant="secondary" size="sm">
+              {t('billing.team.manage')}
+            </ButtonLink>
+          </div>
+        ) : null}
       </ConsoleCard>
 
+      {activeTeamMember ? null : (
       <ConsoleCard
         title={t('billing.buyTitle')}
         description={
@@ -280,7 +411,7 @@ export function ZylaraBillingPanel() {
             <Button
               variant="secondary"
               size="sm"
-              disabled={busyPortal || busyPack !== null}
+              disabled={busyPortal || busyOffer !== null}
               onClick={() => void openPortal()}
             >
               {busyPortal ? <Spinner /> : null}
@@ -289,49 +420,137 @@ export function ZylaraBillingPanel() {
           ) : undefined
         }
       >
-        {!overview.billingConfigured ? null : packsLoading ? (
+        {!overview.billingConfigured ? null : catalogLoading && !catalog ? (
           <p className="flex items-center gap-2 text-xs text-foreground-muted">
             <Spinner />
             {t('billing.loadingPacks')}
           </p>
-        ) : packsError ? (
+        ) : catalogError ? (
           <ConsoleNotice tone="danger" role="alert">
-            {t(packsError)}
+            {t(catalogError)}
           </ConsoleNotice>
-        ) : packs.length === 0 ? (
-          <p className="text-xs text-foreground-muted">{t('billing.packsEmpty')}</p>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {packs.map((pack) => (
-              <li
-                key={pack.id}
-                className="ui-well flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-foreground">
-                    {t('billing.packCredits', {
-                      amount: formatUsdMicros(pack.creditsMicroUsd, locale),
-                    })}
-                  </p>
-                  <p className="mt-0.5 text-xs text-foreground-muted">
-                    {formatUsdFromCents(pack.amountCents, locale)}
-                  </p>
-                </div>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  disabled={busyPack !== null || busyPortal}
-                  onClick={() => void buyPack(pack.id)}
-                >
-                  {busyPack === pack.id ? <Spinner /> : null}
-                  {busyPack === pack.id ? t('billing.buying') : t('billing.buy')}
-                </Button>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-5">
+            <div>
+              <p className="text-sm font-medium text-foreground">{t('billing.packsTitle')}</p>
+              <p className="mt-0.5 text-xs text-foreground-muted">{t('billing.packsHint')}</p>
+              {packs.length === 0 ? (
+                <p className="mt-2 text-xs text-foreground-muted">{t('billing.packsEmpty')}</p>
+              ) : (
+                <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {packs.map((pack) => (
+                    <li
+                      key={pack.id}
+                      className="ui-well flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground">
+                          {t('billing.packCredits', {
+                            amount: formatCredits(pack.credits * 1_000_000, locale),
+                          })}
+                        </p>
+                        <p className="mt-0.5 text-xs text-foreground-muted">
+                          {formatUsdCents(pack.amountCents, locale)}
+                        </p>
+                      </div>
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={busyOffer !== null || busyPortal}
+                        onClick={() => void startCheckout(`pack:${pack.id}`, { packId: pack.id })}
+                      >
+                        {busyOffer === `pack:${pack.id}` ? <Spinner /> : null}
+                        {busyOffer === `pack:${pack.id}` ? t('billing.buying') : t('billing.buy')}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="border-t border-border pt-4">
+              <p className="text-sm font-medium text-foreground">{t('billing.plansTitle')}</p>
+              <p className="mt-0.5 text-xs text-foreground-muted">{t('billing.plansHint')}</p>
+              {subscription ? (
+                <p className="mt-2 text-xs text-foreground-muted">
+                  {t('billing.subscription.alreadyActive')}
+                </p>
+              ) : plans.length === 0 ? (
+                <p className="mt-2 text-xs text-foreground-muted">{t('billing.plansEmpty')}</p>
+              ) : (
+                <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {plans.map((plan) => (
+                    <li
+                      key={plan.id}
+                      className="ui-well flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-foreground">
+                          {t('billing.packCredits', {
+                            amount: formatCredits(plan.credits * 1_000_000, locale),
+                          })}
+                        </p>
+                        <p className="mt-0.5 text-xs text-foreground-muted">
+                          {t('billing.perMonth', {
+                            price: formatUsdCents(plan.amountCents, locale),
+                          })}
+                        </p>
+                        {plan.maxMembers != null ? (
+                          <p className="mt-0.5 text-2xs text-foreground-subtle">
+                            {t('billing.team.planSeats', { seats: plan.maxMembers })}
+                          </p>
+                        ) : null}
+                      </div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        disabled={busyOffer !== null || busyPortal}
+                        onClick={() => void startCheckout(`plan:${plan.id}`, { planId: plan.id })}
+                      >
+                        {busyOffer === `plan:${plan.id}` ? <Spinner /> : null}
+                        {busyOffer === `plan:${plan.id}`
+                          ? t('billing.subscribing')
+                          : t('billing.subscribe')}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         )}
       </ConsoleCard>
+      )}
 
+      {activeTeamMember && team ? (
+        <ConsoleCard
+          title={t('billing.team.memberQuotaTitle')}
+          description={t('billing.team.memberQuotaHint')}
+        >
+          <div className="grid gap-3 sm:grid-cols-3">
+            <ConsoleStat
+              label={t('billing.team.memberLimit')}
+              value={
+                overview.quota.monthlyLimitMicroCredits == null
+                  ? t('billing.quotaUnlimited')
+                  : `${formatCredits(overview.quota.monthlyLimitMicroCredits, locale)} ${t('billing.unit')}`
+              }
+            />
+            <ConsoleStat
+              label={t('billing.team.memberSpent')}
+              value={`${formatCredits(overview.quota.monthlySpentMicroCredits, locale)} ${t('billing.unit')}`}
+            />
+            <ConsoleStat
+              label={t('billing.team.memberRemaining')}
+              value={
+                overview.quota.monthlyRemainingMicroCredits == null
+                  ? t('billing.quotaUnlimited')
+                  : `${formatCredits(Math.max(0, overview.quota.monthlyRemainingMicroCredits), locale)} ${t('billing.unit')}`
+              }
+            />
+          </div>
+        </ConsoleCard>
+      ) : (
       <ConsoleCard title={t('billing.quotaTitle')} description={t('billing.quotaSubtitle')}>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -354,7 +573,9 @@ export function ZylaraBillingPanel() {
               inputMode="decimal"
               autoComplete="off"
               value={thresholdInput}
-              placeholder={t('billing.quotaThresholdPlaceholder')}
+              placeholder={t('billing.quotaThresholdPlaceholder', {
+                amount: formatCredits(DEFAULT_LOW_BALANCE_THRESHOLD_MICRO_CREDITS, locale),
+              })}
               onChange={(event) => setThresholdInput(event.target.value)}
             />
           </div>
@@ -363,16 +584,16 @@ export function ZylaraBillingPanel() {
         <div className="ui-well mt-4 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-foreground-muted">
             <span>
-              {t('billing.quotaSpent')}: {formatUsdMicros(overview.quota.monthlySpentMicros, locale)}
+              {t('billing.quotaSpent')}: {formatCredits(overview.quota.monthlySpentMicroCredits, locale)}
               {quotaLimit != null
-                ? ` / ${formatUsdMicros(quotaLimit, locale)}`
+                ? ` / ${formatCredits(quotaLimit, locale)}`
                 : ` · ${t('billing.quotaUnlimited')}`}
             </span>
             <span>
               {t('billing.quotaRemaining')}:{' '}
               {quotaRemaining == null
                 ? t('billing.quotaUnlimited')
-                : formatUsdMicros(Math.max(0, quotaRemaining), locale)}
+                : formatCredits(Math.max(0, quotaRemaining), locale)}
             </span>
           </div>
           {quotaLimit != null ? (
@@ -412,7 +633,9 @@ export function ZylaraBillingPanel() {
           </Button>
         </div>
       </ConsoleCard>
+      )}
 
+      {activeTeamMember ? null : (
       <ConsoleCard title={t('billing.ledgerTitle')}>
         {ledgerError ? (
           <ConsoleNotice tone="danger" role="alert">
@@ -430,18 +653,18 @@ export function ZylaraBillingPanel() {
                     {formatDate(entry.createdAt, locale, { dateStyle: 'short', timeStyle: 'short' })}
                     {' · '}
                     {t('billing.ledgerBalanceAfter', {
-                      amount: formatUsdMicros(entry.balanceAfterMicros, locale),
+                      amount: formatCredits(entry.balanceAfterMicroCredits, locale),
                     })}
                   </p>
                 </div>
                 <span
                   className={
-                    entry.amountMicros >= 0
+                    entry.amountMicroCredits >= 0
                       ? 'shrink-0 text-xs font-semibold tabular-nums text-success'
                       : 'shrink-0 text-xs font-semibold tabular-nums text-foreground'
                   }
                 >
-                  {formatUsdMicros(entry.amountMicros, locale, { signed: true })}
+                  {formatCredits(entry.amountMicroCredits, locale, { signed: true })}
                 </span>
               </li>
             ))}
@@ -464,6 +687,7 @@ export function ZylaraBillingPanel() {
           </div>
         ) : null}
       </ConsoleCard>
+      )}
     </div>
   );
 }

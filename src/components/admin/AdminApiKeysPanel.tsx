@@ -15,12 +15,12 @@ import type {
   AdminApiKeyStatus,
 } from '@/lib/admin/types';
 import {
+  formatCredits,
   formatDate,
   formatTokens,
-  formatUsdMicros,
-  MAX_LIMIT_MICROS,
-  microsToUsdInput,
-  parseUsdInputToMicros,
+  MAX_LIMIT_MICRO_CREDITS,
+  microCreditsToInput,
+  parseCreditsInputToMicros,
 } from '@/lib/zylara/format';
 import {
   ConsoleCard,
@@ -49,8 +49,8 @@ function toLocalDateTimeInput(value?: string | null): string {
 function parseOptionalLimit(raw: string): { value: number | null; invalid: boolean } {
   const trimmed = raw.trim();
   if (!trimmed) return { value: null, invalid: false };
-  const parsed = parseUsdInputToMicros(trimmed);
-  if (parsed == null || parsed < 0 || parsed > MAX_LIMIT_MICROS) {
+  const parsed = parseCreditsInputToMicros(trimmed);
+  if (parsed == null || parsed < 0 || parsed > MAX_LIMIT_MICRO_CREDITS) {
     return { value: null, invalid: true };
   }
   return { value: parsed, invalid: false };
@@ -137,7 +137,9 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
     setNameInput(key.name);
     setEnabledInput(key.adminDisabledAt ? 'false' : 'true');
     setExpiresInput(toLocalDateTimeInput(key.expiresAt));
-    setLimitInput(key.usageLimitMicros == null ? '' : microsToUsdInput(key.usageLimitMicros));
+    setLimitInput(
+      key.usageLimitMicroCredits == null ? '' : microCreditsToInput(key.usageLimitMicroCredits),
+    );
     setPeriodInput(key.usageLimitPeriod);
     setReasonInput('');
     setRevokeOpen(false);
@@ -225,7 +227,7 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
           name,
           enabled: willEnable,
           expiresAt,
-          usageLimitMicros: limit.value,
+          usageLimitMicroCredits: limit.value,
           usageLimitPeriod: periodInput,
           reason,
         }),
@@ -374,16 +376,16 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
                 </p>
                 <p className="text-foreground">
                   {t('apiKeys.usageCurrent', {
-                    spent: formatUsdMicros(detail.usage.currentPeriodMicros, locale),
+                    spent: formatCredits(detail.usage.currentPeriodMicroCredits, locale),
                     requests: detail.usage.currentPeriodRequests,
                   })}
                 </p>
-                {detail.key.usageLimitMicros != null ? (
+                {detail.key.usageLimitMicroCredits != null ? (
                   <>
                     <p className="font-medium text-foreground">
                       {t('apiKeys.limitSpentOf', {
-                        spent: formatUsdMicros(detail.key.usageSpentMicros, locale),
-                        limit: formatUsdMicros(detail.key.usageLimitMicros, locale),
+                        spent: formatCredits(detail.key.usageSpentMicroCredits, locale),
+                        limit: formatCredits(detail.key.usageLimitMicroCredits, locale),
                       })}{' '}
                       · {t(`apiKeys.period.${detail.key.usageLimitPeriod}`)}
                     </p>
@@ -403,7 +405,7 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
                 ) : null}
                 <p className="text-foreground-muted">
                   {t('apiKeys.usage30d', {
-                    spent: formatUsdMicros(detail.usage.last30d.spentMicros, locale),
+                    spent: formatCredits(detail.usage.last30d.spentMicroCredits, locale),
                     requests: detail.usage.last30d.requests,
                     input: formatTokens(detail.usage.last30d.inputTokens, locale),
                     output: formatTokens(detail.usage.last30d.outputTokens, locale),
@@ -811,7 +813,7 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
                           />
                         </td>
                         <td className="max-w-[200px] py-2.5 pr-3">
-                          {item.usageLimitMicros == null ? (
+                          {item.usageLimitMicroCredits == null ? (
                             <span className="text-foreground-muted">{t('apiKeys.noLimit')}</span>
                           ) : (
                             <>
@@ -823,8 +825,8 @@ export function AdminApiKeysPanel({ initialUserId }: { initialUserId?: string })
                                 }
                               >
                                 {t('apiKeys.limitSpentOf', {
-                                  spent: formatUsdMicros(item.usageSpentMicros, locale),
-                                  limit: formatUsdMicros(item.usageLimitMicros, locale),
+                                  spent: formatCredits(item.usageSpentMicroCredits, locale),
+                                  limit: formatCredits(item.usageLimitMicroCredits, locale),
                                 })}
                               </p>
                               <p className="text-2xs text-foreground-subtle">

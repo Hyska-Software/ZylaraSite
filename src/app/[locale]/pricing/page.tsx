@@ -2,16 +2,23 @@ import type { Metadata } from 'next';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { AgentBadge } from '@/components/agents/AgentIcon';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { CheckIcon } from '@/components/pages/PageIcons';
 import { PageCta } from '@/components/pages/PageCta';
 import { PageHero } from '@/components/pages/PageHero';
 import { PageNav } from '@/components/pages/PageNav';
 import { PageSection } from '@/components/pages/PageSection';
-import { Cost } from '@/components/sections/Cost';
+import { BusinessPlanner } from '@/components/pricing/BusinessPlanner';
+import { CreditCalculator } from '@/components/pricing/CreditCalculator';
+import { PricingComparison } from '@/components/pricing/PricingComparison';
+import { PricingFaq } from '@/components/pricing/PricingFaq';
+import { PricingPlans } from '@/components/pricing/PricingPlans';
+import { FaqJsonLd } from '@/components/seo/PageStructuredData';
+import { buttonClassName } from '@/components/ui/Button';
 import { DownloadCta } from '@/components/ui/DownloadCta';
 import { routing } from '@/i18n/routing';
+import type { AgentIconId } from '@/lib/agentIcons';
 import { buildPageMetadata } from '@/lib/pageMeta';
 import { pagePaths } from '@/lib/pages';
 import { getLatestRelease } from '@/lib/releases';
@@ -34,6 +41,19 @@ type Paid = {
 
 type Question = { question: string; answer: string };
 
+const INCLUDED_ICONS: readonly AgentIconId[] = [
+  'assistant',
+  'ops',
+  'planner',
+  'engineer',
+  'cloud',
+  'launcher',
+  'archivist',
+  'guardian',
+];
+
+const PAID_ICONS: readonly AgentIconId[] = ['cloud', 'archivist', 'guardian', 'coder'];
+
 const path = pagePaths.pricing;
 
 /** A CTA e o rodapé leem a release publicada, então a página revalida junto. */
@@ -47,8 +67,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Página de preços: reutiliza a seção `Cost` da landing e detalha o que está
- * incluído no app gratuito versus o que é pago direto ao provedor de modelo.
+ * Página de preços: planos individuais com toggle avulso/mensal, simulador do
+ * Business com roster de agentes, comparador, calculadora de créditos,
+ * inclusos no app grátis, custos pagos à parte e FAQ.
  */
 export default async function PricingPage({ params }: Props) {
   const { locale } = await params;
@@ -59,6 +80,10 @@ export default async function PricingPage({ params }: Props) {
   const included = t.raw('included') as Included;
   const paid = t.raw('paid') as Paid;
   const faq = t.raw('faq') as Question[];
+  const offers = t.raw('offers') as { eyebrow: string };
+  const business = t.raw('business') as { eyebrow: string };
+  const compare = t.raw('compare') as { eyebrow: string };
+  const calculator = t.raw('calculator') as { eyebrow: string };
   const release = await getLatestRelease();
 
   return (
@@ -72,10 +97,24 @@ export default async function PricingPage({ params }: Props) {
           subtitle={t('subtitle')}
           crumb={t('eyebrow')}
           path={path}
-          actions={<DownloadCta release={release} />}
+          actions={
+            <>
+              <DownloadCta release={release} />
+              <a
+                href="#offers"
+                className={buttonClassName({ variant: 'secondary', size: 'lg' })}
+              >
+                {t('heroPlansCta')}
+              </a>
+            </>
+          }
           quickNav={{
             label: t('quickNavLabel'),
             items: [
+              { href: '#offers', label: offers.eyebrow },
+              { href: '#business', label: business.eyebrow },
+              { href: '#compare', label: compare.eyebrow },
+              { href: '#calculator', label: calculator.eyebrow },
               { href: '#included', label: included.eyebrow },
               { href: '#paid', label: paid.eyebrow },
               { href: '#pricing-faq', label: t('faqTitle') },
@@ -83,22 +122,30 @@ export default async function PricingPage({ params }: Props) {
           }}
         />
 
-        <Cost />
+        <PricingPlans />
+        <BusinessPlanner />
+        <PricingComparison />
+        <CreditCalculator />
 
         <PageSection
           id="included"
           eyebrow={included.eyebrow}
           title={included.title}
           subtitle={included.subtitle}
+          tone="surface"
         >
           <ul className="grid gap-3 md:grid-cols-2">
-            {included.items.map((item) => (
+            {included.items.map((item, index) => (
               <li
                 key={item}
-                className="ui-card flex items-start gap-2.5 p-4 text-sm text-foreground-muted"
+                data-agent-collider
+                className="ui-card ui-card-interactive group flex items-start gap-3 p-4"
               >
-                <CheckIcon />
-                <span>{item}</span>
+                <AgentBadge
+                  id={INCLUDED_ICONS[index % INCLUDED_ICONS.length] ?? 'assistant'}
+                  size={24}
+                />
+                <span className="text-sm text-foreground-muted">{item}</span>
               </li>
             ))}
           </ul>
@@ -109,12 +156,18 @@ export default async function PricingPage({ params }: Props) {
           eyebrow={paid.eyebrow}
           title={paid.title}
           subtitle={paid.subtitle}
-          tone="surface"
         >
           <ul className="grid gap-3 md:grid-cols-2">
-            {paid.items.map((item) => (
-              <li key={item.title} className="ui-card flex flex-col gap-2 p-5">
-                <h3 className="text-base font-medium text-foreground">{item.title}</h3>
+            {paid.items.map((item, index) => (
+              <li
+                key={item.title}
+                data-agent-collider
+                className="ui-card ui-card-interactive group flex flex-col gap-2 p-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-base font-medium text-foreground">{item.title}</h3>
+                  <AgentBadge id={PAID_ICONS[index % PAID_ICONS.length] ?? 'cloud'} size={24} />
+                </div>
                 <p className="text-sm text-foreground-muted">{item.description}</p>
               </li>
             ))}
@@ -125,38 +178,13 @@ export default async function PricingPage({ params }: Props) {
           id="pricing-faq"
           eyebrow={t('eyebrow')}
           title={t('faqTitle')}
+          tone="surface"
         >
-          <ul className="flex max-w-3xl flex-col">
-            {faq.map((item) => (
-              <li key={item.question} className="border-t border-border last:border-b">
-                <details className="group" name="pricing-faq">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium text-foreground transition-colors duration-150 hover:text-accent [&::-webkit-details-marker]:hidden">
-                    {item.question}
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      aria-hidden="true"
-                      className="shrink-0 text-foreground-muted transition-transform duration-200 group-open:rotate-180"
-                    >
-                      <path
-                        d="M3.5 5.5 7 9l3.5-3.5"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </summary>
-                  <p className="pb-5 pr-8 text-sm text-foreground-muted">{item.answer}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
-
+          <PricingFaq />
           <p className="mt-6 max-w-3xl text-xs text-foreground-muted">{t('note')}</p>
         </PageSection>
+
+        <FaqJsonLd items={faq} />
 
         <PageNav current="pricing" />
         <PageCta release={release} />
