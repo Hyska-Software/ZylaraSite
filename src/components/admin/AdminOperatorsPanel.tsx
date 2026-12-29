@@ -41,7 +41,10 @@ export function AdminOperatorsPanel() {
   const [newRole, setNewRole] = useState<AdminRole>('operator');
   const [roleDraft, setRoleDraft] = useState<Record<string, AdminRole>>({});
   const [credentials, setCredentials] = useState<{
+    operatorId: string;
     label: string;
+    role: AdminRole;
+    createdAt: string;
     values: AdminOperatorCredentials;
   } | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
@@ -125,7 +128,10 @@ export function AdminOperatorsPanel() {
         }),
       );
       setCredentials({
+        operatorId: response.operator.id,
         label: response.operator.label,
+        role: response.operator.role,
+        createdAt: response.operator.createdAt,
         values: response.credentials,
       });
       setCreateOpen(false);
@@ -209,6 +215,30 @@ export function AdminOperatorsPanel() {
     } catch {
       setActionError('operators.copyError');
     }
+  };
+
+  const downloadCredentials = () => {
+    if (!credentials) return;
+    const payload = {
+      label: credentials.label,
+      role: credentials.role,
+      operatorId: credentials.operatorId,
+      createdAt: credentials.createdAt,
+      accessKey: credentials.values.accessKey,
+      totpSecret: credentials.values.totpSecret,
+      otpauthUri: credentials.values.otpauthUri,
+    };
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], {
+      type: 'application/json',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `zylara-admin-${credentials.role}-${credentials.operatorId}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   if (!isOwner) {
@@ -319,6 +349,9 @@ export function AdminOperatorsPanel() {
               </div>
             ))}
             <div className="flex flex-wrap items-center gap-2">
+              <Button variant="primary" size="sm" onClick={downloadCredentials}>
+                {t('operators.credentials.download')}
+              </Button>
               <Button variant="secondary" size="sm" onClick={clearCredentials}>
                 {t('operators.credentials.dismiss')}
               </Button>

@@ -3244,13 +3244,14 @@
       },
       "credentials": {
         "title": "Operator credentials",
-        "warning": "These credentials are shown once. Copy them to a safe place now; they will not be shown again.",
+        "warning": "These credentials are shown once. Copy them or download the JSON to a safe place now; they will not be shown again. The file contains secrets.",
         "forLabel": "Operator: {label}",
         "accessKey": "Access key (K1)",
         "totpSecret": "TOTP secret (K2)",
         "otpauthUri": "otpauth URI",
         "copy": "Copy",
         "copied": "Copied",
+        "download": "Download JSON",
         "dismiss": "Hide credentials"
       },
       "notices": {

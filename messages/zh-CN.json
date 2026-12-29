@@ -3244,13 +3244,14 @@
       },
       "credentials": {
         "title": "操作员凭据",
-        "warning": "这些凭据仅显示一次。请立即复制到安全位置；之后不会再次显示。",
+        "warning": "这些凭据仅显示一次。请立即复制或将 JSON 下载到安全位置；之后不会再次显示。该文件包含密钥。",
         "forLabel": "操作员：{label}",
         "accessKey": "访问密钥（K1）",
         "totpSecret": "TOTP 密钥（K2）",
         "otpauthUri": "otpauth URI",
         "copy": "复制",
         "copied": "已复制",
+        "download": "下载 JSON",
         "dismiss": "隐藏凭据"
       },
       "notices": {
