@@ -2998,7 +2998,7 @@
         "7d": "7 d"
       },
       "updatedAt": "Atualizado em {date}",
-      "autoRefresh": "Atualização automática a cada 30 s",
+      "autoRefresh": "Atualização automática a cada 10 s",
       "host": {
         "title": "Servidor / VPS",
         "description": "CPU, memória, disco e rede do host coletados pelo node_exporter interno.",

@@ -186,7 +186,7 @@ export function AdminPerformancePanel() {
       if (document.visibilityState === 'visible') {
         setReloadToken((value) => value + 1);
       }
-    }, 30_000);
+    }, 10_000);
     return () => window.clearInterval(timer);
   }, []);
 
