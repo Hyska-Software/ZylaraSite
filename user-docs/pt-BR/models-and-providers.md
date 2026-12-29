@@ -5,7 +5,7 @@ description: Conecte OpenCode, OpenAI, Anthropic, Gemini e outros 21 provedores,
 
 O Zylara não inclui acesso a modelos. Você conecta um provedor, e as requisições vão da sua máquina
 direto para a API desse provedor com a sua credencial. O provedor nativo opcional **ZylaraAI** é a
-exceção: as requisições passam pelo gateway `zylara-api` e são pagas com uma cota de créditos pré-pagos comprada em dólar (pacotes avulsos ou planos mensais).
+exceção: as requisições passam pelo gateway `zylara-api` e são pagas com uma cota de créditos pré-pagos comprada em dólar (pacotes avulsos, planos mensais ou planos anuais pagos por 12 meses com desconto e a mesma cota mensal).
 
 ## Provedores suportados
 
@@ -29,12 +29,12 @@ Novita AI e Venice AI.
 ### Provedor ZylaraAI
 
 O ZylaraAI é o provedor nativo: você cria uma conta no console ZylaraAI, compra uma cota de créditos
-(pacote avulso ou plano mensal) e gera uma API key de inferência (`zyl_sk_…`). A lista de modelos,
+(pacote avulso, plano mensal ou plano anual com a mesma cota mensal) e gera uma API key de inferência (`zyl_sk_…`). A lista de modelos,
 as capacidades e os preços são carregados da API em vez de ficarem embutidos no catálogo.
 
 1. Em **Configurações → ZylaraAI**, pressione **Entrar no ZylaraAI** e autorize o app desktop no navegador.
 2. Pressione **Criar API key** (o segredo fica salvo só em `secrets.json`) ou cole uma chave criada em `zylara.dev/api-keys`.
-3. Compre créditos ou assine um plano mensal com **Comprar créditos** (Stripe Checkout) ou gerencie cobrança e uso em `zylara.dev/billing` e `zylara.dev/usage`.
+3. Compre créditos ou assine um plano mensal ou anual com **Comprar créditos** (Stripe Checkout) ou gerencie cobrança e uso em `zylara.dev/billing` e `zylara.dev/usage`.
 
 O primeiro login da conta e o console do site usam a sua conta ZylaraAI (Google ou e-mail e senha).
 A conta SSO do site descrita em [Conta e login único](/docs/account-and-sso) é separada.

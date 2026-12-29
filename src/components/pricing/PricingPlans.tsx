@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { AgentBadge, AgentIcon } from '@/components/agents/AgentIcon';
 import { Badge } from '@/components/ui/Badge';
@@ -11,14 +11,14 @@ import { Link } from '@/i18n/navigation';
 import {
   BUSINESS_PLAN,
   CREDIT_TIERS,
+  annualSavingsCents,
   creditMicros,
-  usageValueCents,
+  monthlyEquivalentCents,
   type CreditTierId,
 } from '@/lib/pricing';
 import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
 import { FloatingBot } from './FloatingBot';
-
-type Mode = 'oneTime' | 'monthly';
+import { usePricingMode, type PricingMode } from './PricingModeContext';
 
 type TierCopy = {
   name: string;
@@ -32,19 +32,26 @@ type OffersCopy = {
   subtitle: string;
   packsHint: string;
   plansHint: string;
+  annualHint: string;
   perMonth: string;
   oneTimeShort: string;
+  billingMonthly: string;
+  annualBilling: string;
+  annualSavings: string;
+  annualQuota: string;
   creditsUnit: string;
+  creditsNote: string;
   ctaBuy: string;
   ctaSubscribe: string;
-  usageValue: string;
+  ctaAnnual: string;
   modeLabel: string;
-  modeOneTime: string;
   modeMonthly: string;
-  valueNote: string;
+  modeAnnual: string;
+  modeOneTime: string;
   businessTitle: string;
   businessHint: string;
   businessPrice: string;
+  businessAnnualPrice: string;
   businessCredits: string;
   businessSeats: string;
   businessBannerCta: string;
@@ -52,11 +59,18 @@ type OffersCopy = {
   tiers: Record<CreditTierId, TierCopy>;
 };
 
+const MODE_TABS: { id: PricingMode; icon: 'planner' | 'archivist' | 'launcher' }[] = [
+  { id: 'monthly', icon: 'planner' },
+  { id: 'annual', icon: 'archivist' },
+  { id: 'oneTime', icon: 'launcher' },
+];
+
 /**
- * Planos individuais (pacotes avulsos e planos mensais) e chamada do Business.
+ * Planos recorrentes e avulsos.
  *
- * O toggle troca o rótulo da cobrança, o CTA e a dica de cada card; os valores
- * e créditos são os mesmos do catálogo do zylara-api. Os botões levam ao
+ * O padrão é o plano mensal. O toggle troca para o plano anual (12 meses com
+ * desconto, mesma cota mensal) ou para os pacotes avulsos; cada modo ajusta
+ * preço exibido, legenda, CTA e a chamada do Business. Os botões levam ao
  * console de cobrança (`/billing`), onde o checkout Stripe é aberto.
  */
 export function PricingPlans() {
@@ -64,31 +78,45 @@ export function PricingPlans() {
   const locale = useLocale();
   const offers = t.raw('offers') as OffersCopy;
   const tabsId = useId();
-  const [mode, setMode] = useState<Mode>('oneTime');
+  const { mode, setMode } = usePricingMode();
 
-  const monthly = mode === 'monthly';
-  const hint = monthly ? offers.plansHint : offers.packsHint;
+  const isMonthly = mode === 'monthly';
+  const isAnnual = mode === 'annual';
+  const isOneTime = mode === 'oneTime';
 
-  const tabs = [
-    {
-      id: 'oneTime',
-      label: (
-        <>
-          <AgentIcon id="archivist" size={24} decorative />
-          <span>{offers.modeOneTime}</span>
-        </>
-      ),
-    },
-    {
-      id: 'monthly',
-      label: (
-        <>
-          <AgentIcon id="planner" size={24} decorative />
-          <span>{offers.modeMonthly}</span>
-        </>
-      ),
-    },
-  ];
+  const hint = isAnnual ? offers.annualHint : isMonthly ? offers.plansHint : offers.packsHint;
+  const hintKey = mode;
+  const tabs = MODE_TABS.map((tab) => ({
+    id: tab.id,
+    label: (
+      <>
+        <AgentIcon id={tab.icon} size={24} decorative />
+        <span>
+          {tab.id === 'monthly'
+            ? offers.modeMonthly
+            : tab.id === 'annual'
+              ? offers.modeAnnual
+              : offers.modeOneTime}
+        </span>
+      </>
+    ),
+  }));
+
+  const businessAnnual = isAnnual;
+  const businessPriceText = businessAnnual
+    ? offers.businessAnnualPrice
+        .replace(
+          '{monthly}',
+          formatUsdFromCents(
+            monthlyEquivalentCents(BUSINESS_PLAN.annualAmountCents),
+            locale,
+          ),
+        )
+        .replace('{annual}', formatUsdFromCents(BUSINESS_PLAN.annualAmountCents, locale))
+    : offers.businessPrice.replace(
+        '{price}',
+        formatUsdFromCents(BUSINESS_PLAN.amountCents, locale),
+      );
 
   return (
     <section
@@ -110,12 +138,12 @@ export function PricingPlans() {
               idBase={tabsId}
               items={tabs}
               value={mode}
-              onChange={(id) => setMode(id as Mode)}
+              onChange={(id) => setMode(id as PricingMode)}
               label={offers.modeLabel}
               className="w-fit"
             />
             <p
-              key={mode}
+              key={hintKey}
               data-direction="next"
               className="ui-tab-panel max-w-xs text-xs text-foreground-muted lg:text-right"
             >
@@ -131,8 +159,15 @@ export function PricingPlans() {
           {CREDIT_TIERS.map((tier) => {
             const copy = offers.tiers[tier.id];
             const featured = tier.id === 'plus';
-            const ctaLabel = monthly ? offers.ctaSubscribe : offers.ctaBuy;
-            const usageValue = formatUsdFromCents(usageValueCents(tier.credits), locale);
+            const ctaLabel = isAnnual
+              ? offers.ctaAnnual
+              : isMonthly
+                ? offers.ctaSubscribe
+                : offers.ctaBuy;
+            const displayedPriceCents = isAnnual
+              ? monthlyEquivalentCents(tier.annualAmountCents)
+              : tier.amountCents;
+            const annualSavings = annualSavingsCents(tier.amountCents, tier.annualAmountCents);
 
             return (
               <li key={tier.id} className="min-w-0">
@@ -150,13 +185,35 @@ export function PricingPlans() {
                   <h3 className="mt-4 text-lg font-medium text-foreground">{copy.name}</h3>
                   <p className="mt-1 min-h-11 text-sm text-foreground-muted">{copy.description}</p>
 
-                  <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="font-mono text-3xl font-semibold tracking-tight text-foreground tabular-nums">
-                      {formatUsdFromCents(tier.amountCents, locale)}
-                    </span>
-                    <span className="text-xs text-foreground-muted">
-                      {monthly ? offers.perMonth : offers.oneTimeShort}
-                    </span>
+                  <div className="mt-4">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="font-mono text-3xl font-semibold tracking-tight text-foreground tabular-nums">
+                        {formatUsdFromCents(displayedPriceCents, locale)}
+                      </span>
+                      <span className="text-xs text-foreground-muted">
+                        {isOneTime ? offers.oneTimeShort : offers.perMonth}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex min-h-5 flex-wrap items-center gap-1.5 text-xs">
+                      {isAnnual ? (
+                        <>
+                          <span className="text-foreground-muted">
+                            {offers.annualBilling.replace(
+                              '{price}',
+                              formatUsdFromCents(tier.annualAmountCents, locale),
+                            )}
+                          </span>
+                          <Badge tone="success">
+                            {offers.annualSavings.replace(
+                              '{value}',
+                              formatUsdFromCents(annualSavings, locale),
+                            )}
+                          </Badge>
+                        </>
+                      ) : isMonthly ? (
+                        <span className="text-foreground-muted">{offers.billingMonthly}</span>
+                      ) : null}
+                    </div>
                   </div>
 
                   <div className="ui-well mt-4 p-3.5">
@@ -165,10 +222,15 @@ export function PricingPlans() {
                         {formatCredits(creditMicros(tier.credits), locale)}
                       </span>
                       <span className="text-xs text-foreground-muted">{offers.creditsUnit}</span>
+                      {!isOneTime ? (
+                        <span className="text-xs text-foreground-muted">{offers.perMonth}</span>
+                      ) : null}
                     </p>
-                    <p className="mt-2 border-t border-border pt-2 text-xs text-foreground-muted">
-                      {offers.usageValue.replace('{value}', usageValue)}
-                    </p>
+                    {isAnnual ? (
+                      <p className="mt-2 border-t border-border pt-2 text-xs text-foreground-muted">
+                        {offers.annualQuota}
+                      </p>
+                    ) : null}
                   </div>
 
                   <ul className="mt-4 flex flex-1 flex-col gap-2">
@@ -200,7 +262,7 @@ export function PricingPlans() {
           })}
         </ul>
 
-        <p className="mt-4 text-xs text-foreground-muted">{offers.valueNote}</p>
+        <p className="mt-4 text-xs text-foreground-muted">{offers.creditsNote}</p>
 
         <div
           data-agent-collider
@@ -244,10 +306,7 @@ export function PricingPlans() {
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="accent">{offers.businessTitle}</Badge>
                 <span className="font-mono text-sm font-medium text-foreground tabular-nums">
-                  {offers.businessPrice.replace(
-                    '{price}',
-                    formatUsdFromCents(BUSINESS_PLAN.amountCents, locale),
-                  )}
+                  {businessPriceText}
                 </span>
               </div>
               <p className="mt-2 text-sm text-foreground-muted">{offers.businessHint}</p>

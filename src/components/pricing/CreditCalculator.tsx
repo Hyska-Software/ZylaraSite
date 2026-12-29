@@ -12,7 +12,6 @@ import {
   MAX_SIMULATED_CREDITS,
   creditMicros,
   recommendCreditPlan,
-  usageValueCents,
   type CreditTierId,
 } from '@/lib/pricing';
 import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
@@ -25,8 +24,8 @@ type CalculatorCopy = {
   sliderAria: string;
   creditsUnit: string;
   presetsLabel: string;
-  usageValueLabel: string;
-  usageValueHint: string;
+  tipTitle: string;
+  tipBody: string;
   suggestedLabel: string;
   planCredits: string;
   suggestionHint: string;
@@ -63,7 +62,6 @@ export function CreditCalculator() {
       ? business.name
       : (offers.tiers[recommendation.id as CreditTierId]?.name ?? business.name);
   const sliderFill = ((credits - MIN_CREDITS) / (MAX_SIMULATED_CREDITS - MIN_CREDITS)) * 100;
-  const usageValue = formatUsdFromCents(usageValueCents(credits), locale);
   const planCreditsText = calculator.planCredits.replace(
     '{credits}',
     formatCredits(creditMicros(recommendation.credits), locale),
@@ -149,16 +147,12 @@ export function CreditCalculator() {
               </div>
             </fieldset>
 
-            <div className="ui-well mt-6 flex flex-wrap items-start justify-between gap-3 p-4">
-              <div>
-                <p className="text-xs font-medium text-foreground-muted">
-                  {calculator.usageValueLabel}
-                </p>
-                <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">
-                  {usageValue}
-                </p>
+            <div className="ui-well mt-6 flex items-start gap-3 p-4">
+              <AgentBadge id="archivist" size={24} />
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-foreground">{calculator.tipTitle}</p>
+                <p className="mt-1 text-xs text-foreground-muted">{calculator.tipBody}</p>
               </div>
-              <p className="max-w-xs text-xs text-foreground-muted">{calculator.usageValueHint}</p>
             </div>
           </div>
 

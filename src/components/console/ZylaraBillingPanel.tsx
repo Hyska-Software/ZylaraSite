@@ -1,9 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { Badge } from '@/components/ui/Badge';
 import { Button, ButtonLink } from '@/components/ui/Button';
+import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
 import { Spinner } from '@/components/ui/Spinner';
 import { navigateToExternal, STRIPE_BILLING_HOSTS, zylaraApi } from '@/lib/zylara/client';
 import {
@@ -59,9 +61,11 @@ export function ZylaraBillingPanel() {
   const locale = useLocale();
   const { apiUrl, overview, setOverview, refreshOverview, onUnauthorized } = useZylaraConsole();
 
+  const plansTabsId = useId();
   const [catalog, setCatalog] = useState<ZylaraBillingCatalog | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(false);
   const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [planInterval, setPlanInterval] = useState<'month' | 'year'>('month');
   const [actionError, setActionError] = useState<string | null>(null);
   const [busyOffer, setBusyOffer] = useState<string | null>(null);
   const [busyPortal, setBusyPortal] = useState(false);
@@ -254,19 +258,53 @@ export function ZylaraBillingPanel() {
 
   const packs = catalog?.packs ?? [];
   const plans = catalog?.plans ?? [];
+  const visiblePlans = plans.filter(
+    (plan) => (plan.interval === 'year' ? 'year' : 'month') === planInterval,
+  );
+  const annualDiscountPercent = (() => {
+    let best = 0;
+    for (const annual of plans.filter((plan) => plan.interval === 'year')) {
+      const monthly = plans.find(
+        (plan) =>
+          plan.interval !== 'year' &&
+          plan.credits === annual.credits &&
+          (plan.maxMembers ?? null) === (annual.maxMembers ?? null),
+      );
+      if (!monthly || monthly.amountCents <= 0) continue;
+      const percent = Math.round(
+        (1 - annual.amountCents / (monthly.amountCents * 12)) * 100,
+      );
+      if (percent > best) best = percent;
+    }
+    return best;
+  })();
   const subscription = overview.subscription ?? null;
   const subscriptionPlan = subscription
     ? plans.find((plan) => plan.id === subscription.planId) ?? null
     : null;
+  const planBillingLine = (plan: NonNullable<typeof subscriptionPlan>) => {
+    const annual = plan.interval === 'year';
+    const price = formatUsdCents(annual ? plan.amountCents / 12 : plan.amountCents, locale);
+    const credits = formatCredits(plan.credits * 1_000_000, locale);
+    if (plan.maxMembers != null) {
+      return t(
+        annual
+          ? 'billing.subscription.teamPlanLineAnnual'
+          : 'billing.subscription.teamPlanLine',
+        { credits, price, seats: plan.maxMembers },
+      );
+    }
+    return t(
+      annual ? 'billing.subscription.planLineAnnual' : 'billing.subscription.planLine',
+      { credits, price },
+    );
+  };
   const quotaLimit = overview.quota.monthlyLimitMicroCredits;
   const quotaRemaining = overview.quota.monthlyRemainingMicroCredits;
   const quotaPercent =
     quotaLimit && quotaLimit > 0
       ? Math.min(100, Math.round((overview.quota.monthlySpentMicroCredits / quotaLimit) * 100))
       : 0;
-  const creditRateCents = Math.round(
-    ((overview.credits.creditValueMicroUsd ?? 930) * 1000) / 10_000,
-  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -316,9 +354,6 @@ export function ZylaraBillingPanel() {
             value={`${formatCredits(overview.credits.heldMicroCredits, locale)} ${t('billing.unit')}`}
           />
         </div>
-        <p className="mt-3 text-2xs text-foreground-subtle">
-          {t('billing.rateHint', { value: formatUsdCents(creditRateCents, locale) })}
-        </p>
         {overview.credits.lowBalance ? (
           <ConsoleNotice tone="warning" role="status">
             {t('billing.lowBalance')}
@@ -331,18 +366,7 @@ export function ZylaraBillingPanel() {
                 {t('billing.subscription.activeTitle')}
               </p>
               <p className="mt-1 text-xs text-foreground-muted">
-                {subscriptionPlan
-                  ? subscriptionPlan.maxMembers != null
-                    ? t('billing.subscription.teamPlanLine', {
-                        credits: formatCredits(subscriptionPlan.credits * 1_000_000, locale),
-                        price: formatUsdCents(subscriptionPlan.amountCents, locale),
-                        seats: subscriptionPlan.maxMembers,
-                      })
-                    : t('billing.subscription.planLine', {
-                        credits: formatCredits(subscriptionPlan.credits * 1_000_000, locale),
-                        price: formatUsdCents(subscriptionPlan.amountCents, locale),
-                      })
-                  : subscription.planId}
+                {subscriptionPlan ? planBillingLine(subscriptionPlan) : subscription.planId}
                 {' · '}
                 {t(subscriptionStatusKey(subscription.status))}
               </p>
@@ -478,43 +502,88 @@ export function ZylaraBillingPanel() {
               ) : plans.length === 0 ? (
                 <p className="mt-2 text-xs text-foreground-muted">{t('billing.plansEmpty')}</p>
               ) : (
-                <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {plans.map((plan) => (
-                    <li
-                      key={plan.id}
-                      className="ui-well flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-foreground">
-                          {t('billing.packCredits', {
-                            amount: formatCredits(plan.credits * 1_000_000, locale),
-                          })}
-                        </p>
-                        <p className="mt-0.5 text-xs text-foreground-muted">
-                          {t('billing.perMonth', {
-                            price: formatUsdCents(plan.amountCents, locale),
-                          })}
-                        </p>
-                        {plan.maxMembers != null ? (
-                          <p className="mt-0.5 text-2xs text-foreground-subtle">
-                            {t('billing.team.planSeats', { seats: plan.maxMembers })}
-                          </p>
-                        ) : null}
-                      </div>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        disabled={busyOffer !== null || busyPortal}
-                        onClick={() => void startCheckout(`plan:${plan.id}`, { planId: plan.id })}
-                      >
-                        {busyOffer === `plan:${plan.id}` ? <Spinner /> : null}
-                        {busyOffer === `plan:${plan.id}`
-                          ? t('billing.subscribing')
-                          : t('billing.subscribe')}
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <CapsuleTabs
+                    idBase={`${plansTabsId}-plans`}
+                    items={[
+                      { id: 'month', label: t('billing.intervalMonthly') },
+                      {
+                        id: 'year',
+                        label: (
+                          <>
+                            {t('billing.intervalAnnual')}
+                            {annualDiscountPercent > 0 ? (
+                              <Badge
+                                tone="success"
+                                className="hidden px-1.5 py-0 text-2xs sm:inline-flex"
+                              >
+                                -{annualDiscountPercent}%
+                              </Badge>
+                            ) : null}
+                          </>
+                        ),
+                      },
+                    ]}
+                    value={planInterval}
+                    onChange={(id) => setPlanInterval(id as 'month' | 'year')}
+                    label={t('billing.intervalLabel')}
+                    size="sm"
+                    className="mt-3 w-fit"
+                  />
+                  {visiblePlans.length === 0 ? (
+                    <p className="mt-2 text-xs text-foreground-muted">
+                      {t('billing.plansEmpty')}
+                    </p>
+                  ) : (
+                    <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {visiblePlans.map((plan) => {
+                        const annual = plan.interval === 'year';
+                        return (
+                          <li
+                            key={plan.id}
+                            className="ui-well flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-sm font-medium text-foreground">
+                                {t('billing.planCreditsPerMonth', {
+                                  amount: formatCredits(plan.credits * 1_000_000, locale),
+                                })}
+                              </p>
+                              <p className="mt-0.5 text-xs text-foreground-muted">
+                                {annual
+                                  ? t('billing.perMonthBilledAnnually', {
+                                      price: formatUsdCents(plan.amountCents / 12, locale),
+                                      annual: formatUsdCents(plan.amountCents, locale),
+                                    })
+                                  : t('billing.perMonth', {
+                                      price: formatUsdCents(plan.amountCents, locale),
+                                    })}
+                              </p>
+                              {plan.maxMembers != null ? (
+                                <p className="mt-0.5 text-2xs text-foreground-subtle">
+                                  {t('billing.team.planSeats', { seats: plan.maxMembers })}
+                                </p>
+                              ) : null}
+                            </div>
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              disabled={busyOffer !== null || busyPortal}
+                              onClick={() =>
+                                void startCheckout(`plan:${plan.id}`, { planId: plan.id })
+                              }
+                            >
+                              {busyOffer === `plan:${plan.id}` ? <Spinner /> : null}
+                              {busyOffer === `plan:${plan.id}`
+                                ? t('billing.subscribing')
+                                : t('billing.subscribe')}
+                            </Button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </>
               )}
             </div>
           </div>

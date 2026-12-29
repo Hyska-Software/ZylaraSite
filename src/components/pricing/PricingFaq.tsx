@@ -19,6 +19,7 @@ const FAQ_ICONS: readonly AgentIconId[] = [
   'ops',
   'analyst',
   'challenger',
+  'reviewer',
 ];
 
 /**

@@ -5,18 +5,42 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AgentBadge, AgentIcon } from '@/components/agents/AgentIcon';
 import { Badge } from '@/components/ui/Badge';
 import { buttonClassName } from '@/components/ui/Button';
+import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Link } from '@/i18n/navigation';
 import { agentIconIds, type AgentIconId } from '@/lib/agentIcons';
-import { BUSINESS_PLAN, creditMicros } from '@/lib/pricing';
+import {
+  BUSINESS_PLAN,
+  annualSavingsCents,
+  creditMicros,
+  monthlyEquivalentCents,
+} from '@/lib/pricing';
 import { cn } from '@/lib/cn';
+import { legalContactEmail } from '@/lib/legal';
 import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
+import { FloatingBot } from './FloatingBot';
+import { usePricingMode } from './PricingModeContext';
+
+type CustomBusinessCopy = {
+  badge: string;
+  title: string;
+  description: string;
+  points: string[];
+  cta: string;
+  emailPrefix: string;
+  mailSubject: string;
+  mailBody: string;
+  note: string;
+};
 
 type BusinessCopy = {
   name: string;
   eyebrow: string;
   title: string;
   subtitle: string;
+  billingLabel: string;
+  billingMonthly: string;
+  billingAnnual: string;
   seatsLabel: string;
   seatsAria: string;
   seatsCount: string;
@@ -34,7 +58,9 @@ type BusinessCopy = {
   rulesTitle: string;
   rules: string[];
   cta: string;
+  ctaAnnual: string;
   consoleCta: string;
+  custom: CustomBusinessCopy;
 };
 
 const OWNER_ICON: AgentIconId = 'architect';
@@ -51,16 +77,35 @@ export function BusinessPlanner() {
   const t = useTranslations('PricingPage');
   const locale = useLocale();
   const business = t.raw('business') as BusinessCopy;
-  const offers = t.raw('offers') as { perMonth: string };
+  const offers = t.raw('offers') as {
+    perMonth: string;
+    annualBilling: string;
+    annualSavings: string;
+  };
   const rangeId = useId();
+  const tabsId = useId();
+  const { mode, setMode } = usePricingMode();
   const [seats, setSeats] = useState(5);
 
   const maxSeats = BUSINESS_PLAN.maxMembers;
+  const billingInterval = mode === 'annual' ? 'annual' : 'monthly';
+  const annual = billingInterval === 'annual';
   const seatsText = business.seatsCount
     .replace('{used}', String(seats))
     .replace('{total}', String(maxSeats));
   const sliderFill = maxSeats > 1 ? ((seats - 1) / (maxSeats - 1)) * 100 : 100;
-  const perSeat = formatUsdFromCents(BUSINESS_PLAN.amountCents / seats, locale);
+  const monthlyCents = annual
+    ? monthlyEquivalentCents(BUSINESS_PLAN.annualAmountCents)
+    : BUSINESS_PLAN.amountCents;
+  const perSeat = formatUsdFromCents(monthlyCents / seats, locale);
+  const annualSavings = annualSavingsCents(
+    BUSINESS_PLAN.amountCents,
+    BUSINESS_PLAN.annualAmountCents,
+  );
+  const custom = business.custom;
+  const customMailto = `mailto:${legalContactEmail}?subject=${encodeURIComponent(
+    custom.mailSubject,
+  )}&body=${encodeURIComponent(custom.mailBody)}`;
 
   return (
     <section
@@ -88,7 +133,21 @@ export function BusinessPlanner() {
                   <span className="text-base font-normal text-foreground-muted"> / {maxSeats}</span>
                 </p>
               </div>
-              <Badge tone="accent">{business.name}</Badge>
+              <div className="flex flex-col items-end gap-2">
+                <Badge tone="accent">{business.name}</Badge>
+                <CapsuleTabs
+                  idBase={tabsId}
+                  items={[
+                    { id: 'monthly', label: business.billingMonthly },
+                    { id: 'annual', label: business.billingAnnual },
+                  ]}
+                  value={billingInterval}
+                  onChange={(id) => setMode(id === 'annual' ? 'annual' : 'monthly')}
+                  label={business.billingLabel}
+                  size="sm"
+                  className="w-fit"
+                />
+              </div>
             </div>
 
             <ul
@@ -168,7 +227,7 @@ export function BusinessPlanner() {
               <div className="ui-well p-3">
                 <dt className="text-2xs text-foreground-muted">{business.statPrice}</dt>
                 <dd className="mt-1 flex flex-wrap items-baseline gap-x-1 font-mono text-lg font-medium text-foreground tabular-nums">
-                  {formatUsdFromCents(BUSINESS_PLAN.amountCents, locale)}
+                  {formatUsdFromCents(monthlyCents, locale)}
                   <span className="font-sans text-2xs font-normal text-foreground-muted">
                     {offers.perMonth}
                   </span>
@@ -188,6 +247,23 @@ export function BusinessPlanner() {
               </div>
             </dl>
 
+            {annual ? (
+              <p className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-foreground-muted">
+                <span>
+                  {offers.annualBilling.replace(
+                    '{price}',
+                    formatUsdFromCents(BUSINESS_PLAN.annualAmountCents, locale),
+                  )}
+                </span>
+                <Badge tone="success">
+                  {offers.annualSavings.replace(
+                    '{value}',
+                    formatUsdFromCents(annualSavings, locale),
+                  )}
+                </Badge>
+              </p>
+            ) : null}
+
             <p className="mt-3 text-xs text-foreground-muted">{business.poolNote}</p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -195,7 +271,7 @@ export function BusinessPlanner() {
                 href="/billing"
                 className={buttonClassName({ variant: 'primary', size: 'md' })}
               >
-                {business.cta}
+                {annual ? business.ctaAnnual : business.cta}
                 <ArrowRightIcon />
               </Link>
               <Link
@@ -240,8 +316,110 @@ export function BusinessPlanner() {
             </div>
           </div>
         </div>
+
+        <div
+          id="custom-business"
+          data-agent-collider
+          className="ui-card ui-card-interactive group mt-4 scroll-mt-24 overflow-hidden p-5 md:p-6"
+        >
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
+              <div
+                aria-hidden="true"
+                className="relative hidden h-20 w-32 shrink-0 sm:block"
+              >
+                <FloatingBot
+                  id="concierge"
+                  size={48}
+                  className="absolute top-2 left-1"
+                  duration={5.2}
+                  delay={-0.6}
+                  lift={-7}
+                  drift={2}
+                />
+                <FloatingBot
+                  id="architect"
+                  size={36}
+                  className="absolute top-9 left-14"
+                  duration={4.7}
+                  delay={-1.9}
+                  lift={-6}
+                  drift={-2}
+                />
+                <FloatingBot
+                  id="guardian"
+                  size={24}
+                  className="absolute top-0 left-[5.1rem]"
+                  duration={5.6}
+                  delay={-2.8}
+                  lift={-5}
+                  drift={2}
+                />
+              </div>
+
+              <div className="min-w-0">
+                <Badge tone="accent">{custom.badge}</Badge>
+                <h3 className="mt-2.5 text-xl font-medium text-foreground">{custom.title}</h3>
+                <p className="mt-2 max-w-2xl text-sm text-foreground-muted">
+                  {custom.description}
+                </p>
+                <ul className="mt-4 grid gap-x-6 gap-y-2 text-xs text-foreground-muted sm:grid-cols-2">
+                  {custom.points.map((point) => (
+                    <li key={point} className="flex items-start gap-2">
+                      <CustomBullet />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex shrink-0 flex-col items-start gap-2.5 lg:items-end">
+              <a
+                href={customMailto}
+                className={buttonClassName({ variant: 'primary', size: 'md' })}
+              >
+                {custom.cta}
+                <ArrowRightIcon />
+              </a>
+              <p className="text-xs text-foreground-muted">
+                {custom.emailPrefix}{' '}
+                <a
+                  href={`mailto:${legalContactEmail}`}
+                  className="underline underline-offset-2 transition-colors duration-150 hover:text-foreground"
+                >
+                  {legalContactEmail}
+                </a>
+              </p>
+              <p className="max-w-xs text-2xs text-foreground-subtle lg:text-right">
+                {custom.note}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function CustomBullet() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      className="mt-0.5 shrink-0 text-accent"
+    >
+      <path
+        d="m2.5 6.2 2.2 2.2 4.8-5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 

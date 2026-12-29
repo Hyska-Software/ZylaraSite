@@ -1034,7 +1034,7 @@
       },
       {
         "title": "ZylaraAI credits",
-        "description": "US$ 10 buys 8,000 credits. 1,000 credits cover US$ 0.93 of model usage at API list prices. Packs are one-time and credits never expire; monthly plans renew the same quota.",
+        "description": "US$ 10 buys 8,000 credits. Packs are one-time and credits never expire; monthly and annual plans renew the same monthly quota, and annual billing pays 12 months with a discount.",
         "value": "Prepaid quota"
       },
       {
@@ -1897,11 +1897,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "Pricing — free app, ZylaraAI credits, monthly plans and Business for teams",
-    "metaDescription": "Zylara is free and open source (MIT). Connect your own provider or buy ZylaraAI credits in US dollars: one-time packs and monthly plans from US$ 10, plus Business at US$ 149/month with 120,000 credits and up to 10 people sharing one pool.",
+    "metaTitle": "Pricing — free app, monthly and annual ZylaraAI plans and Business for teams",
+    "metaDescription": "Zylara is free and open source (MIT). Connect your own provider or buy ZylaraAI plans in US dollars: monthly plans from US$ 10, annual plans with 12 months paid upfront at a discount, one-time packs and Business for teams.",
     "eyebrow": "Pricing",
     "title": "Free app. ZylaraAI credits when you want the native provider.",
-    "subtitle": "Download and use your own provider plan or key at no extra cost. Optional ZylaraAI credit packs, monthly plans and the Business plan for teams turn into a prepaid quota for model usage inside the app.",
+    "subtitle": "Download and use your own provider plan or key at no extra cost. Optional ZylaraAI credit packs, monthly and annual plans and the Business plan for teams turn into a prepaid quota for model usage inside the app.",
     "quickNavLabel": "On this page",
     "included": {
       "eyebrow": "Included",
@@ -1920,29 +1920,33 @@
     },
     "offers": {
       "eyebrow": "ZylaraAI credits",
-      "title": "Credit packs, monthly plans and Business",
-      "subtitle": "Buy once, renew monthly or share a pool with your team. Credits land in the same wallet and become your quota inside the app.",
-      "packsTitle": "One-time packs",
+      "title": "Monthly plans, annual plans and one-time packs",
+      "subtitle": "Choose monthly billing, save with an annual plan paid for 12 months, or buy credits once. Every recurring plan keeps the same monthly quota inside the app.",
       "packsHint": "Credits do not expire.",
-      "plansTitle": "Monthly plans",
-      "plansHint": "The same credits arrive each paid month. Cancel at any time in the Stripe billing portal.",
-      "credits": "{credits} credits",
+      "plansHint": "Renews monthly and adds the same quota each paid month. Cancel at any time in the Stripe billing portal.",
+      "annualHint": "Pay 12 months at once with a discount and keep receiving the same monthly quota. Renews once a year.",
+      "modeLabel": "Billing mode",
+      "modeMonthly": "Monthly",
+      "modeAnnual": "Annual",
+      "modeOneTime": "One-time",
       "perMonth": "per month",
-      "cta": "Buy credits",
-      "valueNote": "1,000 credits = US$ 0.93 of model usage at API list prices.",
+      "oneTimeShort": "one-time",
+      "billingMonthly": "Billed monthly",
+      "annualBilling": "Billed {price}/year",
+      "annualSavings": "Save {value}/year",
+      "annualQuota": "Monthly quota for 12 months",
+      "creditsUnit": "credits",
+      "creditsNote": "Credits do not expire and work across every gateway model.",
+      "ctaBuy": "Buy credits",
+      "ctaSubscribe": "Subscribe monthly",
+      "ctaAnnual": "Subscribe annually",
       "businessTitle": "Business plan",
       "businessHint": "One shared credit pool for teams, with per-member monthly limits and control over which models are enabled. Managed in the ZylaraAI console.",
       "businessPrice": "{price} / month",
+      "businessAnnualPrice": "{monthly} / month · billed {annual}/year",
       "businessCredits": "{credits} credits per month",
       "businessSeats": "Up to {seats} people",
-      "modeLabel": "Billing mode",
-      "modeOneTime": "One-time pack",
-      "modeMonthly": "Monthly plan",
-      "oneTimeShort": "one-time",
-      "creditsUnit": "credits",
-      "ctaBuy": "Buy credits",
-      "ctaSubscribe": "Subscribe monthly",
-      "usageValue": "≈ {value} in model usage",
+      "businessBannerCta": "Explore Business",
       "features": [
         "All gateway models at list price",
         "Credits never expire",
@@ -1969,8 +1973,7 @@
           "description": "For heavy use without a mandatory subscription.",
           "badge": "Largest bundle"
         }
-      },
-      "businessBannerCta": "Explore Business"
+      }
     },
     "paid": {
       "eyebrow": "Paid separately",
@@ -1983,7 +1986,7 @@
         },
         {
           "title": "ZylaraAI credits (optional)",
-          "description": "US$ 10 buys 8,000 credits (US$ 25 → 20,500; US$ 50 → 41,500; US$ 100 → 83,000). Business is US$ 149 per month for 120,000 credits shared by up to 10 people. 1,000 credits cover US$ 0.93 of provider usage. One-time packs do not expire; monthly plans renew the quota while active."
+          "description": "US$ 10 buys 8,000 credits (US$ 25 → 20,500; US$ 50 → 41,500; US$ 100 → 83,000). Business is US$ 149 per month for 120,000 credits shared by up to 10 people. Monthly plans renew the quota every month; annual plans pay 12 months with a discount and keep the same monthly quota. One-time packs do not expire."
         },
         {
           "title": "Cloud computer",
@@ -1999,15 +2002,15 @@
     "faq": [
       {
         "question": "Does Zylara charge a subscription?",
-        "answer": "The app itself has no mandatory subscription and is MIT-licensed. External providers bill your account directly. ZylaraAI is optional: buy one-time credit packs or choose a monthly plan that renews the same credits each month."
+        "answer": "The app itself has no mandatory subscription and is MIT-licensed. External providers bill your account directly. ZylaraAI is optional: buy one-time credit packs or choose a monthly or annual plan that renews the same credits."
       },
       {
         "question": "How do ZylaraAI credits work?",
-        "answer": "1,000 credits cover US$ 0.93 of provider usage at API list prices — each credit is US$ 0.00093 of model cost. Requests consume credits from your quota according to the model's token prices, with no per-token markup. Credits from packs and monthly plans do not expire."
+        "answer": "1,000 credits cover US$ 0.93 of provider usage at API list prices — each credit is US$ 0.00093 of model cost. Requests consume credits from your quota according to the model's token prices, with no per-token markup. Credits from packs and monthly or annual plans do not expire."
       },
       {
         "question": "How much does it cost to start?",
-        "answer": "The entry pack is US$ 10 for 8,000 credits. Larger packs give 20,500 credits for US$ 25, 41,500 for US$ 50 and 83,000 for US$ 100. Monthly plans grant the same credits every paid month, and Business adds 120,000 credits per month for up to 10 people at US$ 149."
+        "answer": "The entry pack is US$ 10 for 8,000 credits. Larger packs give 20,500 credits for US$ 25, 41,500 for US$ 50 and 83,000 for US$ 100. Monthly plans grant the same quota every paid month; annual plans pay 12 months upfront with a discount and keep the monthly quota. Business adds 120,000 credits per month for up to 10 people at US$ 149 per month, or US$ 134 per month on the annual plan."
       },
       {
         "question": "Can I use it without paying anything for a model?",
@@ -2018,8 +2021,12 @@
         "answer": "No. Zylara runs on your computer and does not sell cloud computer hours. Routines and agents stop when the app closes."
       },
       {
+        "question": "How do annual plans work?",
+        "answer": "Annual plans are the same monthly plans with 12 months paid at once and a discount of about 10%. The quota stays monthly: the annual payment releases the first quota and the following 11 arrive month by month while the subscription is active. On annual Business, the shared pool receives 120,000 credits per month. The subscription renews once a year and can be canceled in the billing portal."
+      },
+      {
         "question": "What is the Business plan and how does it work?",
-        "answer": "Business costs US$ 149 per month and grants 120,000 credits per month to the owner's shared pool, with up to 10 people (owner plus 9 members). The owner adds existing, active, verified Zylara accounts by exact e-mail in the console, sets a monthly credit limit per member and chooses which gateway models the team can use."
+        "answer": "Business costs US$ 149 per month (US$ 134 per month on the annual plan) and grants 120,000 credits per month to the owner's shared pool, with up to 10 people (owner plus 9 members). The owner adds existing, active, verified Zylara accounts by exact e-mail in the console, sets a monthly credit limit per member and chooses which gateway models the team can use."
       },
       {
         "question": "What happens to members if the Business subscription is canceled or fails?",
@@ -2031,11 +2038,11 @@
       },
       {
         "question": "Do credits expire?",
-        "answer": "No. Credits from one-time packs and monthly plans do not expire. Monthly plans and Business add their credits each paid month, and unused balance stays in the wallet. For Business, credits already granted remain with the owner if the subscription ends."
+        "answer": "No. Credits from one-time packs and monthly or annual plans do not expire. Monthly plans, annual plans and Business add their quota each month while active, and unused balance stays in the wallet. For annual Business, credits already granted remain with the owner if the subscription ends."
       },
       {
-        "question": "How do I cancel a monthly plan?",
-        "answer": "Cancel at any time in the Stripe billing portal. Renewal stops and credits already in your balance remain, since they do not expire. For Business, canceling also stops the team renewal and member access ends when the subscription is no longer active."
+        "question": "How do I cancel a monthly or annual plan?",
+        "answer": "Cancel at any time in the Stripe billing portal. Monthly renewal or annual renewal stops at the end of the paid period and credits already in your balance remain, since they do not expire. For Business, member access ends when the subscription is no longer active."
       }
     ],
     "note": "Prices charged by models, subscriptions and credits are set by each provider and may change without notice. On ZylaraAI, usage prices come from the synced models.dev catalog; the app charges credits from your quota at those list prices. Payment fees and the small service margin are already included in the US-dollar pack price.",
@@ -2044,7 +2051,7 @@
       "name": "Business",
       "eyebrow": "Business plan",
       "title": "One team, one shared credit pool.",
-      "subtitle": "For companies that need several people using ZylaraAI under one subscription. The owner keeps full control of seats, monthly limits and enabled models, managed in the ZylaraAI console.",
+      "subtitle": "For companies that need several people using ZylaraAI under one monthly or annual subscription. The owner keeps full control of seats, monthly limits and enabled models, managed in the ZylaraAI console.",
       "seatsLabel": "How many people will use it?",
       "seatsAria": "Number of seats in the Business plan",
       "seatsCount": "{used} of {total} seats in use",
@@ -2084,12 +2091,32 @@
         "If the Business subscription is canceled or becomes past due, member access is suspended. Credits already in the pool stay with the owner."
       ],
       "cta": "Subscribe to Business",
-      "consoleCta": "Open team console"
+      "consoleCta": "Open team console",
+      "billingLabel": "Business billing",
+      "billingMonthly": "Monthly",
+      "billingAnnual": "Annual",
+      "ctaAnnual": "Subscribe to annual Business",
+      "custom": {
+        "badge": "Custom Business",
+        "title": "Need a plan built around your company?",
+        "description": "For companies that need more than 10 people, larger credit volumes, annual invoicing or specific contract and security terms. Talk to our team and we will shape seats, monthly quota, models and billing with you.",
+        "points": [
+          "More than 10 people and custom monthly credit volumes",
+          "Negotiated billing, invoicing and contract terms",
+          "Model allowlist, member limits and governance defined with your team",
+          "Direct conversation with the Zylara team"
+        ],
+        "cta": "Talk to the team",
+        "emailPrefix": "Or write to",
+        "mailSubject": "Zylara Business — custom plan for companies",
+        "mailBody": "Hello Zylara team,\n\nI would like to discuss a custom Business plan for my company.\n\nCompany:\nNumber of people:\nEstimated credits per month:\nSpecial requirements (models, billing, contract, security):\n\nThank you.",
+        "note": "Each proposal is negotiated individually with the company."
+      }
     },
     "compare": {
       "eyebrow": "Compare",
       "title": "Which plan fits your usage?",
-      "subtitle": "The desktop app is always free. ZylaraAI adds a prepaid credit balance when you prefer not to plug in a provider key — alone, monthly or as a team.",
+      "subtitle": "The desktop app is always free. ZylaraAI adds a prepaid credit balance when you prefer not to plug in a provider key — alone, monthly, annually or as a team.",
       "tableLabel": "Plan comparison",
       "featureColumn": "Feature",
       "included": "Included",
@@ -2097,7 +2124,7 @@
       "columns": [
         "Free / your provider",
         "One-time packs",
-        "Monthly plans",
+        "Monthly and annual plans",
         "Business"
       ],
       "rows": [
@@ -2105,8 +2132,8 @@
           "label": "Price",
           "free": "Free app; provider bills you",
           "packs": "US$ 10–100 once",
-          "monthly": "US$ 10–100 per month",
-          "business": "US$ 149 per month"
+          "monthly": "US$ 10–100 per month · annual with discount",
+          "business": "US$ 149 per month · US$ 134 per month annually"
         },
         {
           "label": "ZylaraAI credits",
@@ -2121,6 +2148,13 @@
           "packs": "Never",
           "monthly": "Never",
           "business": "Never"
+        },
+        {
+          "label": "Annual discount",
+          "free": false,
+          "packs": false,
+          "monthly": "Up to 10%",
+          "business": "Save US$ 180 per year"
         },
         {
           "label": "Shared pool for a team",
@@ -2161,8 +2195,8 @@
           "label": "Billing",
           "free": "Direct with the provider",
           "packs": "Stripe, one time",
-          "monthly": "Stripe, monthly",
-          "business": "Stripe, monthly"
+          "monthly": "Stripe, monthly or annual",
+          "business": "Stripe, monthly or annual"
         },
         {
           "label": "Best for",
@@ -2176,16 +2210,16 @@
     "calculator": {
       "eyebrow": "Credit simulator",
       "title": "How many credits do you need?",
-      "subtitle": "Move the slider to your expected monthly usage. We convert credits into equivalent model usage and point to the plan that covers it.",
+      "subtitle": "Move the slider to your expected monthly usage. We point to the monthly plan that covers this quota; you can pay monthly or choose the annual plan with a discount.",
       "usageLabel": "Expected monthly usage",
       "sliderAria": "Expected monthly credits",
       "creditsUnit": "credits",
       "presetsLabel": "Jump to a plan size",
-      "usageValueLabel": "Equivalent model usage",
-      "usageValueHint": "1,000 credits = US$ 0.93 at API list prices.",
+      "tipTitle": "Your monthly quota",
+      "tipBody": "Credits never expire and work across every gateway model. On the annual plan you pay 12 months with a discount and keep receiving the quota month by month.",
       "suggestedLabel": "Suggested plan",
       "planCredits": "Includes {credits} credits per month",
-      "suggestionHint": "Estimate for monthly use. You can also combine one-time packs.",
+      "suggestionHint": "Estimate for monthly use. Subscribe monthly or annually, or combine one-time packs.",
       "businessNote": "Above the largest individual plan, Business is the single plan that covers this usage — and it can be shared with your team.",
       "cta": "Choose {plan}"
     }
@@ -2360,19 +2394,18 @@
     "billing": {
       "eyebrow": "Credits and billing",
       "title": "Your credit quota and payments",
-      "subtitle": "Buy credits in US-dollar packs or monthly plans. 1,000 credits cover US$ 0.93 of model usage at API list prices; packs do not expire.",
+      "subtitle": "Buy one-time credit packs or subscribe to monthly and annual plans. Packs do not expire.",
       "balance": "Credit balance",
       "available": "Available",
       "held": "Held",
       "unit": "credits",
-      "rateHint": "Usage rate: 1,000 credits = {value} of model usage at provider list prices.",
       "lowBalance": "Your credit quota is low. Buy credits to avoid interrupted requests.",
       "buyTitle": "Buy credits or subscribe",
       "buySubtitle": "Credits land in your account as soon as Stripe confirms the payment. Pack credits do not expire.",
       "packsTitle": "One-time packs",
       "packsHint": "Buy once; the credits stay in your balance without expiry.",
-      "plansTitle": "Monthly plans",
-      "plansHint": "Renews monthly and adds the same credits to your quota each paid month. Cancel in the billing portal.",
+      "plansTitle": "Monthly and annual plans",
+      "plansHint": "Renews monthly or yearly. The annual plan pays 12 months with a discount and keeps the same monthly quota. Cancel in the billing portal.",
       "perMonth": "{price} / month",
       "packCredits": "{amount} credits",
       "buy": "Buy credits",
@@ -2387,7 +2420,7 @@
       "checkoutSuccess": "Payment confirmed by Stripe. Credits land in your account in a few seconds — the balance below refreshes automatically.",
       "checkoutCancel": "Purchase cancelled. Nothing was charged.",
       "subscription": {
-        "activeTitle": "Active monthly plan",
+        "activeTitle": "Active plan",
         "planLine": "{credits} credits per month · {price}",
         "cancelsOn": "Cancels on {date}.",
         "cancelScheduled": "Cancellation scheduled at the end of the current period.",
@@ -2405,7 +2438,9 @@
           "canceled": "Canceled",
           "other": "Unknown"
         },
-        "teamPlanLine": "{credits} credits per month · {price} · up to {seats} people"
+        "teamPlanLine": "{credits} credits per month · {price} · up to {seats} people",
+        "planLineAnnual": "{credits} credits per month · {price} / month billed annually",
+        "teamPlanLineAnnual": "{credits} credits per month · {price} / month billed annually · up to {seats} people"
       },
       "ledgerTitle": "Credit history",
       "ledgerEmpty": "No credit movements yet.",
@@ -2428,7 +2463,7 @@
       "quotaTooHigh": "This amount exceeds the maximum allowed by the server.",
       "kind": {
         "purchase": "Credit purchase",
-        "subscription_grant": "Monthly plan credits",
+        "subscription_grant": "Plan credits",
         "usage": "Model usage",
         "refund": "Refund",
         "dispute": "Payment dispute",
@@ -2447,7 +2482,13 @@
         "memberLimit": "Monthly limit",
         "memberSpent": "Spent this month",
         "memberRemaining": "Remaining"
-      }
+      },
+      "plansEmpty": "No plans are available for this billing cycle right now.",
+      "intervalLabel": "Plan billing cycle",
+      "intervalMonthly": "Monthly",
+      "intervalAnnual": "Annual",
+      "perMonthBilledAnnually": "{price} / month · billed {annual}/year",
+      "planCreditsPerMonth": "{amount} credits per month"
     },
     "team": {
       "title": "Team and shared credits",

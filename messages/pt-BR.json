@@ -1034,7 +1034,7 @@
       },
       {
         "title": "Créditos ZylaraAI",
-        "description": "US$ 10 compram 8.000 créditos. 1.000 créditos cobrem US$ 0,93 de uso do modelo pelos preços de tabela da API. Pacotes são compra única e os créditos não expiram; planos mensais renovam a mesma cota.",
+        "description": "US$ 10 compram 8.000 créditos. Pacotes são compra única e os créditos não expiram; planos mensais e anuais renovam a mesma cota mensal, e o pagamento anual cobre 12 meses com desconto.",
         "value": "Cota pré-paga"
       },
       {
@@ -1897,11 +1897,11 @@
     }
   },
   "PricingPage": {
-    "metaTitle": "Preços — app grátis, créditos ZylaraAI, planos mensais e Business para times",
-    "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Conecte seu próprio provedor ou compre créditos ZylaraAI em dólar: pacotes avulsos e planos mensais a partir de US$ 10, além do Business por US$ 149/mês com 120.000 créditos e até 10 pessoas compartilhando um pool.",
+    "metaTitle": "Preços — app grátis, planos mensais e anuais ZylaraAI e Business para times",
+    "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Conecte seu próprio provedor ou compre planos ZylaraAI em dólar: planos mensais a partir de US$ 10, planos anuais com 12 meses pagos de uma vez e desconto, pacotes avulsos e Business para times.",
     "eyebrow": "Preços",
     "title": "App grátis. Créditos ZylaraAI quando você quiser o provedor nativo.",
-    "subtitle": "Baixe e use o plano ou a chave do seu provedor sem custo extra. Pacotes de créditos, planos mensais e o plano Business para times, todos opcionais, viram uma cota pré-paga de uso dos modelos dentro do app.",
+    "subtitle": "Baixe e use o plano ou a chave do seu provedor sem custo extra. Pacotes de créditos, planos mensais e anuais e o plano Business para times, todos opcionais, viram uma cota pré-paga de uso dos modelos dentro do app.",
     "quickNavLabel": "Nesta página",
     "included": {
       "eyebrow": "Incluído",
@@ -1920,29 +1920,33 @@
     },
     "offers": {
       "eyebrow": "Créditos ZylaraAI",
-      "title": "Pacotes, planos mensais e Business",
-      "subtitle": "Compre uma vez, renove todo mês ou compartilhe um pool com o time. Os créditos caem na mesma carteira e viram sua cota dentro do app.",
-      "packsTitle": "Pacotes avulsos",
+      "title": "Planos mensais, anuais e pacotes avulsos",
+      "subtitle": "Escolha pagar mês a mês, economizar no plano anual de 12 meses ou comprar créditos uma vez só. Todo plano recorrente mantém a mesma cota mensal dentro do app.",
       "packsHint": "Os créditos não expiram.",
-      "plansTitle": "Planos mensais",
-      "plansHint": "Os mesmos créditos chegam a cada mês pago. Cancele quando quiser no portal de cobrança do Stripe.",
-      "credits": "{credits} créditos",
+      "plansHint": "Renova todo mês e adiciona a mesma cota a cada mês pago. Cancele quando quiser no portal de cobrança do Stripe.",
+      "annualHint": "Pague 12 meses de uma vez com desconto e continue recebendo a mesma cota mensal. A renovação é anual.",
+      "modeLabel": "Formato de cobrança",
+      "modeMonthly": "Mensal",
+      "modeAnnual": "Anual",
+      "modeOneTime": "Avulso",
       "perMonth": "por mês",
-      "cta": "Comprar créditos",
-      "valueNote": "1.000 créditos = US$ 0,93 de uso do modelo pelos preços de tabela da API.",
+      "oneTimeShort": "pagamento único",
+      "billingMonthly": "Cobrado mensalmente",
+      "annualBilling": "Cobrado {price}/ano",
+      "annualSavings": "Economize {value}/ano",
+      "annualQuota": "Cota mensal durante 12 meses",
+      "creditsUnit": "créditos",
+      "creditsNote": "Os créditos não expiram e valem para todos os modelos do gateway.",
+      "ctaBuy": "Comprar créditos",
+      "ctaSubscribe": "Assinar mensal",
+      "ctaAnnual": "Assinar anual",
       "businessTitle": "Plano Business",
       "businessHint": "Um pool de créditos compartilhado para o time, com limite mensal por pessoa e controle dos modelos ativados. Gerenciado no console ZylaraAI.",
       "businessPrice": "{price} / mês",
+      "businessAnnualPrice": "{monthly} / mês · cobrado {annual}/ano",
       "businessCredits": "{credits} créditos por mês",
       "businessSeats": "Até {seats} pessoas",
-      "modeLabel": "Formato de cobrança",
-      "modeOneTime": "Pacote avulso",
-      "modeMonthly": "Plano mensal",
-      "oneTimeShort": "pagamento único",
-      "creditsUnit": "créditos",
-      "ctaBuy": "Comprar créditos",
-      "ctaSubscribe": "Assinar mensal",
-      "usageValue": "≈ {value} em uso de modelos",
+      "businessBannerCta": "Conhecer o Business",
       "features": [
         "Todos os modelos do gateway pelos preços de tabela",
         "Créditos não expiram",
@@ -1969,8 +1973,7 @@
           "description": "Para uso intenso, sem assinatura obrigatória.",
           "badge": "Maior pacote"
         }
-      },
-      "businessBannerCta": "Conhecer o Business"
+      }
     },
     "paid": {
       "eyebrow": "Pago separadamente",
@@ -1983,7 +1986,7 @@
         },
         {
           "title": "Créditos ZylaraAI (opcional)",
-          "description": "US$ 10 compram 8.000 créditos (US$ 25 → 20.500; US$ 50 → 41.500; US$ 100 → 83.000). O Business custa US$ 149 por mês e dá 120.000 créditos compartilhados por até 10 pessoas. 1.000 créditos cobrem US$ 0,93 de uso do provedor. Pacotes avulsos não expiram; planos mensais renovam a cota enquanto ativos."
+          "description": "US$ 10 compram 8.000 créditos (US$ 25 → 20.500; US$ 50 → 41.500; US$ 100 → 83.000). O Business custa US$ 149 por mês e dá 120.000 créditos compartilhados por até 10 pessoas. Planos mensais renovam a cota todo mês; planos anuais pagam 12 meses com desconto e mantêm a mesma cota mensal. Pacotes avulsos não expiram."
         },
         {
           "title": "Computador na nuvem",
@@ -1999,15 +2002,15 @@
     "faq": [
       {
         "question": "O Zylara cobra assinatura?",
-        "answer": "O app em si não tem assinatura obrigatória e é licenciado sob MIT. Provedores externos cobram direto na sua conta. O ZylaraAI é opcional: compre pacotes avulsos de créditos ou escolha um plano mensal que renova os mesmos créditos todo mês."
+        "answer": "O app em si não tem assinatura obrigatória e é licenciado sob MIT. Provedores externos cobram direto na sua conta. O ZylaraAI é opcional: compre pacotes avulsos de créditos ou escolha um plano mensal ou anual que renova os mesmos créditos."
       },
       {
         "question": "Como funcionam os créditos ZylaraAI?",
-        "answer": "1.000 créditos cobrem US$ 0,93 de uso do provedor pelos preços de tabela da API — cada crédito vale US$ 0,00093 de custo de modelo. Cada requisição consome créditos da sua cota conforme os preços de token do modelo, sem markup por token. Créditos de pacotes e planos mensais não expiram."
+        "answer": "1.000 créditos cobrem US$ 0,93 de uso do provedor pelos preços de tabela da API — cada crédito vale US$ 0,00093 de custo de modelo. Cada requisição consome créditos da sua cota conforme os preços de token do modelo, sem markup por token. Créditos de pacotes e planos mensais ou anuais não expiram."
       },
       {
         "question": "Quanto custa para começar?",
-        "answer": "O pacote de entrada é US$ 10 por 8.000 créditos. Pacotes maiores dão 20.500 créditos por US$ 25, 41.500 por US$ 50 e 83.000 por US$ 100. Planos mensais entregam os mesmos créditos a cada mês pago, e o Business adiciona 120.000 créditos por mês para até 10 pessoas por US$ 149."
+        "answer": "O pacote de entrada é US$ 10 por 8.000 créditos. Pacotes maiores dão 20.500 créditos por US$ 25, 41.500 por US$ 50 e 83.000 por US$ 100. Planos mensais entregam a mesma cota a cada mês pago; planos anuais pagam 12 meses de uma vez com desconto e mantêm a cota mensal. O Business adiciona 120.000 créditos por mês para até 10 pessoas por US$ 149/mês, ou US$ 134/mês no plano anual."
       },
       {
         "question": "Dá para usar sem pagar nada por modelo?",
@@ -2018,8 +2021,12 @@
         "answer": "Não. O Zylara roda no seu computador e não vende horas de computador na nuvem. Rotinas e agentes param quando o app fecha."
       },
       {
+        "question": "Como funcionam os planos anuais?",
+        "answer": "Os planos anuais são os mesmos planos mensais com pagamento de 12 meses de uma vez e desconto de cerca de 10%. A cota continua sendo mensal: o pagamento anual libera a primeira cota e as 11 seguintes entram mês a mês enquanto a assinatura estiver ativa. No Business anual, o pool compartilhado recebe 120.000 créditos por mês. A assinatura renova uma vez por ano e pode ser cancelada no portal de cobrança."
+      },
+      {
         "question": "O que é o plano Business e como ele funciona?",
-        "answer": "O Business custa US$ 149 por mês e concede 120.000 créditos por mês ao pool compartilhado do owner, para até 10 pessoas (owner mais 9 membros). O owner adiciona contas Zylara existentes, ativas e verificadas pelo e-mail exato no console, define um limite mensal de créditos por membro e escolhe quais modelos do gateway o time pode usar."
+        "answer": "O Business custa US$ 149 por mês (US$ 134 por mês no plano anual) e concede 120.000 créditos por mês ao pool compartilhado do owner, para até 10 pessoas (owner mais 9 membros). O owner adiciona contas Zylara existentes, ativas e verificadas pelo e-mail exato no console, define um limite mensal de créditos por membro e escolhe quais modelos do gateway o time pode usar."
       },
       {
         "question": "O que acontece com os membros se a assinatura Business for cancelada ou falhar?",
@@ -2031,11 +2038,11 @@
       },
       {
         "question": "Os créditos expiram?",
-        "answer": "Não. Créditos de pacotes avulsos e planos mensais não expiram. Planos mensais e o Business adicionam seus créditos a cada mês pago, e o saldo não usado fica na carteira. No Business, os créditos já concedidos continuam com o owner se a assinatura terminar."
+        "answer": "Não. Créditos de pacotes avulsos e de planos mensais ou anuais não expiram. Planos mensais, planos anuais e Business adicionam a cota todo mês enquanto ativos, e o saldo não usado fica na carteira. No Business anual, os créditos já concedidos continuam com o owner se a assinatura terminar."
       },
       {
-        "question": "Como cancelo um plano mensal?",
-        "answer": "Cancele quando quiser no portal de cobrança do Stripe. A renovação para e os créditos já no seu saldo continuam, porque não expiram. No Business, o cancelamento também encerra a renovação do time e o acesso dos membros termina quando a assinatura deixa de estar ativa."
+        "question": "Como cancelo um plano mensal ou anual?",
+        "answer": "Cancele quando quiser no portal de cobrança do Stripe. A renovação mensal ou anual para no fim do período pago e os créditos já no seu saldo continuam, porque não expiram. No Business, o acesso dos membros termina quando a assinatura deixa de estar ativa."
       }
     ],
     "note": "Os valores cobrados por modelos, assinaturas e créditos são definidos por cada provedor e podem mudar sem aviso. No ZylaraAI, o preço de uso vem do catálogo sincronizado do models.dev; o app debita créditos da sua cota por esses preços de tabela. Taxas de pagamento e a pequena margem do serviço já estão incluídas no preço em dólar do pacote.",
@@ -2044,7 +2051,7 @@
       "name": "Business",
       "eyebrow": "Plano Business",
       "title": "Um time, um pool de créditos compartilhado.",
-      "subtitle": "Para empresas que precisam de várias pessoas usando o ZylaraAI em uma única assinatura. O owner mantém o controle total de assentos, limites mensais e modelos ativados, tudo pelo console ZylaraAI.",
+      "subtitle": "Para empresas que precisam de várias pessoas usando o ZylaraAI em uma única assinatura mensal ou anual. O owner mantém o controle total de assentos, limites mensais e modelos ativados, tudo pelo console ZylaraAI.",
       "seatsLabel": "Quantas pessoas vão usar?",
       "seatsAria": "Número de assentos no plano Business",
       "seatsCount": "{used} de {total} assentos em uso",
@@ -2084,12 +2091,32 @@
         "Se a assinatura Business for cancelada ou ficar em atraso, o acesso dos membros é suspenso. Os créditos já no pool continuam com o owner."
       ],
       "cta": "Assinar o Business",
-      "consoleCta": "Abrir console do time"
+      "consoleCta": "Abrir console do time",
+      "billingLabel": "Cobrança do Business",
+      "billingMonthly": "Mensal",
+      "billingAnnual": "Anual",
+      "ctaAnnual": "Assinar Business anual",
+      "custom": {
+        "badge": "Business sob medida",
+        "title": "Precisa de um plano desenhado para a sua empresa?",
+        "description": "Para empresas que precisam de mais de 10 pessoas, volumes maiores de créditos, faturamento anual ou condições específicas de contrato e segurança. Fale com a nossa equipe e montamos com você os assentos, a cota mensal, os modelos e a cobrança.",
+        "points": [
+          "Mais de 10 pessoas e volume de créditos mensal personalizado",
+          "Cobrança, faturamento e contrato negociados",
+          "Lista de modelos, limites por membro e governança definidos com o seu time",
+          "Conversa direta com a equipe Zylara"
+        ],
+        "cta": "Falar com a equipe",
+        "emailPrefix": "Ou escreva para",
+        "mailSubject": "Zylara Business — plano personalizado para empresas",
+        "mailBody": "Olá, equipe Zylara,\n\nGostaria de conversar sobre um plano Business personalizado para a minha empresa.\n\nEmpresa:\nNúmero de pessoas:\nCréditos estimados por mês:\nRequisitos especiais (modelos, cobrança, contrato, segurança):\n\nObrigado.",
+        "note": "Cada proposta é negociada individualmente com a empresa."
+      }
     },
     "compare": {
       "eyebrow": "Comparação",
       "title": "Qual plano combina com o seu uso?",
-      "subtitle": "O app para desktop é sempre grátis. O ZylaraAI adiciona um saldo pré-pago de créditos quando você prefere não conectar a chave de um provedor — sozinho, todo mês ou com o time.",
+      "subtitle": "O app para desktop é sempre grátis. O ZylaraAI adiciona um saldo pré-pago de créditos quando você prefere não conectar a chave de um provedor — sozinho, todo mês, todo ano ou com o time.",
       "tableLabel": "Comparação entre planos",
       "featureColumn": "Recurso",
       "included": "Incluído",
@@ -2097,7 +2124,7 @@
       "columns": [
         "Grátis / seu provedor",
         "Pacotes avulsos",
-        "Planos mensais",
+        "Planos mensais e anuais",
         "Business"
       ],
       "rows": [
@@ -2105,8 +2132,8 @@
           "label": "Preço",
           "free": "Grátis, provedor cobra direto",
           "packs": "US$ 10–100 uma vez",
-          "monthly": "US$ 10–100 por mês",
-          "business": "US$ 149 por mês"
+          "monthly": "US$ 10–100 por mês · anual com desconto",
+          "business": "US$ 149 por mês · US$ 134 por mês no anual"
         },
         {
           "label": "Créditos ZylaraAI",
@@ -2121,6 +2148,13 @@
           "packs": "Nunca",
           "monthly": "Nunca",
           "business": "Nunca"
+        },
+        {
+          "label": "Desconto no plano anual",
+          "free": false,
+          "packs": false,
+          "monthly": "Até 10%",
+          "business": "Economize US$ 180 por ano"
         },
         {
           "label": "Pool compartilhado para o time",
@@ -2161,8 +2195,8 @@
           "label": "Cobrança",
           "free": "Direto com o provedor",
           "packs": "Stripe, pagamento único",
-          "monthly": "Stripe, mensal",
-          "business": "Stripe, mensal"
+          "monthly": "Stripe, mensal ou anual",
+          "business": "Stripe, mensal ou anual"
         },
         {
           "label": "Ideal para",
@@ -2176,16 +2210,16 @@
     "calculator": {
       "eyebrow": "Simulador de créditos",
       "title": "De quantos créditos você precisa?",
-      "subtitle": "Arraste o controle até o uso mensal que você espera. Convertemos os créditos em uso equivalente de modelos e indicamos o plano que cobre esse volume.",
+      "subtitle": "Arraste o controle até o uso mensal que você espera. Indicamos o plano mensal que cobre essa cota; você pode pagar mês a mês ou escolher o plano anual com desconto.",
       "usageLabel": "Uso mensal esperado",
       "sliderAria": "Créditos mensais esperados",
       "creditsUnit": "créditos",
       "presetsLabel": "Ir para o tamanho de um plano",
-      "usageValueLabel": "Uso equivalente de modelos",
-      "usageValueHint": "1.000 créditos = US$ 0,93 pelos preços de tabela da API.",
+      "tipTitle": "Sua cota mensal",
+      "tipBody": "Os créditos não expiram e valem para todos os modelos do gateway. No plano anual, você paga 12 meses com desconto e continua recebendo a cota mês a mês.",
       "suggestedLabel": "Plano indicado",
       "planCredits": "Inclui {credits} créditos por mês",
-      "suggestionHint": "Estimativa para uso mensal. Também dá para combinar pacotes avulsos.",
+      "suggestionHint": "Estimativa para uso mensal. Assine mensal ou anualmente, ou combine pacotes avulsos.",
       "businessNote": "Acima do maior plano individual, o Business é o plano único que cobre esse uso — e ainda pode ser compartilhado com o seu time.",
       "cta": "Escolher {plan}"
     }
@@ -2360,19 +2394,18 @@
     "billing": {
       "eyebrow": "Créditos e cobrança",
       "title": "Sua cota de créditos e pagamentos",
-      "subtitle": "Compre créditos em pacotes em dólar ou planos mensais. 1.000 créditos cobrem US$ 0,93 de uso do modelo pelos preços de tabela da API; pacotes não expiram.",
+      "subtitle": "Compre pacotes avulsos de créditos ou assine planos mensais e anuais. Pacotes não expiram.",
       "balance": "Saldo de créditos",
       "available": "Disponível",
       "held": "Reservado",
       "unit": "créditos",
-      "rateHint": "Taxa de uso: 1.000 créditos = {value} de uso do modelo pelos preços de tabela do provedor.",
       "lowBalance": "Sua cota de créditos está baixa. Compre créditos para evitar requisições interrompidas.",
       "buyTitle": "Comprar créditos ou assinar",
       "buySubtitle": "Os créditos entram na conta assim que o Stripe confirmar o pagamento. Créditos de pacotes não expiram.",
       "packsTitle": "Pacotes avulsos",
       "packsHint": "Compre uma vez; os créditos ficam no saldo sem expirar.",
-      "plansTitle": "Planos mensais",
-      "plansHint": "Renova todo mês e adiciona os mesmos créditos à sua cota a cada mês pago. Cancele no portal de cobrança.",
+      "plansTitle": "Planos mensais e anuais",
+      "plansHint": "Renova todo mês ou todo ano. O plano anual paga 12 meses com desconto e mantém a mesma cota mensal. Cancele no portal de cobrança.",
       "perMonth": "{price} / mês",
       "packCredits": "{amount} créditos",
       "buy": "Comprar créditos",
@@ -2387,7 +2420,7 @@
       "checkoutSuccess": "Pagamento confirmado pelo Stripe. Os créditos entram na conta em alguns segundos — o saldo abaixo é atualizado automaticamente.",
       "checkoutCancel": "Compra cancelada. Nenhum valor foi cobrado.",
       "subscription": {
-        "activeTitle": "Plano mensal ativo",
+        "activeTitle": "Plano ativo",
         "planLine": "{credits} créditos por mês · {price}",
         "cancelsOn": "Cancela em {date}.",
         "cancelScheduled": "Cancelamento agendado para o fim do período atual.",
@@ -2405,7 +2438,9 @@
           "canceled": "Cancelado",
           "other": "Desconhecido"
         },
-        "teamPlanLine": "{credits} créditos por mês · {price} · até {seats} pessoas"
+        "teamPlanLine": "{credits} créditos por mês · {price} · até {seats} pessoas",
+        "planLineAnnual": "{credits} créditos por mês · {price} / mês cobrado anualmente",
+        "teamPlanLineAnnual": "{credits} créditos por mês · {price} / mês cobrado anualmente · até {seats} pessoas"
       },
       "ledgerTitle": "Histórico de créditos",
       "ledgerEmpty": "Nenhuma movimentação de créditos ainda.",
@@ -2428,7 +2463,7 @@
       "quotaTooHigh": "Este valor excede o máximo permitido pelo servidor.",
       "kind": {
         "purchase": "Compra de créditos",
-        "subscription_grant": "Créditos do plano mensal",
+        "subscription_grant": "Créditos do plano",
         "usage": "Uso de modelo",
         "refund": "Reembolso",
         "dispute": "Contestação de pagamento",
@@ -2447,7 +2482,13 @@
         "memberLimit": "Limite mensal",
         "memberSpent": "Gasto no mês",
         "memberRemaining": "Restante"
-      }
+      },
+      "plansEmpty": "Nenhum plano disponível neste ciclo agora.",
+      "intervalLabel": "Ciclo de cobrança dos planos",
+      "intervalMonthly": "Mensal",
+      "intervalAnnual": "Anual",
+      "perMonthBilledAnnually": "{price} / mês · cobrado {annual}/ano",
+      "planCreditsPerMonth": "{amount} créditos por mês"
     },
     "team": {
       "title": "Time e créditos compartilhados",

@@ -13,6 +13,7 @@ import { BusinessPlanner } from '@/components/pricing/BusinessPlanner';
 import { CreditCalculator } from '@/components/pricing/CreditCalculator';
 import { PricingComparison } from '@/components/pricing/PricingComparison';
 import { PricingFaq } from '@/components/pricing/PricingFaq';
+import { PricingModeProvider } from '@/components/pricing/PricingModeContext';
 import { PricingPlans } from '@/components/pricing/PricingPlans';
 import { FaqJsonLd } from '@/components/seo/PageStructuredData';
 import { buttonClassName } from '@/components/ui/Button';
@@ -122,8 +123,10 @@ export default async function PricingPage({ params }: Props) {
           }}
         />
 
-        <PricingPlans />
-        <BusinessPlanner />
+        <PricingModeProvider>
+          <PricingPlans />
+          <BusinessPlanner />
+        </PricingModeProvider>
         <PricingComparison />
         <CreditCalculator />
 
