@@ -125,6 +125,7 @@ export const site = {
   /** Guia de instalação e compilação vive no README do repositório. */
   docsUrl: `${REPO}#readme`,
   issuesUrl: `${REPO}/issues`,
+  contactEmail: 'contact@hyska.com.br',
   license: 'MIT',
 } as const;
 

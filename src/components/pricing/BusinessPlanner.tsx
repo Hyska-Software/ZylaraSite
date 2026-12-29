@@ -16,7 +16,7 @@ import {
   monthlyEquivalentCents,
 } from '@/lib/pricing';
 import { cn } from '@/lib/cn';
-import { legalContactEmail } from '@/lib/legal';
+import { site } from '@/lib/site';
 import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
 import { FloatingBot } from './FloatingBot';
 import { usePricingMode } from './PricingModeContext';
@@ -103,7 +103,7 @@ export function BusinessPlanner() {
     BUSINESS_PLAN.annualAmountCents,
   );
   const custom = business.custom;
-  const customMailto = `mailto:${legalContactEmail}?subject=${encodeURIComponent(
+  const customMailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
     custom.mailSubject,
   )}&body=${encodeURIComponent(custom.mailBody)}`;
 
@@ -385,10 +385,10 @@ export function BusinessPlanner() {
               <p className="text-xs text-foreground-muted">
                 {custom.emailPrefix}{' '}
                 <a
-                  href={`mailto:${legalContactEmail}`}
+                  href={`mailto:${site.contactEmail}`}
                   className="underline underline-offset-2 transition-colors duration-150 hover:text-foreground"
                 >
-                  {legalContactEmail}
+                  {site.contactEmail}
                 </a>
               </p>
               <p className="max-w-xs text-2xs text-foreground-subtle lg:text-right">
