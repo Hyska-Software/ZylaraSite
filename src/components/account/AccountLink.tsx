@@ -1,14 +1,17 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { signOut as signOutSite, useSession } from 'next-auth/react';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { Spinner } from '@/components/ui/Spinner';
 import { Link, usePathname } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
-import { zylaraApi } from '@/lib/zylara/client';
+import { localizedPath, stripLocale } from '@/lib/locale';
+import { zylaraApi, zylaraAuthUrl } from '@/lib/zylara/client';
 import { publicZylaraApiUrl } from '@/lib/zylara/public';
+import { consolePaths } from '@/lib/zylara/routes';
 
 /**
  * Entrada da conta no cabeçalho.
@@ -19,9 +22,11 @@ import { publicZylaraApiUrl } from '@/lib/zylara/public';
  * domínio da API), o botão também consulta `/v1/account/overview` com
  * `credentials: include` para refletir o login feito no console ou pelo app.
  *
- * Deslogado, mostra “Entrar”. Logado, o avatar com as iniciais abre um menu de
- * contexto com o atalho para a página de perfil e a ação de sair. A foto de
- * perfil ainda não pode ser alterada.
+ * Deslogado, mostra “Entrar” e leva direto ao login do console ZylaraAI, com
+ * retorno à página atual do console ou à aba de cobrança para páginas do site.
+ * Logado, o avatar com as iniciais abre um menu de contexto com o atalho para
+ * a página de perfil e a ação de sair. A foto de perfil ainda não pode ser
+ * alterada.
  */
 export function AccountLink({
   variant = 'header',
@@ -31,6 +36,7 @@ export function AccountLink({
   className?: string;
 }) {
   const t = useTranslations('Nav');
+  const locale = useLocale() as Locale;
   const pathname = usePathname();
   const { data, status } = useSession();
   const [zylaraAccount, setZylaraAccount] = useState<{
@@ -147,6 +153,24 @@ export function AccountLink({
 
   if (!signedIn) {
     const label = t('signIn');
+    const apiUrl = publicZylaraApiUrl();
+    const onConsole = isConsolePath(pathname);
+    const returnTarget =
+      onConsole && typeof window !== 'undefined'
+        ? `${window.location.pathname}${window.location.search}`
+        : localizedPath(locale, consolePaths.billing);
+    const loginUrl =
+      apiUrl && typeof window !== 'undefined'
+        ? zylaraAuthUrl(apiUrl, 'login', new URL(returnTarget, window.location.origin).toString())
+        : null;
+    if (loginUrl) {
+      return (
+        <a href={loginUrl} aria-label={label} className={cn(base, size, className)}>
+          <AccountGlyph />
+          <span className={variant === 'full' ? undefined : 'hidden lg:inline'}>{label}</span>
+        </a>
+      );
+    }
     return (
       <Link href="/signin" aria-label={label} className={cn(base, size, className)}>
         <AccountGlyph />
@@ -281,6 +305,15 @@ export function AccountLink({
         </div>
       ) : null}
     </div>
+  );
+}
+
+const CONSOLE_PATHS = new Set<string>(Object.values(consolePaths));
+
+function isConsolePath(pathname: string): boolean {
+  const logical = stripLocale(pathname);
+  return Array.from(CONSOLE_PATHS).some(
+    (path) => logical === path || logical.startsWith(`${path}/`),
   );
 }
 
