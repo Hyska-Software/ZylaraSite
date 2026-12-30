@@ -46,6 +46,7 @@ type GithubRelease = {
   draft?: unknown;
   prerelease?: unknown;
   assets?: unknown;
+  body?: unknown;
 };
 
 type ClassifiedAsset = ReleaseFile & { platform: DownloadPlatform; rank: number };
@@ -61,6 +62,18 @@ const LINUX_FORMATS = [
 
 /** `v0.3.9` / `0.3.9` / `1.0.0-beta.1`; tags fora disso são ignoradas. */
 const VERSION_PATTERN = /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
+
+/** Cabeçalhos da API do GitHub; `GITHUB_TOKEN` é opcional e sobe o limite. */
+function githubHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  return headers;
+}
 
 function archOf(name: string): DownloadArch {
   return /(?:arm64|aarch64)/i.test(name) ? 'arm64' : 'x64';
@@ -192,13 +205,7 @@ export function fallbackRelease(): LatestRelease {
 }
 
 async function fetchLatestRelease(): Promise<LatestRelease> {
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
-
-  const token = process.env.GITHUB_TOKEN?.trim();
-  if (token) headers.Authorization = `Bearer ${token}`;
+  const headers = githubHeaders();
 
   try {
     const response = await fetch(RELEASE_API, {
@@ -238,7 +245,25 @@ export type ReleaseHistoryItem = {
   tag: string;
   notesUrl: string;
   publishedAt: string | null;
+  /** Markdown das notas da versão como publicado no GitHub; vazio no fallback. */
+  body: string;
 };
+
+/** Caminho interno das notas de versão (sem prefixo de idioma). */
+export function releaseNotesPath(tag: string): string {
+  return `/changelog/${tag}`;
+}
+
+/**
+ * Normaliza `0.22.7`/`v0.22.7` para a tag canônica `v0.22.7`; tags fora do
+ * padrão de versão retornam `null` para nunca virarem consulta ao histórico.
+ */
+export function normalizeReleaseTag(value: string): string | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const tag = trimmed.startsWith('v') ? trimmed : `v${trimmed}`;
+  return VERSION_PATTERN.test(tag) ? tag : null;
+}
 
 const RELEASE_HISTORY_API = `${RELEASE_API.replace('/releases/latest', '')}/releases?per_page=20`;
 
@@ -250,6 +275,7 @@ function fallbackHistory(): ReleaseHistoryItem[] {
       tag: release.tag,
       notesUrl: release.notesUrl,
       publishedAt: release.publishedAt,
+      body: '',
     },
   ];
 }
@@ -262,13 +288,7 @@ function fallbackHistory(): ReleaseHistoryItem[] {
  * não quebrar offline.
  */
 async function fetchReleaseHistory(): Promise<ReleaseHistoryItem[]> {
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
-
-  const token = process.env.GITHUB_TOKEN?.trim();
-  if (token) headers.Authorization = `Bearer ${token}`;
+  const headers = githubHeaders();
 
   try {
     const response = await fetch(RELEASE_HISTORY_API, {
@@ -306,6 +326,7 @@ async function fetchReleaseHistory(): Promise<ReleaseHistoryItem[]> {
             ? release.html_url
             : `${REPO}/releases/tag/${tag}`,
         publishedAt: typeof release.published_at === 'string' ? release.published_at : null,
+        body: typeof release.body === 'string' ? release.body : '',
       });
     }
 
@@ -317,6 +338,69 @@ async function fetchReleaseHistory(): Promise<ReleaseHistoryItem[]> {
 }
 
 export const getReleaseHistory = cache(fetchReleaseHistory);
+
+const RELEASE_TAGS_API = 'https://api.github.com/repos/Hyska-Software/ZylaraAi/releases/tags';
+
+function parseReleaseNotes(release: GithubRelease, tag: string): ReleaseHistoryItem | null {
+  if (release.draft === true || release.prerelease === true) return null;
+
+  const rawTag = typeof release.tag_name === 'string' ? release.tag_name.trim() : '';
+  const version = rawTag.replace(/^v/, '');
+  if (`v${version}` !== tag) return null;
+
+  return {
+    version,
+    tag,
+    notesUrl:
+      typeof release.html_url === 'string' && release.html_url
+        ? release.html_url
+        : `${REPO}/releases/tag/${tag}`,
+    publishedAt: typeof release.published_at === 'string' ? release.published_at : null,
+    body: typeof release.body === 'string' ? release.body : '',
+  };
+}
+
+async function fetchReleaseByTag(tag: string): Promise<ReleaseHistoryItem | null> {
+  let response: Response;
+
+  try {
+    response = await fetch(`${RELEASE_TAGS_API}/${tag}`, {
+      headers: githubHeaders(),
+      next: { revalidate: RELEASE_TTL, tags: [RELEASE_TAG] },
+    });
+  } catch (error) {
+    throw new Error(`[releases] falha ao consultar a versão ${tag}: ${String(error)}`);
+  }
+
+  if (response.status === 404) return null;
+
+  if (!response.ok) {
+    throw new Error(`[releases] GitHub respondeu ${response.status} ao consultar a versão ${tag}.`);
+  }
+
+  const payload: unknown = await response.json();
+  if (!payload || typeof payload !== 'object') return null;
+  return parseReleaseNotes(payload as GithubRelease, tag);
+}
+
+/**
+ * Versão específica para a página de notas do changelog.
+ *
+ * Primeiro procura no histórico já carregado (que traz o `body` na mesma
+ * resposta da lista); se a tag for mais antiga que as 20 últimas, consulta a
+ * release pelo tag. `404` vira `null`; falha de rede/limite lança erro para o
+ * ISR manter a última página boa em vez de trocá-la por um 404 falso.
+ */
+export const getReleaseByTag = cache(async (rawTag: string): Promise<ReleaseHistoryItem | null> => {
+  const tag = normalizeReleaseTag(rawTag);
+  if (!tag) return null;
+
+  const history = await getReleaseHistory();
+  const known = history.find((item) => item.tag === tag);
+  if (known) return known;
+
+  return fetchReleaseByTag(tag);
+});
 
 /** Build de teste publicado como pré-release no GitHub. */
 export type BetaRelease = {
@@ -338,13 +422,7 @@ const BETA_TTL = 60 * 10;
  * lista vazia — a área de conta mostra "nenhum build" em vez de quebrar.
  */
 async function fetchBetaReleases(): Promise<BetaRelease[]> {
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
-
-  const token = process.env.GITHUB_TOKEN?.trim();
-  if (token) headers.Authorization = `Bearer ${token}`;
+  const headers = githubHeaders();
 
   try {
     const response = await fetch(RELEASES_API, {

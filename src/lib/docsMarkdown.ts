@@ -421,6 +421,15 @@ function parseBlocks(body: string): DocBlock[] {
   return blocks;
 }
 
+/**
+ * Converte um corpo Markdown puro (sem frontmatter) nos mesmos blocos tipados
+ * do acervo. É usado pelas notas de versão do changelog, que chegam do GitHub
+ * sem a limpeza específica de documentação feita por `parseDoc`.
+ */
+export function parseMarkdownBlocks(body: string): DocBlock[] {
+  return parseBlocks(body);
+}
+
 export type ParsedDoc = { title: string; description: string; blocks: DocBlock[] };
 
 /**

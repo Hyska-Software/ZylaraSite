@@ -13,6 +13,8 @@ type Props = {
   subtitle: string;
   /** Texto da página atual na trilha de navegação. */
   crumb: string;
+  /** Item intermediário da trilha (ex.: Changelog antes da versão). */
+  parentCrumb?: QuickLink;
   /** Caminho canônico sem prefixo de idioma, usado no JSON-LD. */
   path: string;
   actions?: ReactNode;
@@ -32,6 +34,7 @@ export async function PageHero({
   title,
   subtitle,
   crumb,
+  parentCrumb,
   path,
   actions,
   quickNav,
@@ -53,6 +56,19 @@ export async function PageHero({
           <span aria-hidden="true" className="text-foreground-muted">
             /
           </span>
+          {parentCrumb ? (
+            <>
+              <Link
+                href={parentCrumb.href}
+                className="rounded text-foreground-muted transition-colors duration-150 hover:text-foreground"
+              >
+                {parentCrumb.label}
+              </Link>
+              <span aria-hidden="true" className="text-foreground-muted">
+                /
+              </span>
+            </>
+          ) : null}
           <span aria-current="page" className="text-foreground">
             {crumb}
           </span>
@@ -89,6 +105,7 @@ export async function PageHero({
       <BreadcrumbJsonLd
         trail={[
           { name: t('breadcrumbHome'), path: '/' },
+          ...(parentCrumb ? [{ name: parentCrumb.label, path: parentCrumb.href }] : []),
           { name: crumb, path },
         ]}
       />

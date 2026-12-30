@@ -3713,6 +3713,15 @@
     "releaseNotes": "Read release notes",
     "allReleases": "All releases on GitHub",
     "fallbackNote": "The full list could not be loaded right now. The latest known version appears below; check GitHub for the complete history.",
-    "noDate": "Date not provided"
+    "noDate": "Date not provided",
+    "backToChangelog": "Back to changelog",
+    "releaseMetaTitle": "{version} — release notes — Zylara",
+    "releaseMetaDescription": "Changes, improvements and fixes in Zylara {version}, straight from the published release notes.",
+    "changesTitle": "What changed in this version",
+    "publishedOn": "Published on {date}",
+    "notesUnavailable": "The release notes are not available in the interface right now. Try again in a few minutes.",
+    "viewOnGithub": "Open this release on GitHub",
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

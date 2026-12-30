@@ -8,12 +8,12 @@ import { PageCta } from '@/components/pages/PageCta';
 import { PageHero } from '@/components/pages/PageHero';
 import { PageNav } from '@/components/pages/PageNav';
 import { Badge } from '@/components/ui/Badge';
-import { ExternalButtonLink } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/Button';
 import { DownloadCta } from '@/components/ui/DownloadCta';
 import { routing, type Locale } from '@/i18n/routing';
 import { buildPageMetadata } from '@/lib/pageMeta';
 import { pagePaths } from '@/lib/pages';
-import { getLatestRelease, getReleaseHistory } from '@/lib/releases';
+import { getLatestRelease, getReleaseHistory, releaseNotesPath } from '@/lib/releases';
 import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -84,14 +84,14 @@ export default async function ChangelogPage({ params }: Props) {
                       </span>
                     </div>
 
-                    <ExternalButtonLink
-                      href={item.notesUrl}
+                    <ButtonLink
+                      href={releaseNotesPath(item.tag)}
                       variant="secondary"
                       size="md"
                       className="w-fit shrink-0"
                     >
                       {t('releaseNotes')}
-                    </ExternalButtonLink>
+                    </ButtonLink>
                   </article>
                 </li>
               ))}

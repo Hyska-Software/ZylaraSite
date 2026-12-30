@@ -49,5 +49,13 @@ export const config = {
   // OAuth desktop (sem idioma). Arquivos com ponto são estáticos.
   // A exclusão usa o segmento inteiro (`api/` ou `api` exato) para não capturar
   // também a página do console `/api-keys`.
-  matcher: '/((?!api(?:/|$)|oauth(?:/|$)|_next|_vercel|.*\\..*).*)',
+  //
+  // `/changelog/v0.22.7` tem ponto no segmento e seria pulado por `.*\..*`;
+  // sem o middleware, o rewrite do idioma padrão não aconteceria e a versão
+  // daria 404 em `/changelog/v0.22.7` (só funcionaria com prefixo `/en`). A
+  // segunda entrada garante o middleware apenas nessa rota de versão.
+  matcher: [
+    '/((?!api(?:/|$)|oauth(?:/|$)|_next|_vercel|.*\\..*).*)',
+    '/changelog/:tag',
+  ],
 };

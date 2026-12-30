@@ -24,19 +24,27 @@ export async function buildPageMetadata({
   locale,
   path,
   namespace,
+  title,
+  description,
 }: {
   locale: Locale;
   /** Caminho canônico sem prefixo de idioma, ex.: `/features`. */
   path: string;
   /** Namespace que expõe `metaTitle` e `metaDescription`. */
   namespace: string;
+  /** Título específico da página; sem ele, usa `namespace.metaTitle`. */
+  title?: string;
+  /** Descrição específica da página; sem ela, usa `namespace.metaDescription`. */
+  description?: string;
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace });
+  const resolvedTitle = title ?? t('metaTitle');
+  const resolvedDescription = description ?? t('metaDescription');
   const localized = localizedPath(locale, path);
 
   return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
+    title: resolvedTitle,
+    description: resolvedDescription,
     alternates: {
       canonical: localized,
       languages: languageAlternates(path),
@@ -44,8 +52,8 @@ export async function buildPageMetadata({
     openGraph: {
       type: 'website',
       siteName: 'Zylara',
-      title: t('metaTitle'),
-      description: t('metaDescription'),
+      title: resolvedTitle,
+      description: resolvedDescription,
       url: absoluteUrl(localized),
       locale: ogLocale(locale),
       alternateLocale: ogAlternateLocales(locale),

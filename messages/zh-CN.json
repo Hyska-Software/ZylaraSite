@@ -3713,6 +3713,15 @@
     "releaseNotes": "阅读版本说明",
     "allReleases": "GitHub 上的全部版本",
     "fallbackNote": "暂时无法加载完整列表。下方显示已知的最新版本；完整历史请查看 GitHub。",
-    "noDate": "未提供日期"
+    "noDate": "未提供日期",
+    "backToChangelog": "返回更新日志",
+    "releaseMetaTitle": "{version} — 版本说明 — Zylara",
+    "releaseMetaDescription": "Zylara {version} 的变更、改进和修复，直接来自已发布的版本说明。",
+    "changesTitle": "此版本的变更",
+    "publishedOn": "发布于 {date}",
+    "notesUnavailable": "界面暂时无法显示此版本的说明，请几分钟后重试。",
+    "viewOnGithub": "在 GitHub 上打开此版本",
+    "copy": "复制",
+    "copied": "已复制"
   }
 }

@@ -1,4 +1,5 @@
-import type { DocBlock, DocList, DocPage, DocsChrome, InlineNode } from '@/content/docs/types';
+import type { DocBlock, DocPage, DocsChrome } from '@/content/docs/types';
+import { DocListView, DocTable } from '@/components/docs/DocBlocks';
 import { DocsCode } from '@/components/docs/DocsCode';
 import { DocsInline } from '@/components/docs/DocsInline';
 import { DocsInstallers } from '@/components/docs/DocsInstallers';
@@ -148,7 +149,7 @@ function DocBlockView({
       return <DocListView list={block.list} />;
 
     case 'table':
-      return <DocsTable block={block} />;
+      return <DocTable block={block} />;
 
     case 'code':
       return (
@@ -167,82 +168,6 @@ function DocBlockView({
       }
       return null;
   }
-}
-
-/** Tabela GFM: um único wrapper com scroll horizontal e foco de teclado. */
-function DocsTable({ block }: { block: Extract<DocBlock, { type: 'table' }> }) {
-  const columns = block.head.length;
-  const minWidth = columns >= 4 ? '42rem' : columns === 3 ? '34rem' : undefined;
-
-  return (
-    <div
-      role="group"
-      aria-label={tableLabel(block)}
-      tabIndex={0}
-      className="ui-table-wrap"
-    >
-      <table className="ui-table" style={minWidth ? { minWidth } : undefined}>
-        <thead>
-          <tr>
-            {block.head.map((cell, index) => (
-              <th key={index} scope="col">
-                <DocsInline nodes={cell} />
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {block.rows.map((row, rowIndex) => (
-            <tr key={rowIndex}>
-              {row.map((cell, cellIndex) =>
-                cellIndex === 0 ? (
-                  <th key={cellIndex} scope="row">
-                    <DocsInline nodes={cell} />
-                  </th>
-                ) : (
-                  <td key={cellIndex}>
-                    <DocsInline nodes={cell} />
-                  </td>
-                ),
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** Rótulo acessível derivado dos cabeçalhos visíveis (sem string fixa de idioma). */
-function tableLabel(block: Extract<DocBlock, { type: 'table' }>): string {
-  const labels = block.head.map((cell) => inlineText(cell).trim());
-  return labels.filter(Boolean).join(' · ') || 'Tabela';
-}
-
-function inlineText(nodes: readonly InlineNode[]): string {
-  return nodes.map((node) => ('v' in node ? node.v : inlineText(node.c))).join('');
-}
-
-function DocListView({ list, nested = false }: { list: DocList; nested?: boolean }) {
-  const Tag = list.ordered ? 'ol' : 'ul';
-
-  return (
-    <Tag
-      start={list.ordered && list.start !== 1 ? list.start : undefined}
-      className={cn(
-        'flex flex-col gap-2 pl-5 text-base text-foreground-muted marker:text-foreground-muted',
-        list.ordered ? 'list-decimal' : 'list-disc',
-        nested && 'mt-2 gap-1.5 text-[0.95em]',
-      )}
-    >
-      {list.items.map((item, index) => (
-        <li key={index} className="min-w-0">
-          <DocsInline nodes={item.content} />
-          {item.children ? <DocListView list={item.children} nested /> : null}
-        </li>
-      ))}
-    </Tag>
-  );
 }
 
 function DocsPager({
