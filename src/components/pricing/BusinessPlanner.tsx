@@ -1,317 +1,205 @@
 'use client';
 
-import { useId, useState, type CSSProperties } from 'react';
+import { useId, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { AgentBadge, AgentIcon } from '@/components/agents/AgentIcon';
-import { Badge } from '@/components/ui/Badge';
-import { buttonClassName } from '@/components/ui/Button';
+import { AgentIcon } from '@/components/agents/AgentIcon';
+import { ButtonLink, IconButton } from '@/components/ui/Button';
 import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { Link } from '@/i18n/navigation';
-import { agentIconIds, type AgentIconId } from '@/lib/agentIcons';
 import {
   BUSINESS_PLAN,
   annualSavingsCents,
   creditMicros,
   monthlyEquivalentCents,
 } from '@/lib/pricing';
-import { cn } from '@/lib/cn';
 import { formatCredits, formatUsdFromCents } from '@/lib/zylara/format';
 import { usePricingMode } from './PricingModeContext';
+import { cn } from '@/lib/cn';
 
-type BusinessCopy = {
-  name: string;
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  billingLabel: string;
-  billingMonthly: string;
-  billingAnnual: string;
-  seatsLabel: string;
-  seatsAria: string;
-  seatsCount: string;
-  rosterTitle: string;
-  ownerLabel: string;
-  memberLabel: string;
-  emptySeat: string;
-  statPrice: string;
-  statCredits: string;
-  statPerSeat: string;
-  perSeatValue: string;
-  poolNote: string;
-  featuresTitle: string;
-  features: { title: string; description: string }[];
-  rulesTitle: string;
-  rules: string[];
-  cta: string;
-  ctaAnnual: string;
-  consoleCta: string;
-};
+const agents = [
+  'architect',
+  'assistant',
+  'analyst',
+  'designer',
+  'guardian',
+  'planner',
+  'explorer',
+  'engineer',
+  'researcher',
+  'writer',
+] as const;
+const featureIcons = ['cloud', 'guardian', 'ops', 'assistant'] as const;
 
-const OWNER_ICON: AgentIconId = 'architect';
-const MEMBER_ICONS: readonly AgentIconId[] = agentIconIds.filter((id) => id !== OWNER_ICON);
-const FEATURE_ICONS: readonly AgentIconId[] = ['architect', 'guardian', 'ops', 'assistant'];
-
-/**
- * Seção do plano Business: simulador de assentos com o roster de bots e a
- * lista do que está incluído. O slider é um `<input type="range">` nativo
- * (teclado e leitor de tela funcionam sem script extra) e os ícones dos
- * assentos novos entram com um pop curto; com movimento reduzido, ficam fixos.
- */
 export function BusinessPlanner() {
-  const t = useTranslations('PricingPage');
+  const t = useTranslations('PricingPage.business');
+  const offers = useTranslations('PricingPage.offers');
   const locale = useLocale();
-  const business = t.raw('business') as BusinessCopy;
-  const offers = t.raw('offers') as {
-    perMonth: string;
-    annualBilling: string;
-    annualSavings: string;
-  };
-  const rangeId = useId();
-  const tabsId = useId();
+  const id = useId();
   const { mode, setMode } = usePricingMode();
   const [seats, setSeats] = useState(5);
-
-  const maxSeats = BUSINESS_PLAN.maxMembers;
-  const billingInterval = mode === 'annual' ? 'annual' : 'monthly';
-  const annual = billingInterval === 'annual';
-  const seatsText = business.seatsCount
-    .replace('{used}', String(seats))
-    .replace('{total}', String(maxSeats));
-  const sliderFill = maxSeats > 1 ? ((seats - 1) / (maxSeats - 1)) * 100 : 100;
-  const monthlyCents = annual
-    ? monthlyEquivalentCents(BUSINESS_PLAN.annualAmountCents)
-    : BUSINESS_PLAN.amountCents;
-  const perSeat = formatUsdFromCents(monthlyCents / seats, locale);
-  const annualSavings = annualSavingsCents(
-    BUSINESS_PLAN.amountCents,
-    BUSINESS_PLAN.annualAmountCents,
-  );
-
+  const { maxMembers, credits, annualAmountCents, amountCents } = BUSINESS_PLAN;
+  const annual = mode === 'annual';
+  const monthly = annual ? monthlyEquivalentCents(annualAmountCents) : amountCents;
+  const usd = (amount: number) => formatUsdFromCents(amount, locale);
+  const features = t.raw('features') as { title: string; description: string }[];
+  const rules = t.raw('rules') as string[];
   return (
     <section
       id="business"
       aria-labelledby="business-title"
-      className="scroll-mt-24 py-16 md:py-20"
+      className="container-page pt-16 md:pt-24"
     >
-      <div className="container-page">
-        <SectionHeading
-          eyebrow={business.eyebrow}
-          title={business.title}
-          subtitle={business.subtitle}
-          id="business-title"
-        />
-
-        <div className="mt-10 grid items-start gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-6">
-          <div data-agent-collider className="ui-card p-5 md:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-medium text-foreground-muted">
-                  {business.rosterTitle}
-                </p>
-                <p className="mt-1 font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">
-                  {seats}
-                  <span className="text-base font-normal text-foreground-muted"> / {maxSeats}</span>
-                </p>
-              </div>
-              <div className="flex flex-col items-end gap-2">
-                <Badge tone="accent">{business.name}</Badge>
-                <CapsuleTabs
-                  idBase={tabsId}
-                  items={[
-                    { id: 'monthly', label: business.billingMonthly },
-                    { id: 'annual', label: business.billingAnnual },
-                  ]}
-                  value={billingInterval}
-                  onChange={(id) => setMode(id === 'annual' ? 'annual' : 'monthly')}
-                  label={business.billingLabel}
-                  size="sm"
-                  className="w-fit"
-                />
-              </div>
+      <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
+        <div className="lg:order-last">
+          <p className="text-accent-ink mb-3 font-medium">{t('eyebrow')}</p>
+          <h2 id="business-title" className="text-3xl tracking-tighter sm:text-4xl">
+            {t('title')}
+          </h2>
+          <p className="text-foreground-muted mt-4 text-base sm:text-lg">{t('subtitle')}</p>
+          <CapsuleTabs
+            idBase={id}
+            items={[
+              { id: 'monthly', label: t('billingMonthly') },
+              { id: 'annual', label: t('billingAnnual') },
+            ]}
+            value={annual ? 'annual' : 'monthly'}
+            onChange={(v) => setMode(v === 'annual' ? 'annual' : 'monthly')}
+            label={t('billingLabel')}
+            className="mt-6 [&_.ui-tabs-trigger]:min-h-10"
+          />
+          <div
+            id={id + '-panel'}
+            role="tabpanel"
+            aria-labelledby={id + '-tab-' + (annual ? 'annual' : 'monthly')}
+            className="mt-5"
+          >
+            <p className="flex flex-wrap items-baseline gap-2">
+              <span className="text-4xl font-semibold tracking-tighter tabular-nums">
+                {usd(monthly)}
+              </span>
+              {offers('perMonth')}
+            </p>
+            {annual && (
+              <p className="text-accent-ink mt-2 text-sm">
+                {offers('annualBilling', { price: usd(annualAmountCents) })} ·{' '}
+                {offers('annualSavings', {
+                  value: usd(annualSavingsCents(amountCents, annualAmountCents)),
+                })}
+              </p>
+            )}
+            <p className="text-foreground-muted mt-2">
+              {offers('businessCredits', { credits: formatCredits(creditMicros(credits), locale) })}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink size="lg" href="/billing">
+                {annual ? t('ctaAnnual') : t('cta')}
+              </ButtonLink>
+              <ButtonLink size="lg" variant="secondary" href="/team">
+                {t('consoleCta')}
+              </ButtonLink>
             </div>
-
-            <ul
-              aria-label={business.rosterTitle}
-              className="mt-4 grid grid-cols-5 gap-2"
-            >
-              {Array.from({ length: maxSeats }, (_, index) => {
-                const active = index < seats;
-                const isOwner = index === 0;
-                const icon = isOwner ? OWNER_ICON : MEMBER_ICONS[index - 1];
-                const label = isOwner
-                  ? business.ownerLabel
-                  : active
-                    ? business.memberLabel
-                    : business.emptySeat;
-
+          </div>
+        </div>
+        <div data-agent-collider className="bg-surface relative rounded-3xl px-3 pt-8 pb-6 sm:px-8">
+          <div
+            className="pointer-events-none absolute inset-0 rounded-3xl [background-image:radial-gradient(var(--border-strong)_1px,transparent_1px)] [background-size:16px_16px] opacity-60"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto aspect-[1.55] w-full max-w-lg">
+            <div className="bg-accent-soft shadow-float ring-accent/40 absolute inset-x-[12%] inset-y-[16%] flex flex-col items-center justify-center rounded-[50%] ring-1 ring-inset">
+              <span className="text-accent-ink text-xs sm:text-base">{t('statPerSeat')}</span>
+              <output className="mt-1 text-xl font-semibold tracking-tighter tabular-nums sm:text-4xl">
+                {t('perSeatValue', { price: usd(monthly / seats) })}
+              </output>
+              <span className="text-foreground-muted text-xs">{offers('perMonth')}</span>
+            </div>
+            <ol aria-label={t('rosterTitle')}>
+              {Array.from({ length: maxMembers }, (_, i) => {
+                const angle = (i * 2 * Math.PI) / maxMembers;
+                const filled = i < seats;
                 return (
                   <li
-                    key={index}
+                    key={i}
                     className={cn(
-                      'flex min-h-[4.75rem] min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center ring-1 ring-inset',
-                      !active && 'bg-surface opacity-60 ring-border',
-                      active && isOwner && 'bg-accent-soft text-accent-ink ring-accent/30',
-                      active && !isOwner && 'bg-surface-hover text-foreground ring-border-strong',
+                      'absolute flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ring-1 sm:size-14',
+                      filled ? 'bg-surface-raised ring-accent/50' : 'bg-surface ring-border-strong',
                     )}
+                    style={{
+                      left: (50 + 42 * Math.sin(angle)).toFixed(3) + '%',
+                      top: (50 - 42 * Math.cos(angle)).toFixed(3) + '%',
+                    }}
                   >
-                    {active && icon ? (
-                      <span key={`${index}-active`} className="pricing-seat-pop inline-flex">
-                        <AgentIcon id={icon} size={36} decorative />
-                      </span>
+                    {filled ? (
+                      <AgentIcon
+                        className="pricing-seat-pop max-sm:scale-75"
+                        id={agents[i] ?? 'assistant'}
+                        size={36}
+                      />
                     ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex size-9 items-center justify-center text-base text-foreground-muted"
-                      >
+                      <span aria-hidden="true" className="text-foreground-muted text-lg">
                         +
                       </span>
                     )}
-                    <span className="max-w-full truncate text-2xs font-medium">{label}</span>
+                    <span className="sr-only">
+                      {i === 0 ? t('ownerLabel') : filled ? t('memberLabel') : t('emptySeat')}
+                    </span>
                   </li>
                 );
               })}
-            </ul>
-
-            <div className="mt-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <label htmlFor={rangeId} className="text-sm font-medium text-foreground">
-                  {business.seatsLabel}
-                </label>
-                <span className="ui-pill h-7 px-2.5 font-mono text-2xs tabular-nums text-foreground-muted">
-                  {seatsText}
-                </span>
-              </div>
-              <input
-                id={rangeId}
-                type="range"
-                min={1}
-                max={maxSeats}
-                step={1}
-                value={seats}
-                onChange={(event) => setSeats(Number(event.target.value))}
-                aria-label={business.seatsAria}
-                aria-valuetext={seatsText}
-                className="pricing-range mt-3"
-                style={{ '--pricing-range-fill': `${sliderFill}%` } as CSSProperties}
-              />
-              <div
-                aria-hidden="true"
-                className="mt-1 flex justify-between font-mono text-2xs text-foreground-muted"
-              >
-                <span>1</span>
-                <span>{maxSeats}</span>
-              </div>
-            </div>
-
-            <dl className="mt-5 grid gap-2 sm:grid-cols-3">
-              <div className="ui-well p-3">
-                <dt className="text-2xs text-foreground-muted">{business.statPrice}</dt>
-                <dd className="mt-1 flex flex-wrap items-baseline gap-x-1 font-mono text-lg font-medium text-foreground tabular-nums">
-                  {formatUsdFromCents(monthlyCents, locale)}
-                  <span className="font-sans text-2xs font-normal text-foreground-muted">
-                    {offers.perMonth}
-                  </span>
-                </dd>
-              </div>
-              <div className="ui-well p-3">
-                <dt className="text-2xs text-foreground-muted">{business.statCredits}</dt>
-                <dd className="mt-1 font-mono text-lg font-medium text-foreground tabular-nums">
-                  {formatCredits(creditMicros(BUSINESS_PLAN.credits), locale)}
-                </dd>
-              </div>
-              <div className="ui-well p-3">
-                <dt className="text-2xs text-foreground-muted">{business.statPerSeat}</dt>
-                <dd className="mt-1 font-mono text-lg font-medium text-foreground tabular-nums">
-                  {business.perSeatValue.replace('{price}', perSeat)}
-                </dd>
-              </div>
-            </dl>
-
-            {annual ? (
-              <p className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-foreground-muted">
-                <span>
-                  {offers.annualBilling.replace(
-                    '{price}',
-                    formatUsdFromCents(BUSINESS_PLAN.annualAmountCents, locale),
-                  )}
-                </span>
-                <Badge tone="success">
-                  {offers.annualSavings.replace(
-                    '{value}',
-                    formatUsdFromCents(annualSavings, locale),
-                  )}
-                </Badge>
-              </p>
-            ) : null}
-
-            <p className="mt-3 text-xs text-foreground-muted">{business.poolNote}</p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <Link
-                href="/billing"
-                className={buttonClassName({ variant: 'primary', size: 'md' })}
-              >
-                {annual ? business.ctaAnnual : business.cta}
-                <ArrowRightIcon />
-              </Link>
-              <Link
-                href="/team"
-                className={buttonClassName({ variant: 'secondary', size: 'md' })}
-              >
-                {business.consoleCta}
-              </Link>
-            </div>
+            </ol>
           </div>
-
-          <div>
-            <h3 className="text-lg font-medium text-foreground">{business.featuresTitle}</h3>
-            <ul className="mt-4 grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              {business.features.map((feature, index) => (
-                <li
-                  key={feature.title}
-                  className="flex items-start gap-3 border-t border-border pt-4"
-                >
-                  <AgentBadge id={FEATURE_ICONS[index] ?? 'assistant'} size={24} />
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-medium text-foreground">{feature.title}</h4>
-                    <p className="mt-1 text-sm text-foreground-muted">{feature.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <div className="ui-well mt-5 p-4">
-              <h4 className="text-xs font-medium text-foreground-muted">{business.rulesTitle}</h4>
-              <ul className="mt-2.5 flex flex-col gap-2">
-                {business.rules.map((rule) => (
-                  <li key={rule} className="flex items-start gap-2.5 text-xs text-foreground-muted">
-                    <span
-                      aria-hidden="true"
-                      className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent"
-                    />
-                    <span>{rule}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="relative mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+            <p className="text-sm font-medium">{t('seatsLabel')}</p>
+            <div className="flex items-center gap-2">
+              <IconButton
+                aria-label={t('removeSeat')}
+                size="lg"
+                disabled={seats <= 1}
+                onClick={() => setSeats(seats - 1)}
+              >
+                −
+              </IconButton>
+              <span
+                className="min-w-16 text-center text-lg font-semibold tabular-nums"
+                aria-live="polite"
+              >
+                <span aria-hidden="true">
+                  {seats} / {maxMembers}
+                </span>
+                <span className="sr-only">
+                  {t('seatsCount', { used: seats, total: maxMembers })}
+                </span>
+              </span>
+              <IconButton
+                aria-label={t('addSeat')}
+                size="lg"
+                disabled={seats >= maxMembers}
+                onClick={() => setSeats(seats + 1)}
+              >
+                +
+              </IconButton>
             </div>
           </div>
         </div>
       </div>
+      <ul className="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map((feature, i) => (
+          <li key={feature.title} className="border-border border-t pt-5">
+            <AgentIcon size={36} id={featureIcons[i] ?? 'assistant'} />
+            <h3 className="mt-4 text-lg">{feature.title}</h3>
+            <p className="text-foreground-muted mt-2 text-sm">{feature.description}</p>
+          </li>
+        ))}
+      </ul>
+      <details className="border-border mt-8 border-t">
+        <summary className="hover:text-accent-ink cursor-pointer py-4 text-sm font-medium">
+          {t('rulesTitle')}
+        </summary>
+        <ul className="text-foreground-muted grid gap-4 text-sm sm:grid-cols-2">
+          {rules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
+      </details>
     </section>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0">
-      <path
-        d="M2.5 6h7m0 0L6.75 3.25M9.5 6 6.75 8.75"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }

@@ -1,149 +1,77 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Badge } from '@/components/ui/Badge';
 import { buttonClassName } from '@/components/ui/Button';
+import { AgentIcon } from '@/components/agents/AgentIcon';
 import { site } from '@/lib/site';
-import { FloatingBot } from './FloatingBot';
 
-type CustomBusinessCopy = {
-  badge: string;
-  title: string;
-  description: string;
-  points: string[];
-  cta: string;
-  emailPrefix: string;
-  mailSubject: string;
-  mailBody: string;
-  note: string;
-};
-
-/**
- * Card de contato para empresas que precisam de um plano Business sob medida.
- * Fica logo abaixo do banner do plano Business, na seção de planos.
- */
 export function CustomBusinessCard() {
-  const t = useTranslations('PricingPage');
-  const custom = (t.raw('business') as { custom: CustomBusinessCopy }).custom;
-  const customMailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
-    custom.mailSubject,
-  )}&body=${encodeURIComponent(custom.mailBody)}`;
-
+  const t = useTranslations('PricingPage.business.custom');
+  const points = t.raw('points') as string[];
+  const [needs, setNeeds] = useState<string[]>([]);
+  const body = [t('mailBody'), ...needs.map((point) => '• ' + point)].join('\n');
+  const mailto =
+    'mailto:' +
+    site.contactEmail +
+    '?subject=' +
+    encodeURIComponent(t('mailSubject')) +
+    '&body=' +
+    encodeURIComponent(body);
   return (
-    <div
+    <section
       id="custom-business"
-      data-agent-collider
-      className="ui-card ui-card-interactive group mt-4 scroll-mt-24 overflow-hidden p-5 md:p-6"
+      aria-labelledby="custom-title"
+      className="bg-accent-soft mt-10 grid items-center gap-8 rounded-3xl p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14"
     >
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
-          <div
-            aria-hidden="true"
-            className="relative hidden h-20 w-32 shrink-0 sm:block"
-          >
-            <FloatingBot
-              id="concierge"
-              size={48}
-              className="absolute top-2 left-1"
-              duration={5.2}
-              delay={-0.6}
-              lift={-7}
-              drift={2}
-            />
-            <FloatingBot
-              id="architect"
-              size={36}
-              className="absolute top-9 left-14"
-              duration={4.7}
-              delay={-1.9}
-              lift={-6}
-              drift={-2}
-            />
-            <FloatingBot
-              id="guardian"
-              size={24}
-              className="absolute top-0 left-[5.1rem]"
-              duration={5.6}
-              delay={-2.8}
-              lift={-5}
-              drift={2}
-            />
-          </div>
-
-          <div className="min-w-0">
-            <Badge tone="accent">{custom.badge}</Badge>
-            <h3 className="mt-2.5 text-xl font-medium text-foreground">{custom.title}</h3>
-            <p className="mt-2 max-w-2xl text-sm text-foreground-muted">
-              {custom.description}
-            </p>
-            <ul className="mt-4 grid gap-x-6 gap-y-2 text-xs text-foreground-muted sm:grid-cols-2">
-              {custom.points.map((point) => (
-                <li key={point} className="flex items-start gap-2">
-                  <CustomBullet />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div>
+        <div className="text-accent-ink flex items-center gap-3 text-sm font-medium">
+          <AgentIcon id="concierge" size={36} />
+          {t('badge')}
         </div>
-
-        <div className="flex shrink-0 flex-col items-start gap-2.5 lg:items-end">
-          <a
-            href={customMailto}
-            className={buttonClassName({ variant: 'primary', size: 'md' })}
-          >
-            {custom.cta}
-            <ArrowRightIcon />
-          </a>
-          <p className="text-xs text-foreground-muted">
-            {custom.emailPrefix}{' '}
-            <a
-              href={`mailto:${site.contactEmail}`}
-              className="underline underline-offset-2 transition-colors duration-150 hover:text-foreground"
-            >
-              {site.contactEmail}
-            </a>
-          </p>
-          <p className="max-w-xs text-2xs text-foreground-subtle lg:text-right">
-            {custom.note}
-          </p>
-        </div>
+        <h2 className="mt-4 text-3xl tracking-tighter" id="custom-title">
+          {t('title')}
+        </h2>
+        <p className="text-foreground/80 mt-3">{t('description')}</p>
       </div>
-    </div>
-  );
-}
-
-function CustomBullet() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden="true"
-      className="mt-0.5 shrink-0 text-accent"
-    >
-      <path
-        d="m2.5 6.2 2.2 2.2 4.8-5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0">
-      <path
-        d="M2.5 6h7m0 0L6.75 3.25M9.5 6 6.75 8.75"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      <div>
+        <fieldset>
+          <legend className="text-sm font-medium">{t('choose')}</legend>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {points.map((point) => (
+              <label key={point} className="cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="ui-choice-input sr-only"
+                  checked={needs.includes(point)}
+                  onChange={(e) =>
+                    setNeeds(
+                      e.target.checked ? [...needs, point] : needs.filter((x) => x !== point),
+                    )
+                  }
+                />
+                <span className="ui-choice-chip min-h-10 px-4 py-2 text-sm">
+                  <span aria-hidden="true">{needs.includes(point) ? '✓' : '+'}</span>
+                  {point}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <a href={mailto} className={buttonClassName({ size: 'lg' })}>
+            {t('cta')}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className="text-accent-ink text-sm hover:underline"
+            href={'mailto:' + site.contactEmail}
+          >
+            {site.contactEmail}
+          </a>
+        </div>
+        <p className="text-foreground-muted mt-3 text-xs">{t('note')}</p>
+      </div>
+    </section>
   );
 }

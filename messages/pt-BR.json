@@ -1865,8 +1865,8 @@
     "metaTitle": "Preços — app grátis, planos mensais e anuais ZylaraAI e Business para times",
     "metaDescription": "O Zylara é gratuito e de código aberto (MIT). Conecte seu próprio provedor ou compre planos ZylaraAI em dólar: planos mensais a partir de US$ 10, planos anuais com 12 meses pagos de uma vez e desconto, pacotes avulsos e Business para times.",
     "eyebrow": "Preços",
-    "title": "App grátis. Créditos ZylaraAI quando você quiser o provedor nativo.",
-    "subtitle": "Baixe e use o plano ou a chave do seu provedor sem custo extra. Pacotes de créditos, planos mensais e anuais e o plano Business para times, todos opcionais, viram uma cota pré-paga de uso dos modelos dentro do app.",
+    "title": "Planos do ZylaraAI",
+    "subtitle": "O app é grátis. Conecte seu provedor ou escolha um plano de créditos para usar os modelos do ZylaraAI.",
     "quickNavLabel": "Nesta página",
     "included": {
       "eyebrow": "Incluído",
@@ -1881,6 +1881,17 @@
         "Atualizações e instaladores para Windows, macOS e Linux (macOS/Linux em beta)",
         "Exportação e importação de agentes em JSON e código-fonte MIT",
         "Sem conta para abrir o app e sem analytics no site"
+      ],
+      "download": "Baixar o app grátis",
+      "labels": [
+        "Agentes",
+        "Rotinas",
+        "Chat",
+        "Desktop",
+        "Modelos",
+        "Instalar",
+        "Dados",
+        "Privacidade"
       ]
     },
     "offers": {
@@ -1888,8 +1899,8 @@
       "title": "Planos mensais, anuais e pacotes avulsos",
       "subtitle": "Escolha pagar mês a mês, economizar no plano anual de 12 meses ou comprar créditos uma vez só. Todo plano recorrente mantém a mesma cota mensal dentro do app.",
       "packsHint": "Os créditos não expiram.",
-      "plansHint": "Renova todo mês e adiciona a mesma cota a cada mês pago. Cancele quando quiser no portal de cobrança do Stripe.",
-      "annualHint": "Pague 12 meses de uma vez com desconto e continue recebendo a mesma cota mensal. A renovação é anual.",
+      "plansHint": "A cota é renovada todo mês. Cancele quando quiser.",
+      "annualHint": "Pague uma vez por ano com desconto e receba seus créditos todo mês.",
       "modeLabel": "Formato de cobrança",
       "modeMonthly": "Mensal",
       "modeAnnual": "Anual",
@@ -1902,6 +1913,7 @@
       "annualQuota": "Cota mensal durante 12 meses",
       "creditsUnit": "créditos",
       "creditsNote": "Os créditos não expiram e valem para todos os modelos do gateway.",
+      "allPlansInclude": "Incluído em todos os planos",
       "ctaBuy": "Comprar créditos",
       "ctaSubscribe": "Assinar mensal",
       "ctaAnnual": "Assinar anual",
@@ -1961,7 +1973,8 @@
           "title": "Dependências opcionais",
           "description": "Python/Node para execução de código e Docker para computer use são gratuitos e instalados por você."
         }
-      ]
+      ],
+      "docs": "Ler o guia"
     },
     "faqTitle": "Perguntas sobre custo",
     "faq": [
@@ -2015,8 +2028,8 @@
     "business": {
       "name": "Business",
       "eyebrow": "Plano Business",
-      "title": "Um time, um pool de créditos compartilhado.",
-      "subtitle": "Para empresas que precisam de várias pessoas usando o ZylaraAI em uma única assinatura mensal ou anual. O owner mantém o controle total de assentos, limites mensais e modelos ativados, tudo pelo console ZylaraAI.",
+      "title": "Créditos para toda a equipe",
+      "subtitle": "Compartilhe uma assinatura entre até 10 pessoas. Defina limites individuais e escolha os modelos disponíveis para a equipe.",
       "seatsLabel": "Quantas pessoas vão usar?",
       "seatsAria": "Número de assentos no plano Business",
       "seatsCount": "{used} de {total} assentos em uso",
@@ -2063,25 +2076,28 @@
       "ctaAnnual": "Assinar Business anual",
       "custom": {
         "badge": "Business sob medida",
-        "title": "Precisa de um plano desenhado para a sua empresa?",
-        "description": "Para empresas que precisam de mais de 10 pessoas, volumes maiores de créditos, faturamento anual ou condições específicas de contrato e segurança. Fale com a nossa equipe e montamos com você os assentos, a cota mensal, os modelos e a cobrança.",
+        "title": "Sua empresa precisa de mais?",
+        "description": "Fale com a equipe sobre volume de créditos, mais de dez pessoas ou requisitos específicos de contrato e segurança.",
         "points": [
-          "Mais de 10 pessoas e volume de créditos mensal personalizado",
-          "Cobrança, faturamento e contrato negociados",
-          "Lista de modelos, limites por membro e governança definidos com o seu time",
-          "Conversa direta com a equipe Zylara"
+          "Mais de 10 pessoas",
+          "Créditos sob medida",
+          "Contrato e faturamento",
+          "Controle de modelos e limites"
         ],
         "cta": "Falar com a equipe",
         "emailPrefix": "Ou escreva para",
         "mailSubject": "Zylara Business — plano personalizado para empresas",
         "mailBody": "Olá, equipe Zylara,\n\nGostaria de conversar sobre um plano Business personalizado para a minha empresa.\n\nEmpresa:\nNúmero de pessoas:\nCréditos estimados por mês:\nRequisitos especiais (modelos, cobrança, contrato, segurança):\n\nObrigado.",
-        "note": "Cada proposta é negociada individualmente com a empresa."
-      }
+        "note": "Cada proposta é negociada individualmente com a empresa.",
+        "choose": "O que você quer incluir no e-mail?"
+      },
+      "addSeat": "Adicionar uma pessoa",
+      "removeSeat": "Remover uma pessoa"
     },
     "compare": {
       "eyebrow": "Comparação",
-      "title": "Qual plano combina com o seu uso?",
-      "subtitle": "O app para desktop é sempre grátis. O ZylaraAI adiciona um saldo pré-pago de créditos quando você prefere não conectar a chave de um provedor — sozinho, todo mês, todo ano ou com o time.",
+      "title": "Compare as opções",
+      "subtitle": "Escolha duas opções para comparar preços, créditos e acesso aos modelos.",
       "tableLabel": "Comparação entre planos",
       "featureColumn": "Recurso",
       "included": "Incluído",
@@ -2170,12 +2186,15 @@
           "monthly": "Uso pessoal recorrente",
           "business": "Times com orçamento compartilhado"
         }
-      ]
+      ],
+      "differences": "Só diferenças",
+      "left": "Primeira opção",
+      "right": "Segunda opção"
     },
     "calculator": {
       "eyebrow": "Simulador de créditos",
       "title": "De quantos créditos você precisa?",
-      "subtitle": "Arraste o controle até o uso mensal que você espera. Indicamos o plano mensal que cobre essa cota; você pode pagar mês a mês ou escolher o plano anual com desconto.",
+      "subtitle": "Ajuste o uso estimado ou selecione uma coluna para ver qual plano cobre seus créditos.",
       "usageLabel": "Uso mensal esperado",
       "sliderAria": "Créditos mensais esperados",
       "creditsUnit": "créditos",
@@ -2187,6 +2206,11 @@
       "suggestionHint": "Estimativa para uso mensal. Assine mensal ou anualmente, ou combine pacotes avulsos.",
       "businessNote": "Acima do maior plano individual, o Business é o plano único que cobre esse uso — e ainda pode ser compartilhado com o seu time.",
       "cta": "Escolher {plan}"
+    },
+    "help": {
+      "all": "Todas as perguntas",
+      "search": "Buscar nas perguntas e respostas",
+      "empty": "Nenhuma resposta encontrada. Tente outro termo."
     }
   },
   "ZylaraConsole": {

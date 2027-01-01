@@ -373,6 +373,16 @@
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 88%, transparent);
   }
 
+  /* Wash vertical de accent-soft sobre uma superfície sólida (célula do plano em
+   * evidência e painel de resultado da calculadora). Sem glow nem radial. */
+  .ui-accent-wash {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--accent-soft) 80%, transparent) 0%,
+      color-mix(in oklab, var(--accent-soft) 22%, transparent) 100%
+    );
+  }
+
   /* Tabelas: superfície tonal com hairline inset, cabeçalho distinto e scroll
    * só no wrapper (DESIGN.md §3.2). Células têm o mesmo respiro nas duas bordas
    * e a última linha não desenha divisor. */

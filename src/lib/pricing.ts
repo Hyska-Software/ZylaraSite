@@ -113,6 +113,7 @@ export type PricingRecommendation = {
   id: CreditTierId | 'business';
   credits: number;
   amountCents: number;
+  annualAmountCents: number;
   icon: AgentIconId;
 };
 
@@ -128,6 +129,7 @@ export function recommendCreditPlan(credits: number): PricingRecommendation {
       id: tier.id,
       credits: tier.credits,
       amountCents: tier.amountCents,
+      annualAmountCents: tier.annualAmountCents,
       icon: tier.icon,
     };
   }
@@ -137,6 +139,7 @@ export function recommendCreditPlan(credits: number): PricingRecommendation {
     id: 'business',
     credits: BUSINESS_PLAN.credits,
     amountCents: BUSINESS_PLAN.amountCents,
+    annualAmountCents: BUSINESS_PLAN.annualAmountCents,
     icon: BUSINESS_PLAN.icon,
   };
 }

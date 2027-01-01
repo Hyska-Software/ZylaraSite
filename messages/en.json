@@ -1865,8 +1865,8 @@
     "metaTitle": "Pricing — free app, monthly and annual ZylaraAI plans and Business for teams",
     "metaDescription": "Zylara is free and open source (MIT). Connect your own provider or buy ZylaraAI plans in US dollars: monthly plans from US$ 10, annual plans with 12 months paid upfront at a discount, one-time packs and Business for teams.",
     "eyebrow": "Pricing",
-    "title": "Free app. ZylaraAI credits when you want the native provider.",
-    "subtitle": "Download and use your own provider plan or key at no extra cost. Optional ZylaraAI credit packs, monthly and annual plans and the Business plan for teams turn into a prepaid quota for model usage inside the app.",
+    "title": "ZylaraAI pricing",
+    "subtitle": "The desktop app is free. Connect your own provider or choose a credit plan to use ZylaraAI models.",
     "quickNavLabel": "On this page",
     "included": {
       "eyebrow": "Included",
@@ -1881,6 +1881,17 @@
         "Updates and installers for Windows, macOS and Linux (macOS/Linux in beta)",
         "JSON agent export and import, and MIT source code",
         "No account to open the app and no analytics on the site"
+      ],
+      "download": "Download the free app",
+      "labels": [
+        "Agents",
+        "Routines",
+        "Chat",
+        "Desktop",
+        "Models",
+        "Install",
+        "Data",
+        "Privacy"
       ]
     },
     "offers": {
@@ -1888,8 +1899,8 @@
       "title": "Monthly plans, annual plans and one-time packs",
       "subtitle": "Choose monthly billing, save with an annual plan paid for 12 months, or buy credits once. Every recurring plan keeps the same monthly quota inside the app.",
       "packsHint": "Credits do not expire.",
-      "plansHint": "Renews monthly and adds the same quota each paid month. Cancel at any time in the Stripe billing portal.",
-      "annualHint": "Pay 12 months at once with a discount and keep receiving the same monthly quota. Renews once a year.",
+      "plansHint": "Credits are added each month. Cancel anytime.",
+      "annualHint": "Pay once a year at a discount and receive credits every month.",
       "modeLabel": "Billing mode",
       "modeMonthly": "Monthly",
       "modeAnnual": "Annual",
@@ -1902,6 +1913,7 @@
       "annualQuota": "Monthly quota for 12 months",
       "creditsUnit": "credits",
       "creditsNote": "Credits do not expire and work across every gateway model.",
+      "allPlansInclude": "Included in every plan",
       "ctaBuy": "Buy credits",
       "ctaSubscribe": "Subscribe monthly",
       "ctaAnnual": "Subscribe annually",
@@ -1961,7 +1973,8 @@
           "title": "Optional dependencies",
           "description": "Python/Node for code execution and Docker for computer use are free and installed by you."
         }
-      ]
+      ],
+      "docs": "Read the guide"
     },
     "faqTitle": "Pricing questions",
     "faq": [
@@ -2015,8 +2028,8 @@
     "business": {
       "name": "Business",
       "eyebrow": "Business plan",
-      "title": "One team, one shared credit pool.",
-      "subtitle": "For companies that need several people using ZylaraAI under one monthly or annual subscription. The owner keeps full control of seats, monthly limits and enabled models, managed in the ZylaraAI console.",
+      "title": "Credits for your whole team",
+      "subtitle": "Share a subscription with up to 10 people. Set spending limits per member and choose the models your team can use.",
       "seatsLabel": "How many people will use it?",
       "seatsAria": "Number of seats in the Business plan",
       "seatsCount": "{used} of {total} seats in use",
@@ -2063,25 +2076,28 @@
       "ctaAnnual": "Subscribe to annual Business",
       "custom": {
         "badge": "Custom Business",
-        "title": "Need a plan built around your company?",
-        "description": "For companies that need more than 10 people, larger credit volumes, annual invoicing or specific contract and security terms. Talk to our team and we will shape seats, monthly quota, models and billing with you.",
+        "title": "Need a larger plan?",
+        "description": "Talk to us about higher credit limits, teams of more than ten, or custom contract and security requirements.",
         "points": [
-          "More than 10 people and custom monthly credit volumes",
-          "Negotiated billing, invoicing and contract terms",
-          "Model allowlist, member limits and governance defined with your team",
-          "Direct conversation with the Zylara team"
+          "More than 10 seats",
+          "Custom credit quota",
+          "Contracts and invoicing",
+          "Model access and limits"
         ],
         "cta": "Talk to the team",
         "emailPrefix": "Or write to",
         "mailSubject": "Zylara Business — custom plan for companies",
         "mailBody": "Hello Zylara team,\n\nI would like to discuss a custom Business plan for my company.\n\nCompany:\nNumber of people:\nEstimated credits per month:\nSpecial requirements (models, billing, contract, security):\n\nThank you.",
-        "note": "Each proposal is negotiated individually with the company."
-      }
+        "note": "Each proposal is negotiated individually with the company.",
+        "choose": "What should we include in your email?"
+      },
+      "addSeat": "Add one person",
+      "removeSeat": "Remove one person"
     },
     "compare": {
       "eyebrow": "Compare",
-      "title": "Which plan fits your usage?",
-      "subtitle": "The desktop app is always free. ZylaraAI adds a prepaid credit balance when you prefer not to plug in a provider key — alone, monthly, annually or as a team.",
+      "title": "Compare your options",
+      "subtitle": "Pick two options to compare prices, credits, and model access.",
       "tableLabel": "Plan comparison",
       "featureColumn": "Feature",
       "included": "Included",
@@ -2170,12 +2186,15 @@
           "monthly": "Recurring personal use",
           "business": "Teams sharing a budget"
         }
-      ]
+      ],
+      "differences": "Differences only",
+      "left": "First option",
+      "right": "Second option"
     },
     "calculator": {
       "eyebrow": "Credit simulator",
       "title": "How many credits do you need?",
-      "subtitle": "Move the slider to your expected monthly usage. We point to the monthly plan that covers this quota; you can pay monthly or choose the annual plan with a discount.",
+      "subtitle": "Adjust your expected usage or select a column to see which plan covers it.",
       "usageLabel": "Expected monthly usage",
       "sliderAria": "Expected monthly credits",
       "creditsUnit": "credits",
@@ -2187,6 +2206,11 @@
       "suggestionHint": "Estimate for monthly use. Subscribe monthly or annually, or combine one-time packs.",
       "businessNote": "Above the largest individual plan, Business is the single plan that covers this usage — and it can be shared with your team.",
       "cta": "Choose {plan}"
+    },
+    "help": {
+      "all": "All questions",
+      "search": "Search questions and answers",
+      "empty": "No answers found. Try a different term."
     }
   },
   "ZylaraConsole": {

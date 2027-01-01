@@ -1865,8 +1865,8 @@
     "metaTitle": "价格 — 免费应用、ZylaraAI 月度与年度方案及团队 Business",
     "metaDescription": "Zylara 免费且开源（MIT）。连接你自己的服务商，或按美元购买 ZylaraAI 方案：月度方案 10 美元起；年度方案一次支付 12 个月并享折扣；另有一次性额度包和团队 Business 方案。",
     "eyebrow": "价格",
-    "title": "应用免费。需要原生服务商时再购买 ZylaraAI 额度。",
-    "subtitle": "免费下载并使用你自己的服务商方案或密钥。可选的 ZylaraAI 额度包、月度与年度方案以及面向团队的 Business 方案，会在应用内成为模型用量的预付额度。",
+    "title": "ZylaraAI 价格",
+    "subtitle": "桌面应用免费。你可以连接自己的提供商，或选择点数套餐使用 ZylaraAI 模型。",
     "quickNavLabel": "本页内容",
     "included": {
       "eyebrow": "已包含",
@@ -1881,6 +1881,17 @@
         "Windows、macOS 和 Linux 的更新与安装包（macOS/Linux 为测试版）",
         "智能体 JSON 导出与导入，以及 MIT 源代码",
         "打开应用无需账号，网站没有分析追踪"
+      ],
+      "download": "免费下载应用",
+      "labels": [
+        "智能体",
+        "例行任务",
+        "对话",
+        "桌面",
+        "模型",
+        "安装",
+        "数据",
+        "隐私"
       ]
     },
     "offers": {
@@ -1888,8 +1899,8 @@
       "title": "月度方案、年度方案与一次性额度包",
       "subtitle": "按月付费、一次支付 12 个月享受年度折扣，或一次性购买额度。所有订阅方案在应用内都提供相同的每月额度。",
       "packsHint": "额度不过期。",
-      "plansHint": "每月续期并在每个已付款月份加入相同额度。可随时在 Stripe 账单门户取消。",
-      "annualHint": "一次支付 12 个月并享受折扣，继续每月获得相同额度。每年续期一次。",
+      "plansHint": "每月发放点数，随时可以取消。",
+      "annualHint": "按年付费享受折扣，每月发放点数。",
       "modeLabel": "计费方式",
       "modeMonthly": "月度",
       "modeAnnual": "年度",
@@ -1902,6 +1913,7 @@
       "annualQuota": "连续 12 个月每月发放额度",
       "creditsUnit": "额度",
       "creditsNote": "额度永不过期，适用于网关全部模型。",
+      "allPlansInclude": "所有方案均包含",
       "ctaBuy": "购买额度",
       "ctaSubscribe": "按月订阅",
       "ctaAnnual": "按年订阅",
@@ -1961,7 +1973,8 @@
           "title": "可选依赖",
           "description": "代码执行所需的 Python/Node 和电脑操作所需的 Docker 均免费，由你自行安装。"
         }
-      ]
+      ],
+      "docs": "阅读指南"
     },
     "faqTitle": "费用问题",
     "faq": [
@@ -2015,8 +2028,8 @@
     "business": {
       "name": "Business",
       "eyebrow": "Business 方案",
-      "title": "一个团队，共享一个额度池。",
-      "subtitle": "适合需要多人共用一份 ZylaraAI 月度或年度订阅的公司。所有者完全掌控席位、月度上限和启用的模型，全部在 ZylaraAI 控制台中管理。",
+      "title": "团队共享点数",
+      "subtitle": "最多 10 人共用一份订阅。为每位成员设置额度上限，并选择团队可用的模型。",
       "seatsLabel": "会有多少人使用？",
       "seatsAria": "Business 方案的席位数",
       "seatsCount": "已使用 {used}/{total} 个席位",
@@ -2063,25 +2076,28 @@
       "ctaAnnual": "订阅年度 Business",
       "custom": {
         "badge": "定制 Business",
-        "title": "需要为你的公司量身定制方案？",
-        "description": "适合需要超过 10 人、更大额度用量、年度账单或特定合同与安全条款的公司。联系我们的团队，我们将与您一起确定席位、每月额度、模型与计费方式。",
+        "title": "需要更大的企业套餐？",
+        "description": "如需更高点数、超过 10 个席位或定制合同与安全条款，请联系我们。",
         "points": [
-          "超过 10 人及定制的每月额度用量",
-          "协商计费、开票与合同条款",
-          "与您的团队共同确定模型名单、成员上限与治理规则",
-          "直接与 Zylara 团队沟通"
+          "超过 10 个席位",
+          "定制点数",
+          "合同与发票",
+          "模型访问与额度"
         ],
         "cta": "联系团队",
         "emailPrefix": "或发送邮件至",
         "mailSubject": "Zylara Business — 企业定制方案",
         "mailBody": "你好，Zylara 团队：\n\n我想为我的公司咨询定制 Business 方案。\n\n公司：\n人数：\n预计每月额度：\n特殊需求（模型、计费、合同、安全）：\n\n谢谢。",
-        "note": "每个方案均与企业单独协商。"
-      }
+        "note": "每个方案均与企业单独协商。",
+        "choose": "你想在邮件中包含哪些需求？"
+      },
+      "addSeat": "增加一人",
+      "removeSeat": "减少一人"
     },
     "compare": {
       "eyebrow": "方案对比",
-      "title": "哪个方案适合你的用量？",
-      "subtitle": "桌面应用始终免费。如果你不想接入服务商密钥，ZylaraAI 提供预付额度余额——可以个人按月、按年购买，或以团队方式共享。",
+      "title": "比较方案",
+      "subtitle": "选择两个方案，比较价格、点数和模型访问权限。",
       "tableLabel": "方案对比",
       "featureColumn": "功能",
       "included": "包含",
@@ -2170,12 +2186,15 @@
           "monthly": "个人长期使用",
           "business": "共用预算的团队"
         }
-      ]
+      ],
+      "differences": "只看差异",
+      "left": "第一项",
+      "right": "第二项"
     },
     "calculator": {
       "eyebrow": "额度模拟器",
       "title": "你需要多少额度？",
-      "subtitle": "拖动滑块选择预计的月度用量。我们会推荐能覆盖该额度的月度方案；你可以按月付费，或选择带折扣的年度方案。",
+      "subtitle": "调整预计用量或选择柱形图中的一列，查看符合需求的方案。",
       "usageLabel": "预计每月用量",
       "sliderAria": "预计每月额度",
       "creditsUnit": "额度",
@@ -2187,6 +2206,11 @@
       "suggestionHint": "按月度使用估算。可以按月或按年订阅，也可以叠加一次性额度包。",
       "businessNote": "超过最大个人方案后，Business 是唯一能覆盖该用量的单一份额方案，还可以与团队共享。",
       "cta": "选择 {plan}"
+    },
+    "help": {
+      "all": "全部问题",
+      "search": "搜索问题和答案",
+      "empty": "未找到答案，请换个关键词。"
     }
   },
   "ZylaraConsole": {
