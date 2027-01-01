@@ -3,9 +3,10 @@ import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { DocsArticle } from '@/components/docs/DocsArticle';
+import { DocsWelcome } from '@/components/docs/DocsWelcome';
 import { docsChrome } from '@/content/docs/chrome';
 import { routing } from '@/i18n/routing';
-import { docsIndexSlug, docsNeighbours, docsToc } from '@/lib/docs';
+import { docsGroups, docsIndexSlug, docsNeighbours, docsToc } from '@/lib/docs';
 import { getDocsData } from '@/lib/docsContent';
 import { buildDocsMetadata } from '@/lib/docsMeta';
 import { getLatestRelease } from '@/lib/releases';
@@ -44,13 +45,16 @@ export default async function DocsEntryPage({ params }: Props) {
     : null;
 
   return (
-    <DocsArticle
-      page={page}
-      toc={docsToc(page)}
-      chrome={docsChrome(locale)}
-      release={release}
-      previous={previous}
-      next={next}
-    />
+    <>
+      <DocsWelcome title={docsChrome(locale).nav} groups={docsGroups(data)} />
+      <DocsArticle
+        page={page}
+        toc={docsToc(page)}
+        chrome={docsChrome(locale)}
+        release={release}
+        previous={previous}
+        next={next}
+      />
+    </>
   );
 }

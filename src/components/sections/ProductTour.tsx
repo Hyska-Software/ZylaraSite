@@ -14,7 +14,7 @@ import {
 } from '@/components/sections/fragments';
 import type { AgentIconId } from '@/lib/agentIcons';
 import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ButtonLink } from '@/components/ui/Button';
 
 type TourTab = {
   id: 'plan' | 'permissions' | 'diff' | 'library' | 'skills';
@@ -32,13 +32,6 @@ const TAB_ICONS: Record<TourTab['id'], AgentIconId> = {
   skills: 'coach',
 };
 
-/**
- * Tour do produto: cinco telas reais do app, uma por aba.
- *
- * A tablist segue o padrão ARIA de `CapsuleTabs` (setas, Home e End percorrem,
- * só a aba ativa entra na ordem de tabulação). O painel entra na direção da
- * troca e o WindowFrame usa `variant="plain"` para não aninhar cards.
- */
 export function ProductTour() {
   const t = useTranslations('Tour');
   const tabs = t.raw('tabs') as TourTab[];
@@ -58,21 +51,15 @@ export function ProductTour() {
   }
 
   return (
-    <section id="tour" aria-labelledby="tour-title" className="scroll-mt-24 py-20 md:py-28">
-      <div className="container-page relative">
-        <ScrollAgent
-          id="diver"
-          size={48}
-          className="top-16 right-0 hidden xl:block"
-        />
-
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          subtitle={t('subtitle')}
+    <section id="tour" aria-labelledby="tour-title" className="bg-surface py-16 md:py-24">
+      <div id="workflow" className="container-page flex flex-col items-center">
+        <h2
+          data-agent-collider
           id="tour-title"
-        />
-
+          className="text-center text-3xl font-semibold tracking-tighter sm:text-4xl"
+        >
+          {t('title')}
+        </h2>
         <CapsuleTabs
           idBase={baseId}
           items={tabs.map((tab) => ({
@@ -87,8 +74,7 @@ export function ProductTour() {
           value={selected.id}
           onChange={selectTab}
           label={t('tabsLabel')}
-          className="mt-10 w-fit"
-          collider
+          className="mt-8 w-fit [&_.ui-tabs-trigger]:min-h-10"
         />
 
         <div
@@ -98,24 +84,44 @@ export function ProductTour() {
           aria-labelledby={`${baseId}-tab-${selected.id}`}
           tabIndex={0}
           data-direction={direction}
-          data-agent-collider
-          className="ui-tab-panel ui-card mt-4 grid gap-8 p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center"
+          className="ui-tab-panel focus-visible:outline-accent mt-16 grid w-full min-w-0 items-center gap-8 focus-visible:outline-2 focus-visible:outline-offset-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12 lg:gap-20"
         >
-          <div className="min-w-0">
-            <WindowFrame variant="plain">{renderPanel(selected.id)}</WindowFrame>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <h3 className="text-xl font-medium text-foreground">{selected.title}</h3>
-            <p className="text-sm text-foreground-muted">{selected.description}</p>
+          <div className="flex flex-col items-start gap-4 md:pl-4">
+            <h3 className="text-2xl font-semibold tracking-tighter lg:text-3xl">
+              {selected.title}
+            </h3>
+            <p className="text-foreground-muted text-base sm:text-lg">{selected.description}</p>
             <ul className="flex flex-col gap-2">
               {selected.points.map((point) => (
-                <li key={point} className="flex items-start gap-2 text-sm text-foreground-muted">
+                <li key={point} className="text-foreground flex items-start gap-2 text-base">
                   <CheckIcon />
                   <span>{point}</span>
                 </li>
               ))}
             </ul>
+            <ButtonLink href="/how-it-works" variant="secondary" className="mt-2">
+              {t('guide')}
+            </ButtonLink>
+          </div>
+          <div
+            data-agent-collider
+            className="bg-background relative flex min-h-72 min-w-0 items-center justify-center rounded-3xl px-2 py-12 sm:min-h-96 sm:px-4 lg:px-8"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-3xl [background-image:radial-gradient(var(--border-strong)_1px,transparent_1px)] [background-size:16px_16px]"
+            />
+            <div className="relative w-full max-w-md">
+              <ScrollAgent
+                id={TAB_ICONS[selected.id]}
+                size={60}
+                parallax={12}
+                className="absolute -top-12 right-5 z-10"
+              />
+              <WindowFrame className="shadow-float [&_.text-2xs]:sm:text-sm">
+                {renderPanel(selected.id)}
+              </WindowFrame>
+            </div>
           </div>
         </div>
       </div>
@@ -139,7 +145,7 @@ function CheckIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="mt-1 shrink-0 text-accent"
+      className="text-accent mt-1 shrink-0"
     >
       <path
         d="m3.5 8.5 3 3 6-7"

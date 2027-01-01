@@ -110,39 +110,78 @@
     "disclaimer": "Generated from the public docs. Check the cited page before relying on it."
   },
   "Hero": {
-    "title": "A team of AI agents",
-    "titleAccent": "on your computer.",
-    "subtitle": "The local-first alternative to Grok Bot and Muse: agents with their own model, memory, routines and computer, working in your folders and asking for approval when risk shows up.",
-    "ctaSecondary": "View on GitHub",
-    "worksWith": "Works with",
-    "worksWithMore": "+{count} models",
-    "shotAlt": "The Zylara desktop app open with the agent team, a conversation and generated files"
+    "title": "Your AI team",
+    "titleAccent": "on your desktop.",
+    "subtitle": "Bring AI agents together to research, write, and code. Choose each agent’s model and control which files it can access.",
+    "ctaSecondary": "How it works",
+    "news": "What’s new",
+    "expand": "View app screenshot",
+    "close": "Close",
+    "shotAlt": "The Zylara desktop app showing the agent list and an open conversation"
   },
   "Providers": {
-    "label": "Use the models you already pay for",
-    "caption": "Four access routes reach sixteen model families: your subscription, credits, a ChatGPT plan or an API key. Each agent can use a different model, with a fallback when the main one fails.",
-    "routes": "Access routes",
-    "routeDetail": {
-      "go": "OpenCode Go subscription",
-      "zen": "Credits",
-      "openai": "ChatGPT plan or API key",
-      "anthropic": "API key"
+    "label": "Choose a model for each agent",
+    "more": "Show {count} more model families",
+    "less": "Show less"
+  },
+  "Demo": {
+    "label": "Teamwork examples",
+    "channels": "Channels",
+    "team": "Agents",
+    "analyst": "Analyst",
+    "designer": "Designer",
+    "coder": "Developer",
+    "writer": "Writer",
+    "sales": {
+      "name": "Sales",
+      "prompt": "Compare this week’s sales with last week’s and write a team update.",
+      "reply": "I checked both reports. Sales grew 18%, led by the online store.",
+      "file": "weekly-sales.xlsx",
+      "followup": "The update is ready for your review. I included the three best-selling products."
     },
-    "stats": [
-      {
-        "value": "16",
-        "label": "model families"
-      },
-      {
-        "value": "4",
-        "label": "access routes"
-      },
-      {
-        "value": "0",
-        "label": "token markup"
-      }
-    ],
-    "modelsNote": "The route decides how you pay: the catalog covers {count} model families today and changes between versions."
+    "design": {
+      "name": "Design",
+      "prompt": "Prepare an announcement for our app’s new dark theme.",
+      "reply": "I put both themes side by side using the same conversation screen.",
+      "file": "themes.png",
+      "followup": "I wrote a caption showing how to turn on dark mode in Settings."
+    },
+    "code": {
+      "name": "Code",
+      "prompt": "Find out why the mobile menu cuts off long names.",
+      "reply": "The menu had a fixed height. I updated the component to allow two lines.",
+      "file": "Menu.tsx",
+      "followup": "I checked the new layout. The full names are visible and the icons still line up."
+    }
+  },
+  "HomeFeatures": {
+    "allQuestions": "All questions",
+    "title": "Make the team your own",
+    "subtitle": "Give each agent a role, choose its tools, and decide which actions need your approval.",
+    "localFirst": {
+      "title": "Local storage",
+      "body": "Keep conversations, memories, and files on your computer. Export or delete the folder whenever you like."
+    },
+    "planMode": {
+      "title": "Scheduled routines",
+      "body": "Schedule reports or trigger tasks when an event occurs. Routines run while Zylara is open."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "body": "Choose when an agent can read, edit, or run commands and when it needs to ask first."
+    },
+    "diffs": {
+      "title": "Code review",
+      "body": "Compare changes file by file. Undo an edit or keep just the changes you want to commit."
+    },
+    "skills": {
+      "title": "Skills and memory",
+      "body": "Save instructions your team can reuse and connect tools through MCP servers."
+    },
+    "modes": {
+      "title": "Chat, Code, and Agents",
+      "body": "Switch from a conversation to code, or bring up to six agents into a channel to share a task."
+    }
   },
   "Download": {
     "eyebrow": "Get the app",
@@ -176,7 +215,7 @@
   "DownloadPage": {
     "eyebrow": "Get the app",
     "title": "Download Zylara",
-    "subtitle": "One installer per platform. No account to open the app — your agent team, conversations and files stay on your machine.",
+    "subtitle": "The app is free and opens without an account. Choose your system to get the installer.",
     "guide": "Read the install guide",
     "metaTitle": "Download Zylara",
     "metaDescription": "Download Zylara for Windows, macOS and Linux. Pick the format, copy the command or verify the SHA-256 checksum before installing.",
@@ -191,14 +230,14 @@
     "unavailableBody": "Version v{version} did not publish an installer for {platform}. Choose another platform or download an earlier release on GitHub.",
     "experimentalBadge": "Experimental",
     "experimentalTitle": "This build is experimental",
-    "experimentalBody": "macOS and Linux are still in beta: installers change between releases and features can be missing or unstable. Use them to test and report issues, and keep Windows as the stable build for daily work.",
+    "experimentalBody": "This installer is in beta. Some features may change or be unstable.",
     "arch": {
       "x64": "x64",
       "arm64": "Apple Silicon"
     },
     "notes": {
-      "windows": "Run the .exe and follow the wizard. If Windows doesn't recognise the publisher, continue from “More info”.",
-      "macos": "Open the .dmg and drag Zylara to Applications. If macOS blocks the first launch, allow it in System Settings › Privacy & Security.",
+      "windows": "Open the .exe file and follow the setup wizard.",
+      "macos": "Open the .dmg file and drag Zylara into Applications.",
       "linux": "AppImage runs without installing; .deb is for Debian and Ubuntu, .rpm for Fedora and openSUSE."
     },
     "allFormats": "All formats on GitHub",
@@ -207,6 +246,7 @@
     "commandLabel": "Or install from the terminal",
     "commandHint": "Paste in the terminal of the selected platform. The file lands in the current folder.",
     "copyCommand": "Copy command",
+    "copyError": "Could not copy. Select the command or use the download link menu.",
     "commandCopied": "Command copied",
     "verify": "Verify this download",
     "verifyBody": "Compare the SHA-256 of the downloaded file with the checksums published next to the release.",
@@ -256,70 +296,6 @@
         "description": "Talk, work inside a folder, or assemble a team. All three layouts share the same engine and session without losing history."
       }
     }
-  },
-  "Workflow": {
-    "eyebrow": "How it works",
-    "title": "Give the job. Approve. Review.",
-    "subtitle": "Every step leaves evidence in the transcript. The agent can propose the path; the decision to go on is still yours.",
-    "steps": [
-      {
-        "number": "01",
-        "title": "Describe the job",
-        "description": "Say what you need, with Plan mode on or a routine scheduled. The agent reads the context and returns the steps — no file or tool has run yet.",
-        "detail": "Approve, keep planning or edit the plan. The composer stays locked until you decide."
-      },
-      {
-        "number": "02",
-        "title": "Run with permission",
-        "description": "Pick a permission mode. The agent uses the tools it was granted, asks for approval when risk shows up, and shows every step in the transcript.",
-        "detail": "Computer use asks for approval per action outside Autonomous; unattended routines fail closed."
-      },
-      {
-        "number": "03",
-        "title": "Review and keep",
-        "description": "Check the diff, file or report before accepting. Revert what you dislike, commit the code or save the result to the Library.",
-        "detail": "The session keeps the model that produced each reply, so the history stays honest."
-      }
-    ]
-  },
-  "Positioning": {
-    "eyebrow": "Why Zylara",
-    "title": "Your agent team. Your rules.",
-    "subtitle": "Zylara is local-first and opinionated in one direction: you need to see what the agents are about to do, approve what matters and be able to stop — without handing your data to a cloud.",
-    "points": [
-      {
-        "title": "Every agent has a job",
-        "description": "A persona, model, memory, skills and, if you want, its own routine or channel. The team grows without turning into a pile of loose chats."
-      },
-      {
-        "title": "Nothing risky runs silently",
-        "description": "A command, an edit or a click in computer use is a request. Risk shows up, approval is explicit and denying is a normal answer."
-      },
-      {
-        "title": "Your computer, your data",
-        "description": "Conversations, memories and artifacts live in a local folder. The app only touches folders you open and services you connect."
-      }
-    ],
-    "limitsTitle": "What Zylara does not do",
-    "limitsSubtitle": "Limits stated up front, so you do not discover them after installing.",
-    "limits": [
-      {
-        "title": "It does not run with the app closed",
-        "description": "There is no hosted version and no always-on cloud agent. Routines and goals only advance while Zylara is open."
-      },
-      {
-        "title": "It does not include model access",
-        "description": "You connect a provider and pay it directly for usage, or use the native ZylaraAI provider with US-dollar credits and monthly plans. The app does not bundle a model."
-      },
-      {
-        "title": "No mobile or web app",
-        "description": "Chat, Code and Agents run on desktop. Windows is the stable build; macOS and Linux are in beta."
-      },
-      {
-        "title": "It does not replace your review",
-        "description": "The agent can be wrong. Plans, permissions and diffs exist so you check before accepting."
-      }
-    ]
   },
   "Faq": {
     "eyebrow": "Questions",
@@ -966,25 +942,24 @@
     "appThreadInstaller": "Inbox triage"
   },
   "Tour": {
-    "eyebrow": "See it working",
-    "title": "The interface is the argument",
-    "subtitle": "Five screens from the real app: plan, approvals, code, library and skills. No video, no mockup of a mockup.",
+    "title": "From request to result",
+    "guide": "See the full guide",
     "tabsLabel": "Product screens",
     "tabs": [
       {
         "id": "plan",
         "label": "Plan",
-        "title": "The agent stops and waits",
-        "description": "Writes are off. The plan arrives in steps and the composer only unlocks after your decision.",
+        "title": "Review the plan before work begins",
+        "description": "Describe your task. In Plan mode, the agent proposes steps and waits for your decision before editing files.",
         "points": [
-          "Approve, keep planning or send it back",
-          "Nothing is written while the plan is open"
+          "Ask for changes or approve the steps",
+          "Follow progress in the conversation"
         ]
       },
       {
         "id": "permissions",
         "label": "Approvals",
-        "title": "Risk shows up before the command",
+        "title": "Check the risk of each action",
         "description": "Every tool call gets a label — read, command, destructive, secret or outside the workspace — before it runs.",
         "points": [
           "Read, Review, Edit and Autonomous modes",
@@ -994,7 +969,7 @@
       {
         "id": "diff",
         "label": "Code",
-        "title": "When the job is code, the diff is the proof",
+        "title": "Review each change",
         "description": "In Code mode, edits arrive as per-file or per-turn diffs. Revert what you dislike and commit what survived review.",
         "points": [
           "Per-file and per-turn revert",
@@ -1004,7 +979,7 @@
       {
         "id": "library",
         "label": "Library",
-        "title": "Everything the team produced, in one place",
+        "title": "Find your team’s files",
         "description": "Reports, spreadsheets, images and files live in a local library with previews — no cloud upload, no dead links.",
         "points": [
           "Preview by type, from PDF to spreadsheet",
@@ -1014,7 +989,7 @@
       {
         "id": "skills",
         "label": "Skills",
-        "title": "Teach the way you work once",
+        "title": "Reuse your instructions",
         "description": "Reusable skills, durable memory and tool allowlists keep every agent aligned with how you actually work.",
         "points": [
           "Skills versioned next to the project",
@@ -1024,35 +999,24 @@
     ]
   },
   "Cost": {
-    "eyebrow": "Cost",
-    "title": "The app is free. AI is a credit quota you buy only when you want.",
-    "subtitle": "No token markup and no mandatory subscription. Connect the provider plan or key you already pay for — or buy ZylaraAI credits in US-dollar packs or monthly plans and use them as a prepaid quota inside the app.",
-    "rows": [
-      {
-        "title": "Application",
-        "description": "MIT license. Agents, routines, channels and updates at no cost.",
-        "value": "Free"
-      },
-      {
-        "title": "ZylaraAI credits",
-        "description": "US$ 10 buys 8,000 credits. Packs are one-time and credits never expire; monthly and annual plans renew the same monthly quota, and annual billing pays 12 months with a discount.",
-        "value": "Prepaid quota"
-      },
-      {
-        "title": "Model usage",
-        "description": "Billed by the provider you connect — subscription, credits or API key. When your ZylaraAI quota runs out, top up or switch to your own provider.",
-        "value": "Your provider or credits"
-      },
-      {
-        "title": "Your data",
-        "description": "Conversations, memories and artifacts live in a folder on your machine.",
-        "value": "Local"
-      }
-    ],
-    "note": "There is no cloud computer. External providers bill you directly; ZylaraAI packs and monthly plans are optional, sold in US dollars through Stripe, and usage is charged from your credit quota at provider list prices. Credits from packs and monthly plans never expire.",
-    "ctaFaq": "Cost questions",
-    "ctaReleases": "All releases",
-    "ctaDownload": "Download"
+    "title": "What does Zylara cost?",
+    "subtitle": "The app is free. For AI access, connect your provider or buy ZylaraAI credits.",
+    "cta": "Explore plans and credits",
+    "app": {
+      "name": "Desktop app",
+      "price": "Free",
+      "description": "Open source under the MIT license. Agents, channels, routines, and updates are included."
+    },
+    "provider": {
+      "name": "Your provider",
+      "price": "Billed directly",
+      "description": "Connect a plan or API key. Your provider bills you directly and Zylara adds no markup."
+    },
+    "credits": {
+      "name": "ZylaraAI credits",
+      "price": "Optional",
+      "description": "Buy a one-time pack or choose a plan with monthly credits. Credits never expire."
+    }
   },
   "Pages": {
     "breadcrumbHome": "Home",
@@ -3706,8 +3670,8 @@
     "metaTitle": "Changelog — published Zylara versions",
     "metaDescription": "The stable Zylara versions published on GitHub, with dates and links to each release's notes.",
     "eyebrow": "Changelog",
-    "title": "Published versions",
-    "subtitle": "Every stable release of the app, straight from GitHub. Open a version to read the full notes, fixes and behavior changes.",
+    "title": "What’s new in Zylara",
+    "subtitle": "Browse the highlights of each release and open the full notes for details.",
     "quickNavLabel": "On this page",
     "latestLabel": "Latest",
     "releaseNotes": "Read release notes",
@@ -3722,6 +3686,14 @@
     "notesUnavailable": "The release notes are not available in the interface right now. Try again in a few minutes.",
     "viewOnGithub": "Open this release on GitHub",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "search": "Search by version or topic",
+    "empty": "No releases found.",
+    "results": "Releases found: {count}",
+    "added": "Added",
+    "improved": "Improved",
+    "changed": "Changed",
+    "fixed": "Fixed",
+    "removed": "Removed"
   }
 }

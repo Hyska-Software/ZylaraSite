@@ -1,50 +1,47 @@
 import { getTranslations } from 'next-intl/server';
-import { ScrollAgent } from '@/components/agents/ScrollAgent';
+import { AnimatedZylara } from '@/components/brand/AnimatedZylara';
 import { DownloadOptions } from '@/components/ui/DownloadOptions';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-import { getLatestRelease } from '@/lib/releases';
-import { site } from '@/lib/site';
-import { Badge } from '@/components/ui/Badge';
+import { site, type LatestRelease } from '@/lib/site';
 
-export async function DownloadSection() {
+export async function DownloadSection({ release }: { release: LatestRelease }) {
   const t = await getTranslations('Download');
-  const release = await getLatestRelease();
-
   return (
     <section
       id="download"
       aria-labelledby="download-title"
-      className="scroll-mt-24 bg-surface py-20 md:py-28"
+      className="bg-surface pt-16 pb-12 md:pt-24"
     >
-      <div className="container-page relative">
-        <ScrollAgent id="launcher" size={48} className="top-16 right-0 hidden xl:block" />
-
-        <SectionHeading
-          eyebrow={t('eyebrow')}
-          title={t('title')}
-          subtitle={t('subtitle')}
-          id="download-title"
-        />
-
-        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foreground-muted">
-          <Badge tone="success" dot>
+      <div className="container-page">
+        <div className="flex flex-col items-center text-center">
+          <AnimatedZylara size={84} />
+          <h2
+            id="download-title"
+            className="mt-4 text-3xl font-semibold tracking-tighter sm:text-5xl"
+          >
+            {t('title')}
+          </h2>
+          <p className="text-foreground-muted mt-4 max-w-xl text-balance sm:text-lg">
+            {t('subtitle')}
+          </p>
+          <a
+            href={release.notesUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-accent-ink mt-3 text-sm hover:underline"
+          >
             {t('latest', { version: release.version })}
-          </Badge>
-          <span aria-hidden="true">·</span>
-          <span>{t('platforms')}</span>
-        </p>
-
-        <div className="mt-10">
+          </a>
+        </div>
+        <div className="mt-12">
           <DownloadOptions release={release} />
         </div>
-
-        <p className="mt-6 text-xs text-foreground-muted">
+        <p className="text-foreground-muted mt-5 text-sm">
           {t('note')}{' '}
           <a
             href={site.docsUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="underline underline-offset-2 transition-colors hover:text-foreground"
+            className="hover:text-foreground underline underline-offset-2"
           >
             {t('guideLink')}
           </a>{' '}
@@ -53,7 +50,7 @@ export async function DownloadSection() {
             href={release.checksumsUrl}
             target="_blank"
             rel="noreferrer noopener"
-            className="underline underline-offset-2 transition-colors hover:text-foreground"
+            className="hover:text-foreground underline underline-offset-2"
           >
             {t('checksums')}
           </a>

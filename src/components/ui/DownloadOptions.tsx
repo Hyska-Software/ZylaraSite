@@ -24,7 +24,7 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
 
   return (
     <div>
-      <ul data-agent-collider className="grid gap-3 sm:grid-cols-3">
+      <ul data-agent-collider className="grid gap-3 md:grid-cols-3">
         {downloadPlatforms.map((platform) => {
           const primary = release.downloads[platform].files[0];
 
@@ -32,28 +32,28 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
             <li
               key={platform}
               data-agent-collider
-              className="ui-card ui-card-interactive group flex h-full flex-col gap-4 p-5"
+              className="ui-card flex h-full flex-col gap-4 p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
                   <span className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-foreground text-lg font-medium">
                       {t(`${platform}.label`)}
                     </span>
                     {isExperimentalPlatform(platform) ? (
                       <Badge tone="warning">{t('experimentalBadge')}</Badge>
                     ) : null}
                   </span>
-                  <span className="text-xs text-foreground-muted">{t(`${platform}.detail`)}</span>
+                  <span className="text-foreground-muted text-xs">{t(`${platform}.detail`)}</span>
                 </div>
                 <PlatformIcon
                   platform={platform}
-                  size={18}
-                  className="shrink-0 text-foreground-muted"
+                  size={28}
+                  className="text-foreground-muted shrink-0"
                 />
               </div>
 
-              <p className="ui-well px-2.5 py-1.5 font-mono text-2xs break-all text-foreground-muted">
+              <p className="ui-well text-2xs text-foreground-muted px-2.5 py-1.5 font-mono break-all">
                 {primary ? primary.file : '—'}
               </p>
 
@@ -79,7 +79,7 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
         })}
       </ul>
 
-      <p className="mt-3 text-xs text-foreground-muted">{t('experimentalNote')}</p>
+      <p className="text-foreground-muted mt-5 text-sm">{t('experimentalNote')}</p>
     </div>
   );
 }
@@ -100,7 +100,14 @@ function DownloadIcon() {
 
 function ArrowIcon() {
   return (
-    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true" className="shrink-0">
+    <svg
+      width="11"
+      height="11"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
       <path
         d="M2.5 6h7m0 0L6.75 3.25M9.5 6 6.75 8.75"
         stroke="currentColor"

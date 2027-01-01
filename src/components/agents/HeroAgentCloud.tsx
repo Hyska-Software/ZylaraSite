@@ -22,19 +22,28 @@ type CloudAgent = {
   physics?: boolean;
 };
 
+const DOWNLOAD_AGENTS: CloudAgent[] = [
+  { id: 'launcher', size: 48, positionClass: 'left-[12%] top-[19%]' },
+  { id: 'analyst', size: 36, positionClass: 'left-[23%] top-[40%]', physics: true },
+  { id: 'designer', size: 36, positionClass: 'left-[6%] top-[50%]', physics: true },
+  { id: 'researcher', size: 48, positionClass: 'right-[14%] top-[32%]' },
+  { id: 'explorer', size: 36, positionClass: 'right-[24%] top-[14%]', physics: true },
+  { id: 'planner', size: 36, positionClass: 'right-[6%] top-[52%]', physics: true },
+];
+
 const CLOUD_AGENTS: CloudAgent[] = [
-  { id: 'assistant', size: 48, positionClass: 'left-[4%] top-[8%]' },
-  { id: 'designer', size: 48, positionClass: 'left-[11%] top-[4%]' },
-  { id: 'guardian', size: 36, positionClass: 'left-[2%] top-[18%]', physics: true },
-  { id: 'engineer', size: 36, positionClass: 'left-[8%] top-[26%]', physics: true },
-  { id: 'analyst', size: 36, positionClass: 'left-[3%] top-[32%]', physics: true },
-  { id: 'challenger', size: 36, positionClass: 'left-[11%] top-[34%]', physics: true },
-  { id: 'researcher', size: 48, positionClass: 'right-[5%] top-[7%]' },
-  { id: 'explorer', size: 48, positionClass: 'right-[12%] top-[4%]' },
-  { id: 'planner', size: 36, positionClass: 'right-[11%] top-[16%]', physics: true },
-  { id: 'writer', size: 36, positionClass: 'right-[6%] top-[25%]', physics: true },
-  { id: 'coder', size: 36, positionClass: 'right-[12%] top-[31%]', physics: true },
-  { id: 'responder', size: 36, positionClass: 'right-[3%] top-[34%]', physics: true },
+  { id: 'assistant', size: 48, positionClass: 'left-[9%] top-[14%]' },
+  { id: 'designer', size: 36, positionClass: 'left-[21%] top-[9%]', physics: true },
+  { id: 'guardian', size: 36, positionClass: 'left-[16%] top-[38%]', physics: true },
+  { id: 'engineer', size: 48, positionClass: 'left-[5%] top-[46%]', physics: true },
+  { id: 'analyst', size: 36, positionClass: 'left-[23%] top-[64%]', physics: true },
+  { id: 'challenger', size: 36, positionClass: 'left-[12%] top-[74%]' },
+  { id: 'researcher', size: 48, positionClass: 'right-[12%] top-[20%]' },
+  { id: 'explorer', size: 36, positionClass: 'right-[24%] top-[9%]', physics: true },
+  { id: 'planner', size: 36, positionClass: 'right-[5%] top-[39%]', physics: true },
+  { id: 'writer', size: 48, positionClass: 'right-[18%] top-[48%]', physics: true },
+  { id: 'coder', size: 36, positionClass: 'right-[9%] top-[67%]', physics: true },
+  { id: 'responder', size: 36, positionClass: 'right-[24%] top-[78%]' },
 ];
 
 /** Faixa superior do hero no mobile/tablet: quatro ícones pequenos, sem queda. */
@@ -43,12 +52,6 @@ const MOBILE_AGENTS: CloudAgent[] = [
   { id: 'guardian', size: 24, positionClass: 'left-[26%] top-6' },
   { id: 'planner', size: 24, positionClass: 'right-[26%] top-6' },
   { id: 'designer', size: 36, positionClass: 'right-[5%] top-3' },
-];
-
-/** Dois ícones apoiados nos cantos superiores da captura do app no mobile/tablet. */
-const MOBILE_SHOT_AGENTS: CloudAgent[] = [
-  { id: 'coder', size: 36, positionClass: 'left-2 top-0' },
-  { id: 'explorer', size: 36, positionClass: 'right-2 top-1' },
 ];
 
 const RELEASE_SCROLL = 36;
@@ -85,10 +88,10 @@ const DEFAULT_FLOAT: FloatSpec = { duration: 5, delay: 0, lift: -7, drift: 2 };
  * própria, reage ao ponteiro nas proximidades, pode ser arrastado (e volta com
  * mola) e dá um pulinho no clique. O bloco inteiro faz paralaxe de saída
  * conforme o scroll. Em `lg+` os doze agentes ficam nas margens; abaixo de
- * `lg` a mesma flutuação aparece em quatro ícones na faixa superior do hero e
- * dois apoiados nos cantos da captura (sem a queda física, que é só desktop).
+ * `lg` a mesma flutuação aparece em quatro ícones na faixa superior do hero (sem a queda física, que é só desktop).
  */
-export function HeroAgentCloud() {
+export function HeroAgentCloud({ compact = false }: { compact?: boolean }) {
+  const agents = compact ? DOWNLOAD_AGENTS : CLOUD_AGENTS;
   const { ready, reduced } = useAgentMotion();
   const dropStage = useAgentDropStage();
   const { scrollY } = useScroll();
@@ -99,29 +102,31 @@ export function HeroAgentCloud() {
 
   useEffect(() => {
     if (!ready || reduced || !dropStage) return;
-    if (!window.matchMedia('(min-width: 1024px)').matches) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
 
     const maybeRelease = () => {
-      if (releasedRef.current || window.scrollY < RELEASE_SCROLL) return;
+      if (!desktop.matches || releasedRef.current || window.scrollY < RELEASE_SCROLL) return;
 
-      const specs = CLOUD_AGENTS.filter((agent) => agent.physics).flatMap((agent) => {
-        const anchor = anchorsRef.current[agent.id];
-        // Mede o ícone visível (inclui a flutuação/arrasto) para a queda começar
-        // exatamente de onde ele está, sem pulo de posição.
-        const node = anchor?.querySelector<HTMLElement>('[data-hero-agent]') ?? anchor;
-        if (!node) return [];
-        const rect = node.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return [];
+      const specs = agents
+        .filter((agent) => agent.physics)
+        .flatMap((agent) => {
+          const anchor = anchorsRef.current[agent.id];
+          // Mede o ícone visível (inclui a flutuação/arrasto) para a queda começar
+          // exatamente de onde ele está, sem pulo de posição.
+          const node = anchor?.querySelector<HTMLElement>('[data-hero-agent]') ?? anchor;
+          if (!node) return [];
+          const rect = node.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return [];
 
-        return [
-          {
-            id: agent.id,
-            size: agent.size,
-            x: rect.left + rect.width / 2,
-            y: rect.top + rect.height / 2,
-          },
-        ];
-      });
+          return [
+            {
+              id: agent.id,
+              size: agent.size,
+              x: rect.left + rect.width / 2,
+              y: rect.top + rect.height / 2,
+            },
+          ];
+        });
 
       if (specs.length === 0) return;
       releasedRef.current = true;
@@ -133,9 +138,9 @@ export function HeroAgentCloud() {
     maybeRelease();
     window.addEventListener('scroll', maybeRelease, { passive: true });
     return () => window.removeEventListener('scroll', maybeRelease);
-  }, [dropStage, ready, reduced]);
+  }, [agents, dropStage, ready, reduced]);
 
-  const visibleAgents = CLOUD_AGENTS.filter((agent) => !(released && agent.physics));
+  const visibleAgents = agents.filter((agent) => !(released && agent.physics));
 
   return (
     <>
@@ -152,12 +157,9 @@ export function HeroAgentCloud() {
       <div
         aria-hidden="true"
         data-hero-agent-cloud
-        className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block"
+        className="pointer-events-none absolute inset-0 z-10 hidden overflow-hidden lg:block"
       >
-        <motion.div
-          className="absolute inset-0"
-          style={reduced ? undefined : { y: parallaxY }}
-        >
+        <motion.div className="absolute inset-0" style={reduced ? undefined : { y: parallaxY }}>
           {visibleAgents.map((agent) => (
             <HeroAgent
               key={agent.id}
@@ -170,21 +172,6 @@ export function HeroAgentCloud() {
         </motion.div>
       </div>
     </>
-  );
-}
-
-/** Ícones móveis apoiados nos cantos da captura do hero (visíveis abaixo de `lg`). */
-export function HeroShotAgents() {
-  return (
-    <div
-      aria-hidden="true"
-      data-hero-shot-agents
-      className="pointer-events-none absolute inset-x-0 -top-5 z-10 h-0 lg:hidden"
-    >
-      {MOBILE_SHOT_AGENTS.map((agent) => (
-        <HeroAgent key={agent.id} {...agent} />
-      ))}
-    </div>
   );
 }
 

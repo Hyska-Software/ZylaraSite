@@ -1,6 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { cn } from '@/lib/cn';
 
 export type CapsuleTabItem = { id: string; label: ReactNode };
@@ -19,7 +26,7 @@ type Props = {
 };
 
 /**
- * Tablist-cápsula neutro do DESIGN.md §3.2.
+ * Tablist-cápsula do DESIGN.md §3.2.
  *
  * Mantém o padrão ARIA de tablist (roving tabindex, setas, Home/End, painel
  * controlado pelo chamador) e mede o trigger ativo para deslizar o indicador
@@ -39,26 +46,61 @@ export function CapsuleTabs({
   const listRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const buttonsRef = useRef(new Map<string, HTMLButtonElement>());
-  const measuredRef = useRef(false);
+  const measuredRef = useRef<{
+    value: string;
+    x: number;
+    width: number;
+    viewportWidth: number;
+  } | null>(null);
   const valueRef = useRef(value);
   valueRef.current = value;
 
   const place = useCallback((animate: boolean) => {
+    const list = listRef.current;
     const indicator = indicatorRef.current;
     const button = buttonsRef.current.get(valueRef.current);
-    if (!indicator || !button) return;
+    if (!list || !indicator || !button || !button.offsetWidth) return;
 
-    indicator.style.setProperty('--ui-tabs-x', `${button.offsetLeft}px`);
-    indicator.style.width = `${button.offsetWidth}px`;
-    indicator.dataset.measured = 'true';
-    indicator.dataset.animate = animate ? 'true' : 'false';
+    const x = button.offsetLeft;
+    const width = button.offsetWidth;
+    const viewportWidth = list.clientWidth;
+    const previous = measuredRef.current;
+    const changed = previous?.value !== valueRef.current;
+    const geometryChanged = previous?.x !== x || previous.width !== width;
+
+    // O ResizeObserver pode rodar durante a transição; só atualize se a
+    // geometria mudar de fato, para preservar o movimento em andamento.
+    if (!geometryChanged && !changed && previous.viewportWidth === viewportWidth) return;
+
+    const reduced =
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('reduce-motion');
+    const shouldAnimate = animate && previous !== null && changed && !reduced;
+    if (geometryChanged || changed) {
+      indicator.dataset.animate = shouldAnimate ? 'true' : 'false';
+      indicator.style.setProperty('--ui-tabs-x', `${x}px`);
+      indicator.style.width = `${width}px`;
+      indicator.dataset.measured = 'true';
+    }
+    measuredRef.current = { value: valueRef.current, x, width, viewportWidth };
+
+    // Mantenha a aba selecionada visível quando a lista rolar horizontalmente.
+    const inset = list.clientLeft + parseFloat(getComputedStyle(list).paddingInlineStart);
+    const left = list.scrollLeft;
+    const right = left + list.clientWidth;
+    let target = left;
+    if (x < left + inset) target = x - inset;
+    else if (x + width > right - inset) target = x + width + inset - list.clientWidth;
+
+    if (target !== left) {
+      list.scrollTo({ left: target, behavior: shouldAnimate ? 'smooth' : 'instant' });
+    }
   }, []);
 
   const itemKey = items.map((item) => item.id).join('|');
 
   useLayoutEffect(() => {
-    place(measuredRef.current);
-    measuredRef.current = true;
+    place(true);
   }, [place, value, itemKey]);
 
   // Re-mede em resize/fonte sem animar o indicador.
@@ -97,7 +139,7 @@ export function CapsuleTabs({
     const target = items[next];
     if (!target) return;
     onChange(target.id);
-    buttonsRef.current.get(target.id)?.focus();
+    buttonsRef.current.get(target.id)?.focus({ preventScroll: true });
   }
 
   return (

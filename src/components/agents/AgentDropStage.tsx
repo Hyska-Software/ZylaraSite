@@ -111,7 +111,13 @@ function pickDropTarget(
  * fica `aria-hidden`; a página continua rolando por baixo sem custo quando
  * todos os corpos já dormiram.
  */
-export function AgentDropStage({ children }: { children: ReactNode }) {
+export function AgentDropStage({
+  children,
+  compact = false,
+}: {
+  children: ReactNode;
+  compact?: boolean;
+}) {
   const { reduced } = useAgentMotion();
   const [sprites, setSprites] = useState<DropSprite[]>([]);
   const layerRef = useRef<HTMLDivElement>(null);
@@ -214,7 +220,8 @@ export function AgentDropStage({ children }: { children: ReactNode }) {
           restitution,
           restTime: 0,
           asleep: false,
-          skipCollisions: 1 + Math.floor(Math.random() * 2),
+          // No download só há dois níveis de apoio. Alterne entre o painel e os guias.
+          skipCollisions: compact ? index % 2 : 1 + Math.floor(Math.random() * 2),
           ghostIndex: -1,
           dragging: false,
           dragX: startX,
@@ -235,7 +242,7 @@ export function AgentDropStage({ children }: { children: ReactNode }) {
         })),
       );
     },
-    [collectObstacles],
+    [collectObstacles, compact],
   );
 
   const contextValue = useMemo(() => ({ releaseAgents }), [releaseAgents]);
@@ -298,8 +305,22 @@ export function AgentDropStage({ children }: { children: ReactNode }) {
     wakeRef.current = start;
 
     const onResize = () => {
+      const previous = obstaclesRef.current;
       refreshScene(layer);
       for (const body of bodies) {
+        // Uma seção expansível pode deslocar o apoio mesmo sem resize da janela.
+        // Acompanhe o deslocamento antes de reativar a gravidade.
+        if (body.asleep) {
+          const index = previous.findIndex(
+            (rect) =>
+              body.x >= rect.left &&
+              body.x <= rect.right &&
+              Math.abs(body.y + body.radius - rect.top) < 2,
+          );
+          const before = previous[index];
+          const after = obstaclesRef.current[index];
+          if (before && after) body.y += after.top - before.top;
+        }
         body.asleep = false;
         body.restTime = 0;
         body.ghostIndex = -1;
@@ -308,12 +329,13 @@ export function AgentDropStage({ children }: { children: ReactNode }) {
     };
 
     start();
-    window.addEventListener('resize', onResize, { passive: true });
+    const observer = new ResizeObserver(onResize);
+    observer.observe(layer);
 
     return () => {
       cancelAnimationFrame(raf);
       wakeRef.current = () => {};
-      window.removeEventListener('resize', onResize);
+      observer.disconnect();
     };
   }, [reduced, refreshScene, sprites]);
 
@@ -410,7 +432,7 @@ export function AgentDropStage({ children }: { children: ReactNode }) {
         ref={layerRef}
         aria-hidden="true"
         data-agent-drop-layer
-        className="pointer-events-none absolute inset-0 z-20 overflow-visible"
+        className="pointer-events-none absolute inset-0 z-20 overflow-clip max-lg:hidden"
       >
         {sprites.map((sprite) => {
           const half = sprite.size / 2;

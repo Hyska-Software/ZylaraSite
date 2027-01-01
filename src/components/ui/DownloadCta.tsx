@@ -24,6 +24,8 @@ import { isExperimentalPlatform, type DownloadPlatform, type LatestRelease } fro
 
 type Props = {
   release: LatestRelease;
+  /** Na landing, direcione celulares para a lista de instaladores de desktop. */
+  mobileHref?: string;
   size?: 'md' | 'lg';
   className?: string;
 };
@@ -42,13 +44,22 @@ function detectPlatform(): DownloadPlatform | null {
   return null;
 }
 
-export function DownloadCta({ release, size = 'lg', className }: Props) {
+export function DownloadCta({ release, mobileHref, size = 'lg', className }: Props) {
   const t = useTranslations('Download');
   const [platform, setPlatform] = useState<DownloadPlatform | null>(null);
 
   useEffect(() => {
+    // Os UAs de Android e iOS também contêm "Linux" e "Mac OS".
+    if (
+      mobileHref &&
+      (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+    ) {
+      setPlatform(null);
+      return;
+    }
     setPlatform(detectPlatform());
-  }, []);
+  }, [mobileHref]);
 
   const asset = platform ? release.downloads[platform].files[0] : undefined;
   const unavailable = platform !== null && !asset;
@@ -91,7 +102,7 @@ export function DownloadCta({ release, size = 'lg', className }: Props) {
   }
 
   return (
-    <Link href="/download" className={actionClass}>
+    <Link href={mobileHref ?? '/download'} className={actionClass}>
       {content}
     </Link>
   );

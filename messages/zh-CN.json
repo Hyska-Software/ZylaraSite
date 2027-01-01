@@ -110,39 +110,78 @@
     "disclaimer": "内容根据公开文档生成。引用前请核对来源页面。"
   },
   "Hero": {
-    "title": "一支 AI 智能体团队",
-    "titleAccent": "在你的电脑上。",
-    "subtitle": "Grok Bot 与 Muse 的本地优先替代方案：每个智能体都有自己的模型、记忆、例行任务和电脑，在你的文件夹里工作，并在出现风险时请你批准。",
-    "ctaSecondary": "在 GitHub 查看",
-    "worksWith": "支持",
-    "worksWithMore": "+{count} 个模型",
-    "shotAlt": "Zylara 桌面应用界面：智能体团队、一段对话和生成的文件"
+    "title": "你的 AI 智能体团队",
+    "titleAccent": "就在你的电脑上。",
+    "subtitle": "让 AI 智能体一起研究、写作和编程。你可以为每个智能体选择模型，并控制它对文件的访问权限。",
+    "ctaSecondary": "了解工作原理",
+    "news": "更新内容",
+    "expand": "查看应用截图",
+    "close": "关闭",
+    "shotAlt": "Zylara 桌面应用的智能体列表和对话界面"
   },
   "Providers": {
-    "label": "使用你已经付费的模型",
-    "caption": "四种接入方式覆盖十六个模型家族：订阅、额度、ChatGPT 方案或 API 密钥。每个智能体可以使用不同模型，主模型失败时自动回退。",
-    "routes": "接入方式",
-    "routeDetail": {
-      "go": "OpenCode Go 订阅",
-      "zen": "额度",
-      "openai": "ChatGPT 方案或 API 密钥",
-      "anthropic": "API 密钥"
+    "label": "为每个智能体选择模型",
+    "more": "再查看 {count} 个模型系列",
+    "less": "收起"
+  },
+  "Demo": {
+    "label": "团队协作示例",
+    "channels": "频道",
+    "team": "智能体",
+    "analyst": "分析师",
+    "designer": "设计师",
+    "coder": "开发者",
+    "writer": "撰稿人",
+    "sales": {
+      "name": "销售",
+      "prompt": "请对比本周和上周的销售额，写一份团队简报。",
+      "reply": "我分析了两份报告。销售额增长了 18%，其中网店贡献最大。",
+      "file": "每周销售额.xlsx",
+      "followup": "简报已经写好，列出了销量最高的三款产品，请审阅。"
     },
-    "stats": [
-      {
-        "value": "16",
-        "label": "模型家族"
-      },
-      {
-        "value": "4",
-        "label": "接入方式"
-      },
-      {
-        "value": "0",
-        "label": "令牌加价"
-      }
-    ],
-    "modelsNote": "接入方式决定付费方式：当前目录覆盖 {count} 个模型家族，并会随版本变化。"
+    "design": {
+      "name": "设计",
+      "prompt": "请为应用的新深色主题准备一份公告。",
+      "reply": "我用同一个对话界面制作了两种主题的对比图。",
+      "file": "主题对比.png",
+      "followup": "我写好了配文，介绍了如何在设置里开启深色模式。"
+    },
+    "code": {
+      "name": "代码",
+      "prompt": "请查一下为什么手机菜单会截断较长的名称。",
+      "reply": "菜单使用了固定高度。我修改了组件，让它能显示两行文字。",
+      "file": "Menu.tsx",
+      "followup": "我检查了换行后的布局。名称完整显示，图标也保持对齐。"
+    }
+  },
+  "HomeFeatures": {
+    "allQuestions": "查看全部问题",
+    "title": "按你的方式组建团队",
+    "subtitle": "为每个智能体分配角色，选择可用工具，并决定哪些操作需要你批准。",
+    "localFirst": {
+      "title": "本地存储",
+      "body": "对话、记忆和文件都保存在你的电脑上。你可以随时导出或删除整个文件夹。"
+    },
+    "planMode": {
+      "title": "定时任务",
+      "body": "定时生成报告，或在指定事件发生时启动任务。例行任务在 Zylara 打开时运行。"
+    },
+    "permissions": {
+      "title": "权限",
+      "body": "决定智能体何时可以读取、编辑或运行命令，何时需要先请求批准。"
+    },
+    "diffs": {
+      "title": "代码审查",
+      "body": "逐个文件比较修改。撤销某次编辑，或只保留你想提交的改动。"
+    },
+    "skills": {
+      "title": "技能和记忆",
+      "body": "保存团队可复用的指令，并通过 MCP 服务器连接工具。"
+    },
+    "modes": {
+      "title": "对话、代码和智能体",
+      "body": "从对话切换到代码，或让最多六个智能体在同一频道协作。"
+    }
   },
   "Download": {
     "eyebrow": "获取应用",
@@ -176,7 +215,7 @@
   "DownloadPage": {
     "eyebrow": "获取应用",
     "title": "下载 Zylara",
-    "subtitle": "每个平台一个安装包。打开应用无需账号——智能体团队、对话和文件都留在你的电脑上。",
+    "subtitle": "应用免费，无需注册即可使用。请选择系统并下载安装程序。",
     "guide": "阅读安装指南",
     "metaTitle": "下载 Zylara",
     "metaDescription": "下载适用于 Windows、macOS 和 Linux 的 Zylara。选择格式、复制命令，或在安装前校验 SHA-256。",
@@ -191,14 +230,14 @@
     "unavailableBody": "版本 v{version} 未发布 {platform} 安装包。请选择其他平台，或在 GitHub 下载更早的版本。",
     "experimentalBadge": "实验性",
     "experimentalTitle": "此版本仍属实验性",
-    "experimentalBody": "macOS 和 Linux 仍在测试阶段：安装程序会随版本变化，功能可能缺失或不稳定。可以用它们试用并反馈问题，日常使用仍建议选 Windows 稳定版。",
+    "experimentalBody": "此安装程序为测试版，部分功能可能会变化或不稳定。",
     "arch": {
       "x64": "x64",
       "arm64": "Apple Silicon"
     },
     "notes": {
-      "windows": "运行 .exe 并按向导操作。如果 Windows 无法识别发布者，请从“更多信息”继续。",
-      "macos": "打开 .dmg 并把 Zylara 拖到“应用程序”。如果 macOS 阻止首次启动，请在“系统设置 › 隐私与安全性”中允许。",
+      "windows": "打开 .exe 文件并按照安装向导操作。",
+      "macos": "打开 .dmg 文件，将 Zylara 拖到应用程序文件夹。",
       "linux": "AppImage 无需安装即可运行；.deb 面向 Debian 和 Ubuntu，.rpm 面向 Fedora 和 openSUSE。"
     },
     "allFormats": "GitHub 上的所有格式",
@@ -207,6 +246,7 @@
     "commandLabel": "或在终端中安装",
     "commandHint": "粘贴到所选平台的终端里。文件会保存到当前文件夹。",
     "copyCommand": "复制命令",
+    "copyError": "复制失败。请选中命令或使用下载链接菜单。",
     "commandCopied": "命令已复制",
     "verify": "校验此下载",
     "verifyBody": "把下载文件的 SHA-256 与发布页同时给出的校验和做对比。",
@@ -256,70 +296,6 @@
         "description": "对话、在文件夹中工作或组建团队。三种布局共用同一个引擎和会话，不会丢失历史。"
       }
     }
-  },
-  "Workflow": {
-    "eyebrow": "工作原理",
-    "title": "交代任务。批准。审查。",
-    "subtitle": "每一步都在对话记录里留下证据。智能体可以提出路径，但是否继续仍由你决定。",
-    "steps": [
-      {
-        "number": "01",
-        "title": "描述任务",
-        "description": "打开计划模式或安排一条例行任务，然后说明你要什么。智能体读取上下文并返回步骤——此时还没有文件或工具被触发。",
-        "detail": "批准、继续规划或修改计划。在你决定之前，输入框保持锁定。"
-      },
-      {
-        "number": "02",
-        "title": "带权限执行",
-        "description": "选择权限模式。智能体只使用被授予的工具，在出现风险时请求批准，并在对话记录里展示每一步。",
-        "detail": "自主模式之外，电脑操作每步都要批准；无人值守的例行任务在需要批准时会安全失败。"
-      },
-      {
-        "number": "03",
-        "title": "审查并保存",
-        "description": "接受前先检查差异、文件或报告。撤回不满意的改动、提交代码，或把结果保存到资料库。",
-        "detail": "会话会记录每条回复所用的模型，历史始终诚实可查。"
-      }
-    ]
-  },
-  "Positioning": {
-    "eyebrow": "为什么选择 Zylara",
-    "title": "你的智能体团队。你的规则。",
-    "subtitle": "Zylara 本地优先，并且只在一个方向上坚持：你必须能看到智能体将要做什么、批准重要的事、随时叫停——而不必把数据交给云端。",
-    "points": [
-      {
-        "title": "每个智能体都有明确工作",
-        "description": "角色、模型、记忆、技能，必要时还有自己的例行任务或频道。团队可以成长，但不会变成一堆零散聊天。"
-      },
-      {
-        "title": "有风险的事不会悄悄运行",
-        "description": "命令、修改或电脑操作中的一次点击都是请求。风险可见、批准明确，拒绝也是正常回答。"
-      },
-      {
-        "title": "你的电脑，你的数据",
-        "description": "对话、记忆和产物都在本地文件夹。应用只访问你打开的文件夹和你连接的服务。"
-      }
-    ],
-    "limitsTitle": "Zylara 不做什么",
-    "limitsSubtitle": "把限制说在前面，免得你安装之后才发现。",
-    "limits": [
-      {
-        "title": "关闭应用后不运行",
-        "description": "没有托管版本，也没有云端常驻智能体。例行任务和目标只在 Zylara 打开时推进。"
-      },
-      {
-        "title": "不包含模型接入",
-        "description": "你连接服务商并直接向其付费，或使用原生 ZylaraAI 服务商（美元额度与月度方案）。应用不自带模型。"
-      },
-      {
-        "title": "没有手机应用或网页版",
-        "description": "聊天、代码和智能体都在桌面端运行。Windows 是稳定版；macOS 和 Linux 处于测试阶段。"
-      },
-      {
-        "title": "不能替代你的审查",
-        "description": "智能体可能出错。计划、权限和差异审查就是为了让你在接受前核对。"
-      }
-    ]
   },
   "Faq": {
     "eyebrow": "常见问题",
@@ -966,25 +942,24 @@
     "appThreadInstaller": "收件箱分拣"
   },
   "Tour": {
-    "eyebrow": "看它如何工作",
-    "title": "界面本身就是论据",
-    "subtitle": "来自真实应用的五张界面：计划、批准、代码、资料库和技能。没有视频，也没有套娃式样机。",
+    "title": "从提出需求到交付成果",
+    "guide": "查看完整指南",
     "tabsLabel": "产品界面",
     "tabs": [
       {
         "id": "plan",
         "label": "计划",
-        "title": "智能体会停下来等你",
-        "description": "写入工具关闭。计划分步呈现，只有你做出决定后输入框才会解锁。",
+        "title": "开始前先审核计划",
+        "description": "描述你的需求。在计划模式下，智能体会提出步骤，等待你确认后再编辑文件。",
         "points": [
-          "批准、继续规划或退回",
-          "计划打开期间不会写入任何内容"
+          "要求调整或批准步骤",
+          "在对话中查看进度"
         ]
       },
       {
         "id": "permissions",
         "label": "批准",
-        "title": "命令执行前先看到风险",
+        "title": "查看每项操作的风险",
         "description": "每个工具调用在执行前都会得到标签——读取、命令、破坏性、密钥或工作区之外。",
         "points": [
           "只读、审查、编辑和自主四种模式",
@@ -994,7 +969,7 @@
       {
         "id": "diff",
         "label": "代码",
-        "title": "当工作是代码时，差异就是证据",
+        "title": "逐项审查改动",
         "description": "在代码模式中，修改按文件或按轮次以差异呈现。撤回不满意的改动，提交通过审查的部分。",
         "points": [
           "按文件和按轮次撤回",
@@ -1004,7 +979,7 @@
       {
         "id": "library",
         "label": "资料库",
-        "title": "团队产出的一切都在一个地方",
+        "title": "查找团队文件",
         "description": "报告、表格、图片和文件都保存在带预览的本地资料库——不上传云端，也没有失效链接。",
         "points": [
           "按类型预览，从 PDF 到表格",
@@ -1014,7 +989,7 @@
       {
         "id": "skills",
         "label": "技能",
-        "title": "把你的工作方式教一次",
+        "title": "复用你的指令",
         "description": "可复用技能、持久记忆和工具白名单，让每个智能体都贴合你的实际工作方式。",
         "points": [
           "技能随项目一起版本管理",
@@ -1024,35 +999,24 @@
     ]
   },
   "Cost": {
-    "eyebrow": "费用",
-    "title": "应用免费。AI 额度按需购买。",
-    "subtitle": "没有按令牌加价，也没有强制订阅。连接你已付费的服务商方案或密钥——或购买美元计价的 ZylaraAI 一次性额度包或月度方案，在应用内作为预付额度使用。",
-    "rows": [
-      {
-        "title": "应用",
-        "description": "MIT 许可。智能体、例行任务、频道和更新均不收费。",
-        "value": "免费"
-      },
-      {
-        "title": "ZylaraAI 额度",
-        "description": "10 美元购买 8,000 额度。额度包为一次性购买且额度不过期；月度与年度方案续期相同的每月额度，年度计费一次支付 12 个月并享折扣。",
-        "value": "预付额度"
-      },
-      {
-        "title": "模型使用",
-        "description": "由你连接的服务商计费——订阅、额度或 API 密钥。ZylaraAI 额度用完后，可以充值或切换到你自己的服务商。",
-        "value": "你的服务商或额度"
-      },
-      {
-        "title": "你的数据",
-        "description": "对话、记忆和产物保存在你电脑上的文件夹里。",
-        "value": "本地"
-      }
-    ],
-    "note": "没有云端电脑。外部服务商直接向你收费；ZylaraAI 额度包和月度方案是可选项，通过 Stripe 以美元出售，用量按服务商标价从你的额度中扣除。额度包和月度方案的额度均不过期。",
-    "ctaFaq": "费用相关问题",
-    "ctaReleases": "所有版本",
-    "ctaDownload": "下载"
+    "title": "使用 Zylara 需要多少钱？",
+    "subtitle": "应用免费使用。你可以连接自己的模型提供商，或购买 ZylaraAI 点数。",
+    "cta": "查看套餐和点数",
+    "app": {
+      "name": "桌面应用",
+      "price": "免费",
+      "description": "采用 MIT 许可证开源，包含智能体、频道、例行任务和应用更新。"
+    },
+    "provider": {
+      "name": "自选提供商",
+      "price": "直接付费",
+      "description": "连接已有套餐或 API 密钥。提供商直接收费，Zylara 不加价。"
+    },
+    "credits": {
+      "name": "ZylaraAI 点数",
+      "price": "可选",
+      "description": "一次性购买点数包，或选择按月发放点数的套餐。点数永久有效。"
+    }
   },
   "Pages": {
     "breadcrumbHome": "首页",
@@ -3706,8 +3670,8 @@
     "metaTitle": "更新日志 — 已发布的 Zylara 版本",
     "metaDescription": "GitHub 上发布的 Zylara 稳定版本，带日期和每个版本的说明链接。",
     "eyebrow": "更新日志",
-    "title": "已发布的版本",
-    "subtitle": "每个稳定版本都直接来自 GitHub。打开版本即可阅读完整说明、修复内容和行为变化。",
+    "title": "Zylara 更新日志",
+    "subtitle": "浏览各版本亮点，打开完整发行说明了解具体变化。",
     "quickNavLabel": "本页内容",
     "latestLabel": "最新",
     "releaseNotes": "阅读版本说明",
@@ -3722,6 +3686,14 @@
     "notesUnavailable": "界面暂时无法显示此版本的说明，请几分钟后重试。",
     "viewOnGithub": "在 GitHub 上打开此版本",
     "copy": "复制",
-    "copied": "已复制"
+    "copied": "已复制",
+    "search": "按版本或主题搜索",
+    "empty": "未找到相关版本。",
+    "results": "找到 {count} 个版本",
+    "added": "新增",
+    "improved": "改进",
+    "changed": "变更",
+    "fixed": "修复",
+    "removed": "移除"
   }
 }

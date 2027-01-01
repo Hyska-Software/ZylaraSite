@@ -1,64 +1,63 @@
 import { getTranslations } from 'next-intl/server';
-import { HeroAgentCloud, HeroShotAgents } from '@/components/agents/HeroAgentCloud';
-import { AnimatedZylara } from '@/components/brand/AnimatedZylara';
-import { ExternalButtonLink } from '@/components/ui/Button';
+import { HeroAgentCloud } from '@/components/agents/HeroAgentCloud';
+import { buttonClassName } from '@/components/ui/Button';
 import { DownloadCta } from '@/components/ui/DownloadCta';
-import { HeroProviders } from '@/components/sections/HeroProviders';
-import { HeroShot } from '@/components/sections/HeroShot';
-import { getLatestRelease } from '@/lib/releases';
-import { site } from '@/lib/site';
+import { Link } from '@/i18n/navigation';
+import type { LatestRelease } from '@/lib/site';
+import { HeroLandscape } from './HeroLandscape';
+import { TeamPreview } from './TeamPreview';
 
-/**
- * Dobra inicial — uma coluna centrada, na ordem em que o olho decide:
- * promessa (título + subtítulo), ação (download e GitHub), alcance (linhas de
- * modelos) e, por fim, a captura do app. O título abre a dobra: sem pill de
- * eyebrow, sem chip de versão. A imagem fecha a dobra em vez de dividi-la:
- * nenhuma coluna de texto compete com ela, e a chamada fica no eixo central,
- * onde o clique acontece.
- *
- * Versão publicada, licença e o aviso de beta saíram daqui: são informação de
- * `/download` (e do rodapé), e pills no meio da dobra competiam com os dois
- * botões. O hero não promete nada que a página de download não confirme.
- *
- * O `bg-grid` continua sendo o único enfeite de fundo — o gradiente radial dele
- * já desvanece antes da captura, então a metade de baixo fica limpa.
- */
-export async function Hero() {
+export async function Hero({ release }: { release: LatestRelease }) {
   const t = await getTranslations('Hero');
-  const release = await getLatestRelease();
 
   return (
-    <section className="relative overflow-hidden pt-16 pb-14 md:pt-24 md:pb-20">
-      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-      <HeroAgentCloud />
-
-      <div className="container-page relative flex flex-col items-center text-center">
-        <h1 className="text-4xl font-semibold tracking-tighter text-foreground md:text-5xl lg:text-6xl">
-          {t('title')}
-          <br />
-          <span className="text-accent">{t('titleAccent')}</span>
-        </h1>
-
-        <p className="mt-6 max-w-2xl text-lg text-foreground-muted">{t('subtitle')}</p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <DownloadCta release={release} />
-          <ExternalButtonLink href={site.repoUrl} size="lg" variant="secondary">
-            {t('ctaSecondary')}
-          </ExternalButtonLink>
+    <section className="relative isolate overflow-hidden">
+      <div className="relative pt-20 pb-24 text-center sm:pt-24 sm:pb-28 lg:pt-14">
+        <HeroLandscape />
+        <HeroAgentCloud />
+        <div className="container-page relative flex flex-col items-center">
+          <Link
+            href="/changelog"
+            className="ui-pill text-foreground-muted hover:text-foreground gap-2 px-3 py-1.5 text-xs transition-colors"
+          >
+            <span className="bg-accent size-1.5 rounded-full" />
+            <span className="text-foreground font-mono">v{release.version}</span>
+            {t('news')}
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+              <path
+                d="m4.5 2.5 3.5 3.5-3.5 3.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
+          <h1 className="mt-6 text-[clamp(1.7rem,9.3vw,4.25rem)] leading-[1.04] font-semibold tracking-[-0.055em] lg:text-[clamp(3.75rem,5.85vw,5rem)]">
+            {t('title')} <span className="text-accent block">{t('titleAccent')}</span>
+          </h1>
+          <p className="text-foreground-muted mt-5 max-w-[34rem] text-base text-balance sm:text-lg">
+            {t('subtitle')}
+          </p>
+          <div className="mt-8 flex w-full max-w-xs flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row [&>*]:min-h-12 [&>*]:px-6 [&>*]:text-base">
+            <DownloadCta release={release} mobileHref="#download" />
+            <a href="#tour" className={buttonClassName({ variant: 'secondary', size: 'lg' })}>
+              {t('ctaSecondary')}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 2v11m-5-5 5 5 5-5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
         </div>
-
-        <HeroProviders />
       </div>
-
-      {/* A captura sai do container de texto e ocupa a largura da página (com
-          respiro): é o elemento maior da dobra e precisa se ler como tela, não
-          como ilustração de coluna. `max-w-7xl` = 1280px, o mesmo eixo visual do
-          cabeçalho em telas grandes. */}
-      <div className="relative mx-auto mt-14 w-full max-w-7xl px-5 md:mt-16 md:px-8">
-        <HeroShotAgents />
-        <AnimatedZylara size={72} className="absolute -top-10 right-6 z-10 hidden lg:block" />
-        <HeroShot />
+      <div className="container-page relative pb-8">
+        <TeamPreview />
       </div>
     </section>
   );

@@ -110,39 +110,78 @@
     "disclaimer": "Gerado a partir da documentação pública. Confira a página citada antes de confiar."
   },
   "Hero": {
-    "title": "Um time de agentes de IA",
+    "title": "Seu time de agentes",
     "titleAccent": "no seu computador.",
-    "subtitle": "A alternativa local-first ao Grok Bot e ao Muse: agentes com modelo, memória, rotinas e computador próprio, que trabalham nas suas pastas e pedem sua aprovação quando o risco aparece.",
-    "ctaSecondary": "Ver no GitHub",
-    "worksWith": "Funciona com",
-    "worksWithMore": "+{count} modelos",
-    "shotAlt": "O app desktop do Zylara aberto com o time de agentes, uma conversa e os arquivos gerados"
+    "subtitle": "Reúna agentes de IA para pesquisar, escrever e programar juntos. Você escolhe os modelos e controla o acesso aos seus arquivos.",
+    "ctaSecondary": "Como funciona",
+    "news": "Novidades",
+    "expand": "Ver captura do aplicativo",
+    "close": "Fechar",
+    "shotAlt": "Interface do Zylara com a lista de agentes e uma conversa aberta"
   },
   "Providers": {
-    "label": "Use os modelos que você já paga",
-    "caption": "Quatro rotas de acesso alcançam dezesseis famílias de modelos: sua assinatura, créditos, plano ChatGPT ou chave de API. Cada agente pode usar um modelo diferente, com fallback quando o principal falha.",
-    "routes": "Rotas de acesso",
-    "routeDetail": {
-      "go": "Assinatura OpenCode Go",
-      "zen": "Créditos",
-      "openai": "Plano ChatGPT ou API key",
-      "anthropic": "API key"
+    "label": "Escolha um modelo para cada agente",
+    "more": "Ver mais {count} famílias de modelos",
+    "less": "Mostrar menos"
+  },
+  "Demo": {
+    "label": "Exemplos de trabalho em equipe",
+    "channels": "Canais",
+    "team": "Agentes",
+    "analyst": "Analista",
+    "designer": "Designer",
+    "coder": "Dev",
+    "writer": "Redatora",
+    "sales": {
+      "name": "Vendas",
+      "prompt": "Comparem as vendas da semana e preparem um resumo para a equipe.",
+      "reply": "Analisei os dois relatórios. As vendas cresceram 18%, com destaque para a loja online.",
+      "file": "vendas-semana.xlsx",
+      "followup": "Deixei o resumo pronto para sua revisão, com os três produtos que mais venderam."
     },
-    "stats": [
-      {
-        "value": "16",
-        "label": "famílias de modelos"
-      },
-      {
-        "value": "4",
-        "label": "rotas de acesso"
-      },
-      {
-        "value": "0",
-        "label": "markup por token"
-      }
-    ],
-    "modelsNote": "A rota decide como você paga: o catálogo atende {count} famílias de modelos hoje e muda entre versões."
+    "design": {
+      "name": "Design",
+      "prompt": "Preparem o anúncio do novo tema escuro do app.",
+      "reply": "Montei uma comparação dos dois temas com a mesma tela de conversa.",
+      "file": "temas.png",
+      "followup": "Escrevi a legenda com o passo a passo para ativar o tema nas configurações."
+    },
+    "code": {
+      "name": "Código",
+      "prompt": "Descubram por que o menu corta os nomes longos no celular.",
+      "reply": "O menu usava uma altura fixa. Ajustei o componente para aceitar duas linhas.",
+      "file": "Menu.tsx",
+      "followup": "Conferi a nova quebra de linha. Os nomes aparecem por inteiro e os ícones continuam alinhados."
+    }
+  },
+  "HomeFeatures": {
+    "allQuestions": "Ver todas as perguntas",
+    "title": "Um time do seu jeito",
+    "subtitle": "Defina o papel de cada agente, as ferramentas que ele pode usar e o que precisa passar por você.",
+    "localFirst": {
+      "title": "Dados locais",
+      "body": "Conversas, memórias e arquivos ficam no seu computador. Você pode exportar ou apagar a pasta quando quiser."
+    },
+    "planMode": {
+      "title": "Rotinas agendadas",
+      "body": "Agende relatórios ou inicie tarefas por evento. As rotinas funcionam enquanto o Zylara está aberto."
+    },
+    "permissions": {
+      "title": "Permissões",
+      "body": "Escolha quando o agente pode ler, editar ou executar comandos e quando ele deve pedir aprovação."
+    },
+    "diffs": {
+      "title": "Revisão de código",
+      "body": "Compare as alterações por arquivo. Reverta uma edição ou mantenha apenas o que quer incluir no commit."
+    },
+    "skills": {
+      "title": "Habilidades e memória",
+      "body": "Salve instruções que o time pode reutilizar e conecte ferramentas por servidores MCP."
+    },
+    "modes": {
+      "title": "Chat, Code e Agentes",
+      "body": "Passe de uma conversa para o código ou reúna até seis agentes em um canal para dividir a tarefa."
+    }
   },
   "Download": {
     "eyebrow": "Baixe o app",
@@ -176,7 +215,7 @@
   "DownloadPage": {
     "eyebrow": "Baixe o app",
     "title": "Baixar o Zylara",
-    "subtitle": "Um instalador por plataforma. Sem conta para abrir o app — o time de agentes, as conversas e os arquivos ficam na sua máquina.",
+    "subtitle": "O app é gratuito e funciona sem conta. Escolha seu sistema e baixe o instalador.",
     "guide": "Ler o guia de instalação",
     "metaTitle": "Baixar o Zylara",
     "metaDescription": "Baixe o Zylara para Windows, macOS e Linux. Escolha o formato, copie o comando ou confira o checksum SHA-256 antes de instalar.",
@@ -191,14 +230,14 @@
     "unavailableBody": "A versão v{version} não publicou instalador para {platform}. Escolha outra plataforma ou baixe uma versão anterior no GitHub.",
     "experimentalBadge": "Experimental",
     "experimentalTitle": "Este build é experimental",
-    "experimentalBody": "macOS e Linux ainda estão em beta: os instaladores mudam entre versões e recursos podem faltar ou ficar instáveis. Use para testar e reportar problemas, e mantenha o Windows como build estável para o trabalho diário.",
+    "experimentalBody": "Este instalador está em beta. Alguns recursos podem mudar ou ficar instáveis.",
     "arch": {
       "x64": "x64",
       "arm64": "Apple Silicon"
     },
     "notes": {
-      "windows": "Execute o .exe e siga o assistente. Se o Windows não reconhecer o publicador, continue em “Mais informações”.",
-      "macos": "Abra o .dmg e arraste o Zylara para Aplicativos. Se o macOS bloquear a primeira abertura, libere em Ajustes do Sistema › Privacidade e Segurança.",
+      "windows": "Abra o arquivo .exe e siga as etapas do assistente de instalação.",
+      "macos": "Abra o arquivo .dmg e arraste o Zylara para a pasta Aplicativos.",
       "linux": "O AppImage roda sem instalar; o .deb é para Debian e Ubuntu, o .rpm para Fedora e openSUSE."
     },
     "allFormats": "Todos os formatos no GitHub",
@@ -207,6 +246,7 @@
     "commandLabel": "Ou baixe pelo terminal",
     "commandHint": "Cole no terminal da plataforma selecionada. O arquivo vai para a pasta atual.",
     "copyCommand": "Copiar comando",
+    "copyError": "Não foi possível copiar. Selecione o comando ou use o menu do link de download.",
     "commandCopied": "Comando copiado",
     "verify": "Verificar este download",
     "verifyBody": "Compare o SHA-256 do arquivo baixado com os checksums publicados junto da versão.",
@@ -256,70 +296,6 @@
         "description": "Converse, trabalhe em uma pasta ou monte um time. Os três layouts usam o mesmo motor e a mesma sessão sem perder o histórico."
       }
     }
-  },
-  "Workflow": {
-    "eyebrow": "Como funciona",
-    "title": "Dê o trabalho. Aprove. Revise.",
-    "subtitle": "Cada etapa deixa evidência no transcript. O agente pode propor o caminho; a decisão de seguir continua sendo sua.",
-    "steps": [
-      {
-        "number": "01",
-        "title": "Descreva o trabalho",
-        "description": "Diga o que precisa, com o modo Plano ligado ou uma rotina agendada. O agente lê o contexto e devolve as etapas — nenhum arquivo ou ferramenta é acionado ainda.",
-        "detail": "Aprove, continue planejando ou edite o plano. O composer fica travado até você decidir."
-      },
-      {
-        "number": "02",
-        "title": "Execute com permissão",
-        "description": "Escolha o modo de permissão. O agente usa as ferramentas liberadas, pede aprovação quando o risco aparece e mostra cada passo no transcript.",
-        "detail": "Computer use pede aprovação por ação fora do modo Autônomo; rotinas não assistidas falham fechadas."
-      },
-      {
-        "number": "03",
-        "title": "Revise e guarde",
-        "description": "Confira o diff, o arquivo ou o relatório antes de aceitar. Reverta o que não gostou, faça commit do código ou salve o resultado na Biblioteca.",
-        "detail": "A sessão guarda o modelo que produziu cada resposta, então o histórico continua honesto."
-      }
-    ]
-  },
-  "Positioning": {
-    "eyebrow": "Por que Zylara",
-    "title": "Seu time de agentes. Suas regras.",
-    "subtitle": "Zylara é local-first e opinativo numa direção só: você precisa ver o que os agentes vão fazer, aprovar o que importa e conseguir parar — sem entregar seus dados para uma nuvem.",
-    "points": [
-      {
-        "title": "Cada agente tem um trabalho",
-        "description": "Persona, modelo, memória, habilidades e, se quiser, rotina ou canal próprios. O time cresce sem virar um monte de chats soltos."
-      },
-      {
-        "title": "Nada arriscado roda em silêncio",
-        "description": "Um comando, uma edição ou um clique no computer use é um pedido. O risco aparece, a aprovação é explícita e negar é uma resposta normal."
-      },
-      {
-        "title": "Seu computador, seus dados",
-        "description": "Conversas, memórias e artefatos ficam numa pasta local. O app só toca nas pastas que você abre e nos serviços que você conecta."
-      }
-    ],
-    "limitsTitle": "O que o Zylara não faz",
-    "limitsSubtitle": "Limites ditos de frente, para você não descobri-los depois de instalar.",
-    "limits": [
-      {
-        "title": "Não roda com o app fechado",
-        "description": "Não existe versão hospedada nem agente always-on na nuvem. Rotinas e objetivos só avançam enquanto o Zylara está aberto."
-      },
-      {
-        "title": "Não inclui acesso a modelos",
-        "description": "Você conecta um provedor e paga o uso direto a ele, ou usa o provedor nativo ZylaraAI com créditos em dólar e planos mensais. O app não inclui modelo próprio."
-      },
-      {
-        "title": "Não tem app móvel nem web",
-        "description": "Chat, Code e Agentes rodam no desktop. Windows é o build estável; macOS e Linux estão em beta."
-      },
-      {
-        "title": "Não substitui sua revisão",
-        "description": "O agente pode errar. Plano, permissões e diff existem para você conferir antes de aceitar."
-      }
-    ]
   },
   "Faq": {
     "eyebrow": "Perguntas",
@@ -966,25 +942,24 @@
     "appThreadInstaller": "Triagem da inbox"
   },
   "Tour": {
-    "eyebrow": "Veja funcionando",
-    "title": "A interface é o argumento",
-    "subtitle": "Cinco telas do app real: plano, aprovações, código, biblioteca e habilidades. Sem vídeo, sem mockup de mockup.",
+    "title": "Do pedido à entrega",
+    "guide": "Ver o guia completo",
     "tabsLabel": "Telas do produto",
     "tabs": [
       {
         "id": "plan",
         "label": "Plano",
-        "title": "O agente para e espera",
-        "description": "As edições ficam desligadas. O plano chega em etapas e o composer só destrava depois da sua decisão.",
+        "title": "Revise o plano antes de começar",
+        "description": "Descreva o que precisa. No modo Plano, o agente propõe as etapas e aguarda sua decisão antes de editar arquivos.",
         "points": [
-          "Aprove, continue planejando ou devolva",
-          "Nada é escrito enquanto o plano está aberto"
+          "Peça ajustes ou aprove as etapas",
+          "Acompanhe o trabalho na conversa"
         ]
       },
       {
         "id": "permissions",
         "label": "Aprovações",
-        "title": "O risco aparece antes do comando",
+        "title": "Confira o risco de cada ação",
         "description": "Cada chamada de ferramenta recebe um rótulo — leitura, comando, destrutivo, segredo ou fora do workspace — antes de rodar.",
         "points": [
           "Modos Leitura, Revisar, Editar e Autônomo",
@@ -994,7 +969,7 @@
       {
         "id": "diff",
         "label": "Código",
-        "title": "Quando o trabalho é código, o diff é a prova",
+        "title": "Revise cada alteração",
         "description": "No modo Code, as edições chegam como diff por arquivo ou por turno. Reverta o que não gostou e faça commit do que sobreviveu à revisão.",
         "points": [
           "Revert de arquivo e de turno",
@@ -1004,7 +979,7 @@
       {
         "id": "library",
         "label": "Biblioteca",
-        "title": "Tudo o que o time produziu, num lugar",
+        "title": "Encontre os arquivos do time",
         "description": "Relatórios, planilhas, imagens e arquivos vivem numa biblioteca local com prévia — sem upload para a nuvem, sem link morto.",
         "points": [
           "Prévia por tipo, de PDF a planilha",
@@ -1014,7 +989,7 @@
       {
         "id": "skills",
         "label": "Habilidades",
-        "title": "Ensine o jeito de trabalhar uma vez",
+        "title": "Reutilize suas instruções",
         "description": "Habilidades reutilizáveis, memória durável e allowlists de ferramentas mantêm cada agente alinhado ao seu jeito de trabalhar.",
         "points": [
           "Habilidades versionadas junto do projeto",
@@ -1024,35 +999,24 @@
     ]
   },
   "Cost": {
-    "eyebrow": "Custo",
-    "title": "O app é grátis. A IA é uma cota de créditos que você compra só quando quiser.",
-    "subtitle": "Sem markup por token e sem assinatura obrigatória. Conecte o plano ou a chave do provedor que você já paga — ou compre créditos ZylaraAI em pacotes em dólar ou planos mensais e use como cota pré-paga dentro do app.",
-    "rows": [
-      {
-        "title": "Aplicativo",
-        "description": "Licença MIT. Agentes, rotinas, canais e atualizações sem custo.",
-        "value": "Grátis"
-      },
-      {
-        "title": "Créditos ZylaraAI",
-        "description": "US$ 10 compram 8.000 créditos. Pacotes são compra única e os créditos não expiram; planos mensais e anuais renovam a mesma cota mensal, e o pagamento anual cobre 12 meses com desconto.",
-        "value": "Cota pré-paga"
-      },
-      {
-        "title": "Uso do modelo",
-        "description": "Cobrado pelo provedor que você conectar — assinatura, créditos ou chave de API. Quando a cota ZylaraAI acaba, recarregue ou troque para o seu provedor.",
-        "value": "Seu provedor ou créditos"
-      },
-      {
-        "title": "Seus dados",
-        "description": "Conversas, memórias e artefatos ficam numa pasta na sua máquina.",
-        "value": "Local"
-      }
-    ],
-    "note": "Não existe computador na nuvem. Provedores externos cobram direto de você; pacotes e planos mensais ZylaraAI são opcionais, vendidos em dólar via Stripe, e o uso é debitado da sua cota de créditos pelos preços de tabela do provedor. Créditos de pacotes e planos mensais não expiram.",
-    "ctaFaq": "Dúvidas sobre custo",
-    "ctaReleases": "Todas as versões",
-    "ctaDownload": "Baixar"
+    "title": "Quanto custa usar o Zylara?",
+    "subtitle": "O aplicativo é gratuito. Para usar a IA, conecte seu provedor ou compre créditos ZylaraAI.",
+    "cta": "Ver planos e créditos",
+    "app": {
+      "name": "Aplicativo",
+      "price": "Grátis",
+      "description": "Código aberto sob a licença MIT, com agentes, canais, rotinas e atualizações incluídos."
+    },
+    "provider": {
+      "name": "Seu provedor",
+      "price": "Pagamento direto",
+      "description": "Conecte seu plano ou chave de API. O provedor cobra o uso sem taxa adicional do Zylara."
+    },
+    "credits": {
+      "name": "Créditos ZylaraAI",
+      "price": "Opcionais",
+      "description": "Compre pacotes avulsos ou escolha um plano com créditos mensais. Os créditos não expiram."
+    }
   },
   "Pages": {
     "breadcrumbHome": "Início",
@@ -3706,8 +3670,8 @@
     "metaTitle": "Changelog — versões publicadas do Zylara",
     "metaDescription": "As versões estáveis do Zylara publicadas no GitHub, com data e link para as notas de cada release.",
     "eyebrow": "Changelog",
-    "title": "Versões publicadas",
-    "subtitle": "Cada release estável do app, direto do GitHub. Abra uma versão para ler as notas completas, correções e mudanças de comportamento.",
+    "title": "Novidades do Zylara",
+    "subtitle": "Confira os destaques de cada versão e abra as notas completas para ver o que mudou.",
     "quickNavLabel": "Nesta página",
     "latestLabel": "Mais recente",
     "releaseNotes": "Ler notas da versão",
@@ -3722,6 +3686,14 @@
     "notesUnavailable": "As notas desta versão não estão disponíveis na interface agora. Tente novamente em alguns minutos.",
     "viewOnGithub": "Abrir esta versão no GitHub",
     "copy": "Copiar",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "search": "Buscar versão ou assunto",
+    "empty": "Nenhuma versão encontrada.",
+    "results": "{count} versões encontradas",
+    "added": "Novidades",
+    "improved": "Melhorias",
+    "changed": "Alterações",
+    "fixed": "Correções",
+    "removed": "Remoções"
   }
 }

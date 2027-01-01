@@ -12,7 +12,7 @@ import { Link } from '@/i18n/navigation';
  */
 
 const LINK_CLASS =
-  'rounded text-foreground underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:decoration-foreground';
+  'rounded text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-accent';
 
 export function DocsInline({ nodes }: { nodes: readonly InlineNode[] }) {
   return (
@@ -31,14 +31,14 @@ function renderNode(node: InlineNode) {
 
     case 'code':
       return (
-        <code className="rounded-md bg-code-bg px-1 py-0.5 font-mono text-[0.92em] text-foreground">
+        <code className="bg-surface-hover text-foreground rounded-md px-1.5 py-0.5 font-mono text-[0.88em] [overflow-wrap:anywhere]">
           {node.v}
         </code>
       );
 
     case 'strong':
       return (
-        <strong className="font-medium text-foreground">
+        <strong className="text-foreground font-semibold">
           <DocsInline nodes={node.c} />
         </strong>
       );

@@ -1,44 +1,75 @@
+'use client';
+
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { useRef } from 'react';
+import { useTranslations } from 'next-intl';
+import { IconButton } from '@/components/ui/Button';
 
-/**
- * Captura do app no fim da dobra inicial.
- *
- * A captura real mora em `public/app/hero.png` (1918×1031) e vai direto na
- * página: sem moldura, borda, title bar ou sombra em volta. O acabamento é o
- * próprio `rounded-2xl` na imagem — o mesmo raio que as demais superfícies do
- * site usam —, então nada de `overflow-hidden` num wrapper: o canto arredondado
- * é da imagem, e uma troca de raio é uma classe só.
- *
- * A proporção vem das próprias dimensões da captura — o slot não força
- * `aspect-[16/9]`, só `h-auto`. Trocar a imagem por outra proporção pede apenas
- * atualizar as constantes `SHOT_WIDTH`/`SHOT_HEIGHT` abaixo; nenhum CSS muda.
- * Elas existem para o navegador reservar a altura antes do download (sem
- * deslocamento do layout) e são repassadas ao `next/image`, que serve a captura
- * otimizada no tamanho da viewport.
- *
- * A largura do slot é decidida no hero (`max-w-7xl`, fora do container de
- * texto); aqui só se mantém `w-full` para a captura acompanhar.
- *
- * A captura é informativa — o `alt` vem de `Hero.shotAlt` no idioma ativo.
- */
-const SHOT_WIDTH = 1918;
-const SHOT_HEIGHT = 1031;
-
-export async function HeroShot() {
-  const t = await getTranslations('Hero');
+export function HeroShot() {
+  const t = useTranslations('Hero');
+  const dialog = useRef<HTMLDialogElement>(null);
 
   return (
-    <figure className="w-full">
-      <Image
-        src="/app/hero.png"
-        alt={t('shotAlt')}
-        width={SHOT_WIDTH}
-        height={SHOT_HEIGHT}
-        sizes="(min-width: 1312px) 1216px, 100vw"
-        priority
-        className="block h-auto w-full rounded-2xl"
-      />
-    </figure>
+    <>
+      <IconButton
+        variant="ghost"
+        aria-label={t('expand')}
+        title={t('expand')}
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2 6V2h4m4 0h4v4M2 10v4h4m4 0h4v-4" />
+        </svg>
+      </IconButton>
+      <dialog
+        ref={dialog}
+        className="bg-surface text-foreground backdrop:bg-surface/90 m-auto w-[96vw] max-w-[1918px] rounded-2xl p-2"
+        aria-label={t('expand')}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="flex items-center justify-between px-2 pb-2 text-sm">
+          {t('expand')}
+          <IconButton
+            variant="secondary"
+            aria-label={t('close')}
+            onClick={() => dialog.current?.close()}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="m3 3 10 10M3 13 13 3" />
+            </svg>
+          </IconButton>
+        </div>
+        <Image
+          src="/app/hero.png"
+          alt={t('shotAlt')}
+          width={1918}
+          height={1031}
+          sizes="96vw"
+          className="mx-auto h-auto max-h-[80dvh] w-auto rounded-xl object-contain"
+        />
+      </dialog>
+    </>
   );
 }

@@ -33,13 +33,14 @@ export function DocsToc({
 
     function measure() {
       frame = 0;
-      const line = 96; // altura da navbar fixa + respiro
+      const line = 98; // scroll-padding da página e margem de arredondamento
       let current = items[0]?.id ?? '';
 
       for (const item of items) {
         const element = document.getElementById(item.id);
         if (!element) continue;
-        if (element.getBoundingClientRect().top - line <= 0) current = item.id;
+        const margin = parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+        if (element.getBoundingClientRect().top <= line + margin) current = item.id;
       }
 
       setActiveId(current);
@@ -65,7 +66,7 @@ export function DocsToc({
 
   return (
     <nav aria-label={label} className={className}>
-      <p className="text-xs font-medium text-foreground-muted">{label}</p>
+      <p className="text-foreground text-sm font-semibold">{label}</p>
 
       <ul className="mt-3 flex flex-col gap-0.5">
         {items.map((item) => {
@@ -77,7 +78,7 @@ export function DocsToc({
                 href={`#${item.id}`}
                 aria-current={active ? 'location' : undefined}
                 className={cn(
-                  'ui-menu-item ui-menu-item-muted block px-2 py-1.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+                  'ui-menu-item ui-menu-item-muted focus-visible:outline-accent block px-2 py-1.5 text-sm [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-[-2px]',
                   active && 'font-medium',
                 )}
               >

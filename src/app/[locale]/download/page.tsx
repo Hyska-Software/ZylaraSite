@@ -5,11 +5,15 @@ import { notFound } from 'next/navigation';
 import { DownloadConsole } from '@/components/download/DownloadConsole';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
-import { Badge } from '@/components/ui/Badge';
+import { AgentIcon } from '@/components/agents/AgentIcon';
+import { AgentDropStage } from '@/components/agents/AgentDropStage';
+import { HeroAgentCloud } from '@/components/agents/HeroAgentCloud';
+import { HeroLandscape } from '@/components/sections/HeroLandscape';
+import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { languageAlternates, localizedPath, ogAlternateLocales, ogLocale } from '@/lib/locale';
-import { getLatestRelease } from '@/lib/releases';
-import { site } from '@/lib/site';
+import { getLatestRelease, releaseNotesPath } from '@/lib/releases';
+
 import { absoluteUrl } from '@/lib/url';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -54,143 +58,68 @@ export default async function DownloadPage({ params }: Props) {
   const highlights = t.raw('highlights') as Highlight[];
   const release = await getLatestRelease();
 
+  const guides = ['first-steps', 'data-and-privacy', 'permissions-and-approvals'];
+  const icons = ['assistant', 'archivist', 'guardian'] as const;
   return (
     <>
       <SiteHeader />
-      <main id="main">
-        <section className="relative overflow-hidden pt-16 pb-12 md:pt-24 md:pb-16">
-          <div
-            aria-hidden="true"
-            className="bg-grid pointer-events-none absolute inset-0 opacity-60"
-          />
-
-          <div className="container-page relative">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-16">
-              <div className="max-w-2xl">
-                <p className="text-xs font-medium text-foreground-muted">{t('eyebrow')}</p>
-                <h1 className="mt-3 text-4xl font-semibold tracking-tighter text-foreground md:text-5xl lg:text-6xl">
-                  {t('title')}
-                </h1>
-                <p className="mt-5 max-w-xl text-lg text-foreground-muted">{t('subtitle')}</p>
-
-                <a
-                  href={site.repoUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-6 inline-flex items-center gap-2 rounded text-sm text-foreground-muted underline underline-offset-2 transition-colors duration-150 hover:text-foreground"
-                >
-                  <ArrowIcon />
-                  {t('guide')}
-                </a>
-              </div>
-
-              {/* Versão publicada: a release mais recente do repositório. */}
-              <div className="ui-card p-5">
-                <p className="text-xs font-medium text-foreground-muted">
-                  {t('versionLabel')}
-                </p>
-                <p className="mt-3 flex flex-wrap items-baseline gap-2">
-                  <span className="font-mono text-2xl tracking-tight text-foreground">
-                    v{release.version}
-                  </span>
-                  <Badge tone="success">{t('versionBadge')}</Badge>
-                </p>
-
-                <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4 text-xs">
-                  <a
-                    href={release.notesUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 text-foreground-muted transition-colors duration-150 hover:text-foreground"
-                  >
-                    <FileIcon />
-                    {t('releaseNotes')}
-                  </a>
-                  <a
-                    href={site.releasesUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 text-foreground-muted transition-colors duration-150 hover:text-foreground"
-                  >
-                    <PackageIcon />
-                    {t('allReleases')}
-                  </a>
-                </div>
-              </div>
+      <main id="main" className="relative isolate overflow-clip">
+        <AgentDropStage compact>
+          <header className="relative pt-20 pb-20 text-center sm:pb-24 lg:pt-14">
+            <HeroLandscape compact />
+            <HeroAgentCloud compact />
+            <div className="container-page relative flex flex-col items-center">
+              <Link
+                href={releaseNotesPath(release.tag)}
+                className="ui-pill text-foreground-muted hover:text-foreground inline-flex items-center gap-2 px-3 py-1.5 text-xs"
+              >
+                <span className="bg-accent size-1.5 rounded-full" />
+                <span className="text-foreground font-mono">{release.tag}</span>
+                {t('releaseNotes')}
+                <span aria-hidden="true">›</span>
+              </Link>
+              <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
+                {t('title')}
+              </h1>
+              <p className="text-foreground-muted mt-4 max-w-md text-balance sm:text-lg">
+                {t('subtitle')}
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="pb-16 md:pb-24">
-          <div className="container-page">
+          </header>
+          <section className="relative mx-auto w-full max-w-5xl px-4 pb-20 sm:px-8">
             <h2 className="sr-only">{t('chooseTitle')}</h2>
             <DownloadConsole release={release} />
+            <div className="text-foreground-muted mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
+              <Link href="/docs/installation" className="hover:text-accent-ink">
+                {t('guide')}
+              </Link>
+              <Link href="/changelog" className="hover:text-accent-ink">
+                {t('allReleases')}
+              </Link>
+            </div>
+          </section>
+          <div className="container-page grid gap-8 pb-20 md:grid-cols-3 md:gap-10">
+            {highlights.map((highlight, index) => (
+              <Link
+                data-agent-collider
+                key={highlight.title}
+                href={`/docs/${guides[index]}`}
+                className="group border-border hover:border-accent border-t pt-6"
+              >
+                <AgentIcon id={icons[index] ?? 'assistant'} size={36} />
+                <h2 className="group-hover:text-accent-ink mt-4 flex items-center justify-between gap-2 text-lg font-medium">
+                  {highlight.title}
+                  <span aria-hidden="true" className="text-foreground-muted">
+                    ↗
+                  </span>
+                </h2>
+                <p className="text-foreground-muted mt-2">{highlight.description}</p>
+              </Link>
+            ))}
           </div>
-        </section>
-
-        <section className="bg-surface py-14 md:py-16">
-          <div className="container-page">
-            <dl className="grid gap-x-10 gap-y-8 md:grid-cols-3">
-              {highlights.map((highlight) => (
-                <div key={highlight.title} className="border-t border-border pt-5">
-                  <dt className="text-base font-medium text-foreground">{highlight.title}</dt>
-                  <dd className="mt-2 text-sm text-foreground-muted">{highlight.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        </AgentDropStage>
       </main>
       <SiteFooter />
     </>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      width="13"
-      height="13"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0 text-foreground-muted"
-    >
-      <path
-        d="M11 3v8H3M11 3 3 11"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function FileIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M9 1.75H4.75c-.69 0-1.25.56-1.25 1.25v10c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V5.25L9 1.75Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-      <path d="M9 1.75v3.5h3.5" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function PackageIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M8 1.75 13.75 4.6v6.8L8 14.25 2.25 11.4V4.6L8 1.75Z"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-      <path d="M2.25 4.6 8 7.5l5.75-2.9M8 7.5v6.75" stroke="currentColor" strokeWidth="1.3" />
-    </svg>
   );
 }

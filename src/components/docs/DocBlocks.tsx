@@ -14,13 +14,11 @@ export function DocTable({ block }: { block: Extract<DocBlock, { type: 'table' }
   const minWidth = columns >= 4 ? '42rem' : columns === 3 ? '34rem' : undefined;
 
   return (
-    <div
-      role="group"
-      aria-label={tableLabel(block)}
-      tabIndex={0}
-      className="ui-table-wrap"
-    >
-      <table className="ui-table" style={minWidth ? { minWidth } : undefined}>
+    <div role="group" aria-label={tableLabel(block)} tabIndex={0} className="ui-table-wrap">
+      <table
+        className="ui-table [overflow-wrap:normal] [&_th]:min-w-24"
+        style={minWidth ? { minWidth } : undefined}
+      >
         <thead>
           <tr>
             {block.head.map((cell, index) => (
@@ -69,7 +67,7 @@ export function DocListView({ list, nested = false }: { list: DocList; nested?: 
     <Tag
       start={list.ordered && list.start !== 1 ? list.start : undefined}
       className={cn(
-        'flex flex-col gap-2 pl-5 text-base text-foreground-muted marker:text-foreground-muted',
+        'text-foreground/85 marker:text-accent-ink flex flex-col gap-3 pl-5 text-[1rem] leading-[1.8]',
         list.ordered ? 'list-decimal' : 'list-disc',
         nested && 'mt-2 gap-1.5 text-[0.95em]',
       )}

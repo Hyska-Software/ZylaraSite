@@ -3,9 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
-import { buttonClassName, IconButton } from '@/components/ui/Button';
+import { Button, buttonClassName, IconButton } from '@/components/ui/Button';
 import { CapsuleTabs } from '@/components/ui/CapsuleTabs';
-import { cn } from '@/lib/cn';
 import {
   downloadPlatforms,
   isExperimentalPlatform,
@@ -28,7 +27,7 @@ import { PlatformIcon } from './PlatformIcon';
  * A release chega resolvida pelo servidor (`getLatestRelease`): o client só
  * escolhe plataforma/formato e nunca fala com a API do GitHub.
  *
- * macOS e Linux ainda são builds experimentais (`experimentalPlatforms`): a aba
+ * macOS e Linux ainda são builds experimentais (`experimentalPlatforms`): o título
  * ganha o selo "Beta" e o painel mostra o aviso antes do botão de download.
  *
  * Uma plataforma sem asset na release continua na tablist: o painel troca o
@@ -42,13 +41,14 @@ export function DownloadConsole({ release }: { release: LatestRelease }) {
 
   const [platform, setPlatform] = useState<DownloadPlatform>(() => defaultPlatform(release));
   const [fileIndex, setFileIndex] = useState(0);
-  const [copied, setCopied] = useState<'link' | 'command' | null>(null);
+  const [copied, setCopied] = useState<'link' | 'command' | 'failed' | null>(null);
   const [direction, setDirection] = useState<'next' | 'previous' | undefined>(undefined);
 
   useEffect(() => {
     const applyHash = () => {
       const id = window.location.hash.slice(1);
       if (!isPlatform(id)) return;
+      setCopied(null);
       setPlatform(id);
       setFileIndex(0);
       setDirection(undefined);
@@ -69,13 +69,15 @@ export function DownloadConsole({ release }: { release: LatestRelease }) {
   const active = files.length > 0 ? files[Math.min(fileIndex, files.length - 1)] : undefined;
 
   function selectPlatform(id: DownloadPlatform) {
+    if (id === platform) return;
+    setCopied(null);
     const previous = downloadPlatforms.indexOf(platform);
     const next = downloadPlatforms.indexOf(id);
-    if (previous !== next) setDirection(next > previous ? 'next' : 'previous');
+    setDirection(next > previous ? 'next' : 'previous');
     setPlatform(id);
     setFileIndex(0);
     const url = `${window.location.pathname}${window.location.search}#${id}`;
-    window.history.replaceState(null, '', url);
+    window.history.replaceState(window.history.state, '', url);
   }
 
   async function copy(value: string, kind: 'link' | 'command') {
@@ -83,220 +85,241 @@ export function DownloadConsole({ release }: { release: LatestRelease }) {
       await navigator.clipboard.writeText(value);
       setCopied(kind);
     } catch {
-      setCopied(null);
+      setCopied('failed');
     }
   }
 
   const platformLabel = tPlatform(`${platform}.label`);
   const command = active ? commandFor(platform, active.url) : '';
   const verify = active ? verifyFor(platform, active.file) : '';
-  const downloadClass = buttonClassName({ variant: 'primary', size: 'lg', className: 'mt-6 w-fit' });
-
+  const downloadClass = buttonClassName({ size: 'lg', className: 'min-h-12 w-full text-base!' });
   const tabItems = downloadPlatforms.map((id) => ({
     id,
     label: (
       <>
-        <PlatformIcon platform={id} size={15} />
+        <PlatformIcon platform={id} size={18} />
         <span>{tPlatform(`${id}.label`)}</span>
-        {isExperimentalPlatform(id) ? (
-          <Badge tone="warning" className="hidden px-1.5 py-0 text-2xs sm:inline-flex">
-            {tPlatform('experimentalBadge')}
-          </Badge>
-        ) : null}
+        {isExperimentalPlatform(id) && (
+          <span className="hidden sm:inline-flex">
+            <Badge tone="warning" className="px-1.5 py-0">
+              {tPlatform('experimentalBadge')}
+            </Badge>
+          </span>
+        )}
       </>
     ),
   }));
 
   return (
-    <div className="ui-card overflow-hidden">
-      <div className="flex items-center overflow-x-auto border-b border-border px-3 py-2 sm:px-5">
-        <CapsuleTabs
-          idBase={tabsId}
-          items={tabItems}
-          value={platform}
-          onChange={(id) => selectPlatform(id as DownloadPlatform)}
-          label={t('platformsLabel')}
-          className="w-fit"
-        />
-      </div>
-
-      <div
-        key={platform}
-        id={`${tabsId}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${tabsId}-tab-${platform}`}
-        data-direction={direction}
-        className={cn(
-          'ui-tab-panel grid gap-10 p-5 sm:p-6',
-          active
-            ? 'lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 lg:p-8'
-            : 'lg:grid-cols-1 lg:p-8',
-        )}
-      >
-        <div className="flex min-w-0 flex-col">
-          {active ? (
-            <>
-              <fieldset>
-                <legend className="text-xs font-medium text-foreground-muted">
-                  {t('formatLabel')}
-                </legend>
-
-                {files.length > 1 ? (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {files.map((file, index) => (
-                      <label key={file.file} className="cursor-pointer">
-                        <input
-                          type="radio"
-                          name={formatName}
-                          checked={index === fileIndex}
-                          onChange={() => setFileIndex(index)}
-                          className="ui-choice-input peer sr-only"
-                        />
-                        <span className="ui-choice-chip h-9 px-3 font-mono text-xs">
-                          <span aria-hidden="true" className="ui-choice-dot" />
-                          {file.format}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="mt-3">
-                    <span className="ui-pill h-9 px-3 font-mono text-xs text-foreground">
-                      {active.format}
-                    </span>
-                  </p>
-                )}
-              </fieldset>
-
-              {isExperimentalPlatform(platform) ? (
-                <div
-                  role="note"
-                  className="mt-5 rounded-2xl bg-warning-soft p-3 ring-1 ring-warning/30 ring-inset"
-                >
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-warning-ink">
-                    <WarningIcon />
-                    {t('experimentalTitle')}
-                  </p>
-                  <p className="mt-1.5 text-xs text-foreground-muted">{t('experimentalBody')}</p>
-                </div>
-              ) : null}
-
-              <a href={active.url} className={downloadClass}>
-                {t('download', { platform: platformLabel, version: release.version })}
-              </a>
-
-              <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-foreground-muted">
-                <span className="break-all text-foreground-muted">{active.file}</span>
-                <span aria-hidden="true">·</span>
-                <span>{t(`arch.${active.arch}`)}</span>
-              </p>
-
-              <p className="mt-3 max-w-sm text-xs text-foreground-muted">
-                {t(`notes.${platform}`)}
-              </p>
-            </>
-          ) : (
-            <>
-              <button type="button" disabled className={downloadClass}>
-                {tPlatform('unavailable')}
-              </button>
-
-              <p className="mt-4 max-w-sm text-xs text-foreground-muted">
-                {t('unavailableBody', { platform: platformLabel, version: release.version })}
-              </p>
-            </>
-          )}
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs">
-            <a
-              href={release.notesUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-8 items-center gap-1.5 rounded-2xl px-2.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <FileIcon />
-              {t('releaseNotes')}
-            </a>
-            <a
-              href={site.releasesUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-8 items-center gap-1.5 rounded-2xl px-2.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <PackageIcon />
-              {t('allFormats')}
-            </a>
-            {active ? (
-              <button
-                type="button"
-                onClick={() => copy(active.url, 'link')}
-                className="ui-btn-ghost ui-btn-capsule-hover ui-btn-motion inline-flex h-8 items-center gap-1.5 rounded-2xl px-2.5 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <LinkIcon />
-                {copied === 'link' ? t('linkCopied') : t('copyLink')}
-              </button>
-            ) : null}
-          </div>
+    <div
+      data-agent-collider
+      className="bg-surface-raised shadow-float ring-border-strong rounded-3xl p-1.5 ring-1 ring-inset sm:p-2"
+    >
+      <div className="bg-surface overflow-hidden rounded-2xl">
+        <div className="border-border flex justify-center border-b p-3 sm:p-5">
+          <CapsuleTabs
+            idBase={tabsId}
+            items={tabItems}
+            value={platform}
+            onChange={(id) => selectPlatform(id as DownloadPlatform)}
+            label={t('platformsLabel')}
+            className="w-full max-w-lg [&_.ui-tabs-trigger]:min-h-11 [&_.ui-tabs-trigger]:flex-1 [&_.ui-tabs-trigger]:gap-1.5 [&_.ui-tabs-trigger]:px-1 sm:[&_.ui-tabs-trigger]:text-base max-[375px]:[&_svg]:hidden"
+          />
         </div>
 
-        {active ? (
-          <div className="flex min-w-0 flex-col gap-4">
-            <p className="text-xs font-medium text-foreground-muted">{t('commandLabel')}</p>
-
-            <div className="ui-well overflow-hidden">
-              <div className="flex items-start gap-3 p-3">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-xs text-foreground-muted select-none"
-                >
-                  $
-                </span>
-                <code className="min-w-0 flex-1 font-mono text-xs leading-relaxed break-all text-foreground-muted">
-                  {command}
-                </code>
-                <IconButton
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => copy(command, 'command')}
-                  aria-label={copied === 'command' ? t('commandCopied') : t('copyCommand')}
-                  title={copied === 'command' ? t('commandCopied') : t('copyCommand')}
-                  className="shrink-0"
-                >
-                  {copied === 'command' ? <CheckIcon /> : <CopyIcon />}
-                </IconButton>
-              </div>
-              <p className="border-t border-border px-3 py-2 text-2xs text-foreground-muted">
-                {t('commandHint')}
-              </p>
+        <div
+          key={platform}
+          id={`${tabsId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${tabsId}-tab-${platform}`}
+          data-direction={direction}
+          className="ui-tab-panel grid min-w-0 md:grid-cols-2"
+        >
+          <div className="flex min-w-0 flex-col items-start p-5 sm:p-8 lg:p-10">
+            <div className="flex items-center gap-3">
+              <PlatformIcon platform={platform} size={32} />
+              <h3 className="text-2xl tracking-tighter sm:text-3xl">{platformLabel}</h3>
+              {isExperimentalPlatform(platform) && (
+                <Badge tone="warning">{tPlatform('experimentalBadge')}</Badge>
+              )}
             </div>
-
-            <span role="status" aria-live="polite" className="sr-only">
-              {copied === 'command' ? t('commandCopied') : copied === 'link' ? t('linkCopied') : ''}
-            </span>
-
-            <details className="ui-well group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 text-sm text-foreground transition-colors duration-150 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
-                {t('verify')}
-                <ChevronIcon />
-              </summary>
-              <div className="border-t border-border px-3 py-3">
-                <p className="text-xs text-foreground-muted">{t('verifyBody')}</p>
-                <code className="mt-3 block rounded-xl bg-code-bg px-2.5 py-2 font-mono text-2xs break-all text-foreground-muted ring-1 ring-border ring-inset">
-                  {verify}
-                </code>
-                <a
-                  href={release.checksumsUrl}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg text-xs text-foreground-muted underline underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <FileIcon />
-                  {t('checksums')}
+            {active ? (
+              <>
+                <p className="text-foreground-muted mt-3 text-sm">{t(`notes.${platform}`)}</p>
+                {files.length > 1 && (
+                  <fieldset className="mt-4">
+                    <legend className="sr-only">{t('formatLabel')}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {files.map((file, index) => (
+                        <label key={file.file} className="cursor-pointer">
+                          <input
+                            type="radio"
+                            name={formatName}
+                            checked={active === file}
+                            onChange={() => {
+                              setFileIndex(index);
+                              setCopied(null);
+                            }}
+                            className="ui-choice-input sr-only"
+                          />
+                          <span className="ui-choice-chip h-9 min-w-16 justify-center px-4 font-mono text-xs">
+                            {file.format}
+                            {files.some(
+                              (other) => other.format === file.format && other.arch !== file.arch,
+                            ) && ` ${file.arch}`}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                {isExperimentalPlatform(platform) && (
+                  <p role="note" className="text-warning-ink mt-4 flex items-center gap-2 text-xs">
+                    <WarningIcon />
+                    {t('experimentalBody')}
+                  </p>
+                )}
+                <div className="text-foreground-muted mt-6 flex flex-wrap items-center gap-2 font-mono text-xs">
+                  <span>{active.format}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{active.arch}</span>
+                  {active.size && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{Math.round(active.size / 1048576)} MB</span>
+                    </>
+                  )}
+                </div>
+                <a href={active.url} className={`${downloadClass} mt-3`}>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3" />
+                  </svg>
+                  {tPlatform('downloadFor', { platform: platformLabel })}
                 </a>
-              </div>
-            </details>
+                <p className="text-foreground-muted mt-3 w-full text-center font-mono text-xs break-all">
+                  {active.file}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-foreground-muted mt-4">
+                  {t('unavailableBody', { platform: platformLabel, version: release.version })}
+                </p>
+                <button type="button" disabled className={`${downloadClass} mt-6`}>
+                  {tPlatform('unavailable')}
+                </button>
+              </>
+            )}
           </div>
-        ) : null}
+          <div className="bg-background min-w-0 p-5 sm:p-8 lg:p-10">
+            {active ? (
+              <>
+                <h3 className="flex items-center gap-2 text-base font-medium">
+                  <span className="text-accent-ink font-mono" aria-hidden="true">
+                    &gt;_
+                  </span>
+                  {t('commandLabel')}
+                </h3>
+                <div className="bg-surface ring-border mt-4 flex items-start gap-2 rounded-xl p-3 ring-1 ring-inset">
+                  <code className="min-w-0 flex-1 py-1 font-mono text-xs leading-relaxed break-all">
+                    {command}
+                  </code>
+                  <IconButton
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => copy(command, 'command')}
+                    aria-label={copied === 'command' ? t('commandCopied') : t('copyCommand')}
+                    title={t('copyCommand')}
+                  >
+                    {copied === 'command' ? <CheckIcon /> : <CopyIcon />}
+                  </IconButton>
+                </div>
+                <p className="text-foreground-muted mt-3 text-sm">{t('commandHint')}</p>
+                <details className="group border-border mt-5 border-y">
+                  <summary className="hover:text-accent-ink flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
+                    {t('verify')}
+                    <ChevronIcon />
+                  </summary>
+                  <div className="pb-4">
+                    <p className="text-foreground-muted text-sm">{t('verifyBody')}</p>
+                    <code className="bg-surface my-3 block rounded-xl p-3 font-mono text-xs break-all">
+                      {verify}
+                    </code>
+                    <a
+                      href={release.checksumsUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-accent-ink inline-flex items-center gap-2 text-sm hover:underline"
+                    >
+                      <FileIcon />
+                      {t('checksums')}
+                    </a>
+                  </div>
+                </details>
+                {copied === 'failed' && (
+                  <p role="alert" className="text-warning-ink mt-3 text-sm">
+                    {t('copyError')}
+                  </p>
+                )}
+                <span role="status" className="sr-only">
+                  {copied === 'command'
+                    ? t('commandCopied')
+                    : copied === 'link'
+                      ? t('linkCopied')
+                      : ''}
+                </span>
+              </>
+            ) : (
+              <div className="flex h-full flex-col justify-center gap-4">
+                <h3 className="text-lg">{t('chooseTitle')}</h3>
+                {downloadPlatforms
+                  .filter((id) => release.downloads[id].files.length > 0)
+                  .map((id) => (
+                    <Button
+                      variant="secondary"
+                      size="lg"
+                      key={id}
+                      onClick={() => selectPlatform(id)}
+                    >
+                      <PlatformIcon platform={id} size={17} />
+                      {tPlatform(`${id}.label`)}
+                    </Button>
+                  ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="border-border text-foreground-muted flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t px-3 py-4 text-sm">
+          {active && (
+            <button
+              type="button"
+              onClick={() => copy(active.url, 'link')}
+              className="hover:text-foreground inline-flex min-h-8 cursor-pointer items-center gap-2"
+            >
+              {copied === 'link' ? <CheckIcon /> : <LinkIcon />}
+              {copied === 'link' ? t('linkCopied') : t('copyLink')}
+            </button>
+          )}
+          <a
+            href={site.releasesUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="hover:text-foreground inline-flex min-h-8 items-center gap-2"
+          >
+            <PackageIcon />
+            {t('allFormats')}
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -380,7 +403,14 @@ function LinkIcon() {
 
 function FileIcon() {
   return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
       <path
         d="M9 1.75H4.75c-.69 0-1.25.56-1.25 1.25v10c0 .69.56 1.25 1.25 1.25h6.5c.69 0 1.25-.56 1.25-1.25V5.25L9 1.75Z"
         stroke="currentColor"
@@ -394,7 +424,14 @@ function FileIcon() {
 
 function PackageIcon() {
   return (
-    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
       <path
         d="M8 1.75 13.75 4.6v6.8L8 14.25 2.25 11.4V4.6L8 1.75Z"
         stroke="currentColor"
@@ -408,7 +445,14 @@ function PackageIcon() {
 
 function WarningIcon() {
   return (
-    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="shrink-0">
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
       <path
         d="M8 2.5 14.25 13.5H1.75L8 2.5Z"
         stroke="currentColor"
@@ -429,7 +473,7 @@ function ChevronIcon() {
       viewBox="0 0 12 12"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-foreground-muted transition-transform duration-150 group-open:rotate-180"
+      className="text-foreground-muted shrink-0 transition-transform duration-150 group-open:rotate-180"
     >
       <path
         d="M2.5 4.5 6 8l3.5-3.5"

@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { DocsChrome } from '@/content/docs/types';
 import { Link, usePathname } from '@/i18n/navigation';
+import { AgentIcon } from '@/components/agents/AgentIcon';
+import { SearchTrigger } from '@/components/search/SearchTrigger';
 import { cn } from '@/lib/cn';
 import type { DocsNavGroup } from '@/lib/docs';
 
@@ -12,18 +14,38 @@ type SidebarProps = {
   repoUrl: string;
 };
 
-/**
- * Navegação lateral da documentação.
- *
- * Os grupos abrem e fecham pelo mesmo chevron dos acordeões do site (FAQ e menu
- * do cabeçalho): rótulo em caixa alta e discreto, seta à direita girando 180°.
- * Todos começam abertos — esconder a página atual atrás de um grupo fechado é o
- * pior estado possível para quem chega por um link direto. O item ativo vem de
- * `usePathname`, que já chega sem prefixo de idioma.
- */
+const groupIcons = [
+  'launcher',
+  'assistant',
+  'engineer',
+  'coder',
+  'designer',
+  'archivist',
+  'guardian',
+] as const;
 export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const pathname = usePathname();
+  const scrollContainer = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const group = groups.find((group) => group.pages.some((page) => page.href === pathname));
+    if (!group) return;
+    setCollapsed((current) => {
+      if (!current.has(group.id)) return current;
+      const next = new Set(current);
+      next.delete(group.id);
+      return next;
+    });
+    const frame = requestAnimationFrame(() => {
+      const container = scrollContainer.current;
+      const active = container?.querySelector('[aria-current="page"]');
+      if (!container || !active) return;
+      const top = active.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      if (top < 135 || top > container.clientHeight - 44)
+        container.scrollTop += top - container.clientHeight / 2;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, groups]);
 
   function toggle(id: string) {
     setCollapsed((current) => {
@@ -35,23 +57,34 @@ export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
   }
 
   return (
-    <aside className="hidden lg:block">
-      <div className="scrollbar-none sticky top-16 -mx-2 flex max-h-[calc(100dvh-4rem)] flex-col gap-6 overflow-y-auto px-2 pt-6 pb-10">
-        <div className="flex items-center justify-between gap-3 px-1">
-          <p className="font-mono text-base tracking-tight text-foreground">{chrome.label}</p>
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label={chrome.repository}
-            className="ui-menu-item ui-menu-item-muted inline-flex size-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <GitHubIcon />
-          </a>
+    <aside className="border-border hidden border-r lg:block">
+      <div
+        ref={scrollContainer}
+        className="sticky top-16 flex max-h-[calc(100dvh-4rem)] scrollbar-none flex-col gap-5 overflow-y-auto pr-5 pb-10"
+      >
+        <div className="bg-background sticky top-0 z-10 space-y-4 pt-7 pb-1">
+          <div className="flex items-center justify-between">
+            <Link
+              href="/docs"
+              className="hover:text-accent-ink text-lg font-semibold tracking-tight"
+            >
+              {chrome.label}
+            </Link>
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={chrome.repository}
+              className="ui-menu-item ui-menu-item-muted focus-visible:outline-accent inline-flex size-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <GitHubIcon />
+            </a>
+          </div>
+          {pathname !== '/docs' && <SearchTrigger variant="docs" />}
         </div>
 
-        <nav aria-label={chrome.nav} className="flex flex-col gap-6">
-          {groups.map((group) => {
+        <nav aria-label={chrome.nav} className="flex flex-col gap-4">
+          {groups.map((group, index) => {
             const open = !collapsed.has(group.id);
 
             return (
@@ -60,9 +93,10 @@ export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
                   type="button"
                   onClick={() => toggle(group.id)}
                   aria-expanded={open}
-                  className="group flex w-full items-center justify-between gap-2 rounded-xl px-1.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="group focus-visible:outline-accent flex w-full cursor-pointer items-center gap-2 rounded-xl px-1.5 py-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
-                  <span className="text-xs font-medium text-foreground-muted transition-colors duration-150 group-hover:text-foreground">
+                  <AgentIcon id={groupIcons[index] ?? 'scout'} size={24} />
+                  <span className="group-hover:text-accent-ink mr-auto text-sm font-semibold transition-colors">
                     {group.label}
                   </span>
                   <ChevronIcon
@@ -74,7 +108,7 @@ export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
                 </button>
 
                 {open ? (
-                  <ul className="mt-1.5 flex flex-col gap-0.5">
+                  <ul className="border-border mt-1 ml-4 flex flex-col gap-0.5 border-l pl-2">
                     {group.pages.map((page) => (
                       <NavLink
                         key={page.slug}
@@ -95,33 +129,50 @@ export function DocsSidebar({ groups, chrome, repoUrl }: SidebarProps) {
 }
 
 /** Versão móvel para telas pequenas: um botão com a página atual e a lista. */
-export function DocsMobileNav({
-  groups,
-  chrome,
-}: Omit<SidebarProps, 'repoUrl'>) {
+export function DocsMobileNav({ groups, chrome }: Omit<SidebarProps, 'repoUrl'>) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelId = useId();
+  const wrap = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent | FocusEvent) {
+      if (!wrap.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
+  }, [open]);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
-  const current = groups.flatMap((group) => group.pages).find((page) => page.href === pathname);
-
   return (
-    <div className="flex flex-col gap-2 lg:hidden">
+    <div
+      ref={wrap}
+      className="lg:hidden"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+    >
       <button
+        ref={trigger}
         type="button"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((value) => !value)}
-        className="ui-btn-capsule ui-btn-motion inline-flex h-9 w-fit items-center gap-2 rounded-2xl px-3 text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="ui-btn-capsule ui-btn-motion focus-visible:outline-accent inline-flex h-10 w-fit items-center gap-2 rounded-2xl px-3 text-xs focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <MenuIcon />
-        <span className="max-w-[10rem] truncate">
-          {current?.title ?? chrome.menu}
-        </span>
+        <span>{open ? chrome.closeMenu : chrome.menu}</span>
         <ChevronIcon className={cn('text-foreground-muted', open && 'rotate-180')} />
       </button>
 
@@ -129,20 +180,22 @@ export function DocsMobileNav({
         <nav
           id={panelId}
           aria-label={chrome.nav}
-          className="ui-popover flex flex-col gap-4 p-3"
+          className="ui-popover absolute inset-x-0 top-full flex max-h-[calc(100dvh-9rem)] flex-col gap-4 overflow-y-auto overscroll-contain p-4"
         >
-          {groups.map((group) => (
+          {groups.map((group, index) => (
             <div key={group.id} className="flex flex-col gap-1">
-              <p className="px-1 text-xs font-medium text-foreground-muted">
+              <p className="flex items-center gap-2 px-1 text-sm font-semibold">
+                <AgentIcon id={groupIcons[index] ?? 'scout'} size={24} />
                 {group.label}
               </p>
               <ul className="flex flex-col gap-0.5">
                 {group.pages.map((page) => (
                   <li key={page.slug}>
                     <Link
+                      onClick={() => setOpen(false)}
                       href={page.href}
                       aria-current={page.href === pathname ? 'page' : undefined}
-                      className="ui-menu-item ui-menu-item-muted block px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                      className="ui-menu-item ui-menu-item-muted focus-visible:outline-accent block px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
                     >
                       {page.title}
                     </Link>
@@ -164,15 +217,11 @@ function NavLink({ href, title, active }: { href: string; title: string; active:
         href={href}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'ui-menu-item ui-menu-item-muted flex items-center gap-2 px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent',
+          'ui-menu-item ui-menu-item-muted focus-visible:outline-accent flex items-center gap-2 px-2 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-[-2px]',
           active && 'font-medium',
         )}
       >
-        {/* Coluna fixa: a bolinha da página atual não desloca o texto das outras. */}
-        <span aria-hidden="true" className="flex w-2 shrink-0 justify-center">
-          {active ? <span className="size-1.5 rounded-full bg-accent" /> : null}
-        </span>
-        <span className="truncate">{title}</span>
+        <span className="min-w-0 text-pretty">{title}</span>
       </Link>
     </li>
   );

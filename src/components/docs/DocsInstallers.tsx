@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { PlatformIcon } from '@/components/download/PlatformIcon';
+import { Link } from '@/i18n/navigation';
+import { releaseNotesPath } from '@/lib/releases';
 import { Badge } from '@/components/ui/Badge';
 import type { DocsChrome } from '@/content/docs/types';
 import {
@@ -29,12 +31,10 @@ export async function DocsInstallers({
   const t = await getTranslations('Download');
 
   return (
-    <div className="ui-info-card p-4">
+    <div className="ui-info-card p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="text-xs font-medium text-foreground-muted">
-          {chrome.publishedVersion}
-        </p>
-        <p className="font-mono text-sm text-foreground">v{release.version}</p>
+        <p className="text-base font-medium">{chrome.publishedVersion}</p>
+        <p className="text-accent-ink font-mono text-sm">v{release.version}</p>
       </div>
 
       <div className="mt-3 flex flex-col gap-3">
@@ -42,12 +42,12 @@ export async function DocsInstallers({
           const files = release.downloads[platform].files;
 
           return (
-            <div key={platform} className="border-t border-border pt-3">
-              <p className="flex items-center gap-2 text-sm font-medium text-foreground">
+            <div key={platform} className="border-border border-t pt-3">
+              <p className="text-foreground flex items-center gap-2 text-base font-medium">
                 <PlatformIcon
                   platform={platform}
-                  size={15}
-                  className="shrink-0 text-foreground-muted"
+                  size={18}
+                  className="text-foreground-muted shrink-0"
                 />
                 <span className="truncate">{t(`${platform}.label`)}</span>
                 {isExperimentalPlatform(platform) ? (
@@ -61,18 +61,18 @@ export async function DocsInstallers({
                     <li key={file.file}>
                       <a
                         href={file.url}
-                        className="ui-menu-item group flex flex-wrap items-center gap-x-3 gap-y-0.5 px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
+                        className="ui-menu-item group focus-visible:outline-accent grid grid-cols-[auto_auto_1fr_auto] items-center gap-x-3 gap-y-1 px-2 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:grid-cols-[4.5rem_2.5rem_4rem_minmax(0,1fr)_auto]"
                       >
-                        <span className="w-14 shrink-0 font-mono text-2xs text-foreground">
+                        <span className="text-foreground w-14 shrink-0 font-mono text-xs">
                           {file.format}
                         </span>
-                        <span className="w-9 shrink-0 font-mono text-2xs text-foreground-muted">
+                        <span className="text-foreground-muted w-9 shrink-0 font-mono text-xs">
                           {file.arch}
                         </span>
-                        <span className="w-14 shrink-0 font-mono text-2xs tabular-nums text-foreground-muted">
+                        <span className="text-foreground-muted w-14 shrink-0 font-mono text-xs tabular-nums">
                           {formatSize(file)}
                         </span>
-                        <span className="min-w-0 flex-1 font-mono text-2xs break-all text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 group-hover:text-foreground">
+                        <span className="text-foreground-muted decoration-border-strong group-hover:text-foreground min-w-0 font-mono text-xs break-all underline underline-offset-2 transition-colors duration-150 max-sm:col-span-full">
                           {file.file}
                         </span>
                         <DownloadIcon />
@@ -81,35 +81,30 @@ export async function DocsInstallers({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-1.5 text-xs text-foreground-muted">{t('unavailable')}</p>
+                <p className="text-foreground-muted mt-1.5 text-xs">{t('unavailable')}</p>
               )}
             </div>
           );
         })}
       </div>
 
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border pt-3 text-xs">
+      <p className="border-border mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t pt-3 text-xs">
         <a
           href={release.checksumsUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="rounded-lg text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="text-foreground-muted decoration-border-strong hover:text-foreground focus-visible:outline-accent rounded-lg underline underline-offset-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           {chrome.checksums}
         </a>
-        <a
-          href={release.notesUrl}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="rounded-lg text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
+        <Link href={releaseNotesPath(release.tag)} className="text-accent-ink hover:underline">
           {chrome.releaseNotes}
-        </a>
+        </Link>
         <a
           href={site.releasesUrl}
           target="_blank"
           rel="noreferrer noopener"
-          className="rounded-lg text-foreground-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="text-foreground-muted decoration-border-strong hover:text-foreground focus-visible:outline-accent rounded-lg underline underline-offset-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           {chrome.allReleases}
         </a>
@@ -137,7 +132,7 @@ function DownloadIcon() {
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
-      className="shrink-0 text-foreground-muted transition-colors duration-150 group-hover:text-foreground"
+      className="text-foreground-muted group-hover:text-foreground shrink-0 transition-colors duration-150 max-sm:col-start-4 max-sm:row-start-1"
     >
       <path
         d="M8 2.5v7m0 0 2.75-2.75M8 9.5 5.25 6.75M3 12.5h10"
