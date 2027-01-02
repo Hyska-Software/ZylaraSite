@@ -114,10 +114,7 @@
     "titleAccent": "就在你的电脑上。",
     "subtitle": "让 AI 智能体一起研究、写作和编程。你可以为每个智能体选择模型，并控制它对文件的访问权限。",
     "ctaSecondary": "了解工作原理",
-    "news": "更新内容",
-    "expand": "查看应用截图",
-    "close": "关闭",
-    "shotAlt": "Zylara 桌面应用的智能体列表和对话界面"
+    "news": "更新内容"
   },
   "Providers": {
     "label": "为每个智能体选择模型",
@@ -125,33 +122,147 @@
     "less": "收起"
   },
   "Demo": {
-    "label": "团队协作示例",
+    "label": "Zylara 交互式演示",
+    "agentsTitle": "智能体",
+    "newConversation": "新建对话",
+    "mainConversation": "主对话",
+    "running": "1 个任务进行中",
+    "working": "{name} 正在处理…",
+    "pinned": "已固定",
+    "department": "工程",
     "channels": "频道",
-    "team": "智能体",
-    "analyst": "分析师",
-    "designer": "设计师",
-    "coder": "开发者",
-    "writer": "撰稿人",
-    "sales": {
-      "name": "销售",
-      "prompt": "请对比本周和上周的销售额，写一份团队简报。",
-      "reply": "我分析了两份报告。销售额增长了 18%，其中网店贡献最大。",
-      "file": "每周销售额.xlsx",
-      "followup": "简报已经写好，列出了销量最高的三款产品，请审阅。"
+    "toggleSidebar": "显示或隐藏侧边栏",
+    "composer": "与 {name} 对话…",
+    "send": "发送",
+    "effort": "推理强度：{level}",
+    "effortHigh": "高",
+    "effortMedium": "中",
+    "effortLow": "低",
+    "suggestion": "试一试",
+    "demoReply": "这只是演示，这里不会调用模型。在应用中，我会使用你选择的模型和你授权的文件来回答。",
+    "agents": {
+      "clesson": {
+        "name": "Clesson",
+        "role": "通用助手"
+      },
+      "reviewer": {
+        "name": "审查员",
+        "role": "代码审查"
+      },
+      "designer": {
+        "name": "设计师",
+        "role": "界面设计"
+      },
+      "writer": {
+        "name": "文案",
+        "role": "文字与公告"
+      },
+      "analyst": {
+        "name": "分析师",
+        "role": "数据分析"
+      },
+      "coder": {
+        "name": "开发者",
+        "role": "软件工程"
+      }
     },
-    "design": {
-      "name": "设计",
-      "prompt": "请为应用的新深色主题准备一份公告。",
-      "reply": "我用同一个对话界面制作了两种主题的对比图。",
-      "file": "主题对比.png",
-      "followup": "我写好了配文，介绍了如何在设置里开启深色模式。"
+    "rooms": {
+      "sales": "销售",
+      "review": "代码审查"
     },
-    "code": {
-      "name": "代码",
-      "prompt": "请查一下为什么手机菜单会截断较长的名称。",
-      "reply": "菜单使用了固定高度。我修改了组件，让它能显示两行文字。",
-      "file": "Menu.tsx",
-      "followup": "我检查了换行后的布局。名称完整显示，图标也保持对齐。"
+    "chats": {
+      "clesson": {
+        "prompt": "整理一份早间摘要，列出项目中尚未完成的事项。",
+        "reply": "早上好。我读了项目文件夹里的笔记和任务，今天有 **3 项** 需要你关注。",
+        "followup": "我可以把它设为例行任务，每天上午 9 点发送摘要。",
+        "stat1": {
+          "label": "待办",
+          "value": "3",
+          "note": "1 项今天到期"
+        },
+        "stat2": {
+          "label": "审查",
+          "value": "2",
+          "note": "等待你处理"
+        },
+        "stat3": {
+          "label": "例行任务",
+          "value": "4",
+          "note": "无失败"
+        }
+      },
+      "reviewer": {
+        "prompt": "发布前请审查注册表单的改动。",
+        "reply": "我看过差异了。校验正常，但发送过程中按钮仍可点击，会导致 **重复注册**。",
+        "question": "能在不改动表单其他部分的情况下修复吗？",
+        "answer": "可以。请求发送期间禁用按钮即可。只需 **两行**，你批准后我才会应用。"
+      },
+      "designer": {
+        "prompt": "为应用的新深色主题准备一则公告。",
+        "reply": "我用 **同一个对话界面** 做了两种主题的对比图。",
+        "file": "themes.png"
+      },
+      "writer": {
+        "prompt": "用通俗的语言写版本说明。",
+        "reply": "我把改动分成 **新功能** 和 **修复** 两组，没有使用技术术语。",
+        "followup": "草稿已备好，发布前请你过目。",
+        "item1": "**新增：** 按时间安排例行任务。",
+        "item2": "**新增：** 支持多个智能体的频道。",
+        "item3": "**修复：** 手机菜单中的长名称。"
+      },
+      "analyst": {
+        "prompt": "比较本周和上周的销售额。",
+        "reply": "我分析了两份报告。销售额增长了 **18%**，网店表现最突出。",
+        "file": "weekly-sales.xlsx",
+        "stat1": {
+          "label": "销售额",
+          "value": "+18%",
+          "note": "本周"
+        },
+        "stat2": {
+          "label": "网店",
+          "value": "+27%",
+          "note": "增幅最大"
+        },
+        "stat3": {
+          "label": "订单",
+          "value": "342",
+          "note": "本周合计"
+        }
+      },
+      "coder": {
+        "prompt": "查一下为什么手机上菜单会截断较长的名称。",
+        "reply": "菜单使用了 **固定高度**。我调整了组件，允许显示两行。",
+        "followup": "换行已检查：名称完整显示，图标保持对齐。"
+      },
+      "sales": {
+        "prompt": "比较本周销售情况，为团队准备一份摘要。",
+        "reply": "我分析了两份报告。销售额增长了 **18%**，网店表现最突出。",
+        "followup": "摘要已准备好供你审阅，列出了三款最畅销的产品。",
+        "file": "weekly-sales.xlsx",
+        "stat1": {
+          "label": "销售额",
+          "value": "+18%",
+          "note": "本周"
+        },
+        "stat2": {
+          "label": "网店",
+          "value": "+27%",
+          "note": "增幅最大"
+        },
+        "stat3": {
+          "label": "订单",
+          "value": "342",
+          "note": "本周合计"
+        }
+      },
+      "review": {
+        "prompt": "修复手机端菜单，审查后再给我看。",
+        "reply": "菜单使用了 **固定高度**。我调整了组件，允许显示两行。",
+        "followup": "我审查了差异：其他屏幕尺寸没有回归问题，可以批准了。",
+        "question": "今天可以发布吗？",
+        "answer": "可以。测试已通过，改动很小。提交由你决定。"
+      }
     }
   },
   "HomeFeatures": {

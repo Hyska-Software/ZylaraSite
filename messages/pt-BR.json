@@ -114,10 +114,7 @@
     "titleAccent": "no seu computador.",
     "subtitle": "Reúna agentes de IA para pesquisar, escrever e programar juntos. Você escolhe os modelos e controla o acesso aos seus arquivos.",
     "ctaSecondary": "Como funciona",
-    "news": "Novidades",
-    "expand": "Ver captura do aplicativo",
-    "close": "Fechar",
-    "shotAlt": "Interface do Zylara com a lista de agentes e uma conversa aberta"
+    "news": "Novidades"
   },
   "Providers": {
     "label": "Escolha um modelo para cada agente",
@@ -125,33 +122,147 @@
     "less": "Mostrar menos"
   },
   "Demo": {
-    "label": "Exemplos de trabalho em equipe",
+    "label": "Demonstração interativa do Zylara",
+    "agentsTitle": "Agentes",
+    "newConversation": "Nova conversa",
+    "mainConversation": "Conversa principal",
+    "running": "1 execução em andamento",
+    "working": "{name} está trabalhando…",
+    "pinned": "Fixados",
+    "department": "Engenharia",
     "channels": "Canais",
-    "team": "Agentes",
-    "analyst": "Analista",
-    "designer": "Designer",
-    "coder": "Dev",
-    "writer": "Redatora",
-    "sales": {
-      "name": "Vendas",
-      "prompt": "Comparem as vendas da semana e preparem um resumo para a equipe.",
-      "reply": "Analisei os dois relatórios. As vendas cresceram 18%, com destaque para a loja online.",
-      "file": "vendas-semana.xlsx",
-      "followup": "Deixei o resumo pronto para sua revisão, com os três produtos que mais venderam."
+    "toggleSidebar": "Mostrar ou ocultar a barra lateral",
+    "composer": "Conversar com {name}…",
+    "send": "Enviar",
+    "effort": "Nível de raciocínio: {level}",
+    "effortHigh": "Alto",
+    "effortMedium": "Médio",
+    "effortLow": "Baixo",
+    "suggestion": "Experimente",
+    "demoReply": "Esta é uma demonstração, então não chamo um modelo aqui. No aplicativo, eu responderia usando o modelo que você escolher e os arquivos que você liberar.",
+    "agents": {
+      "clesson": {
+        "name": "Clesson",
+        "role": "Assistente geral"
+      },
+      "reviewer": {
+        "name": "Revisor",
+        "role": "Revisão de código"
+      },
+      "designer": {
+        "name": "Designer",
+        "role": "Design de interface"
+      },
+      "writer": {
+        "name": "Redatora",
+        "role": "Textos e comunicados"
+      },
+      "analyst": {
+        "name": "Analista",
+        "role": "Análise de dados"
+      },
+      "coder": {
+        "name": "Dev",
+        "role": "Engenharia de software"
+      }
     },
-    "design": {
-      "name": "Design",
-      "prompt": "Preparem o anúncio do novo tema escuro do app.",
-      "reply": "Montei uma comparação dos dois temas com a mesma tela de conversa.",
-      "file": "temas.png",
-      "followup": "Escrevi a legenda com o passo a passo para ativar o tema nas configurações."
+    "rooms": {
+      "sales": "Vendas",
+      "review": "Revisão de código"
     },
-    "code": {
-      "name": "Código",
-      "prompt": "Descubram por que o menu corta os nomes longos no celular.",
-      "reply": "O menu usava uma altura fixa. Ajustei o componente para aceitar duas linhas.",
-      "file": "Menu.tsx",
-      "followup": "Conferi a nova quebra de linha. Os nomes aparecem por inteiro e os ícones continuam alinhados."
+    "chats": {
+      "clesson": {
+        "prompt": "Monte o resumo da manhã com o que ficou pendente no projeto.",
+        "reply": "Bom dia. Li as anotações e as tarefas da pasta do projeto. Há **3 itens** que pedem sua atenção hoje.",
+        "followup": "Posso transformar isso em uma rotina e entregar o resumo todo dia às 9h.",
+        "stat1": {
+          "label": "Pendências",
+          "value": "3",
+          "note": "1 vence hoje"
+        },
+        "stat2": {
+          "label": "Revisões",
+          "value": "2",
+          "note": "Aguardando você"
+        },
+        "stat3": {
+          "label": "Rotinas",
+          "value": "4",
+          "note": "Sem falhas"
+        }
+      },
+      "reviewer": {
+        "prompt": "Revise a alteração do formulário de cadastro antes de eu publicar.",
+        "reply": "Revisei o diff. A validação funciona, mas o botão continua ativo durante o envio e permite **cadastro duplicado**.",
+        "question": "Consegue corrigir sem mudar o resto do formulário?",
+        "answer": "Sim. Basta desativar o botão enquanto o envio está em andamento. São **duas linhas**, e eu só aplico quando você aprovar."
+      },
+      "designer": {
+        "prompt": "Preparem o anúncio do novo tema escuro do app.",
+        "reply": "Montei uma comparação dos dois temas usando a **mesma tela de conversa**.",
+        "file": "temas.png"
+      },
+      "writer": {
+        "prompt": "Escreva as notas da versão em linguagem simples.",
+        "reply": "Agrupei as mudanças em **novidades** e **correções**, sem jargão técnico.",
+        "followup": "Deixei um rascunho para você revisar antes de publicar.",
+        "item1": "**Novo:** agendamento de rotinas por horário.",
+        "item2": "**Novo:** canais com mais de um agente.",
+        "item3": "**Correção:** nomes longos no menu do celular."
+      },
+      "analyst": {
+        "prompt": "Compare as vendas da semana com as da semana anterior.",
+        "reply": "Analisei os dois relatórios. As vendas cresceram **18%**, com destaque para a loja online.",
+        "file": "vendas-semana.xlsx",
+        "stat1": {
+          "label": "Vendas",
+          "value": "+18%",
+          "note": "Na semana"
+        },
+        "stat2": {
+          "label": "Loja online",
+          "value": "+27%",
+          "note": "Maior alta"
+        },
+        "stat3": {
+          "label": "Pedidos",
+          "value": "342",
+          "note": "Total da semana"
+        }
+      },
+      "coder": {
+        "prompt": "Descubra por que o menu corta os nomes longos no celular.",
+        "reply": "O menu usava uma **altura fixa**. Ajustei o componente para aceitar duas linhas.",
+        "followup": "Conferi a quebra de linha: os nomes aparecem por inteiro e os ícones continuam alinhados."
+      },
+      "sales": {
+        "prompt": "Comparem as vendas da semana e preparem um resumo para a equipe.",
+        "reply": "Analisei os dois relatórios. As vendas cresceram **18%**, com destaque para a loja online.",
+        "followup": "Deixei o resumo pronto para sua revisão, com os três produtos que mais venderam.",
+        "file": "vendas-semana.xlsx",
+        "stat1": {
+          "label": "Vendas",
+          "value": "+18%",
+          "note": "Na semana"
+        },
+        "stat2": {
+          "label": "Loja online",
+          "value": "+27%",
+          "note": "Maior alta"
+        },
+        "stat3": {
+          "label": "Pedidos",
+          "value": "342",
+          "note": "Total da semana"
+        }
+      },
+      "review": {
+        "prompt": "Corrijam o menu no celular e revisem antes de me mostrar.",
+        "reply": "O menu usava uma **altura fixa**. Ajustei o componente para aceitar duas linhas.",
+        "followup": "Revisei o diff: sem regressões nos outros tamanhos de tela. Pode aprovar.",
+        "question": "Posso publicar hoje?",
+        "answer": "Pode. Os testes passaram e a mudança é pequena. O commit fica por sua conta."
+      }
     }
   },
   "HomeFeatures": {

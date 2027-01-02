@@ -1404,3 +1404,27 @@ html.reduce-motion .agent-float {
   transition: none !important;
   transform: none !important;
 }
+
+/* ---------------------------------------------------------------------------
+ * Demo do hero — cores dos mascotes, como no app (DESIGN.md §6.2): a conversa
+ * 1:1 tinge o balão do usuário e a linha selecionada com a cor do agente.
+ * A tinta troca para escura onde o branco não atinge AA.
+ * ------------------------------------------------------------------------- */
+
+.demo-tint-purple { --demo-agent: #9b59b6; --demo-ink: #ffffff; }
+.demo-tint-orange { --demo-agent: #faa81a; --demo-ink: #111114; }
+.demo-tint-magenta { --demo-agent: #d946ef; --demo-ink: #111114; }
+.demo-tint-pink { --demo-agent: #eb459e; --demo-ink: #111114; }
+.demo-tint-yellow { --demo-agent: #fee75c; --demo-ink: #111114; }
+.demo-tint-emerald { --demo-agent: #2ecc71; --demo-ink: #111114; }
+
+.demo-agent-bubble {
+  background-color: var(--demo-agent);
+  color: var(--demo-ink);
+}
+
+/* Sem camada: precisa vencer o `.ui-menu-item[aria-pressed]` neutro. */
+.ui-menu-item.demo-agent-selected {
+  background-color: color-mix(in oklab, var(--demo-agent) 30%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--demo-agent) 55%, transparent);
+}

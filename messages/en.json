@@ -114,10 +114,7 @@
     "titleAccent": "on your desktop.",
     "subtitle": "Bring AI agents together to research, write, and code. Choose each agent’s model and control which files it can access.",
     "ctaSecondary": "How it works",
-    "news": "What’s new",
-    "expand": "View app screenshot",
-    "close": "Close",
-    "shotAlt": "The Zylara desktop app showing the agent list and an open conversation"
+    "news": "What’s new"
   },
   "Providers": {
     "label": "Choose a model for each agent",
@@ -125,33 +122,147 @@
     "less": "Show less"
   },
   "Demo": {
-    "label": "Teamwork examples",
+    "label": "Interactive Zylara demo",
+    "agentsTitle": "Agents",
+    "newConversation": "New conversation",
+    "mainConversation": "Main conversation",
+    "running": "1 run in progress",
+    "working": "{name} is working…",
+    "pinned": "Pinned",
+    "department": "Engineering",
     "channels": "Channels",
-    "team": "Agents",
-    "analyst": "Analyst",
-    "designer": "Designer",
-    "coder": "Developer",
-    "writer": "Writer",
-    "sales": {
-      "name": "Sales",
-      "prompt": "Compare this week’s sales with last week’s and write a team update.",
-      "reply": "I checked both reports. Sales grew 18%, led by the online store.",
-      "file": "weekly-sales.xlsx",
-      "followup": "The update is ready for your review. I included the three best-selling products."
+    "toggleSidebar": "Show or hide the sidebar",
+    "composer": "Chat with {name}…",
+    "send": "Send",
+    "effort": "Reasoning level: {level}",
+    "effortHigh": "High",
+    "effortMedium": "Medium",
+    "effortLow": "Low",
+    "suggestion": "Try it",
+    "demoReply": "This is a demo, so I do not call a model here. In the app, I would answer with the model you choose and the files you allow.",
+    "agents": {
+      "clesson": {
+        "name": "Clesson",
+        "role": "General assistant"
+      },
+      "reviewer": {
+        "name": "Reviewer",
+        "role": "Code review"
+      },
+      "designer": {
+        "name": "Designer",
+        "role": "Interface design"
+      },
+      "writer": {
+        "name": "Writer",
+        "role": "Copy and announcements"
+      },
+      "analyst": {
+        "name": "Analyst",
+        "role": "Data analysis"
+      },
+      "coder": {
+        "name": "Dev",
+        "role": "Software engineering"
+      }
     },
-    "design": {
-      "name": "Design",
-      "prompt": "Prepare an announcement for our app’s new dark theme.",
-      "reply": "I put both themes side by side using the same conversation screen.",
-      "file": "themes.png",
-      "followup": "I wrote a caption showing how to turn on dark mode in Settings."
+    "rooms": {
+      "sales": "Sales",
+      "review": "Code review"
     },
-    "code": {
-      "name": "Code",
-      "prompt": "Find out why the mobile menu cuts off long names.",
-      "reply": "The menu had a fixed height. I updated the component to allow two lines.",
-      "file": "Menu.tsx",
-      "followup": "I checked the new layout. The full names are visible and the icons still line up."
+    "chats": {
+      "clesson": {
+        "prompt": "Put together a morning summary of what is still open in the project.",
+        "reply": "Good morning. I read the notes and tasks in the project folder. **3 items** need your attention today.",
+        "followup": "I can turn this into a routine and deliver the summary every day at 9 a.m.",
+        "stat1": {
+          "label": "Open items",
+          "value": "3",
+          "note": "1 due today"
+        },
+        "stat2": {
+          "label": "Reviews",
+          "value": "2",
+          "note": "Waiting on you"
+        },
+        "stat3": {
+          "label": "Routines",
+          "value": "4",
+          "note": "No failures"
+        }
+      },
+      "reviewer": {
+        "prompt": "Review the sign-up form change before I ship it.",
+        "reply": "I reviewed the diff. Validation works, but the button stays enabled while sending and allows **duplicate sign-ups**.",
+        "question": "Can you fix it without changing the rest of the form?",
+        "answer": "Yes. Just disable the button while the request is in flight. It is **two lines**, and I only apply it once you approve."
+      },
+      "designer": {
+        "prompt": "Prepare the announcement for the new dark theme.",
+        "reply": "I built a comparison of both themes using the **same conversation screen**.",
+        "file": "themes.png"
+      },
+      "writer": {
+        "prompt": "Write the release notes in plain language.",
+        "reply": "I grouped the changes into **new** and **fixed**, without technical jargon.",
+        "followup": "I left a draft for you to review before publishing.",
+        "item1": "**New:** routines scheduled by time.",
+        "item2": "**New:** channels with more than one agent.",
+        "item3": "**Fixed:** long names in the mobile menu."
+      },
+      "analyst": {
+        "prompt": "Compare this week’s sales with last week’s.",
+        "reply": "I analyzed both reports. Sales grew **18%**, led by the online store.",
+        "file": "weekly-sales.xlsx",
+        "stat1": {
+          "label": "Sales",
+          "value": "+18%",
+          "note": "This week"
+        },
+        "stat2": {
+          "label": "Online store",
+          "value": "+27%",
+          "note": "Biggest rise"
+        },
+        "stat3": {
+          "label": "Orders",
+          "value": "342",
+          "note": "Week total"
+        }
+      },
+      "coder": {
+        "prompt": "Find out why the menu cuts off long names on mobile.",
+        "reply": "The menu used a **fixed height**. I adjusted the component to allow two lines.",
+        "followup": "I checked the wrapping: names show in full and the icons stay aligned."
+      },
+      "sales": {
+        "prompt": "Compare this week’s sales and prepare a summary for the team.",
+        "reply": "I analyzed both reports. Sales grew **18%**, led by the online store.",
+        "followup": "The summary is ready for your review, with the three best-selling products.",
+        "file": "weekly-sales.xlsx",
+        "stat1": {
+          "label": "Sales",
+          "value": "+18%",
+          "note": "This week"
+        },
+        "stat2": {
+          "label": "Online store",
+          "value": "+27%",
+          "note": "Biggest rise"
+        },
+        "stat3": {
+          "label": "Orders",
+          "value": "342",
+          "note": "Week total"
+        }
+      },
+      "review": {
+        "prompt": "Fix the mobile menu and review it before showing me.",
+        "reply": "The menu used a **fixed height**. I adjusted the component to allow two lines.",
+        "followup": "I reviewed the diff: no regressions at other screen sizes. Ready to approve.",
+        "question": "Can I ship it today?",
+        "answer": "Yes. Tests passed and the change is small. The commit is up to you."
+      }
     }
   },
   "HomeFeatures": {
