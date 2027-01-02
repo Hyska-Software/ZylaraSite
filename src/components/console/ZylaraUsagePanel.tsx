@@ -25,7 +25,14 @@ import type {
 } from '@/lib/zylara/types';
 
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
-import { ConsoleCard, ConsoleLabel, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
+import {
+  ConsoleCard,
+  ConsoleEmpty,
+  ConsoleLabel,
+  ConsoleLoading,
+  ConsoleNotice,
+  ConsoleStat,
+} from './ZylaraConsoleUi';
 
 function statusLabelKey(status: string): string {
   if (status === 'completed') return 'usage.statusCompleted';
@@ -149,7 +156,7 @@ export function ZylaraUsagePanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <ConsoleCard title={t('usage.title')} description={t('usage.subtitle')}>
+      <ConsoleCard title={t('usage.filtersLabel')}>
         <div
           className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
           role="group"
@@ -245,15 +252,12 @@ export function ZylaraUsagePanel() {
 
       <ConsoleCard title={t('usage.chartTitle')}>
         {loading && groups.length === 0 ? (
-          <p className="flex items-center gap-2 text-xs text-foreground-muted">
-            <Spinner />
-            {t('usage.loading')}
-          </p>
+          <ConsoleLoading label={t('usage.loading')} />
         ) : groups.length === 0 ? (
-          <p className="text-xs text-foreground-muted">{t('usage.chartEmpty')}</p>
+          <ConsoleEmpty agent="ops">{t('usage.chartEmpty')}</ConsoleEmpty>
         ) : (
           <div className="ui-well px-3 py-3">
-            <div role="img" aria-label={t('usage.chartAria')} className="flex h-32 items-end gap-1">
+            <div role="img" aria-label={t('usage.chartAria')} className="flex h-48 items-end gap-1">
               {groups.map((group, index) => {
                 const height = Math.max(2, Math.round((group.costMicroCredits / maxCost) * 100));
                 const showLabel =
@@ -265,7 +269,7 @@ export function ZylaraUsagePanel() {
                     title={`${group.key}: ${formatCredits(group.costMicroCredits, locale)}`}
                   >
                     <div
-                      className="w-full max-w-8 rounded-t bg-accent/70"
+                      className="pixel-bar w-full max-w-8"
                       style={{ height: `${height}%` }}
                     />
                     <span className="h-3 w-full truncate text-center text-2xs leading-none text-foreground-subtle">
@@ -287,59 +291,56 @@ export function ZylaraUsagePanel() {
         ) : null}
 
         {loading && usage.length === 0 ? (
-          <p className="flex items-center gap-2 text-xs text-foreground-muted">
-            <Spinner />
-            {t('usage.loading')}
-          </p>
+          <ConsoleLoading label={t('usage.loading')} />
         ) : usage.length === 0 ? (
-          <p className="text-xs text-foreground-muted">{t('usage.empty')}</p>
+          <ConsoleEmpty agent="scout">{t('usage.empty')}</ConsoleEmpty>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+          <div className="ui-table-wrap" tabIndex={0} role="region" aria-label={t('usage.tableTitle')}>
+            <table className="ui-table min-w-[720px] text-xs">
               <thead>
-                <tr className="border-b border-border text-2xs text-foreground-muted">
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                <tr>
+                  <th scope="col">
                     {t('usage.tableDate')}
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <th scope="col">
                     {t('usage.tableModel')}
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <th scope="col">
                     {t('usage.tableProvider')}
                   </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
+                  <th scope="col">
                     {t('usage.tableStatus')}
                   </th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  <th scope="col" className="text-right">
                     {t('usage.tableTokens')}
                   </th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">
+                  <th scope="col" className="text-right">
                     {t('usage.tableCost')}
                   </th>
-                  <th scope="col" className="py-2 text-right font-medium">
+                  <th scope="col" className="text-right">
                     {t('usage.tableLatency')}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {usage.map((item) => (
-                  <tr key={item.id} className="border-b border-border/60">
-                    <td className="whitespace-nowrap py-2 pr-3 text-foreground-muted">
+                  <tr key={item.id}>
+                    <td className="whitespace-nowrap text-foreground-muted">
                       {formatDate(item.createdAt, locale, {
                         dateStyle: 'short',
                         timeStyle: 'short',
                       })}
                     </td>
                     <td
-                      className="max-w-[200px] truncate py-2 pr-3 font-mono text-2xs text-foreground"
+                      className="max-w-[200px] truncate font-mono text-2xs text-foreground"
                       title={item.modelId}
                     >
                       {item.modelId}
                     </td>
-                    <td className="whitespace-nowrap py-2 pr-3 text-foreground-muted">
+                    <td className="whitespace-nowrap text-foreground-muted">
                       {providerLabel(item.upstreamProvider)}
                     </td>
-                    <td className="whitespace-nowrap py-2 pr-3">
+                    <td className="whitespace-nowrap">
                       <Badge
                         tone={
                           item.status === 'completed'
@@ -357,13 +358,13 @@ export function ZylaraUsagePanel() {
                         </span>
                       ) : null}
                     </td>
-                    <td className="whitespace-nowrap py-2 pr-3 text-right tabular-nums text-foreground-muted">
+                    <td className="whitespace-nowrap text-right tabular-nums text-foreground-muted">
                       {formatTokens(totalUsageTokens(item), locale)}
                     </td>
-                    <td className="whitespace-nowrap py-2 pr-3 text-right font-medium tabular-nums text-foreground">
+                    <td className="whitespace-nowrap text-right font-medium tabular-nums text-foreground">
                       {formatCredits(item.costMicroCredits, locale)}
                     </td>
-                    <td className="whitespace-nowrap py-2 text-right tabular-nums text-foreground-muted">
+                    <td className="whitespace-nowrap text-right tabular-nums text-foreground-muted">
                       {item.latencyMs != null ? `${formatTokens(item.latencyMs, locale)} ms` : '—'}
                     </td>
                   </tr>

@@ -21,7 +21,7 @@ import { formatDate } from '@/lib/zylara/format';
 import type { ZylaraApiKey, ZylaraUpdateApiKeyInput } from '@/lib/zylara/types';
 
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
-import { ConsoleCard, ConsoleLabel, ConsoleNotice } from './ZylaraConsoleUi';
+import { ConsoleCard, ConsoleEmpty, ConsoleLabel, ConsoleLoading, ConsoleNotice } from './ZylaraConsoleUi';
 
 type EditExpiryChoice = ApiKeyExpiryChoice | 'keep';
 type NoticeKind = 'revoked' | 'updated';
@@ -323,7 +323,7 @@ export function ZylaraApiKeysPanel() {
         </ConsoleCard>
       ) : null}
 
-      <ConsoleCard title={t('apiKeys.createTitle')} description={t('apiKeys.subtitle')}>
+      <ConsoleCard title={t('apiKeys.createTitle')}>
         <form
           className="flex flex-col gap-3"
           onSubmit={(event) => {
@@ -447,12 +447,9 @@ export function ZylaraApiKeysPanel() {
             {t(loadError)}
           </ConsoleNotice>
         ) : loading ? (
-          <p className="text-foreground-muted flex items-center gap-2 text-xs">
-            <Spinner />
-            {t('apiKeys.loading')}
-          </p>
+          <ConsoleLoading label={t('apiKeys.loading')} />
         ) : keys.length === 0 ? (
-          <p className="text-foreground-muted text-xs">{t('apiKeys.listEmpty')}</p>
+          <ConsoleEmpty agent="guardian">{t('apiKeys.listEmpty')}</ConsoleEmpty>
         ) : (
           <ul className="divide-border flex flex-col divide-y">
             {keys.map((key) => {

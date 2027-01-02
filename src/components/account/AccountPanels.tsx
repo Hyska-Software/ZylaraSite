@@ -19,7 +19,10 @@ export function Panel({
 }) {
   return (
     <section className="ui-card p-5">
-      <h2 className="text-sm font-medium text-foreground">{title}</h2>
+      <h2 className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+        <span aria-hidden="true" className="pixel-mark" />
+        {title}
+      </h2>
       {description ? (
         <p className="mt-1 text-xs leading-relaxed text-foreground-muted">{description}</p>
       ) : null}

@@ -32,16 +32,7 @@ import type {
 
 import { UsageBreakdownList, UsageTimeSeriesChart } from './UsageAnalyticsCharts';
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
-import { ConsoleCard, ConsoleLabel, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
-
-function LoadingRow({ label }: { label: string }) {
-  return (
-    <p className="flex items-center gap-2 text-xs text-foreground-muted">
-      <Spinner />
-      {label}
-    </p>
-  );
-}
+import { ConsoleCard, ConsoleLabel, ConsoleLoading, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
 
 export function ZylaraAnalyticsPanel() {
   const t = useTranslations('ZylaraConsole');
@@ -419,7 +410,7 @@ export function ZylaraAnalyticsPanel() {
               aria-labelledby={`zylara-analytics-metric-tab-${metric}`}
             >
               {loading && !totals ? (
-                <LoadingRow label={t('analytics.loading')} />
+                <ConsoleLoading label={t('analytics.loading')} />
               ) : (
                 <>
                   <UsageTimeSeriesChart
@@ -450,7 +441,7 @@ export function ZylaraAnalyticsPanel() {
             }
           >
             {loading && !totals ? (
-              <LoadingRow label={t('analytics.loading')} />
+              <ConsoleLoading label={t('analytics.loading')} />
             ) : (
               <UsageBreakdownList
                 groups={byModel}
@@ -470,7 +461,7 @@ export function ZylaraAnalyticsPanel() {
               description={t('analytics.byProviderSubtitle')}
             >
               {loading && !totals ? (
-                <LoadingRow label={t('analytics.loading')} />
+                <ConsoleLoading label={t('analytics.loading')} />
               ) : (
                 <UsageBreakdownList
                   groups={byProvider}
@@ -489,7 +480,7 @@ export function ZylaraAnalyticsPanel() {
               description={t('analytics.byApiKeySubtitle')}
             >
               {loading && !totals ? (
-                <LoadingRow label={t('analytics.loading')} />
+                <ConsoleLoading label={t('analytics.loading')} />
               ) : (
                 <UsageBreakdownList
                   groups={byApiKey}

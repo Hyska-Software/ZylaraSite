@@ -10,6 +10,7 @@ import {
   NoticePanel,
   Panel,
 } from '@/components/account/AccountPanels';
+import { PixelScene } from '@/components/account/PixelScene';
 import { SignOutButton } from '@/components/account/SignOutButton';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -106,22 +107,24 @@ export default async function AccountPage({ params }: Props) {
 
       <main id="main" className="container-page py-12">
         <div className="mx-auto w-full max-w-3xl">
-          <p className="text-xs font-medium text-foreground-muted">{t('eyebrow')}</p>
-
-          <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-            <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t('title')}</h1>
-              <p className="mt-2 truncate text-sm text-foreground-muted">
-                {t('signedInAs', { email })}
-              </p>
-            </div>
-
-            <SignOutButton
-              locale={locale}
-              label={tAuth('signOut')}
-              pendingLabel={tAuth('signingOut')}
-            />
-          </div>
+          <PixelScene id="account" agents={['companion']}>
+            <header className="flex flex-col items-start gap-4 px-6 py-8">
+              <div className="max-w-full min-w-0 sm:max-w-sm">
+                <p className="text-xs font-medium text-accent-ink">{t('eyebrow')}</p>
+                <h1 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
+                  {t('title')}
+                </h1>
+                <p className="mt-2 truncate text-sm text-foreground-muted">
+                  {t('signedInAs', { email })}
+                </p>
+              </div>
+              <SignOutButton
+                locale={locale}
+                label={tAuth('signOut')}
+                pendingLabel={tAuth('signingOut')}
+              />
+            </header>
+          </PixelScene>
 
           <div className="mt-6">
             <Panel title={t('zylaraAiTitle')}>

@@ -24,7 +24,15 @@ import type {
 } from '@/lib/zylara/types';
 
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
-import { ConsoleCard, ConsoleLabel, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
+import {
+  ConsoleCard,
+  ConsoleEmpty,
+  ConsoleLabel,
+  ConsoleLoading,
+  ConsoleMeter,
+  ConsoleNotice,
+  ConsoleStat,
+} from './ZylaraConsoleUi';
 
 const LEDGER_KINDS = new Set([
   'purchase',
@@ -336,23 +344,25 @@ export function ZylaraBillingPanel() {
         </ConsoleNotice>
       ) : null}
 
-      <ConsoleCard
-        title={t('billing.eyebrow')}
-        description={t('billing.subtitle')}
-      >
-        <div className="grid gap-3 sm:grid-cols-3">
-          <ConsoleStat
-            label={t('billing.balance')}
-            value={`${formatCredits(overview.credits.balanceMicroCredits, locale)} ${t('billing.unit')}`}
-          />
-          <ConsoleStat
-            label={t('billing.available')}
-            value={`${formatCredits(overview.credits.availableMicroCredits, locale)} ${t('billing.unit')}`}
-          />
-          <ConsoleStat
-            label={t('billing.held')}
-            value={`${formatCredits(overview.credits.heldMicroCredits, locale)} ${t('billing.unit')}`}
-          />
+      <ConsoleCard title={t('billing.eyebrow')}>
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="ui-well ui-accent-wash flex flex-col justify-center gap-1 px-5 py-5">
+            <p className="text-2xs font-medium text-foreground-muted">{t('billing.available')}</p>
+            <p className="text-4xl font-semibold tracking-tight break-words tabular-nums text-foreground">
+              {formatCredits(overview.credits.availableMicroCredits, locale)}
+            </p>
+            <p className="text-xs text-accent-ink">{t('billing.unit')}</p>
+          </div>
+          <div className="grid gap-3">
+            <ConsoleStat
+              label={t('billing.balance')}
+              value={`${formatCredits(overview.credits.balanceMicroCredits, locale)} ${t('billing.unit')}`}
+            />
+            <ConsoleStat
+              label={t('billing.held')}
+              value={`${formatCredits(overview.credits.heldMicroCredits, locale)} ${t('billing.unit')}`}
+            />
+          </div>
         </div>
         {overview.credits.lowBalance ? (
           <ConsoleNotice tone="warning" role="status">
@@ -445,10 +455,7 @@ export function ZylaraBillingPanel() {
         }
       >
         {!overview.billingConfigured ? null : catalogLoading && !catalog ? (
-          <p className="flex items-center gap-2 text-xs text-foreground-muted">
-            <Spinner />
-            {t('billing.loadingPacks')}
-          </p>
+          <ConsoleLoading label={t('billing.loadingPacks')} />
         ) : catalogError ? (
           <ConsoleNotice tone="danger" role="alert">
             {t(catalogError)}
@@ -461,25 +468,24 @@ export function ZylaraBillingPanel() {
               {packs.length === 0 ? (
                 <p className="mt-2 text-xs text-foreground-muted">{t('billing.packsEmpty')}</p>
               ) : (
-                <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                <ul className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
                   {packs.map((pack) => (
-                    <li
-                      key={pack.id}
-                      className="ui-well flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-sm font-medium text-foreground">
+                    <li key={pack.id} className="ui-well flex flex-col gap-3 px-4 py-4">
+                      <span aria-hidden="true" className="pixel-mark" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-foreground">
                           {t('billing.packCredits', {
                             amount: formatCredits(pack.credits * 1_000_000, locale),
                           })}
                         </p>
-                        <p className="mt-0.5 text-xs text-foreground-muted">
+                        <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-foreground">
                           {formatUsdCents(pack.amountCents, locale)}
                         </p>
                       </div>
                       <Button
                         variant="primary"
                         size="sm"
+                        className="w-full"
                         disabled={busyOffer !== null || busyPortal}
                         onClick={() => void startCheckout(`pack:${pack.id}`, { packId: pack.id })}
                       >
@@ -666,8 +672,8 @@ export function ZylaraBillingPanel() {
             </span>
           </div>
           {quotaLimit != null ? (
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-hover">
-              <div className="h-full rounded-full bg-accent" style={{ width: `${quotaPercent}%` }} />
+            <div className="mt-2">
+              <ConsoleMeter percent={quotaPercent} label={t('billing.quotaSpent')} />
             </div>
           ) : null}
           {overview.quota.periodEnd ? (
@@ -711,7 +717,7 @@ export function ZylaraBillingPanel() {
             {t(ledgerError)}
           </ConsoleNotice>
         ) : ledger.length === 0 && !ledgerLoading ? (
-          <p className="text-xs text-foreground-muted">{t('billing.ledgerEmpty')}</p>
+          <ConsoleEmpty agent="analyst">{t('billing.ledgerEmpty')}</ConsoleEmpty>
         ) : (
           <ul className="flex flex-col divide-y divide-border">
             {ledger.map((entry) => (

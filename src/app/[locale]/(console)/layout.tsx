@@ -34,7 +34,7 @@ export default async function ConsoleLayout({ children, params }: Props) {
     <>
       <SiteHeader />
       <main id="main" className="container-page py-10 md:py-14">
-        <div className="mx-auto w-full max-w-5xl">
+        <div className="mx-auto w-full max-w-6xl">
           <ZylaraConsoleShell apiUrl={apiUrl}>{children}</ZylaraConsoleShell>
         </div>
       </main>

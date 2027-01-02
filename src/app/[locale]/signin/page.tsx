@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { PixelScene } from '@/components/account/PixelScene';
 import { SignInPanel } from '@/components/account/SignInPanel';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -90,8 +91,14 @@ export default async function SignInPage({ params, searchParams }: Props) {
 
       <main id="main" className="container-page flex min-h-[70vh] items-center py-16">
         <div className="mx-auto w-full max-w-md">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{t('title')}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
+          <PixelScene id="signin" agents={['guardian', 'coder']}>
+            <header className="px-6 pt-8 pb-16">
+              <h1 className="max-w-[16rem] text-2xl font-semibold tracking-tight text-foreground">
+                {t('title')}
+              </h1>
+            </header>
+          </PixelScene>
+          <p className="mt-5 text-sm leading-relaxed text-foreground-muted">
             {zylaraOnly ? tConsole('common.loginBody') : t('subtitle')}
           </p>
 

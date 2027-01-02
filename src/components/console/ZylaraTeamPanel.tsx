@@ -22,7 +22,7 @@ import type {
 } from '@/lib/zylara/types';
 
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
-import { ConsoleCard, ConsoleLabel, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
+import { ConsoleCard, ConsoleLabel, ConsoleLoading, ConsoleNotice, ConsoleStat } from './ZylaraConsoleUi';
 
 function parseLimitInput(raw: string): { value: number | null; invalid: boolean } {
   const trimmed = raw.trim();
@@ -282,11 +282,8 @@ export function ZylaraTeamPanel() {
 
   if (loading && !data) {
     return (
-      <ConsoleCard title={t('team.title')} description={t('team.subtitle')}>
-        <p className="flex items-center gap-2 text-xs text-foreground-muted">
-          <Spinner />
-          {t('team.loading')}
-        </p>
+      <ConsoleCard title={t('team.title')}>
+        <ConsoleLoading label={t('team.loading')} />
       </ConsoleCard>
     );
   }
@@ -358,7 +355,7 @@ export function ZylaraTeamPanel() {
 
       {isOwner ? (
         <>
-          <ConsoleCard title={t('team.title')} description={t('team.subtitle')}>
+          <ConsoleCard title={t('team.title')}>
             {!team.active ? (
               <div className="mb-4">
                 <ConsoleNotice tone="warning" role="status">

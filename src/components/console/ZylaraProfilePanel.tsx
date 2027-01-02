@@ -13,7 +13,7 @@ import { formatDate } from '@/lib/zylara/format';
 import type { ZylaraAccountProfile, ZylaraAccountSession } from '@/lib/zylara/types';
 
 import { consoleErrorKey, useZylaraConsole } from './ZylaraConsoleShell';
-import { ConsoleCard, ConsoleLabel, ConsoleNotice } from './ZylaraConsoleUi';
+import { ConsoleCard, ConsoleLabel, ConsoleLoading, ConsoleNotice } from './ZylaraConsoleUi';
 
 function accountInitial(name: string | null | undefined, email: string | null | undefined): string {
   const source = (name?.trim() || email?.trim() || '').replace(/^@/, '');
@@ -340,22 +340,12 @@ export function ZylaraProfilePanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <p className="text-xs font-medium text-foreground-muted">{t('profile.eyebrow')}</p>
-        <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
-          {t('profile.title')}
-        </h2>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground-muted">
-          {t('profile.subtitle')}
-        </p>
-      </div>
-
       {/* Header / avatar (no image upload yet) */}
       <section className="ui-card p-5 sm:p-6">
         <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
           <span
             aria-hidden="true"
-            className="flex size-16 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xl font-semibold text-accent-ink ring-1 ring-inset ring-accent/35"
+            className="flex size-16 shrink-0 items-center justify-center rounded-none bg-accent-soft font-mono text-xl font-semibold text-accent-ink ring-1 ring-inset ring-accent/35"
           >
             {initial || '·'}
           </span>
@@ -399,7 +389,7 @@ export function ZylaraProfilePanel() {
       </section>
 
       {/* Personal data */}
-      <ConsoleCard title={t('profile.personalTitle')} description={t('profile.personalDescription')}>
+      <ConsoleCard split title={t('profile.personalTitle')} description={t('profile.personalDescription')}>
         <form onSubmit={saveName} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="min-w-0 flex-1">
             <ConsoleLabel htmlFor="profile-name">{t('profile.nameLabel')}</ConsoleLabel>
@@ -619,6 +609,7 @@ export function ZylaraProfilePanel() {
 
       {/* Password */}
       <ConsoleCard
+        split
         title={t('profile.passwordTitle')}
         description={
           account.hasPassword ? t('profile.passwordDescription') : t('profile.passwordSetDescription')
@@ -738,6 +729,7 @@ export function ZylaraProfilePanel() {
 
       {/* Active sessions */}
       <ConsoleCard
+        split
         title={t('profile.sessionsTitle')}
         description={t('profile.sessionsDescription')}
         action={
@@ -752,10 +744,7 @@ export function ZylaraProfilePanel() {
             {t(sessionsError)}
           </ConsoleNotice>
         ) : sessionsLoading && sessions.length === 0 ? (
-          <p className="flex items-center gap-2 text-xs text-foreground-muted">
-            <Spinner />
-            {t('profile.sessionsLoading')}
-          </p>
+          <ConsoleLoading label={t('profile.sessionsLoading')} />
         ) : (
           <div className="flex flex-col gap-3">
             <ul className="flex flex-col gap-2">
@@ -833,7 +822,7 @@ export function ZylaraProfilePanel() {
       </ConsoleCard>
 
       {/* Danger zone */}
-      <ConsoleCard title={t('profile.dangerTitle')}>
+      <ConsoleCard split title={t('profile.dangerTitle')}>
         <p className="max-w-2xl text-xs leading-relaxed text-foreground-muted">
           {t('profile.dangerDescription')}
         </p>
