@@ -124,9 +124,9 @@
   --tracking-tighter: -0.028em;
 
   --font-sans:
-    var(--font-inter), 'Segoe UI', system-ui, 'PingFang SC', 'Hiragino Sans GB',
+    var(--font-inter, 'Segoe UI'), 'Segoe UI', system-ui, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  --font-mono: var(--font-mono-jetbrains), ui-monospace, 'Cascadia Code', monospace;
+  --font-mono: var(--font-mono-jetbrains, ui-monospace), ui-monospace, 'Cascadia Code', monospace;
 
   --radius-xl: 0.75rem;
   --radius-2xl: 1rem;

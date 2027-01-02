@@ -5,6 +5,19 @@
     "ogBadge": "local-first",
     "appSubCategory": "Personal AI agents"
   },
+  "Errors": {
+    "notFound": {
+      "title": "We've lost the trail.",
+      "description": "Even our scouts couldn't find this page. It may have moved, or the address might be incorrect."
+    },
+    "unexpected": {
+      "title": "A signal got lost.",
+      "description": "Something went wrong while loading this page. Try again in a moment, or head back to the home page."
+    },
+    "home": "Back to home",
+    "docs": "Explore documentation",
+    "retry": "Try again"
+  },
   "Nav": {
     "product": "Product",
     "pricing": "Pricing",

@@ -5,6 +5,19 @@
     "ogBadge": "local-first",
     "appSubCategory": "Agentes de IA pessoais"
   },
+  "Errors": {
+    "notFound": {
+      "title": "Perdemos a trilha.",
+      "description": "Nem nossos exploradores encontraram essa página. Ela pode ter mudado de endereço ou o link pode estar incorreto."
+    },
+    "unexpected": {
+      "title": "Perdemos o sinal.",
+      "description": "Algo deu errado ao carregar esta página. Tente novamente em instantes ou volte à página inicial."
+    },
+    "home": "Voltar ao início",
+    "docs": "Explorar documentação",
+    "retry": "Tentar novamente"
+  },
   "Nav": {
     "product": "Produto",
     "pricing": "Preços",

@@ -5,6 +5,19 @@
     "ogBadge": "本地优先",
     "appSubCategory": "个人 AI 智能体"
   },
+  "Errors": {
+    "notFound": {
+      "title": "我们迷路了。",
+      "description": "连我们的探索智能体也找不到这个页面。页面可能已移动，或者链接有误。"
+    },
+    "unexpected": {
+      "title": "信号中断了。",
+      "description": "加载此页面时出现了问题。请稍后重试，或返回首页。"
+    },
+    "home": "返回首页",
+    "docs": "浏览文档",
+    "retry": "重试"
+  },
   "Nav": {
     "product": "产品",
     "pricing": "定价",
