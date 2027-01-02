@@ -1611,86 +1611,111 @@
     "title": "Your agents. Your rules. Your computer.",
     "subtitle": "Zylara brings a team of AI agents to your desktop: each one with a job, the model you choose, its own memory, routines and approvals — without depending on a cloud.",
     "quickNavLabel": "Product sections",
+    "hero": {
+      "lineup": "Create and customize your own agents",
+      "teamCta": "Build my team",
+      "teamHint": "From a template or your own way",
+      "downloadCta": "Download Zylara",
+      "downloadHint": "Free, for desktop"
+    },
     "sections": {
       "team": {
         "eyebrow": "Team",
         "title": "Give every agent a job",
-        "subtitle": "Start from a template, give it a name, role and instructions, and tune what each persona can do.",
-        "body": [
-          "A Zylara agent is a persona configured once and reused across conversations: name, role, department, avatar, model with fallback, instructions, working folder, permission mode and durable memory.",
-          "The team lives in the Agents layout, with recent conversations, usage stats, a daily budget and JSON export. Archived personas can be restored without losing their history."
-        ],
-        "points": [
-          "Eight ready templates: Assistant, Researcher, Engineer, Reviewer, Writer, Operations, Analyst and Support",
-          "Create with AI: describe the agent and review the draft in the six-tab editor",
-          "Durable memory with up to 200 notes per agent, private or shared",
-          "Daily budget in US dollars, concurrent turn limits and notification preferences"
+        "subtitle": "Templates are only the starting point: create your own agents with the name, role, instructions and permissions you want.",
+        "rosterLabel": "Agent templates",
+        "template": "Ready template",
+        "requestLabel": "Ask for something like",
+        "fieldsLabel": "You set these on every agent",
+        "fields": [
+          "Model and fallback",
+          "Instructions",
+          "Working folder",
+          "Permission mode",
+          "Durable memory",
+          "Daily budget"
         ],
         "items": [
           {
             "title": "Assistant",
-            "description": "Runs your day, answers questions and routes work to another agent."
+            "description": "Runs your day, answers questions and routes work to another agent.",
+            "request": "Sort out what I need to handle today and say who on the team takes each item."
           },
           {
             "title": "Researcher",
-            "description": "Searches the web with sources, compares options and summarizes findings."
+            "description": "Searches the web with sources, compares options and summarizes findings.",
+            "request": "Compare three queue libraries and cite your sources."
           },
           {
             "title": "Engineer",
-            "description": "Works in folders in Code mode, with plans, diffs and reviewable commits."
+            "description": "Works in folders in Code mode, with plans, diffs and reviewable commits.",
+            "request": "Plan the rate limit fix and show me the diff before committing."
           },
           {
             "title": "Reviewer",
-            "description": "Reads plans, diffs and output before you accept and flags what drifted."
+            "description": "Reads plans, diffs and output before you accept and flags what drifted.",
+            "request": "Review this plan and flag what drifted from what we agreed."
           },
           {
             "title": "Writer",
-            "description": "Turns notes and sources into reports, drafts and messages in your voice."
+            "description": "Turns notes and sources into reports, drafts and messages in your voice.",
+            "request": "Turn these notes into a one-page report."
           },
           {
             "title": "Operations",
-            "description": "Handles recurring routines, checklists and follow-ups on open items."
+            "description": "Handles recurring routines, checklists and follow-ups on open items.",
+            "request": "Check this week’s open items and build the checklist."
           },
           {
             "title": "Analyst",
-            "description": "Reads spreadsheets and documents, cross-checks numbers and returns tables and charts."
+            "description": "Reads spreadsheets and documents, cross-checks numbers and returns tables and charts.",
+            "request": "Cross-check both spreadsheets and chart the differences."
           },
           {
             "title": "Support",
-            "description": "Organizes requests, prepares replies and escalates what needs a person."
+            "description": "Organizes requests, prepares replies and escalates what needs a person.",
+            "request": "Group these requests and draft the replies for me to review."
+          },
+          {
+            "title": "Your agent",
+            "description": "You set the name, role, avatar, model and instructions — or describe what you need and review the draft made with AI.",
+            "request": "Create an agent that tracks my contracts and warns me about deadlines."
           }
-        ]
+        ],
+        "custom": "Custom"
       },
       "routines": {
         "eyebrow": "Routines",
         "title": "Work that repeats becomes a routine",
         "subtitle": "Schedule an instruction by interval or time, or trigger it on an event — and read the result in the agent's main conversation.",
-        "body": [
-          "A routine is a stored instruction that runs on a schedule or on an event and posts its result to the agent's main conversation. You can run it now, check the last 30 runs, pause, edit or delete it without losing the conversation.",
-          "Each agent can hold up to 50 routines. They run on your computer, only while the app is open, and an unattended run that needs approval fails closed instead of waiting for someone who is not there."
-        ],
         "points": [
           "Every interval (5 to 10,080 minutes) or daily, with days of the week",
           "Scheduled or event trigger, up to 50 routines per agent",
           "Result posted to the agent's main conversation, like any other answer",
           "Runs only while the app is open: nothing keeps running in a cloud or replays missed runs"
         ],
-        "items": [
+        "mockTitle": "Scheduled routines",
+        "example": "Example",
+        "schedule": [
           {
-            "title": "Scheduled",
-            "description": "Every weekday at 8 AM, every hour or at the interval you set."
+            "when": "08:00",
+            "task": "Summary of today’s open items",
+            "agent": "Operations · weekdays"
           },
           {
-            "title": "By event",
-            "description": "Fires when the configured event happens, without waiting for the clock."
+            "when": "6 h",
+            "task": "Market news, with sources",
+            "agent": "Researcher · interval"
           },
           {
-            "title": "Run now",
-            "description": "Runs the routine immediately without changing its schedule."
+            "when": "17:00",
+            "task": "Check the week’s numbers",
+            "agent": "Analyst · Friday"
           },
           {
-            "title": "Run history",
-            "description": "The last 30 runs with status, plus the Routines tab in the agent panel."
+            "when": "event",
+            "task": "Draft the report",
+            "agent": "Writer · event trigger"
           }
         ]
       },
@@ -1698,28 +1723,30 @@
         "eyebrow": "Channels and teams",
         "title": "Several agents in the same conversation",
         "subtitle": "A channel brings up to six agents together to discuss, split work or review what another one proposed.",
-        "body": [
-          "Create a channel, pick the members and, optionally, a leader. Without a leader, everyone may answer; with a leader, it answers first and can delegate to the rest of the team. Use @name to call a specific agent.",
-          "Each reply is generated in the agent's private thread and then published to the channel, so the discussion stays readable and every persona keeps its own context. If a member fails, the channel says so and keeps the replies that succeeded."
-        ],
         "points": [
           "Up to 6 agents per channel and an optional leader",
           "Mention by @name or send to everyone",
           "Each agent answers with its own model and settings",
           "Usage and cost stats per agent and for the whole team"
         ],
-        "items": [
+        "mockTitle": "#launch",
+        "example": "Example",
+        "chat": [
           {
-            "title": "Everyone answers",
-            "description": "Without a leader, every member can contribute their point of view."
+            "author": "You",
+            "text": "We need to decide what goes into the next release."
           },
           {
-            "title": "Leader coordinates",
-            "description": "The leader answers first and delegates to the right role."
+            "author": "Assistant · leader",
+            "text": "Splitting it: @Researcher collects requests, @Reviewer flags risks."
           },
           {
-            "title": "@mention",
-            "description": "Call a specific agent without interrupting the rest of the team."
+            "author": "Researcher",
+            "text": "Requests cluster around export and shortcuts. Sources attached."
+          },
+          {
+            "author": "Reviewer",
+            "text": "Export touches local data: I want a plan before any code."
           }
         ]
       },
@@ -1727,69 +1754,75 @@
         "eyebrow": "Computer use",
         "title": "A computer of their own",
         "subtitle": "With Docker, the agent gets a private desktop and an isolated browser — shown live and approved action by action.",
-        "body": [
-          "In the Screen tab you follow the agent's private desktop: it takes screenshots, clicks, types, scrolls, reads the accessibility tree and drives an isolated browser over CDP. Every step is a tool call that shows up in the transcript.",
-          "Outside Autonomous mode, every action asks Allow or Deny with no persistent grant. The container has its own filesystem and cannot see your files unless you copy them in; you can take over with the button or Ctrl+Alt+Shift+Q."
-        ],
         "points": [
           "Private desktop in Docker with a separately downloaded image",
           "Up to 20 actions per turn and 120 per hour, with an audit trail (typed text is not stored)",
           "App and host allow/deny lists; sensitive windows are denied",
           "Real desktop control is Windows-only; on macOS and Linux the path is the container"
         ],
-        "items": [
-          {
-            "title": "Live screen",
-            "description": "Watch what the agent is doing in the Screen tab and the transcript."
-          },
-          {
-            "title": "Per-action approval",
-            "description": "Allow or deny each step instead of trusting the whole session."
-          },
-          {
-            "title": "Isolated browser",
-            "description": "CDP-controlled browsing inside the agent environment."
-          },
-          {
-            "title": "Take control",
-            "description": "Switch to your keyboard and mouse and hand it back when ready."
-          }
-        ]
+        "demo": {
+          "title": "Agent screen",
+          "statusWaiting": "Waiting for you",
+          "statusDenied": "Denied",
+          "statusDone": "Done",
+          "export": "Export",
+          "fileLabel": "No file yet",
+          "fileName": "weekly-report.csv",
+          "steps": [
+            {
+              "action": "Take a screenshot",
+              "detail": "The agent needs to see its private desktop before acting."
+            },
+            {
+              "action": "Open the reports page",
+              "detail": "Navigation inside the isolated browser."
+            },
+            {
+              "action": "Click Export",
+              "detail": "Click on the highlighted button."
+            },
+            {
+              "action": "Type the file name",
+              "detail": "Typed text is not stored in the audit trail."
+            }
+          ],
+          "allow": "Allow",
+          "deny": "Deny",
+          "restart": "Start over",
+          "deniedText": "Action denied: it does not run and you decide what happens next.",
+          "doneText": "File exported, every step approved by you and recorded in the transcript."
+        }
       },
       "models": {
         "eyebrow": "Models",
         "title": "The model you already pay for",
         "subtitle": "OpenCode, OpenAI, Anthropic, Gemini, xAI and 20+ key-based providers — or a local OpenAI-compatible endpoint.",
-        "body": [
-          "The bundled catalog lists 26 providers and 464 models with context size, maximum output, price and vision and reasoning support. You connect the plan or key you prefer and pay the provider directly, with no markup. The native ZylaraAI provider is optional and uses prepaid US-dollar credits as a quota at the API list price.",
-          "Each agent picks its own model and a fallback; in Code and Agents layouts you can switch models between turns. The app also accepts Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint."
+        "stats": [
+          {
+            "value": "26",
+            "label": "providers"
+          },
+          {
+            "value": "464",
+            "label": "models in the catalog"
+          },
+          {
+            "value": "0%",
+            "label": "markup on your key"
+          }
         ],
-        "points": [
-          "OpenCode Go subscription, OpenCode Zen credits, ChatGPT plan or API key",
-          "26 providers and 464 models in the catalog, plus local models via a compatible endpoint",
-          "Model and fallback per agent, switchable between turns",
-          "Token, cost and most-used-model stats per agent and team"
-        ],
-        "items": [
+        "routes": [
           {
-            "title": "OpenCode Go and Zen",
-            "description": "Subscription or credits through OpenCode Console, with CLI login detection."
+            "title": "Your plan",
+            "description": "OpenCode Go, Zen credits or an eligible ChatGPT plan."
           },
           {
-            "title": "OpenAI",
-            "description": "Continue with ChatGPT for an eligible plan or connect an API key."
+            "title": "Your key",
+            "description": "Official API key, paid straight to the provider. ZylaraAI credits are optional."
           },
           {
-            "title": "Anthropic and Gemini",
-            "description": "Official API keys, with catalog models and per-million-token prices."
-          },
-          {
-            "title": "Other providers",
-            "description": "DeepSeek, xAI (Grok), Mistral, Kimi, GLM, MiniMax, OpenRouter and more."
-          },
-          {
-            "title": "Local endpoint",
-            "description": "Ollama, LM Studio or vLLM through an OpenAI-compatible provider."
+            "title": "Your endpoint",
+            "description": "Ollama, LM Studio, vLLM or any OpenAI-compatible endpoint."
           }
         ]
       },
@@ -1797,16 +1830,40 @@
         "eyebrow": "Control",
         "title": "You approve what matters",
         "subtitle": "Permission modes, risk labels and a stop button that works — for every agent and every turn.",
-        "body": [
-          "Read, Review, Edit and Autonomous define what runs without asking. Regardless of mode, every call gets a risk label — read, command, destructive, secret or outside the workspace — before execution.",
-          "Approving, denying or interrupting are normal answers. The transcript keeps the plan, the tools called, the model that answered and what was reverted; the stop button ends the turn without deleting the session."
+        "modesLabel": "Permission modes",
+        "modes": [
+          {
+            "id": "read",
+            "name": "Read",
+            "description": "The agent reads and answers without changing anything."
+          },
+          {
+            "id": "review",
+            "name": "Review",
+            "description": "Reads freely and asks before editing or running."
+          },
+          {
+            "id": "edit",
+            "name": "Edit",
+            "description": "Edits workspace files and still asks before commands."
+          },
+          {
+            "id": "auto",
+            "name": "Autonomous",
+            "description": "Works on its own inside the workspace. Use it when you trust the task."
+          }
         ],
-        "points": [
-          "Four permission modes, per agent",
-          "Explicit approval for risk, secrets and paths outside the workspace",
-          "Unattended routines fail closed instead of waiting for approval",
-          "Stop ends the turn; revert undoes a file or the whole turn"
+        "actions": [
+          "Read files",
+          "Edit files",
+          "Run commands",
+          "Leave the workspace"
         ],
+        "states": {
+          "run": "Runs",
+          "ask": "Asks first",
+          "off": "Not allowed"
+        },
         "items": [
           {
             "title": "By risk",
@@ -1830,33 +1887,41 @@
         "eyebrow": "Local-first",
         "title": "Your data stays on your computer",
         "subtitle": "Conversations, memories, artifacts and keys in a local folder — no hosted workspace to sync.",
-        "body": [
-          "Zylara is a Tauri desktop app with data in a folder under your user profile. There is no Zylara account, relay server or upload of your conversations: prompts only leave for the model provider you configured.",
-          "The code is open source under MIT, installers are free and the app warns when a new version exists — nothing installs silently. The price of freedom is simple: backup, syncing across machines and disk protection are yours."
-        ],
-        "points": [
-          "Local data folder, with export and deletion at any time",
-          "No account to open the app and no analytics on the site",
-          "MIT code at Hyska-Software/ZylaraAi",
-          "Routines and agents stop when the app closes — there is no always-on cloud"
-        ],
-        "items": [
+        "machine": "Your computer",
+        "folders": [
           {
-            "title": "Local folder",
-            "description": "Conversations, memories, artifacts, skills, plugins and credentials in your profile."
+            "title": "conversations/",
+            "description": "Chats and transcripts"
           },
           {
-            "title": "No cloud",
-            "description": "No server of ours stores conversations or runs agents for you."
+            "title": "memories",
+            "description": "Agent memories"
           },
           {
-            "title": "MIT",
-            "description": "Read, build, audit and redistribute; forks may not pretend to be official."
+            "title": "artifacts/",
+            "description": "Generated files"
           },
           {
-            "title": "Backup",
-            "description": "Copying the folder moves the whole team to another machine."
+            "title": "skills/ · plugins/",
+            "description": "What you installed"
+          },
+          {
+            "title": "credentials",
+            "description": "Provider keys and logins"
+          },
+          {
+            "title": "backup",
+            "description": "Copy the folder to move the whole team"
           }
+        ],
+        "outbound": "Only prompts leave",
+        "provider": "Your model provider",
+        "providerHint": "Only the one you configure. With a local endpoint, not even that leaves the machine.",
+        "absent": [
+          "No relay server",
+          "No account to open the app",
+          "No analytics on the site",
+          "No always-on cloud"
         ]
       }
     }

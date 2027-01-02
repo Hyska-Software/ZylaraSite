@@ -1611,86 +1611,111 @@
     "title": "Seus agentes. Suas regras. Seu computador.",
     "subtitle": "O Zylara reúne um time de agentes de IA no desktop: cada um com um trabalho, o modelo que você escolher, memória própria, rotinas e aprovações — sem depender de uma nuvem.",
     "quickNavLabel": "Seções do produto",
+    "hero": {
+      "lineup": "Crie e personalize seus próprios agentes",
+      "teamCta": "Montar meu time",
+      "teamHint": "De um template ou do seu jeito",
+      "downloadCta": "Baixar o Zylara",
+      "downloadHint": "Grátis, para desktop"
+    },
     "sections": {
       "team": {
         "eyebrow": "Time",
         "title": "Dê um trabalho a cada agente",
-        "subtitle": "Comece por um template, dê nome, papel e instruções, e ajuste o que cada persona pode fazer.",
-        "body": [
-          "Um agente do Zylara é uma persona configurada uma vez e reutilizada em conversas: nome, papel, departamento, avatar, modelo com fallback, instruções, pasta de trabalho, modo de permissão e memória durável.",
-          "O time fica no layout Agentes, com conversas recentes, estatísticas de uso, orçamento diário e exportação em JSON. Personas arquivadas podem ser restauradas sem perder o histórico."
-        ],
-        "points": [
-          "Oito templates prontos: Assistente, Pesquisador, Engenheiro, Revisor, Redator, Operações, Analista e Suporte",
-          "Criar com IA: descreva o agente e revise o rascunho no editor de seis abas",
-          "Memória durável com até 200 notas por agente, privadas ou compartilhadas",
-          "Orçamento diário em dólar, limite de turnos simultâneos e preferências de notificação"
+        "subtitle": "Os templates são só o ponto de partida: crie seus próprios agentes, com o nome, o papel, as instruções e as permissões que quiser.",
+        "rosterLabel": "Templates de agente",
+        "template": "Template pronto",
+        "requestLabel": "Peça algo assim",
+        "fieldsLabel": "Você ajusta em cada agente",
+        "fields": [
+          "Modelo e fallback",
+          "Instruções",
+          "Pasta de trabalho",
+          "Modo de permissão",
+          "Memória durável",
+          "Orçamento diário"
         ],
         "items": [
           {
             "title": "Assistente",
-            "description": "Coordena o dia, responde dúvidas e encaminha o que precisa de outro agente."
+            "description": "Coordena o dia, responde dúvidas e encaminha o que precisa de outro agente.",
+            "request": "Organize o que preciso resolver hoje e diga quem do time cuida de cada item."
           },
           {
             "title": "Pesquisador",
-            "description": "Busca na web com fontes, compara opções e resume o que encontrou."
+            "description": "Busca na web com fontes, compara opções e resume o que encontrou.",
+            "request": "Compare três bibliotecas de filas e cite as fontes."
           },
           {
             "title": "Engenheiro",
-            "description": "Trabalha em pastas no modo Code, com plano, diffs e commits revisáveis."
+            "description": "Trabalha em pastas no modo Code, com plano, diffs e commits revisáveis.",
+            "request": "Planeje a correção do limite de requisições e me mostre o diff antes do commit."
           },
           {
             "title": "Revisor",
-            "description": "Lê planos, diffs e entregas antes de você aceitar e aponta o que fugiu do combinado."
+            "description": "Lê planos, diffs e entregas antes de você aceitar e aponta o que fugiu do combinado.",
+            "request": "Revise este plano e aponte o que saiu do combinado."
           },
           {
             "title": "Redator",
-            "description": "Transforma notas e fontes em relatórios, rascunhos e mensagens no seu tom."
+            "description": "Transforma notas e fontes em relatórios, rascunhos e mensagens no seu tom.",
+            "request": "Transforme estas notas em um relatório de uma página."
           },
           {
             "title": "Operações",
-            "description": "Cuida de rotinas recorrentes, checklists e acompanhamento de pendências."
+            "description": "Cuida de rotinas recorrentes, checklists e acompanhamento de pendências.",
+            "request": "Confira as pendências da semana e monte o checklist."
           },
           {
             "title": "Analista",
-            "description": "Lê planilhas e documentos, cruza números e devolve tabelas e gráficos."
+            "description": "Lê planilhas e documentos, cruza números e devolve tabelas e gráficos.",
+            "request": "Cruze as duas planilhas e mostre as diferenças em um gráfico."
           },
           {
             "title": "Suporte",
-            "description": "Organiza pedidos, prepara respostas e escala o que precisa de uma pessoa."
+            "description": "Organiza pedidos, prepara respostas e escala o que precisa de uma pessoa.",
+            "request": "Agrupe estes pedidos e prepare as respostas para eu revisar."
+          },
+          {
+            "title": "Seu agente",
+            "description": "Você define nome, papel, avatar, modelo e instruções — ou descreve o que precisa e revisa o rascunho criado com IA.",
+            "request": "Crie um agente que acompanha meus contratos e avisa sobre os prazos."
           }
-        ]
+        ],
+        "custom": "Personalizado"
       },
       "routines": {
         "eyebrow": "Rotinas",
         "title": "Trabalho que se repete vira rotina",
         "subtitle": "Agende uma instrução por intervalo ou horário, ou dispare por evento — e leia o resultado na conversa principal do agente.",
-        "body": [
-          "Uma rotina é uma instrução guardada que roda no relógio ou por evento e publica o resultado na conversa principal do agente. Você pode rodar agora, acompanhar o histórico das últimas 30 execuções, pausar, editar ou excluir sem apagar a conversa.",
-          "Cada agente pode ter até 50 rotinas. Elas rodam no seu computador, só enquanto o app está aberto, e uma execução não assistida que precise de aprovação falha fechada em vez de esperar por alguém que não está ali."
-        ],
         "points": [
           "Frequência por intervalo (5 a 10.080 minutos) ou diária, com dias da semana",
           "Gatilho agendado ou por evento, com até 50 rotinas por agente",
           "Resultado postado na conversa principal do agente, como qualquer outra resposta",
           "Roda só com o app aberto: nada fica rodando em nuvem nem repete execuções perdidas"
         ],
-        "items": [
+        "mockTitle": "Rotinas agendadas",
+        "example": "Exemplo",
+        "schedule": [
           {
-            "title": "Agendada",
-            "description": "Todo dia útil às 8h, a cada hora ou no intervalo que você definir."
+            "when": "08:00",
+            "task": "Resumo das pendências do dia",
+            "agent": "Operações · dias úteis"
           },
           {
-            "title": "Por evento",
-            "description": "Dispara quando o evento configurado acontece, sem esperar o relógio."
+            "when": "6 h",
+            "task": "Novidades do mercado, com fontes",
+            "agent": "Pesquisador · por intervalo"
           },
           {
-            "title": "Executar agora",
-            "description": "Roda a rotina na hora, sem alterar o agendamento."
+            "when": "17:00",
+            "task": "Conferir os números da semana",
+            "agent": "Analista · sexta-feira"
           },
           {
-            "title": "Histórico",
-            "description": "Últimas 30 execuções com status, e a aba Rotinas no painel do agente."
+            "when": "evento",
+            "task": "Rascunhar o relatório",
+            "agent": "Redator · disparo por evento"
           }
         ]
       },
@@ -1698,28 +1723,30 @@
         "eyebrow": "Canais e times",
         "title": "Vários agentes na mesma conversa",
         "subtitle": "Um canal reúne até seis agentes para debater, dividir trabalho ou revisar o que outro propôs.",
-        "body": [
-          "Crie um canal, escolha os membros e, se quiser, um líder. Sem líder, todos podem responder; com líder, ele responde primeiro e pode delegar para o resto do time. Use @nome para chamar um agente específico.",
-          "Cada resposta é gerada numa conversa privada do agente e publicada no canal, então o debate fica legível e cada persona mantém o próprio contexto. Se algum membro falhar, o canal avisa e mantém as respostas que deram certo."
-        ],
         "points": [
           "Até 6 agentes por canal e líder opcional",
           "Menção por @nome ou mensagem para todos",
           "Cada agente responde com o próprio modelo e configuração",
           "Estatísticas de uso e custo por agente e por time"
         ],
-        "items": [
+        "mockTitle": "#lancamento",
+        "example": "Exemplo",
+        "chat": [
           {
-            "title": "Todos respondem",
-            "description": "Sem líder, cada membro pode contribuir com o seu ponto de vista."
+            "author": "Você",
+            "text": "Precisamos decidir o que entra na próxima versão."
           },
           {
-            "title": "Líder coordena",
-            "description": "O líder responde primeiro e delega para quem tem o papel certo."
+            "author": "Assistente · líder",
+            "text": "Vou dividir: @Pesquisador levanta os pedidos e @Revisor aponta os riscos."
           },
           {
-            "title": "@menção",
-            "description": "Chame um agente específico sem interromper o resto do time."
+            "author": "Pesquisador",
+            "text": "Os pedidos se concentram em exportação e atalhos. Fontes anexadas."
+          },
+          {
+            "author": "Revisor",
+            "text": "Exportação mexe em dados locais: peço um plano antes do código."
           }
         ]
       },
@@ -1727,69 +1754,75 @@
         "eyebrow": "Computer use",
         "title": "Um computador só para eles",
         "subtitle": "Com Docker, o agente ganha um desktop privado e um navegador isolado — visível ao vivo e com aprovação por ação.",
-        "body": [
-          "Na aba Tela você acompanha o desktop privado do agente: ele tira prints, clica, digita, rola a página, lê a árvore de acessibilidade e usa um navegador isolado via CDP. Cada passo é uma chamada de ferramenta que aparece no transcript.",
-          "Fora do modo Autônomo, toda ação pede Permitir ou Negar, sem concessão permanente. O contêiner tem sistema de arquivos próprio e não enxerga seus arquivos sem cópia explícita; você pode assumir o controle pelo botão ou por Ctrl+Alt+Shift+Q."
-        ],
         "points": [
           "Desktop privado em Docker com imagem baixada à parte",
           "Até 20 ações por turno e 120 por hora, com auditoria (texto digitado não é guardado)",
           "Allowlists e denylists de apps e hosts; janelas sensíveis são negadas",
           "Controle do desktop real só no Windows; no macOS e Linux, o caminho é o contêiner"
         ],
-        "items": [
-          {
-            "title": "Tela ao vivo",
-            "description": "Assista ao que o agente está fazendo na aba Tela e no transcript."
-          },
-          {
-            "title": "Aprovação por ação",
-            "description": "Permitir ou Negar a cada passo, sem confiar na sessão inteira."
-          },
-          {
-            "title": "Navegador isolado",
-            "description": "Navegação controlada por CDP dentro do ambiente do agente."
-          },
-          {
-            "title": "Assumir o controle",
-            "description": "Troque para o seu teclado e mouse e devolva quando quiser."
-          }
-        ]
+        "demo": {
+          "title": "Tela do agente",
+          "statusWaiting": "Aguardando você",
+          "statusDenied": "Negado",
+          "statusDone": "Concluído",
+          "export": "Exportar",
+          "fileLabel": "Nenhum arquivo ainda",
+          "fileName": "relatorio-semanal.csv",
+          "steps": [
+            {
+              "action": "Capturar a tela",
+              "detail": "O agente precisa ver o desktop privado antes de agir."
+            },
+            {
+              "action": "Abrir a página de relatórios",
+              "detail": "Navegação no navegador isolado."
+            },
+            {
+              "action": "Clicar em Exportar",
+              "detail": "Clique no botão destacado."
+            },
+            {
+              "action": "Digitar o nome do arquivo",
+              "detail": "O texto digitado não é guardado na auditoria."
+            }
+          ],
+          "allow": "Permitir",
+          "deny": "Negar",
+          "restart": "Recomeçar",
+          "deniedText": "Ação negada: ela não é executada e você decide o próximo passo.",
+          "doneText": "Arquivo exportado, com cada passo aprovado por você e registrado no transcript."
+        }
       },
       "models": {
         "eyebrow": "Modelos",
         "title": "O modelo que você já paga",
         "subtitle": "OpenCode, OpenAI, Anthropic, Gemini, xAI e mais de 20 provedores por chave — ou um endpoint local compatível com OpenAI.",
-        "body": [
-          "O catálogo embutido lista 26 provedores e 464 modelos com contexto, saída máxima, preço e suporte a visão e raciocínio. Você conecta o plano ou a chave que preferir e paga direto ao provedor, sem markup. O provedor nativo ZylaraAI é opcional e usa créditos pré-pagos em dólar como cota pelo preço de tabela da API.",
-          "Cada agente escolhe o próprio modelo e um fallback; nos layouts Code e Agentes dá para trocar de modelo entre turnos. O app também aceita Ollama, LM Studio, vLLM ou qualquer endpoint OpenAI-compatible."
+        "stats": [
+          {
+            "value": "26",
+            "label": "provedores"
+          },
+          {
+            "value": "464",
+            "label": "modelos no catálogo"
+          },
+          {
+            "value": "0%",
+            "label": "de markup na sua chave"
+          }
         ],
-        "points": [
-          "Assinatura OpenCode Go, créditos OpenCode Zen, plano ChatGPT ou API key",
-          "26 provedores e 464 modelos no catálogo, com modelos locais via endpoint compatível",
-          "Modelo e fallback por agente, com troca entre turnos",
-          "Estatísticas de tokens, custo e modelo mais usado por agente e por time"
-        ],
-        "items": [
+        "routes": [
           {
-            "title": "OpenCode Go e Zen",
-            "description": "Assinatura ou créditos pelo OpenCode Console, com login da CLI detectado."
+            "title": "Seu plano",
+            "description": "OpenCode Go, créditos Zen ou um plano ChatGPT elegível."
           },
           {
-            "title": "OpenAI",
-            "description": "Continue with ChatGPT para usar um plano elegível ou conecte uma API key."
+            "title": "Sua chave",
+            "description": "API key oficial, paga direto ao provedor. Os créditos ZylaraAI são opcionais."
           },
           {
-            "title": "Anthropic e Gemini",
-            "description": "API key oficial, com catálogo de modelos e preços por milhão de tokens."
-          },
-          {
-            "title": "Outros provedores",
-            "description": "DeepSeek, xAI (Grok), Mistral, Kimi, GLM, MiniMax, OpenRouter e mais."
-          },
-          {
-            "title": "Endpoint local",
-            "description": "Ollama, LM Studio ou vLLM via provedor OpenAI-compatible."
+            "title": "Seu endpoint",
+            "description": "Ollama, LM Studio, vLLM ou qualquer endpoint compatível com OpenAI."
           }
         ]
       },
@@ -1797,16 +1830,40 @@
         "eyebrow": "Controle",
         "title": "Você aprova o que importa",
         "subtitle": "Modos de permissão, rótulos de risco e um botão de parar que funciona — em cada agente e em cada turno.",
-        "body": [
-          "Leitura, Revisar, Editar e Autônomo definem o que roda sem perguntar. Independentemente do modo, cada chamada recebe um rótulo de risco — leitura, comando, destrutivo, segredo ou fora do workspace — antes da execução.",
-          "Aprovar, negar ou interromper são respostas normais. O transcript guarda o plano, as ferramentas chamadas, o modelo que respondeu e o que foi revertido; o botão de parar encerra o turno sem apagar a sessão."
+        "modesLabel": "Modos de permissão",
+        "modes": [
+          {
+            "id": "read",
+            "name": "Leitura",
+            "description": "O agente lê e responde, sem alterar nada."
+          },
+          {
+            "id": "review",
+            "name": "Revisar",
+            "description": "Lê livremente e pergunta antes de editar ou executar."
+          },
+          {
+            "id": "edit",
+            "name": "Editar",
+            "description": "Edita arquivos do workspace e ainda pergunta antes de comandos."
+          },
+          {
+            "id": "auto",
+            "name": "Autônomo",
+            "description": "Trabalha sozinho dentro do workspace. Use quando confiar na tarefa."
+          }
         ],
-        "points": [
-          "Quatro modos de permissão, por agente",
-          "Aprovação explícita para risco, segredos e caminhos fora do workspace",
-          "Rotinas não assistidas falham fechadas em vez de esperar aprovação",
-          "Parar encerra o turno; reverter desfaz arquivo ou turno inteiro"
+        "actions": [
+          "Ler arquivos",
+          "Editar arquivos",
+          "Executar comandos",
+          "Sair do workspace"
         ],
+        "states": {
+          "run": "Roda direto",
+          "ask": "Pergunta antes",
+          "off": "Não libera"
+        },
         "items": [
           {
             "title": "Por risco",
@@ -1830,33 +1887,41 @@
         "eyebrow": "Local-first",
         "title": "Seus dados ficam no seu computador",
         "subtitle": "Conversas, memórias, artefatos e chaves numa pasta local — sem workspace hospedado para sincronizar.",
-        "body": [
-          "O Zylara é um app desktop Tauri com dados numa pasta no seu perfil de usuário. Não existe conta Zylara, servidor de retransmissão nem upload das suas conversas: os prompts só saem para o provedor de modelo que você configurar.",
-          "O código é aberto sob licença MIT, os instaladores são gratuitos e o app avisa quando há uma versão nova — nada é instalado em silêncio. O preço da liberdade é simples: backup, sincronização entre máquinas e proteção do disco ficam com você."
-        ],
-        "points": [
-          "Pasta de dados local, com exportação e exclusão a qualquer momento",
-          "Sem conta para abrir o app e sem analytics no site",
-          "Código MIT em Hyska-Software/ZylaraAi",
-          "Rotinas e agentes param quando o app fecha — não há nuvem always-on"
-        ],
-        "items": [
+        "machine": "Seu computador",
+        "folders": [
           {
-            "title": "Pasta local",
-            "description": "Conversas, memórias, artefatos, skills, plugins e credenciais no seu perfil."
+            "title": "conversations/",
+            "description": "Conversas e transcripts"
           },
           {
-            "title": "Sem nuvem",
-            "description": "Nenhum servidor nosso guarda conversas ou executa agentes por você."
+            "title": "memórias",
+            "description": "Memórias dos agentes"
           },
           {
-            "title": "MIT",
-            "description": "Leia, compile, audite e redistribua; forks não podem fingir ser oficiais."
+            "title": "artifacts/",
+            "description": "Arquivos gerados"
           },
           {
-            "title": "Backup",
-            "description": "Copiar a pasta leva o time inteiro para outra máquina."
+            "title": "skills/ · plugins/",
+            "description": "O que você instalou"
+          },
+          {
+            "title": "credenciais",
+            "description": "Chaves e logins de provedores"
+          },
+          {
+            "title": "backup",
+            "description": "Copiar a pasta leva o time inteiro"
           }
+        ],
+        "outbound": "Só os prompts saem",
+        "provider": "Seu provedor de modelo",
+        "providerHint": "Apenas o que você configurar. Com um endpoint local, nem isso sai da máquina.",
+        "absent": [
+          "Sem servidor de retransmissão",
+          "Sem conta para abrir o app",
+          "Sem analytics no site",
+          "Sem nuvem always-on"
         ]
       }
     }

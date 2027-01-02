@@ -9,7 +9,6 @@ import { useAgentMotion } from './useAgentMotion';
 type PageIconSet = readonly [AgentIconId, AgentIconId, AgentIconId, AgentIconId];
 
 const PAGE_ICONS: Record<string, PageIconSet> = {
-  '/product': ['architect', 'concierge', 'engineer', 'support'],
   '/features': ['coach', 'challenger', 'guardian', 'designer'],
   '/how-it-works': ['architect', 'responder', 'reviewer', 'writer'],
   '/why-zylara': ['guardian', 'diver', 'explorer', 'companion'],

@@ -1,3 +1,5 @@
+import { CityBlocks } from './CitySkyline';
+
 /** A silhueta é desenhada em degraus na mesma grade dos sprites. */
 function ridge(points: [number, number][]) {
   let path = 'M0 100';
@@ -22,7 +24,13 @@ const forest = ridge([[0,54],[10,56],[29,63],[35,62],[53,70],[58,70],[80,80],[18
 // prettier-ignore
 const trees = [[0,66,1.5],[14,68,1],[21,71,0.65],[30,74,1.3],[37,73,0.8],[48,78,0.65],[56,80,1],[263,84,1],[270,80,0.6],[281,75,1.2],[289,73,0.7],[295,72,0.95],[306,70,1.6],[314,64,0.7],[320,67,1.2]];
 
-export function HeroLandscape({ compact = false }: { compact?: boolean }) {
+export function HeroLandscape({
+  compact = false,
+  scene = 'mountains',
+}: {
+  compact?: boolean;
+  scene?: 'mountains' | 'city';
+}) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-visible">
       <svg
@@ -83,27 +91,36 @@ export function HeroLandscape({ compact = false }: { compact?: boolean }) {
           <use href="#cloud" transform="translate(320 23) scale(-1.35 1.2)" />
           <use href="#cloud" transform="translate(237 38) scale(.82)" />
         </g>
-        <path d={far} fill="var(--background)" />
-        <path d={far} fill="currentColor" opacity=".61" />
-        <path
-          fill="var(--accent-ink)"
-          opacity=".58"
-          d="M10 39h2v-1h1v-1h2v-1h1v-1h1v1h1v1h1v1h1v1h-3v-1h-2v1h-2v1h-3zM49 47h1v-1h2v-1h1v-1h2v-1h1v1h1v1h1v1h4v1h-6v-1h-2v1h-2v1h-3zM266 45h1v-1h2v-1h1v-1h1v1h2v1h1v1h-3v-1h-1v2h-4zM280 44h2v-1h1v-1h2v-1h1v-1h1v1h1v1h2v1h1v1h-3v-1h-2v1h-2v1h-4z"
-        />
-        <path
-          fill="var(--accent-soft)"
-          opacity=".32"
-          d="M17 38h1v1h4v1h3v-1h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2v1h1v1h1v1h1v7H27v-9h-3v-4h-3v-4h-3zM55 46h2v1h6v1h3v2h3v2h3v2h2v2h3v7H66v-4h-3v-4h-4v-5h-2zM285 43h2v2h-2v3h-2v2h-2v4h-4v3h-5v-6h4v-4h4v-2h4v-1h1z"
-        />
-        <path d={near} fill="var(--background)" />
-        <path d={near} fill="currentColor" opacity=".34" />
-        <path d={forest} fill="var(--accent-soft)" />
-        <g fill="var(--background)">
-          {trees.map(([x, y, scale]) => (
-            <use key={x} href="#pine" transform={`translate(${x} ${y}) scale(${scale})`} />
-          ))}
-          <path d="M0 63h12v3h9v2h12v4h12v3h12v3h18v5h170v-5h20v-5h20v-4h11v-3h13v-4h11v38H0z" />
-        </g>
+        {scene === 'city' ? (
+          // A cidade usa grade de 312 colunas; esta paisagem tem 320.
+          <g transform="scale(1.0256 1)">
+            <CityBlocks id="hero-windows" ground="var(--background)" />
+          </g>
+        ) : (
+          <>
+            <path d={far} fill="var(--background)" />
+            <path d={far} fill="currentColor" opacity=".61" />
+            <path
+              fill="var(--accent-ink)"
+              opacity=".58"
+              d="M10 39h2v-1h1v-1h2v-1h1v-1h1v1h1v1h1v1h1v1h-3v-1h-2v1h-2v1h-3zM49 47h1v-1h2v-1h1v-1h2v-1h1v1h1v1h1v1h4v1h-6v-1h-2v1h-2v1h-3zM266 45h1v-1h2v-1h1v-1h1v1h2v1h1v1h-3v-1h-1v2h-4zM280 44h2v-1h1v-1h2v-1h1v-1h1v1h1v1h2v1h1v1h-3v-1h-2v1h-2v1h-4z"
+            />
+            <path
+              fill="var(--accent-soft)"
+              opacity=".32"
+              d="M17 38h1v1h4v1h3v-1h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h2v1h1v1h1v1h1v7H27v-9h-3v-4h-3v-4h-3zM55 46h2v1h6v1h3v2h3v2h3v2h2v2h3v7H66v-4h-3v-4h-4v-5h-2zM285 43h2v2h-2v3h-2v2h-2v4h-4v3h-5v-6h4v-4h4v-2h4v-1h1z"
+            />
+            <path d={near} fill="var(--background)" />
+            <path d={near} fill="currentColor" opacity=".34" />
+            <path d={forest} fill="var(--accent-soft)" />
+            <g fill="var(--background)">
+              {trees.map(([x, y, scale]) => (
+                <use key={x} href="#pine" transform={`translate(${x} ${y}) scale(${scale})`} />
+              ))}
+              <path d="M0 63h12v3h9v2h12v4h12v3h12v3h18v5h170v-5h20v-5h20v-4h11v-3h13v-4h11v38H0z" />
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );
