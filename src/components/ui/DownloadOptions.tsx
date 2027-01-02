@@ -1,16 +1,33 @@
 import { getTranslations } from 'next-intl/server';
+import { AgentIcon } from '@/components/agents/AgentIcon';
 import { PlatformIcon } from '@/components/download/PlatformIcon';
+import { CityBlocks } from '@/components/sections/CitySkyline';
 import { Badge } from '@/components/ui/Badge';
-import { buttonClassName, ButtonLink } from '@/components/ui/Button';
-import { downloadPlatforms, isExperimentalPlatform, type LatestRelease } from '@/lib/site';
+import { buttonClassName } from '@/components/ui/Button';
+import { Link } from '@/i18n/navigation';
+import type { AgentIconId } from '@/lib/agentIcons';
+import { cn } from '@/lib/cn';
+import {
+  downloadPlatforms,
+  isExperimentalPlatform,
+  type DownloadPlatform,
+  type LatestRelease,
+} from '@/lib/site';
+
+/** Sprite pousado no palco de cada plataforma. */
+const platformAgents: Record<DownloadPlatform, AgentIconId> = {
+  windows: 'launcher',
+  macos: 'designer',
+  linux: 'engineer',
+};
 
 /**
  * Cards de plataforma da landing.
  *
- * Cada card entrega o instalador principal direto da release (o mesmo href que
- * a página `/download` monta) e deixa o caminho secundário para "outros
- * formatos" no link `#<plataforma>` — o clique de download não passa mais por
- * uma página intermediária.
+ * Cada card tem um palco em pixel art (cidade do site, ícone da plataforma e um
+ * agente), o arquivo da release com o formato em destaque, o botão do
+ * instalador principal (o mesmo href que a página `/download` monta) e um
+ * rodapé para "outros formatos" no link `#<plataforma>`.
  *
  * macOS e Linux ainda são builds experimentais: o card ganha o selo "Beta" e
  * o aviso fica numa linha única abaixo da grade, sem competir com o CTA.
@@ -20,11 +37,10 @@ import { downloadPlatforms, isExperimentalPlatform, type LatestRelease } from '@
  */
 export async function DownloadOptions({ release }: { release: LatestRelease }) {
   const t = await getTranslations('Download');
-  const downloadClass = buttonClassName({ variant: 'primary', size: 'md' });
 
   return (
     <div>
-      <ul data-agent-collider className="grid gap-3 md:grid-cols-3">
+      <ul data-agent-collider className="grid gap-4 md:grid-cols-3">
         {downloadPlatforms.map((platform) => {
           const primary = release.downloads[platform].files[0];
 
@@ -32,48 +48,84 @@ export async function DownloadOptions({ release }: { release: LatestRelease }) {
             <li
               key={platform}
               data-agent-collider
-              className="ui-card flex h-full flex-col gap-4 p-5"
+              className="ui-card group flex h-full flex-col overflow-hidden"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-col gap-1">
-                  <span className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-foreground text-lg font-medium">
-                      {t(`${platform}.label`)}
-                    </span>
-                    {isExperimentalPlatform(platform) ? (
-                      <Badge tone="warning">{t('experimentalBadge')}</Badge>
-                    ) : null}
-                  </span>
-                  <span className="text-foreground-muted text-xs">{t(`${platform}.detail`)}</span>
-                </div>
-                <PlatformIcon
-                  platform={platform}
-                  size={28}
-                  className="text-foreground-muted shrink-0"
-                />
+              <div className="bg-surface/60 border-border relative isolate h-32 overflow-hidden border-b">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 312 100"
+                  preserveAspectRatio="xMidYMax slice"
+                  shapeRendering="crispEdges"
+                  className="text-accent-ink pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-45 [mask-image:linear-gradient(180deg,transparent,black_70%)]"
+                >
+                  <CityBlocks id={`download-city-${platform}`} ground="var(--surface-raised)" />
+                </svg>
+                <span className="ui-pill text-foreground absolute top-4 left-4 size-12 justify-center rounded-2xl!">
+                  <PlatformIcon platform={platform} size={24} />
+                </span>
+                {isExperimentalPlatform(platform) ? (
+                  <Badge tone="warning" className="absolute top-4 right-4">
+                    {t('experimentalBadge')}
+                  </Badge>
+                ) : null}
+                <span
+                  aria-hidden="true"
+                  className={cn('agent-badge absolute right-5 bottom-2', !primary && 'opacity-50')}
+                >
+                  <AgentIcon id={platformAgents[platform]} size={48} className="agent-badge__icon" />
+                </span>
               </div>
 
-              <p className="ui-well text-2xs text-foreground-muted px-2.5 py-1.5 font-mono break-all">
-                {primary ? primary.file : '—'}
-              </p>
+              <div className="flex flex-1 flex-col gap-4 p-5">
+                <div className="flex flex-col gap-0.5">
+                  <h3 className="text-xl">{t(`${platform}.label`)}</h3>
+                  <p className="text-foreground-muted text-sm">{t(`${platform}.detail`)}</p>
+                </div>
 
-              <div className="mt-auto flex flex-wrap items-center gap-2">
+                <p className="ui-well flex min-w-0 items-center gap-2 p-1.5">
+                  {primary ? (
+                    <span className="bg-accent-soft text-accent-ink text-2xs shrink-0 rounded-lg px-2 py-1 font-mono">
+                      {primary.format}
+                    </span>
+                  ) : null}
+                  <span
+                    title={primary?.file}
+                    className="text-2xs text-foreground-muted min-w-0 truncate px-1 py-1 font-mono"
+                  >
+                    {primary ? primary.file : '—'}
+                  </span>
+                </p>
+
                 {primary ? (
-                  <a href={primary.url} className={downloadClass}>
+                  <a
+                    href={primary.url}
+                    className={buttonClassName({ size: 'lg', className: 'mt-auto w-full' })}
+                  >
                     <DownloadIcon />
                     {t('downloadFormat', { format: primary.format })}
                   </a>
                 ) : (
-                  <button type="button" disabled className={downloadClass}>
-                    <DownloadIcon />
+                  <button
+                    type="button"
+                    disabled
+                    className={buttonClassName({
+                      variant: 'secondary',
+                      size: 'lg',
+                      className: 'mt-auto w-full',
+                    })}
+                  >
                     {t('unavailable')}
                   </button>
                 )}
-                <ButtonLink href={`/download#${platform}`} variant="ghost" size="sm">
-                  {t('otherFormats')}
-                  <ArrowIcon />
-                </ButtonLink>
               </div>
+
+              <Link
+                href={`/download#${platform}`}
+                className="border-border text-foreground-muted hover:text-accent-ink hover:bg-surface-hover/60 flex min-h-11 items-center justify-between gap-2 border-t px-5 text-sm font-medium transition-colors focus-visible:-outline-offset-2"
+              >
+                {t('otherFormats')}
+                <ArrowIcon />
+              </Link>
             </li>
           );
         })}
